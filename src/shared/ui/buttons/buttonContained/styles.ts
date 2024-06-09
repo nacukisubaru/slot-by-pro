@@ -1,0 +1,1 @@
+//стилизация кнопки на styledcomponents

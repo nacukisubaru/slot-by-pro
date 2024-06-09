@@ -1,0 +1,1 @@
+//стилизация инпута на styledcomponents
