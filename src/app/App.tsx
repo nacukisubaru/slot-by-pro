@@ -1,4 +1,3 @@
-
 import Header from "widgets/header/ui/header"
 
 function App() {
