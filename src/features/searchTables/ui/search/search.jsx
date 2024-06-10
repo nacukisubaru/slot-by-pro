@@ -1,1 +1,5 @@
-//подключаем инпут из shared/ui + логика
+const Search = () => {
+    return (<></>);
+}
+
+export default Search;
