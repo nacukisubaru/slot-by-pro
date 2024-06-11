@@ -13,6 +13,8 @@ export const MenuListWrapper = styled.div`
     border-left: none;
     width: 43px;
     padding: 7px;
+    /*временно убрать когда будет карта в контейнере*/
+    height: 851px;
 `;
 
 export const Item = styled.li`

@@ -6,4 +6,8 @@ export const Button = styled.button`
     color: white;
     border-radius: 2px;
     padding: 8px 30px;
+
+    &:hover {
+        background-color: #5733bf;
+    }
 `;
