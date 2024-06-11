@@ -1,1 +1,1 @@
-//интерфейс экспорта
+export {InputSearch} from "./inputSearch";

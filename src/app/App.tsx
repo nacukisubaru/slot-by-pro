@@ -1,9 +1,9 @@
-import Header from "widgets/header/ui/header"
+import { DashboardContainer } from "widgets/dashboardContainer"
 
 function App() {
   return (
     <>
-      <Header></Header>
+      <DashboardContainer>content</DashboardContainer>
     </>
   )
 }
