@@ -1,9 +1,12 @@
-import { DashboardContainer } from "widgets/dashboardContainer"
+import { AppRouter } from "app/routers"
+import { Providers } from "app/providers"
 
 function App() {
   return (
     <>
-      <DashboardContainer><div>content</div></DashboardContainer>
+      <Providers>
+        <AppRouter />
+      </Providers>
     </>
   )
 }

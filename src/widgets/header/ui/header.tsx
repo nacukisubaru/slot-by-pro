@@ -11,7 +11,7 @@ export const Header = () => {
 
     return (
         <Wrapper>
-            <Logo></Logo>
+            <Logo />
             <ItemSearch>
                 <Search />
             </ItemSearch>

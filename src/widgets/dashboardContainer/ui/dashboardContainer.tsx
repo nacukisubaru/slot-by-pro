@@ -16,22 +16,17 @@ interface DashboardContainer {
 }
 
 export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
-    const [activeItem, setActiveLink] = useState<string>('');
-    const setActive = (link: string) => {
-        setActiveLink(link);
-    }
-
     return (
         <Container>
             <Header />
             <Flex>
                 <Menu>
-                    <MenuItem onClick={setActive} current={activeItem} iconSrc={menuTableIcon} iconSrcActive={menuTableIconActive}
-                        link="/test2" />
-                    <MenuItem onClick={setActive} current={activeItem} iconSrc={menuListIcon} iconSrcActive={menuListIconActive} 
-                        link="/test3"/>
-                    <MenuItem onClick={setActive} current={activeItem} iconSrc={menuLayersIcon} iconSrcActive={menuLayersIconActive} 
-                        link="/test4"/>
+                    <MenuItem iconSrc={menuTableIcon} iconSrcActive={menuTableIconActive}
+                        link="/" />
+                    <MenuItem iconSrc={menuListIcon} iconSrcActive={menuListIconActive} 
+                        link="/reservations"/>
+                    <MenuItem iconSrc={menuLayersIcon} iconSrcActive={menuLayersIconActive} 
+                        link="/applications"/>
                 </Menu>
                 {children}
             </Flex>
