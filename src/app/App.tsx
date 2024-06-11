@@ -3,7 +3,7 @@ import { DashboardContainer } from "widgets/dashboardContainer"
 function App() {
   return (
     <>
-      <DashboardContainer>content</DashboardContainer>
+      <DashboardContainer><div>content</div></DashboardContainer>
     </>
   )
 }
