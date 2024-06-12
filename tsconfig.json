@@ -23,13 +23,18 @@
     /*aliases*/
     "baseUrl": "src",
     "paths": {
+      "src/*": ["./src/*"],
       "features/*": ["features/*"],
       "widgets/*": ["widgets/*"],
       "pages/*": ["pages/*"],
       "shared/*": ["shared/*"],
       "entities/*": ["entities/*"],
       "app": ["app/*"]
-    }
+    },
+
+
+    "types": ["vitest/globals"]
+    
   },
   "include": ["src"],
   "references": [{ "path": "./tsconfig.node.json" }]

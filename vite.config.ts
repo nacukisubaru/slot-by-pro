@@ -1,9 +1,17 @@
+/// <reference types="vitest" />
 import react from '@vitejs/plugin-react-swc'
 import { defineConfig } from 'vite'
+import tsconfigPaths from "vite-tsconfig-paths";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [tsconfigPaths(), react()],
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['src/setupTest.ts'],
+    include: ["**/*.test.tsx", "**/*.test.ts"],
+  },
   resolve: {
     alias: {
       features: '/src/features',
@@ -13,5 +21,5 @@ export default defineConfig({
       entities: '/src/entities',
       app: '/src/app'
     }
-  }
+  },
 })

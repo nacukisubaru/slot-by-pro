@@ -1,6 +1,6 @@
 import { Header } from "widgets/header";
 import { Container } from "./styles";
-import { FC, ReactNode, useState } from "react";
+import { FC, ReactNode } from "react";
 import { Menu, MenuItem } from "shared/ui/menu";
 
 import menuTableIcon from "shared/assets/icons/menu-table-icon-no-active.svg";
@@ -10,7 +10,7 @@ import menuLayersIcon from "shared/assets/icons/menu-layers-icon-no-active.svg";
 import menuTableIconActive from "shared/assets/icons/menu-table-icon.svg";
 import menuListIconActive from "shared/assets/icons/menu-list-icon.svg";
 import menuLayersIconActive from "shared/assets/icons/menu-layers-icon.svg";
-import { ProfileButton } from "shared/ui/buttons/profileButton/profileButton";
+
 import { Flex } from "shared/ui/flex";
 
 interface DashboardContainer {

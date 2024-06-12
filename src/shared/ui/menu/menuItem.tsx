@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useLayoutEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { IconButton } from "shared/ui/buttons/iconButton";
 import { Item } from "./style";
@@ -17,7 +17,7 @@ export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive}) => {
     const redirect = () => {
         navigate(link);
     }
-
+   
     useEffect(() => {
         if (link === location.pathname) {
             setActive(true);
@@ -27,7 +27,7 @@ export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive}) => {
     }, [link, redirect]);
 
     return (
-        <Item onClick={redirect}>
+        <Item role="menu-item" onClick={redirect}>
             <IconButton iconSrc={isActive ? iconSrcActive : iconSrc} isPrimary={isActive}/>
         </Item>
     );

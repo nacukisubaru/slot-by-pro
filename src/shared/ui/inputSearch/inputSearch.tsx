@@ -8,7 +8,7 @@ interface InputSearch {
 export const InputSearch: FC<InputSearch> = ({onChange}) => {
     return (
         <InputWrapper>
-            <Input onChange={onChange}/>
+            <Input role="input-search" onChange={onChange}/>
         </InputWrapper>
     );
 }

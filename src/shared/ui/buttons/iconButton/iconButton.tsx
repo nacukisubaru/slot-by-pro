@@ -9,6 +9,6 @@ interface IconButton {
 
 export const IconButton: FC<IconButton> = ({iconSrc, isPrimary = false}) => {
     return (
-        <Button $primary={isPrimary}><Image src={iconSrc} /></Button>
+        <Button role="menu-icon-button" $primary={isPrimary}><Image role="image" src={iconSrc} /></Button>
     );
 }
