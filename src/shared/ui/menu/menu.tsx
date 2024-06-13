@@ -8,7 +8,7 @@ interface IMenu {
 
 export const Menu: FC<IMenu> = ({children}) => {
     return (
-        <Flex as="ul" direction='row' gap='8px'>
+        <Flex as="ul" direction='row' gap='8px' alignItems='center'>
             {children}
         </Flex>
     );

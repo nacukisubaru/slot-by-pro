@@ -37,7 +37,7 @@ export const Header = () => {
                 </Menu>
                 <Search />
             </ItemSearch>
-            <Flex gap="18px">
+            <Flex gap="18px" height="41px">
                 <ButtonContained>Забронировать</ButtonContained>
                 <ProfileButton>A</ProfileButton>
             </Flex>

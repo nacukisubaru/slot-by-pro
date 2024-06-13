@@ -5,14 +5,20 @@ import { HOST } from "shared/consts/https";
 export const Input = styled.input`
     border-width: 1px;
     border-radius: 5px;
-    height: 28px;
+    height: 37px;
     border: 1px solid #DDDDDD;
     padding-left: 40px;
+    font-size: 17px;
+
     &:focus {
         outline: none;
     }
 
-    @media (min-width: 1080px) {
+    @media (min-width: 1200px) {
+        width: 600px;
+    }
+
+    @media (min-width: 1920px) {
         width: 1100px;
     }
 `;
@@ -26,7 +32,7 @@ export const InputWrapper = styled.div`
         position: absolute;
         z-index: 1;
         width: 50px;
-        bottom: 5%;
-        left: -1%;
+        bottom: 7px;
+        left: -3px;
     }
 `;

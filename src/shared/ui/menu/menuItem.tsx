@@ -1,7 +1,6 @@
 import { FC, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { IconButton } from "shared/ui/buttons/iconButton";
-import { Item } from "./style";
 
 export interface IMenuItem {
     link: string
@@ -23,9 +22,9 @@ export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive}) => {
 
     return (
         <Link to={link} role="menu-item">
-            <Item>
+            <li>
                 <IconButton iconSrc={isActive ? iconSrcActive : iconSrc} isPrimary={isActive}/>
-            </Item>
+            </li>
         </Link>
     );
 }
