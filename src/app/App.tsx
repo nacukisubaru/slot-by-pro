@@ -1,9 +1,12 @@
-import Header from "widgets/header/ui/header"
+import { AppRouter } from "app/routers"
+import { Providers } from "app/providers"
 
 function App() {
   return (
     <>
-      <Header></Header>
+      <Providers>
+        <AppRouter />
+      </Providers>
     </>
   )
 }
