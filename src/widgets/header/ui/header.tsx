@@ -31,7 +31,7 @@ export const Header = () => {
                     <MenuItem iconSrc={menuTableIcon} iconSrcActive={menuTableIconActive}
                         link="/" />
                     <MenuItem iconSrc={menuListIcon} iconSrcActive={menuListIconActive}
-                        iconButtonStyles={{ iconHeight: '18px', paddingButton: '8px 6px' }}
+                        iconButtonStyles={{ iconHeight: '17px', paddingButton: '9px 6px' }}
                         link="/reservations" />
                     <MenuItem iconSrc={menuLayersIcon} iconSrcActive={menuLayersIconActive}
                         link="/applications" />
