@@ -1,14 +1,16 @@
 import { FC, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { IconButton } from "shared/ui/buttons/iconButton";
+import { IconButtonStyles } from "../buttons/iconButton/iconButton";
 
 export interface IMenuItem {
     link: string
     iconSrc: string
     iconSrcActive: string
+    iconButtonStyles?: IconButtonStyles
 }
 
-export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive}) => {
+export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive, iconButtonStyles}) => {
     const [isActive, setActive] = useState<boolean>(false);
     const location = useLocation();
    
@@ -23,7 +25,11 @@ export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive}) => {
     return (
         <Link to={link} role="menu-item">
             <li>
-                <IconButton iconSrc={isActive ? iconSrcActive : iconSrc} isPrimary={isActive}/>
+                <IconButton 
+                    iconSrc={isActive ? iconSrcActive : iconSrc} 
+                    isPrimary={isActive}
+                    styles={iconButtonStyles}
+                />
             </li>
         </Link>
     );

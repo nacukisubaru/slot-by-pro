@@ -43,12 +43,8 @@ button {
   border-radius: 4px;
   cursor: pointer;
   transition: border-color 0.25s;
+  background-color: unset;
 }
-
-button:hover {
-  border: 1px solid #7747FF;
-}
-
 
 @media (prefers-color-scheme: light) {
   :root {
@@ -57,8 +53,5 @@ button:hover {
   }
   a:hover {
     color: #5733bf;
-  }
-  button {
-    background-color: #f9f9f9;
   }
 }

@@ -1,4 +1,4 @@
-import {Search} from "features/searchTables";
+import { Search } from "features/searchTables";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { Logo } from "shared/ui/logo";
 import { Wrapper } from "./styles";
@@ -30,10 +30,11 @@ export const Header = () => {
                 <Menu>
                     <MenuItem iconSrc={menuTableIcon} iconSrcActive={menuTableIconActive}
                         link="/" />
-                    <MenuItem iconSrc={menuListIcon} iconSrcActive={menuListIconActive} 
-                        link="/reservations"/>
-                    <MenuItem iconSrc={menuLayersIcon} iconSrcActive={menuLayersIconActive} 
-                        link="/applications"/>
+                    <MenuItem iconSrc={menuListIcon} iconSrcActive={menuListIconActive}
+                        iconButtonStyles={{ iconHeight: '18px', paddingButton: '8px 6px' }}
+                        link="/reservations" />
+                    <MenuItem iconSrc={menuLayersIcon} iconSrcActive={menuLayersIconActive}
+                        link="/applications" />
                 </Menu>
                 <Search />
             </ItemSearch>
