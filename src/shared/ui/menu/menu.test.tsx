@@ -22,7 +22,7 @@ describe('<Menu />', () => {
         /* check image with table icon exist */
         const image = screen.getByRole("image");
         expect(image).toBeInTheDocument();
-        expect(image.getAttribute('src')).equals(menuTableIcon);
+        expect(image).toHaveAttribute('src', menuTableIcon);
     
         const menuItems = screen.queryAllByRole('menu-item');
         let menuButtons = screen.queryAllByRole('menu-icon-button');
@@ -34,12 +34,12 @@ describe('<Menu />', () => {
         fireEvent.click(menuItems[0]);
 
         /* check image with icon active exist after click on item menu*/
-        expect(image.getAttribute('src')).equals(menuTableIconActive);
+        expect(image).toHaveAttribute('src', menuTableIconActive);
         
         /* check change path */
         expect(window.location.pathname).equals('/test');
         
-        /* check menu button has main color ager click*/
+        /* check menu button has main color after click*/
         menuButtons = screen.queryAllByRole('menu-icon-button');
         expect(menuButtons[0]).toBeInTheDocument();
         expect(menuButtons[0]).toHaveStyle(`background-color: ${MAIN_COLOR}`)

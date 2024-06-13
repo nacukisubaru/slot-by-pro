@@ -7,6 +7,6 @@ interface ButtonContained {
 
 export const ButtonContained: FC<ButtonContained> = ({children}) => {
     return (
-        <Button>{children}</Button>
+        <Button role="button-contained">{children}</Button>
     );
 }
