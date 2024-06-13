@@ -1,16 +1,19 @@
-import styled from "styled-components";
+import { styled } from "styled-components";
 import icon from "../../assets/icons/magnifying-glass.png";
 import { HOST } from "shared/consts/https";
 
 export const Input = styled.input`
     border-width: 1px;
     border-radius: 5px;
-    width: 600px;
     height: 28px;
     border: 1px solid #DDDDDD;
     padding-left: 40px;
     &:focus {
         outline: none;
+    }
+
+    @media (min-width: 1080px) {
+        width: 1100px;
     }
 `;
 
