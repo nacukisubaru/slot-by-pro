@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { IconButton } from "shared/ui/buttons/iconButton";
 import { Item } from "./style";
 
@@ -11,12 +11,7 @@ export interface IMenuItem {
 
 export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive}) => {
     const [isActive, setActive] = useState<boolean>(false);
-    const navigate = useNavigate();
     const location = useLocation();
-
-    const redirect = () => {
-        navigate(link);
-    }
    
     useEffect(() => {
         if (link === location.pathname) {
@@ -24,11 +19,13 @@ export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive}) => {
         } else {
             setActive(false);
         }
-    }, [link, redirect]);
+    }, [link, location.pathname]);
 
     return (
-        <Item role="menu-item" onClick={redirect}>
-            <IconButton iconSrc={isActive ? iconSrcActive : iconSrc} isPrimary={isActive}/>
-        </Item>
+        <Link to={link} role="menu-item">
+            <Item>
+                <IconButton iconSrc={isActive ? iconSrcActive : iconSrc} isPrimary={isActive}/>
+            </Item>
+        </Link>
     );
 }

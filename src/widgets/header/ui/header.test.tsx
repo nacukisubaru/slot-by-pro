@@ -38,8 +38,10 @@ describe('<Header />', () => {
             '/applications'
         ];
 
-        for (let inc in menuItems) {
-            let currentItem = menuItems[inc];
+        for (const inc in menuItems) {
+            const currentItem = menuItems[inc];
+            expect(currentItem).toBeInTheDocument();
+            expect(currentItem).toHaveAttribute('href', arrayLinks[inc]);
             fireEvent.click(currentItem);
             expect(window.location.pathname).equals(arrayLinks[inc]);
         }
