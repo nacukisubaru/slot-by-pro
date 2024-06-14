@@ -1,5 +1,6 @@
+import DatePicker from "shared/ui/datepicker/datepicker";
 import { DashboardContainer } from "widgets/dashboardContainer";
 
 export const HomePage = () => {
-    return (<DashboardContainer><div>content</div></DashboardContainer>);
+    return (<DashboardContainer> <DatePicker /></DashboardContainer>);
 }
