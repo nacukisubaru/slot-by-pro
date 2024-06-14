@@ -1,0 +1,4 @@
+**/node_modules
+**/dist
+**/compose
+**/docker-compose.yml
