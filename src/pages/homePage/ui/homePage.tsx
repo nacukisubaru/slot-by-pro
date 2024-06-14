@@ -1,6 +1,10 @@
-import DatePicker from "shared/ui/datepicker/datepicker";
+import { DatePickerTimeSlots } from "features/datePickers/datePickerTimeSlots/datePickerTimeSlots";
 import { DashboardContainer } from "widgets/dashboardContainer";
 
 export const HomePage = () => {
-    return (<DashboardContainer> <DatePicker /></DashboardContainer>);
+    return (
+        <DashboardContainer>
+            <DatePickerTimeSlots></DatePickerTimeSlots>
+        </DashboardContainer>
+    );
 }

@@ -4,6 +4,9 @@ interface Flex {
     justify?: string
     direction?: 'row' | 'column'
     height?: string
+    width?: string
+    top?: string
+    position?: string
     alignItems?: string
     padding?: string
     margin?: string
@@ -18,5 +21,8 @@ export const Flex = styled.div<Flex>`
     align-items: ${props => props.alignItems || 'initial'};
     padding: ${props => props.padding || 'initial'};
     margin: ${props => props.margin || 'initial'};
-    gap: ${props => props.gap || 'initial'}; 
+    gap: ${props => props.gap || 'initial'};
+    width: ${props => props.width || 'initial'};
+    top: ${props => props.top || 'initial'};
+    position: ${props => props.position || 'initial'};
 `;
