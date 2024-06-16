@@ -1,8 +1,11 @@
-import { DatePickerInput } from "shared/ui/datepicker";
+import { DatePickerInput, DatePickerRange } from "shared/ui/datepicker";
 
 export const DatePickerTimeSlots = () => {
     //логика запрос на получение слотов по дате
     return (
-        <DatePickerInput></DatePickerInput>
+        <>
+            <DatePickerInput></DatePickerInput>
+            <DatePickerRange></DatePickerRange>
+        </>
     );
 }
