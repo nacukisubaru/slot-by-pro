@@ -25,7 +25,7 @@ describe('<Menu />', () => {
         expect(image).toHaveAttribute('src', menuTableIcon);
     
         const menuItems = screen.queryAllByRole('menu-item');
-        let menuButtons = screen.queryAllByRole('menu-icon-button');
+        let menuButtons = screen.queryAllByRole('icon-button');
         
         /* check menu button has no color */
         expect(menuButtons[0]).toBeInTheDocument();
@@ -40,7 +40,7 @@ describe('<Menu />', () => {
         expect(window.location.pathname).equals('/test');
         
         /* check menu button has main color after click*/
-        menuButtons = screen.queryAllByRole('menu-icon-button');
+        menuButtons = screen.queryAllByRole('icon-button');
         expect(menuButtons[0]).toBeInTheDocument();
         expect(menuButtons[0]).toHaveStyle(`background-color: ${MAIN_COLOR}`)
     })

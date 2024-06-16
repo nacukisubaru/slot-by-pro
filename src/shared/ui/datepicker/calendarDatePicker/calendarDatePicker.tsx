@@ -1,8 +1,9 @@
 import { DayPicker, DaySelectionMode } from "react-day-picker"
-import { CalendarWrapper } from "../datePickerInput/styles"
+
 import { FC } from "react"
 import { TDay, TDaysRange } from "shared/types"
 import { ru } from "date-fns/locale"
+import { CalendarWrapper } from "./styles"
 
 interface CalendarDatePickerProps {
     isOpenCalendar?: boolean
@@ -24,8 +25,8 @@ export const CalendarDatePicker: FC<CalendarDatePickerProps> = ({
     onMonthChange
 }) => {
     return (
-        <CalendarWrapper $isOpenCalendar={isOpenCalendar}>
-            {(selected || selectedRange) && mode === "single" ? (
+        <CalendarWrapper role="calendar" $isOpenCalendar={isOpenCalendar}>
+            {mode === "single" ? (
                 <DayPicker
                     mode="single"
                     selected={selected}

@@ -31,7 +31,7 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({select}) => {
                     justify="space-between" 
                     position="absolute" top="1px" width="195px" height="29px">
                     <IconButton iconSrc={ContainerElementLeft} onClick={prevDay}/>
-                    <Flex alignItems="center" height="35px" onClick={openCalendar}>
+                    <Flex role="date-text" alignItems="center" height="35px" onClick={openCalendar}>
                         {selectedDateByFormat}
                     </Flex>
                     <IconButton iconSrc={ContainerElementRight} onClick={nextDay}/>

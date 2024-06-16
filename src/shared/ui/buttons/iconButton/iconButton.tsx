@@ -17,7 +17,7 @@ export interface IconButtonStyles {
 export const IconButton: FC<IconButtonProps> = ({ iconSrc, isPrimary = false, styles, onClick }) => {
     return (
         <Button
-            role="menu-icon-button"
+            role="icon-button"
             $primary={isPrimary}
             padding={styles?.paddingButton}
             onClick={onClick}

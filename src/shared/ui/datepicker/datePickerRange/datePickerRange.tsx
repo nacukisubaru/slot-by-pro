@@ -18,6 +18,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({selectRange}) => {
         <>
             <InputWrapper onClick={openCalendar}>
                 <Input
+                    role="date-input"
                     value={daysRangeByFormat}
                     width="285px"
                     padding="0 0 0 10px"

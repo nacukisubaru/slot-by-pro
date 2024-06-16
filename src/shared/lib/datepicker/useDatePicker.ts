@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { ru } from "date-fns/locale";
-import { format } from 'date-fns'
 import { DateRange } from "react-day-picker";
 import { TDay, TDaysRange } from "shared/types";
+import { formatDateToDayMonthAndWeek, formatDateToDaysRangeStr, formatWithLocale } from "./dateHelper";
 
 interface useDatePickerParams {
     select?: (date: TDay) => void, 
@@ -51,35 +50,15 @@ export const useDatePicker = (params: useDatePickerParams) => {
         params.selectRange && params.selectRange(daysRange);
     }
 
-    const formatWithLocale = (day: TDay, formatString: string) => {
-        if (day) {
-            return format(day, formatString, {locale: ru});
-        }
-
-        return false;
-    }
-
     const setDayByFormat = (day: TDay) => {
-        const dayMonth = formatWithLocale(day, `dd MMMM`);
-        const dayOfWeek = formatWithLocale(day, `eeeeee`);
-        if (dayMonth && dayOfWeek) {
-            const dayStr = dayMonth + ' ' + dayOfWeek.toUpperCase();
-            setSelectedDateByFormat(dayStr);
+        const result = formatDateToDayMonthAndWeek(day);
+        if (result) {
+            setSelectedDateByFormat(result);
         }
     }
 
     const setDaysRangeFormat = (daysRange: TDaysRange) => {
-        const format = `dd MMMM yyyy`;
-        const from = formatWithLocale(daysRange?.from, format);
-        const to = formatWithLocale(daysRange?.to, format);
-
-        let daysRangeStr = '';
-        if (from && !to) {
-            daysRangeStr = from + ' -';
-        } else if (from && to) {
-            daysRangeStr = from + ' - '  + to;
-        }
-
+        const daysRangeStr = formatDateToDaysRangeStr(daysRange);
         setDaysRangeByFormat(daysRangeStr);
     }
 
