@@ -19,7 +19,8 @@ export default defineConfig({
       pages: '/src/pages',
       shared: '/src/shared',
       entities: '/src/entities',
-      app: '/src/app'
+      app: '/src/app',
+      assets: '/src/shared/assets'
     }
   },
 })

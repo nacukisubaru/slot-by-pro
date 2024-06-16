@@ -2,12 +2,18 @@ import { useEffect, useState } from "react";
 import { ru } from "date-fns/locale";
 import { format } from 'date-fns'
 import { DateRange } from "react-day-picker";
-import { TDay } from "shared/types";
+import { TDay, TDaysRange } from "shared/types";
 
-export const useDatePicker = () => {
+interface useDatePickerParams {
+    select?: (date: TDay) => void, 
+    selectRange?: (date: TDaysRange) => void
+}
+
+export const useDatePicker = (params: useDatePickerParams) => {
     const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
     const [selectedDateByFormat, setSelectedDateByFormat] = useState<string>('');
-    const [range, setRange] = useState<DateRange | undefined>();
+    const [daysRange, setDaysRange] = useState<DateRange | undefined>();
+    const [daysRangeByFormat, setDaysRangeByFormat] = useState<string>('');
     const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
 
     const openCalendar = () => {
@@ -23,15 +29,26 @@ export const useDatePicker = () => {
         selectDay(day);
     }
 
-    // const selectRangeAndCloseCalendar = (daysRange: TDay) => {
-    //     setOpenCalendar(false);
-    // }
+    const selectDaysRangeAndCloseCalendar = (daysRange: TDaysRange) => {
+        if (daysRange?.to) {
+            setOpenCalendar(false);
+        }
+
+        selectDaysRange(daysRange);
+    }
 
     const selectDay = (day: TDay) => {
         if (day) {
             setDayByFormat(day);
             setSelectedDate(day);
+            params.select && params.select(day);
         }
+    }
+
+    const selectDaysRange = (daysRange: TDaysRange) => {
+        setDaysRangeFormat(daysRange);
+        setDaysRange(daysRange);
+        params.selectRange && params.selectRange(daysRange);
     }
 
     const formatWithLocale = (day: TDay, formatString: string) => {
@@ -49,6 +66,21 @@ export const useDatePicker = () => {
             const dayStr = dayMonth + ' ' + dayOfWeek.toUpperCase();
             setSelectedDateByFormat(dayStr);
         }
+    }
+
+    const setDaysRangeFormat = (daysRange: TDaysRange) => {
+        const format = `dd MMMM yyyy`;
+        const from = formatWithLocale(daysRange?.from, format);
+        const to = formatWithLocale(daysRange?.to, format);
+
+        let daysRangeStr = '';
+        if (from && !to) {
+            daysRangeStr = from + ' -';
+        } else if (from && to) {
+            daysRangeStr = from + ' - '  + to;
+        }
+
+        setDaysRangeByFormat(daysRangeStr);
     }
 
     const increaseOrDecreaseDay = (day: TDay, action: string = 'plus') => {
@@ -69,6 +101,7 @@ export const useDatePicker = () => {
         day = increaseOrDecreaseDay(day, action);
         setSelectedDate(day);
         setDayByFormat(day);
+        params.select && params.select(day);
     }
 
     const nextDay = () => {
@@ -83,13 +116,6 @@ export const useDatePicker = () => {
         setDayByFormat(new Date());
     }, []);
 
-    // useEffect (() => {
-    //     if (currentDate) {
-    //         setDayByFormat(currentDate);
-    //         setSelectedDate(currentDate);
-    //     }
-    // }, [currentDate]);
-
     return {
         prevDay, 
         nextDay, 
@@ -100,8 +126,10 @@ export const useDatePicker = () => {
         openCalendar,
         selectDay,
         setSelectedDate,
-        setRange,
-        range,
+        setDaysRange,
+        selectDaysRangeAndCloseCalendar,
+        daysRange,
+        daysRangeByFormat,
         selectedDateByFormat,
         isOpenCalendar,
         selectedDate

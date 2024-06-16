@@ -1,18 +1,37 @@
-import { DayPicker } from "react-day-picker";
-import { useState } from "react";
-import { ru } from "date-fns/locale";
 import { useDatePicker } from "shared/lib/datepicker";
+import { Input } from "shared/ui/Inputs/Input";
+import { InputWrapper } from "./styles";
+import { CalendarDatePicker } from "../calendarDatePicker/calendarDatePicker";
+import { DatePickerRangeProps } from "shared/types";
+import { FC } from "react";
 
-export const DatePickerRange = () => {
-    const {range, setRange, selectDayAndCloseCalendar} = useDatePicker();
-    
+export const DatePickerRange: FC<DatePickerRangeProps> = ({selectRange}) => {
+    const { 
+        daysRange, 
+        daysRangeByFormat, 
+        isOpenCalendar,
+        openCalendar, 
+        selectDaysRangeAndCloseCalendar 
+    } = useDatePicker({selectRange});
+
     return (
-        <DayPicker
-            mode="range"
-            selected={range}
-            onSelect={setRange}
-          //  onSelect={selectDayAndCloseCalendar}
-            locale={ru}
-        />
+        <>
+            <InputWrapper onClick={openCalendar}>
+                <Input
+                    value={daysRangeByFormat}
+                    width="285px"
+                    padding="0 0 0 10px"
+                    fontSize="15px"
+                    $cursorPointer
+                    readOnly
+                />
+            </InputWrapper>
+            <CalendarDatePicker
+                mode="range"
+                selectedRange={daysRange}
+                onSelectRange={selectDaysRangeAndCloseCalendar}
+                isOpenCalendar={isOpenCalendar}
+            />
+        </>
     );
 }

@@ -1,8 +1,11 @@
 import { DateRange } from "react-day-picker";
 
 export interface DatePickerInputProps {
-    select: (date: Date) => void
-    currentDate?: Date
+    select?: (date: TDay) => void
+}
+
+export interface DatePickerRangeProps {
+    selectRange?: (dateRange: TDaysRange) => void
 }
 
 export type TDay =  Date | undefined;

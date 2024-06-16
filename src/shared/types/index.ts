@@ -1,2 +1,2 @@
 export type {RejectedDataType} from './errorTypes';
-export type { TDaysRange, TDay, DatePickerInputProps } from './datePickerTypes';
+export type { TDaysRange, TDay, DatePickerInputProps, DatePickerRangeProps } from './datePickerTypes';
