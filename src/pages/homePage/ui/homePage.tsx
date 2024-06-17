@@ -1,10 +1,10 @@
-import { DatePickerTimeSlots } from "features/datePickers/datePickerTimeSlots/datePickerTimeSlots";
 import { DashboardContainer } from "widgets/dashboardContainer";
+import { HallmapToolbar } from "widgets/hallmapToolbar/hallmapTool/ui/hallmapTool";
 
 export const HomePage = () => {
     return (
         <DashboardContainer>
-            <DatePickerTimeSlots></DatePickerTimeSlots>
+            <HallmapToolbar></HallmapToolbar>
         </DashboardContainer>
     );
 }
