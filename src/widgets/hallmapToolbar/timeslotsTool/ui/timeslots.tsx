@@ -1,7 +1,10 @@
-import { DatePicker } from "features/hallmapToolbar/datePicker/ui/datePicker";
+import { DatePickerTool, TimeslotsTool } from "features/hallmapToolbar";
 
 export const Timeslots = () => {
     return (
-       <DatePicker />
+        <>
+            <DatePickerTool></DatePickerTool>
+            <TimeslotsTool></TimeslotsTool>
+       </>
     );
 }
