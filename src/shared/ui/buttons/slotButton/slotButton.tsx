@@ -2,13 +2,14 @@ import { FC, ReactNode } from "react";
 import { Button } from "./style";
 
 interface SlotButtonProps {
-    children?: ReactNode
+    children: ReactNode
+    isOpen?: boolean
 }
 
-export const SlotButton: FC<SlotButtonProps> = ({children}) => {
+export const SlotButton: FC<SlotButtonProps> = ({children, isOpen = false}) => {
     return (
         <>
-            <Button $isOpen={children ? true : false}>{children}</Button>
+            <Button $isOpen={isOpen}>{children}</Button>
         </>
     );
 }

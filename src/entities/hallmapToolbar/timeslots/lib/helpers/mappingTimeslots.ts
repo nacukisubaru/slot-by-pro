@@ -9,7 +9,6 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
    
         timeslots.map(slot => {
             if (slot.dt_start.indexOf(`T${hour}:`) != -1) {
-                console.log(slot.dt_start)
                 const date = new Date(slot.dt_start);
                 let minute =  getMinutes(date);
                 const cloneSlot: TimeslotMapItem = {

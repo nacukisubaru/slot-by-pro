@@ -34,3 +34,8 @@ interface TimeslotState {
     loading: boolean,
     error: any
 }
+
+interface UpdateTimeslotParams {
+    first?: boolean
+    last?: boolean
+}

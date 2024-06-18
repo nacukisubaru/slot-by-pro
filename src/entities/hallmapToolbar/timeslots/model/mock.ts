@@ -35,6 +35,167 @@ export const mockData = [
         "vacancies": 12,
         "is_overbooked": false
     },
+
+
+
+    {
+        "dt_start": "2024-06-14T12:00:00Z",
+        "dt_end": "2024-06-14T12:15:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:15:00Z",
+        "dt_end": "2024-06-14T12:30:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:30:00Z",
+        "dt_end": "2024-06-14T12:45:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:45:00Z",
+        "dt_end": "2024-06-14T13:00:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+
+
+
+    {
+        "dt_start": "2024-06-14T12:00:00Z",
+        "dt_end": "2024-06-14T12:15:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:15:00Z",
+        "dt_end": "2024-06-14T12:30:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:30:00Z",
+        "dt_end": "2024-06-14T12:45:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:45:00Z",
+        "dt_end": "2024-06-14T13:00:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+
+
+
+    {
+        "dt_start": "2024-06-14T12:00:00Z",
+        "dt_end": "2024-06-14T12:15:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:15:00Z",
+        "dt_end": "2024-06-14T12:30:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:30:00Z",
+        "dt_end": "2024-06-14T12:45:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:45:00Z",
+        "dt_end": "2024-06-14T13:00:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+
+
+
+
+    {
+        "dt_start": "2024-06-14T12:00:00Z",
+        "dt_end": "2024-06-14T12:15:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:15:00Z",
+        "dt_end": "2024-06-14T12:30:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:30:00Z",
+        "dt_end": "2024-06-14T12:45:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+    {
+        "dt_start": "2024-06-14T12:45:00Z",
+        "dt_end": "2024-06-14T13:00:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false
+    },
+
+
+
+
     {
         "dt_start": "2024-06-14T13:00:00Z",
         "dt_end": "2024-06-14T13:15:00Z",
