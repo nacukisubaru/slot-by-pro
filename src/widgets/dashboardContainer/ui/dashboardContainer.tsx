@@ -11,7 +11,9 @@ interface DashboardContainer {
 export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
     const dispatch = useAppDispatch();
     useEffect(() => {
-       dispatch(authorize({username: 'admin', password: 'admin'}));
+        if (!localStorage.getItem('access')) {
+            dispatch(authorize({username: 'admin', password: 'admin'}));
+        }
     }, []);
 
     return (

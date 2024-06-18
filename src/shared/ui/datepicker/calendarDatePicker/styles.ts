@@ -5,12 +5,12 @@ interface CalendarWrapper {
 }
 
 export const CalendarWrapper = styled.div<CalendarWrapper>`
-    display: 'none';
+    visibility: hidden;
     opacity: 0;
     transition: opacity 0.30s ease-out;
 
     ${props => props.$isOpenCalendar && css`
-        display: 'block';
+        visibility: visible;
         opacity: 1;
     `};
 `;

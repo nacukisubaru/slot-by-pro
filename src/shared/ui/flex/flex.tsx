@@ -6,11 +6,13 @@ interface Flex {
     height?: string
     width?: string
     top?: string
+    bottom?: string
     position?: string
     alignItems?: string
     padding?: string
     margin?: string
     gap?: string
+    cursor?: string
 }
 
 export const Flex = styled.div<Flex>`
@@ -24,5 +26,7 @@ export const Flex = styled.div<Flex>`
     gap: ${props => props.gap || 'initial'};
     width: ${props => props.width || 'initial'};
     top: ${props => props.top || 'initial'};
+    bottom: ${props => props.bottom || 'initial'};
     position: ${props => props.position || 'initial'};
+    cursor: ${props => props.cursor || 'initial'};
 `;

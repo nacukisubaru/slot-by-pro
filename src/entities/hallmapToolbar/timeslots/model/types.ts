@@ -1,3 +1,5 @@
+
+
 interface TimeslotsParams {
     date_slot: string
 }
@@ -12,12 +14,23 @@ interface Timeslot {
     is_overbooked: boolean
 }
 
+interface TimeslotMapItem extends Timeslot {
+    time: string,
+    is_open: boolean
+}
+
+interface TimeslotsMap extends Array<any> {
+    0: number,
+    1: TimeslotMapItem[]
+}
+
 interface TimeslotsResponse {
     timeslots: Timeslot[]
 }
 
 interface TimeslotState {
-    timeslots: Timeslot[]
-    loading: boolean
+    timeslots: Timeslot[],
+    timeslotsMap: TimeslotsMap[],
+    loading: boolean,
     error: any
 }

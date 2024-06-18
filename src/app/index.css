@@ -20,6 +20,7 @@ input {
 
 .rdp {
   --rdp-accent-color: #7747ff;
+  position: absolute;
 }
 
 body {
