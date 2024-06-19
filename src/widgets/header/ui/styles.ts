@@ -5,4 +5,5 @@ export const Wrapper = styled.div`
     align-items: center;
     gap: 50px;
     margin-top: -4px;
+    margin: 0 10px;
 `;

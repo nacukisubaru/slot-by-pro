@@ -3,7 +3,7 @@ import { DateRange } from "react-day-picker";
 import { TDay, TDaysRange } from "shared/types";
 import { formatDateToDayMonthAndWeek, formatDateToDaysRangeStr, formatWithLocale } from "./dateHelper";
 interface useDatePickerParams {
-    select?: (date: Date) => void, 
+    select?: (date: Date) => void | Promise<any>, 
     selectRange?: (date: TDaysRange) => void
 }
 
@@ -35,11 +35,13 @@ export const useDatePicker = (params: useDatePickerParams) => {
         selectDaysRange(daysRange);
     }
 
-    const selectDay = (day: TDay) => {
+    const selectDay = (day: TDay): Promise<any> | void => {
         if (day) {
             setDayByFormat(day);
             setSelectedDate(day);
-            params.select && params.select(day);
+            if (params.select) { 
+                return params.select(day);
+            }
         }
     }
 
