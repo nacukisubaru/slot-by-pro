@@ -2,7 +2,6 @@ import axios from 'axios';
 import { HTTP_HOST } from 'shared/consts/https';
 
 const $api = axios.create({
-    withCredentials: true,
     baseURL: HTTP_HOST
 });
 

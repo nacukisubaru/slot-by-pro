@@ -16,7 +16,8 @@ interface Timeslot {
 
 interface TimeslotMapItem extends Timeslot {
     time: string,
-    is_open: boolean
+    is_open: boolean,
+    color: TColorSlot
 }
 
 interface TimeslotsMap extends Array<any> {
@@ -24,9 +25,6 @@ interface TimeslotsMap extends Array<any> {
     1: TimeslotMapItem[]
 }
 
-interface TimeslotsResponse {
-    timeslots: Timeslot[]
-}
 
 interface TimeslotState {
     timeslots: Timeslot[],

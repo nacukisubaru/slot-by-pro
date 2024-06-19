@@ -34,26 +34,16 @@ const timeslotsSlice = createSlice({
                 state.loading = true;
                 state.error = null;
             })
-            .addCase(getTimeslots.fulfilled, (state, action: PayloadAction<TimeslotsResponse>) => {
-                //расскоментировать когда ошибка с cors уйдет
-                // const timeslots = action.payload.timeslots;
-                // const timeslotsMap = mappingTimeslots(timeslots);
-
-                // state.timeslotsMap = timeslotsMap; 
-                // state.timeslots = action.payload.timeslots;
+            .addCase(getTimeslots.fulfilled, (state, action: PayloadAction<Timeslot[]>) => {
+                const timeslots = action.payload;
+                const timeslotsMap = mappingTimeslots(timeslots);
+                state.timeslotsMap = timeslotsMap; 
+                state.timeslots = action.payload;
 
                 state.loading = false;
                 state.error = null;
             })
             .addCase(getTimeslots.rejected, (state, action) => {
-                //убрать из кода когда ошибка с cors уйдет
-                const timeslots = mockData;
-                const timeslotsMap = mappingTimeslots(timeslots);
-                
-                state.timeslotsMap = timeslotsMap; 
-                state.timeslots = mockData;
-                //убрать из кода когда ошибка с cors уйдет
-
                 state.loading = false;
                 state.error = action.payload ?? null;
             }),

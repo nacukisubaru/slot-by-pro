@@ -1,7 +1,14 @@
 import { DateRange } from "react-day-picker";
 
 export interface DatePickerInputProps {
-    select?: (date: TDay) => void
+    selected?: TDay
+    isOpenCalendar?: boolean
+    currentDate?: string
+    onSelect?: (day: TDay) => void
+    onMonthChange?: (day: TDay) => void
+    leftControlClick: () => void
+    rightControlClick: () => void
+    dateTextClick: () => void
 }
 
 export interface DatePickerRangeProps {

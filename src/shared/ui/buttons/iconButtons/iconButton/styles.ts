@@ -21,7 +21,6 @@ export const Button = styled.button<Button>`
          background-color: ${MAIN_COLOR};
          border: none;
     `};
-    border: 1px solid;
 `;
 
 export const Image = styled.img<Image>`

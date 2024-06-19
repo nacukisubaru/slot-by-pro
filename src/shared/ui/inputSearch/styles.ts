@@ -14,6 +14,14 @@ export const Input = styled.input`
         outline: none;
     }
 
+    /* @media (min-width: 700px) {
+        width: 160px;
+    }
+
+    @media (min-width: 1000px) {
+        width: 380px;
+    } */
+
     @media (min-width: 1200px) {
         width: 600px;
     }

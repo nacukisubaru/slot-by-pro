@@ -1,18 +1,19 @@
+import { FREE_SLOT } from "shared/consts/styleValues";
 import { styled, css } from "styled-components";
 
 interface Button {
     $isOpen: boolean
+    color?: TColorSlot
 }
 
 export const Button = styled.button<Button>`
-    background: #80ED76;
+    background: ${props => props.color || FREE_SLOT};
     height: 16px;
     border-radius: 5px;
     content-visibility: hidden;
 
     ${props => props.$isOpen &&
         css`
-            background: #80ED76;
             content-visibility: visible;
             height: 16px;
             border-radius: 5px;

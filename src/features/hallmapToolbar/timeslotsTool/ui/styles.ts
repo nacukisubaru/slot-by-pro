@@ -5,7 +5,15 @@ export const TimeslotsScroll = styled.div`
     display: flex;
     gap: 5px;
     padding: 33px 0px 0px 0;
-    width: 600px;
+    scroll-behavior: smooth;
+
+    /* @media (min-width: 800px) {
+        max-width: 380px;
+    } */
+
+    @media (min-width: 1200px) {
+        max-width: 1100px;
+    }
 
     &::-webkit-scrollbar {
         width: 0px;

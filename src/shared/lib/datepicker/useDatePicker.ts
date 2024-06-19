@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { DateRange } from "react-day-picker";
 import { TDay, TDaysRange } from "shared/types";
 import { formatDateToDayMonthAndWeek, formatDateToDaysRangeStr, formatWithLocale } from "./dateHelper";
-
 interface useDatePickerParams {
-    select?: (date: TDay) => void, 
+    select?: (date: Date) => void, 
     selectRange?: (date: TDaysRange) => void
 }
 
