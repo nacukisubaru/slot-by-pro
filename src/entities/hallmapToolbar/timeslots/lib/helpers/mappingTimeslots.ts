@@ -27,6 +27,7 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
                     ...slot,
                     time: `${hour}:${minute}${!minute ? '0' : ''}`,
                     is_open: false,
+                    selected: false,
                     color
                 };
 

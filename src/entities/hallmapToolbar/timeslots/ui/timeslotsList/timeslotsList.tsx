@@ -6,9 +6,10 @@ interface TimeslotsListProps {
     timeslot: TimeslotsMap
     openSlotsList: (timeslot: TimeslotsMap) => void
     closeSlotsList: (hour: number) => void
+    selectSlot: (slot: TimeslotMapItem) => void
 }
 
-export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList, closeSlotsList }) => {
+export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList, closeSlotsList, selectSlot }) => {
 
     return (
         <Flex
@@ -29,7 +30,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
                 {timeslot[0]}
             </Flex>
             {timeslot[1].map((slot: TimeslotMapItem) => {
-                return <SlotButton isOpen={slot.is_open} color={slot.color}>
+                return <SlotButton isOpen={slot.is_open} isSelected={slot.selected} color={slot.color} onClick={() => {selectSlot(slot)}}>
                     {slot.time}
                 </SlotButton>
             })}

@@ -1,4 +1,4 @@
-import { closeSlots, openSlots, selectTimeslots, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
+import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
 import { TimeslotsList } from "entities/hallmapToolbar/timeslots";
 import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
@@ -86,6 +86,10 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
         })
     }
 
+    const selectSlot = (slot: TimeslotMapItem) => {
+        dispatch(selectTimeslot({slot}));
+    }
+
     return (
         <Flex alignItems="center">
             <ArrowLeftIconButton onClick={scrollToLeft} />
@@ -96,6 +100,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
                             timeslot={item}
                             openSlotsList={openSlotsList}
                             closeSlotsList={closeSlotsList}
+                            selectSlot={selectSlot}
                         />
                     })}
                 <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({last: inView})}/>

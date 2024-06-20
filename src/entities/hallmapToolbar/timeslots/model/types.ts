@@ -18,6 +18,7 @@ interface TimeslotMapItem extends Timeslot {
     time: string,
     is_open: boolean,
     color: TColorSlot
+    selected: boolean
 }
 
 interface TimeslotsMap extends Array<any> {
