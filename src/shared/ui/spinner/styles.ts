@@ -23,5 +23,5 @@ export const SpinnerCircle = styled.div`
 export const SpinnerContainer = styled.div`
   display: flex;
   justify-content: center;
-  width: 1400px;
+  width: 1100px;
 `;
