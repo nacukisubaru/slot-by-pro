@@ -1,4 +1,4 @@
-import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
+import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
 import { TimeslotsList } from "entities/hallmapToolbar/timeslots";
 import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
@@ -8,6 +8,8 @@ import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIc
 import { Flex } from "shared/ui/flex";
 import { addDays, subDays } from "date-fns";
 import { InView } from "react-intersection-observer";
+import { Spinner } from "shared/ui/spinner";
+
 
 interface TimeslotsToolProps {
     changeDay: (day: Date) => void
@@ -17,6 +19,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
     const dispatch = useAppDispatch();
     const timeslots = useAppSelector(selectTimeslotsMap);
     const timeslotsList = useAppSelector(selectTimeslots);
+    const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
     const [scrollCoord, setScrollCoord] = useState(0);
     const [isComponentInit, setComponentInit] = useState(false);
     const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] = useState<UpdateTimeslotParams>({
@@ -94,16 +97,23 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
         <Flex alignItems="center">
             <ArrowLeftIconButton onClick={scrollToLeft} />
             <TimeslotsScroll id="slots-scroll">
-                <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({first: inView})} />
-                    {timeslots.map((item: TimeslotsMap) => {          
-                        return <TimeslotsList
-                            timeslot={item}
-                            openSlotsList={openSlotsList}
-                            closeSlotsList={closeSlotsList}
-                            selectSlot={selectSlot}
-                        />
-                    })}
-                <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({last: inView})}/>
+                {isLoadingTimeslots ? (
+                    <Spinner show={isLoadingTimeslots} />
+                ) : (
+                    <>
+                     <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({first: inView})} />
+                     {timeslots.map((item: TimeslotsMap) => {          
+                         return <TimeslotsList
+                             timeslot={item}
+                             openSlotsList={openSlotsList}
+                             closeSlotsList={closeSlotsList}
+                             selectSlot={selectSlot}
+                         />
+                     })}
+                    <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({last: inView})}/>
+                    </>
+                )}
+               
             </ TimeslotsScroll>
             <ArrowRightIconButton onClick={scrollToRight} />
         </Flex>
