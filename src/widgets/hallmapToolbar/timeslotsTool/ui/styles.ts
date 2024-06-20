@@ -10,7 +10,7 @@ export const SlotsContainer = styled.div`
 export const Container = styled.div`
     display: flex;
     align-items: center;
-    border-top: 1px solid;
-    border-bottom: 1px solid;
+    border-top: 1px solid #DDDDDD;
+    border-bottom: 1px solid #DDDDDD;
     padding: 0 10px;
 `;

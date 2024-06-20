@@ -1,13 +1,16 @@
 import { createSelector } from '@reduxjs/toolkit'
 
-import { RootState } from '@reduxjs/toolkit/query/react'
-
 const selectBase = createSelector(
     (state: RootState) => state,
-    (state) => state.bookDescription
-)
+    (state: RootState) => state.timeslotsReducer
+);
 
 export const selectTimeslotsMap = createSelector(
     selectBase,
-    (state: TimeslotState) => state.timeslotsReducer
-)
+    (state: TimeslotState) => state.timeslotsMap
+);
+
+export const selectTimeslots = createSelector(
+    selectBase,
+    (state: TimeslotState) => state.timeslots
+);

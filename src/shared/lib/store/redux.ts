@@ -1,8 +1,5 @@
-import { store } from 'app';
-import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 
-type RootState = ReturnType<typeof store.getState>
-type AppDispatch = typeof store.dispatch;
+import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 
 export const useAppDispatch: () => AppDispatch = useDispatch
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector

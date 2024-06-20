@@ -1,4 +1,4 @@
-import { store } from "app/store"
+import store from "app/store"
 import { FC } from "react"
 import { ErrorBoundary } from "react-error-boundary"
 import { Provider } from "react-redux"

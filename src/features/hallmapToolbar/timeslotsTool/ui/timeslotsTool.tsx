@@ -1,4 +1,4 @@
-import { closeSlots, openSlots } from "entities/hallmapToolbar/timeslots";
+import { closeSlots, openSlots, selectTimeslots, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
 import { TimeslotsList } from "entities/hallmapToolbar/timeslots";
 import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
@@ -15,8 +15,8 @@ interface TimeslotsToolProps {
 
 export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
     const dispatch = useAppDispatch();
-    const timeslots = useAppSelector(state => state.timeslotsReducer.timeslotsMap);
-    const timeslotsList = useAppSelector(state => state.timeslotsReducer.timeslots);
+    const timeslots = useAppSelector(selectTimeslotsMap);
+    const timeslotsList = useAppSelector(selectTimeslots);
     const [scrollCoord, setScrollCoord] = useState(0);
     const [isComponentInit, setComponentInit] = useState(false);
     const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] = useState<UpdateTimeslotParams>({
@@ -91,14 +91,11 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
             <ArrowLeftIconButton onClick={scrollToLeft} />
             <TimeslotsScroll id="slots-scroll">
                 <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({first: inView})} />
-                    {timeslots.map((item: TimeslotsMap, index: number) => {          
+                    {timeslots.map((item: TimeslotsMap) => {          
                         return <TimeslotsList
                             timeslot={item}
                             openSlotsList={openSlotsList}
                             closeSlotsList={closeSlotsList}
-                            view={timeslots.length - 1 === index}
-                            viewFirst={index === 0}
-                            enableSlotUpdates={enableSlotUpdatesHandler}
                         />
                     })}
                 <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({last: inView})}/>
