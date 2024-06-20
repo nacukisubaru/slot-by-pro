@@ -14,21 +14,20 @@ const timeslotsSlice = createSlice({
     name: 'timeslots',
     initialState,
     reducers: {
-        openSlots: (state, action: PayloadAction<{hour: number}>) => {
-            const hour = action.payload.hour;
-            const newTimeslots = changeOpenFieldByHour(state.timeslotsMap, hour, true);
+        openSlots: (state, action: PayloadAction<{hours: string}>) => {
+            const hours = action.payload.hours;
+            const newTimeslots = changeOpenFieldByHour(state.timeslotsMap, hours, true);
             if (newTimeslots) {
                 state.timeslotsMap = newTimeslots;
             }
         },
-        closeSlots: (state, action: PayloadAction<{hour: number}>) => {
-            const hour = action.payload.hour;
-            const newTimeslots = changeOpenFieldByHour(state.timeslotsMap, hour, false);
+        closeSlots: (state, action: PayloadAction<{hours: string}>) => {
+            const hours = action.payload.hours;
+            const newTimeslots = changeOpenFieldByHour(state.timeslotsMap, hours, false);
             state.timeslotsMap = newTimeslots;
         },
         selectTimeslot: (state, action: PayloadAction<{slot: TimeslotMapItem}>) => {
             const slot = action.payload.slot;
-            const slotDate = new Date(slot.dt_start);
 
             let selected = true;
             if (slot.selected) {
@@ -38,7 +37,7 @@ const timeslotsSlice = createSlice({
             if (slot.is_open) {
                 const newTimeslots = changeSelectedFieldBySlotTime(
                     state.timeslotsMap, 
-                    slotDate,
+                    slot.dt_start,
                     selected
                 );
 

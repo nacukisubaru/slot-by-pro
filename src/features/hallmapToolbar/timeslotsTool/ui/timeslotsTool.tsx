@@ -35,15 +35,15 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
     }, [isComponentInit]);
 
     const openSlotsList = (timeslot: TimeslotsMap) => {
-        const hour = timeslot[0];
+        const hours = timeslot[0];
         const timeslotItem: TimeslotMapItem[] = timeslot[1];
         if (!timeslotItem[0].is_open) {
-            dispatch(openSlots({ hour }));
+            dispatch(openSlots({ hours }));
         }
     }
 
-    const closeSlotsList = (hour: number) => {
-        dispatch(closeSlots({ hour }));
+    const closeSlotsList = (hours: string) => {
+        dispatch(closeSlots({ hours }));
     }
 
     const scroll = (scrollOptions: ScrollToOptions) => {

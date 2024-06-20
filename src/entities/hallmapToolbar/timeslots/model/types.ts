@@ -22,7 +22,7 @@ interface TimeslotMapItem extends Timeslot {
 }
 
 interface TimeslotsMap extends Array<any> {
-    0: number,
+    0: string,
     1: TimeslotMapItem[]
 }
 

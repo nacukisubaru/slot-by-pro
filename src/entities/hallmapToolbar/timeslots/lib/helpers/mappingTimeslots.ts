@@ -1,18 +1,16 @@
-import { getMinutes } from "date-fns";
 import { BOOKED_SLOT, FREE_SLOT, FULL_SLOT } from "shared/consts/styleValues";
+import { formatTime } from "shared/lib/helpers";
+
 
 export const mappingTimeslots = (timeslots: Timeslot[]) => {
     const map = new Map();
     timeslots.map((slot) => {
         let slots: TimeslotMapItem[] = [];
-        const date = new Date(slot.dt_start);
-        let hour = date.getUTCHours();
-   
+        const {hours} = formatTime({time: slot.dt_start});
         timeslots.map(slot => {
-            if (slot.dt_start.indexOf(`T${hour}:`) != -1) {
-                const date = new Date(slot.dt_start);
-                let minute = getMinutes(date);
-                 
+            if (slot.dt_start.indexOf(`T${hours}:`) != -1) {
+                const {time} = formatTime({time: slot.dt_start});
+          
                 let color: TColorSlot = FREE_SLOT;
 
                 if (slot.booked || slot.is_overbooked) {
@@ -25,7 +23,7 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
 
                 const cloneSlot: TimeslotMapItem = {
                     ...slot,
-                    time: `${hour}:${minute}${!minute ? '0' : ''}`,
+                    time,
                     is_open: false,
                     selected: false,
                     color
@@ -35,7 +33,7 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
             }
         });
 
-        map.set(hour, slots);
+        map.set(hours, slots);
     });
 
     return [...map.entries()];

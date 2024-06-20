@@ -5,7 +5,7 @@ import { Flex } from "shared/ui/flex";
 interface TimeslotsListProps {
     timeslot: TimeslotsMap
     openSlotsList: (timeslot: TimeslotsMap) => void
-    closeSlotsList: (hour: number) => void
+    closeSlotsList: (hours: string) => void
     selectSlot: (slot: TimeslotMapItem) => void
 }
 
@@ -18,14 +18,14 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
             gap="5px"
             padding="13px 0 0 0"
             cursor="pointer"
-            onClick={() => { openSlotsList(timeslot) }}
+            onClick={() => {openSlotsList(timeslot)}}
         >
             <Flex
                 position="absolute"
                 bottom="22px"
                 padding="0 27px"
                 cursor="pointer"
-                onClick={() => { closeSlotsList(timeslot[0]) }}
+                onClick={() => {closeSlotsList(timeslot[0])}}
             >
                 {timeslot[0]}
             </Flex>

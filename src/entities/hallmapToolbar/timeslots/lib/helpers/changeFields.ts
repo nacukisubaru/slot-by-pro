@@ -1,10 +1,12 @@
+import { formatTime } from "shared/lib/helpers";
+
 interface ByFieldParams {
     field: string
     value: any
 }
 
-export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldValue: any, hour: number, byField?: ByFieldParams) => {
-    const slot = timeslotsMap.find((item: TimeslotsMap) => item[0] === hour);
+export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldValue: any, hours: string, byField?: ByFieldParams) => {
+    const slot = timeslotsMap.find((item: TimeslotsMap) => item[0] === hours);
     if (slot?.length) {
         const slots = slot[1];
         slots.map((slot: any) => {
@@ -21,7 +23,7 @@ export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldVa
     return timeslotsMap;
 }
 
-export const changeOpenFieldByHour = (timeslotsMap: TimeslotsMap[], hour: number, isOpen: boolean) => {
+export const changeOpenFieldByHour = (timeslotsMap: TimeslotsMap[], hours: string, isOpen: boolean) => {
     const newTimeslots = [...timeslotsMap];
 
     if (isOpen) {
@@ -36,21 +38,17 @@ export const changeOpenFieldByHour = (timeslotsMap: TimeslotsMap[], hour: number
         newTimeslots, 
         'is_open', 
         isOpen, 
-        hour
+        hours
     )
 }
 
-export const changeSelectedFieldBySlotTime = (timeslotsMap: TimeslotsMap[], slotDate: Date, selected: boolean) => {
-    const date = new Date(slotDate);
-    const hour = date.getUTCHours();
-    const minute = date.getMinutes();
-    const time = `${hour}:${minute}${!minute ? '0' : ''}`;
-
+export const changeSelectedFieldBySlotTime = (timeslotsMap: TimeslotsMap[], slotDate: string, selected: boolean) => {
+    const {time, hours} = formatTime({time: slotDate});
     return changeField(
         timeslotsMap,
         'selected', 
         selected,
-        hour,
+        hours,
         {field: 'time', value: time}
     );
 }
