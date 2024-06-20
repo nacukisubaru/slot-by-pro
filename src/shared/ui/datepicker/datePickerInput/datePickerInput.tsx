@@ -28,7 +28,7 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
                     justify="space-between" 
                     position="absolute" top="1px" width="191px" height="29px">
                     <ArrowLeftIconButton onClick={leftControlClick}/>
-                    <Flex role="date-text" alignItems="center" height="35px" onClick={dateTextClick}>
+                    <Flex role="date-text" alignItems="center" height="35px" cursor="pointer" onClick={dateTextClick}>
                         {currentDate}
                     </Flex>
                     <ArrowRightIconButton onClick={rightControlClick} />

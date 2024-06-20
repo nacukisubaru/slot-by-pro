@@ -21,6 +21,9 @@ input {
 .rdp {
   --rdp-accent-color: #7747ff;
   position: absolute;
+  background: white;
+  box-shadow: 0px 4px 12px -3px #8f8f8f;
+  border-radius: 5px;
 }
 
 body {
