@@ -98,7 +98,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
             <ArrowLeftIconButton onClick={scrollToLeft} />
             <TimeslotsScroll id="slots-scroll">
                 {isLoadingTimeslots ? (
-                    <Spinner show={isLoadingTimeslots} />
+                    <Spinner />
                 ) : (
                     <>
                      <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({first: inView})} />
