@@ -21,6 +21,7 @@ export const Header = () => {
         margin-right: auto;
         display: flex;
         gap: 15px;
+        flex-basis: 60%;
     `;
 
     return (

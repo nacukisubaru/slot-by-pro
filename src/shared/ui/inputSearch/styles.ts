@@ -9,30 +9,17 @@ export const Input = styled.input`
     border: 1px solid #DDDDDD;
     padding-left: 40px;
     font-size: 17px;
+    width: 80%;
 
     &:focus {
         outline: none;
     }
 
-    /* @media (min-width: 700px) {
-        width: 160px;
-    }
-
-    @media (min-width: 1000px) {
-        width: 380px;
-    } */
-
-    @media (min-width: 1200px) {
-        width: 600px;
-    }
-
-    @media (min-width: 1920px) {
-        width: 1100px;
-    }
 `;
 
 export const InputWrapper = styled.div`
     position:relative;
+    flex-grow: 1;
     &:before {
         content: "";
         background: url(${HOST + icon}) no-repeat 50% 100%;
