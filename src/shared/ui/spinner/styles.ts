@@ -1,12 +1,12 @@
 import { MAIN_COLOR } from "shared/consts/styleValues";
 import styled from "styled-components";
 
-export const SpinnerCircle = styled.div`
-  border: 6px solid #d4c9f6;
-    border-top: 6px ${MAIN_COLOR} solid;
+export const Preloader = styled.div`
+    border: 4px solid #d4c9f6;
+    border-top: 4px ${MAIN_COLOR} solid;
     border-radius: 50%;
-    height: 33px;
-    width: 33px;
+    height: 24px;
+    width: 24px;
     animation: spin 2s linear infinite;
 
   @keyframes spin {
@@ -20,8 +20,6 @@ export const SpinnerCircle = styled.div`
   }
 `;
 
-export const SpinnerContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  width: 1100px;
+export const PreloaderContainer = styled.div`
+    padding: 22px 0px 10px 0px;
 `;

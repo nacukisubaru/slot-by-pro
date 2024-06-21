@@ -1,1 +1,1 @@
-export { Spinner } from "./Spinner";
+export { Preloader, PreloaderContainer } from "./styles";

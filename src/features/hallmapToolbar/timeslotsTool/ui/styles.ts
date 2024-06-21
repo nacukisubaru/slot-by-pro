@@ -1,15 +1,9 @@
 import styled from "styled-components";
 
 export const TimeslotsScroll = styled.div`
-    overflow: scroll;
+    overflow: hidden;
     display: flex;
     gap: 5px;
-    padding: 33px 0px 0px 0;
+    padding: 25px 0px 10px 0px;
     scroll-behavior: smooth;
-
-
-    &::-webkit-scrollbar {
-        width: 0px;
-        background: transparent;
-    }
 `;
