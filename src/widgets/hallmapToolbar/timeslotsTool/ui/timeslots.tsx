@@ -4,7 +4,8 @@ import { useDatePicker } from "shared/lib/datepicker";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { useAppDispatch } from "shared/lib/store";
 import { DatePickerInput } from "shared/ui/datepicker";
-import { Container, SlotsContainer } from "./styles";
+import { SlotsContainer } from "./styles";
+import { Flex } from "shared/ui/flex";
 
 export const Timeslots = () => {
 
@@ -27,21 +28,20 @@ export const Timeslots = () => {
     } = useDatePicker({ select: getSlotsByDate });
 
     return (
-        <Container>
-            <SlotsContainer>
-                <DatePickerInput
-                    leftControlClick={prevDay}
-                    rightControlClick={nextDay}
-                    dateTextClick={openCalendar}
-                    onSelect={selectDayAndCloseCalendar}
-                    onMonthChange={selectDay}
-                    isOpenCalendar={isOpenCalendar}
-                    selected={selectedDate}
-                />
-                <TimeslotsTool changeDay={selectDay} />
-            </SlotsContainer>
-
-            <CurrentTimeSwitch switchTime={selectDay} />
-        </Container>
+        <SlotsContainer>
+            <DatePickerInput
+                leftControlClick={prevDay}
+                rightControlClick={nextDay}
+                dateTextClick={openCalendar}
+                onSelect={selectDayAndCloseCalendar}
+                onMonthChange={selectDay}
+                isOpenCalendar={isOpenCalendar}
+                selected={selectedDate}
+            />
+            <Flex justify="center">
+                <CurrentTimeSwitch switchTime={selectDay} />
+            </Flex>
+            <TimeslotsTool changeDay={selectDay} />
+        </SlotsContainer>
     );
 }
