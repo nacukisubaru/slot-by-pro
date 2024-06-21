@@ -17,7 +17,7 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
 
     return (
         <>
-            {/* <Header /> */}
+            <Header />
             {children}
         </>
     );
