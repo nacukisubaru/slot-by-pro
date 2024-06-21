@@ -6,12 +6,12 @@ import { Input } from 'shared/ui/Inputs/Input';
 import { CalendarDatePicker } from "../calendarDatePicker";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
 import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIconButton";
+import { formatDateToDayMonthAndWeek } from "shared/lib/datepicker/dateHelper";
 import "react-day-picker/dist/style.css";
 
 export const DatePickerInput: FC<DatePickerInputProps> = ({
     selected,
     isOpenCalendar,
-    currentDate,
     onSelect,
     onMonthChange,
     leftControlClick,
@@ -29,7 +29,7 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
                     position="absolute" top="1px" width="191px" height="29px">
                     <ArrowLeftIconButton onClick={leftControlClick}/>
                     <Flex role="date-text" alignItems="center" height="35px" cursor="pointer" onClick={dateTextClick}>
-                        {currentDate}
+                        {formatDateToDayMonthAndWeek(selected)}
                     </Flex>
                     <ArrowRightIconButton onClick={rightControlClick} />
                 </Flex>

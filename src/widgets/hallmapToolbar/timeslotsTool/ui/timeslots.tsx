@@ -18,7 +18,6 @@ export const Timeslots = () => {
 
     const {
         selectedDate,
-        selectedDateByFormat,
         isOpenCalendar,
         openCalendar,
         selectDayAndCloseCalendar,
@@ -38,7 +37,6 @@ export const Timeslots = () => {
                     onMonthChange={selectDay}
                     isOpenCalendar={isOpenCalendar}
                     selected={selectedDate}
-                    currentDate={selectedDateByFormat}
                 />
                 <TimeslotsTool changeDay={selectDay} />
             </SlotsContainer>

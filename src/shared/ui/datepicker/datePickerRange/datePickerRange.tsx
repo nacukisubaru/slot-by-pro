@@ -1,14 +1,14 @@
+import { FC } from "react";
 import { useDatePicker } from "shared/lib/datepicker";
 import { Input } from "shared/ui/Inputs/Input";
 import { InputWrapper } from "./styles";
 import { CalendarDatePicker } from "../calendarDatePicker/calendarDatePicker";
 import { DatePickerRangeProps } from "shared/types";
-import { FC } from "react";
+import { formatDateToDaysRangeStr } from "shared/lib/datepicker/dateHelper";
 
 export const DatePickerRange: FC<DatePickerRangeProps> = ({selectRange}) => {
     const { 
         daysRange, 
-        daysRangeByFormat, 
         isOpenCalendar,
         openCalendar, 
         selectDaysRangeAndCloseCalendar 
@@ -19,7 +19,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({selectRange}) => {
             <InputWrapper onClick={openCalendar}>
                 <Input
                     role="date-input"
-                    value={daysRangeByFormat}
+                    value={formatDateToDaysRangeStr(daysRange)}
                     width="285px"
                     padding="0 0 0 10px"
                     fontSize="15px"

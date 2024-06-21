@@ -3,7 +3,6 @@ import { DateRange } from "react-day-picker";
 export interface DatePickerInputProps {
     selected?: TDay
     isOpenCalendar?: boolean
-    currentDate?: string
     onSelect?: (day: TDay) => void
     onMonthChange?: (day: TDay) => void
     leftControlClick: () => void
