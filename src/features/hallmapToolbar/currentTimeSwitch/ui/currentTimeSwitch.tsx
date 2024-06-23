@@ -1,8 +1,7 @@
 import { getTimeslotByField, getTimeslotByHours, openSlots, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
 import { FC, useEffect, useState } from "react";
-import { formatTime } from "shared/lib/helpers";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { useTime } from "shared/lib/time";
+import { formatTime, useTime } from "shared/lib/time";
 import { TimeButton } from "shared/ui/buttons/iconButtons/timeButton/TimeButton";
 
 interface CurrentTimeSwitchProps {

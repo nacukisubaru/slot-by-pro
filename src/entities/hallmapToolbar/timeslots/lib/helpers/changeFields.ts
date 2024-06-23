@@ -1,4 +1,5 @@
-import { formatTime } from "shared/lib/helpers";
+import { formatTime } from "shared/lib/time";
+
 
 interface ByFieldParams {
     field: string

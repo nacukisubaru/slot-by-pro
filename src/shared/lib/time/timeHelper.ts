@@ -1,15 +1,3 @@
-interface FormatTimeObject {
-    hours: string
-    minutes: string
-    time: string
-}
-
-interface FormatTimeParams {
-    time?: string
-    day?: Date
-    byUtc?: boolean
-}
-
 export const formatTime = ({time, day, byUtc = true}: FormatTimeParams): FormatTimeObject => {
     let date = new Date();
     if (time) {

@@ -1,5 +1,5 @@
 import { BOOKED_SLOT, FREE_SLOT, FULL_SLOT } from "shared/consts/styleValues";
-import { formatTime } from "shared/lib/helpers";
+import { formatTime } from "shared/lib/time";
 
 
 export const mappingTimeslots = (timeslots: Timeslot[]) => {
