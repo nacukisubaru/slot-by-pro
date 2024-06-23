@@ -36,15 +36,20 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
             const slotsByHours = getTimeslotByHours(timeslotsMap, hours);
             if (slotsByHours) {
                 const slotByTime = getTimeslotByField(slotsByHours, 'time', time);
+                const notEqualsTime = currentTimeText !== formattedTime.time;
+                const notEqualsHours = currentTimeText !== `${hours}:00`;
+
                 if (slotByTime) {
-                    setCurrentTimeText(formattedTime.time);
+                    if (notEqualsTime) {
+                        setCurrentTimeText(formattedTime.time);
+                    }
                 } else {
-                    if (currentTimeText !== `${hours}:00`) {
+                    if (notEqualsHours) {
                         setCurrentTimeText(`${hours}:00`);
                     }
                 }
 
-                if (currentTimeText !== `${hours}:00`) {
+                if (notEqualsTime && notEqualsHours) {
                     await dispatch(openSlots({ hours }));
                     scrollByHours(hours);
                 }

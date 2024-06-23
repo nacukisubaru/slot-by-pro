@@ -30,6 +30,7 @@ interface TimeslotsMap extends Array<any> {
 interface TimeslotState {
     timeslots: Timeslot[],
     timeslotsMap: TimeslotsMap[],
+    selectedTimeslot: TimeslotMapItem,
     loading: boolean,
     error: any
 }

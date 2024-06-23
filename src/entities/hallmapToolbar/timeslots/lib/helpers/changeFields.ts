@@ -32,9 +32,8 @@ export const getTimeslotByField = (
 }
 
 export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldValue: any, hours: string, byField?: ByFieldParams) => {
-    const slot = timeslotsMap.find((item: TimeslotsMap) => item[0] === hours);
-    if (slot?.length) {
-        const slots = slot[1];
+    const slots = getTimeslotByHours(timeslotsMap, hours);
+    if (slots) {
         slots.map((slot: any) => {
             if (byField) {
                 if (slot[byField['field']] === byField['value']) {
@@ -50,26 +49,37 @@ export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldVa
 }
 
 export const changeOpenFieldByHour = (timeslotsMap: TimeslotsMap[], hours: string, isOpen: boolean) => {
-    const newTimeslots = [...timeslotsMap];
-
+    
     if (isOpen) {
-        newTimeslots.map((slot) => {
+        timeslotsMap.map((slot) => {
             slot[1].map((itemSlot) => {
-                itemSlot.is_open = false;
+                if (itemSlot.is_open) {
+                    itemSlot.is_open = false;
+                }
             })
         })
     }
 
     return changeField(
-        newTimeslots,
+        timeslotsMap,
         'is_open',
         isOpen,
         hours
     )
 }
 
-export const changeSelectedFieldBySlotTime = (timeslotsMap: TimeslotsMap[], slotDate: string, selected: boolean) => {
-    const { time, hours } = formatTime({ time: slotDate });
+export const changeSelectedFieldBySlotTime = (timeslotsMap: TimeslotsMap[], slot: TimeslotMapItem, prevSlot: TimeslotMapItem, selected: boolean) => {
+    const { time, hours } = formatTime({ time: slot.dt_start });
+    const prevSlotHours = formatTime({ time: prevSlot.dt_start }).hours;
+
+    const slotsByHours = getTimeslotByHours(timeslotsMap, prevSlotHours);
+    if (slotsByHours) {
+        const slotByTime = getTimeslotByField(slotsByHours, 'time', prevSlot.time);
+        if (slotByTime) {
+            slotByTime.selected = false;
+        }
+    }
+
     return changeField(
         timeslotsMap,
         'selected',

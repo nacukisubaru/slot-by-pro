@@ -6,6 +6,19 @@ import { changeOpenFieldByHour, changeSelectedFieldBySlotTime } from '../lib/hel
 const initialState: TimeslotState = {
     timeslots: [],
     timeslotsMap: [],
+    selectedTimeslot: {
+        time: '',
+        is_open: false,
+        color: '#80ED76',
+        selected: false,
+        dt_start: '',
+        dt_end: '',
+        max_capacity: 0,
+        max_excess: 0,
+        booked: 0,
+        vacancies: 0,
+        is_overbooked: false
+    },
     loading: false,
     error: null,
 }
@@ -16,36 +29,30 @@ const timeslotsSlice = createSlice({
     reducers: {
         openSlots: (state, action: PayloadAction<{hours: string}>) => {
             const hours = action.payload.hours;
-            const newTimeslots = changeOpenFieldByHour(state.timeslotsMap, hours, true);
-            if (newTimeslots) {
-                state.timeslotsMap = newTimeslots;
-            }
+            changeOpenFieldByHour(state.timeslotsMap, hours, true);
         },
         closeSlots: (state, action: PayloadAction<{hours: string}>) => {
             const hours = action.payload.hours;
-            const newTimeslots = changeOpenFieldByHour(state.timeslotsMap, hours, false);
-            state.timeslotsMap = newTimeslots;
+            changeOpenFieldByHour(state.timeslotsMap, hours, false);
         },
         selectTimeslot: (state, action: PayloadAction<{slot: TimeslotMapItem}>) => {
             const slot = action.payload.slot;
-
             let selected = true;
             if (slot.selected) {
                 selected = false;
             }
-           
+            
             if (slot.is_open) {
-                const newTimeslots = changeSelectedFieldBySlotTime(
+                changeSelectedFieldBySlotTime(
                     state.timeslotsMap, 
-                    slot.dt_start,
+                    slot,
+                    state.selectedTimeslot,
                     selected
                 );
-
-                if (newTimeslots) {
-                    state.timeslotsMap = newTimeslots;
-                }
+                state.selectedTimeslot = slot;
             }
-        }
+        },
+
     },
     extraReducers: (builder) =>
         builder
