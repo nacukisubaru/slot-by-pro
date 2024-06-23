@@ -26,6 +26,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
                 padding="0 27px"
                 cursor="pointer"
                 onClick={() => {closeSlotsList(timeslot[0])}}
+                id={`hour-${timeslot[0]}`}
             >
                 {timeslot[0]}
             </Flex>

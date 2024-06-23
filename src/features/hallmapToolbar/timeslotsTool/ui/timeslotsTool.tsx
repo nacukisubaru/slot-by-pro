@@ -1,6 +1,6 @@
 import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
 import { TimeslotsList } from "entities/hallmapToolbar/timeslots";
-import { FC, useEffect, useState } from "react";
+import { FC, LegacyRef, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { TimeslotsScroll } from "./styles";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
@@ -16,6 +16,7 @@ interface TimeslotsToolProps {
 }
 
 export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
+    const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
     const dispatch = useAppDispatch();
     const timeslots = useAppSelector(selectTimeslotsMap);
     const timeslotsList = useAppSelector(selectTimeslots);
@@ -47,7 +48,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
     }
 
     const scroll = (scrollOptions: ScrollToOptions) => {
-        document.getElementById("slots-scroll")?.scroll(scrollOptions)
+       ref.current && ref.current.scroll(scrollOptions)
     }
 
     const scrollToRight = () => {
@@ -101,7 +102,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
                         <Preloader />
                     </PreloaderContainer>
                 ) : (
-                    <TimeslotsScroll id="slots-scroll">
+                    <TimeslotsScroll ref={ref}>
                         <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({first: inView})} />
                         {timeslots.map((item: TimeslotsMap) => {          
                             return <TimeslotsList

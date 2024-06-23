@@ -33,7 +33,7 @@ const timeslotsSlice = createSlice({
             if (slot.selected) {
                 selected = false;
             }
-
+           
             if (slot.is_open) {
                 const newTimeslots = changeSelectedFieldBySlotTime(
                     state.timeslotsMap, 

@@ -10,13 +10,13 @@ import { Flex } from "shared/ui/flex";
 export const Timeslots = () => {
 
     const dispatch = useAppDispatch();
-
+  
     const getSlotsByDate = (date: Date) => {
         return dispatch(getTimeslots({
             date_slot: formatWithLocale(date, 'yyyy-MM-dd')
         }));
     }
-
+    
     const {
         selectedDate,
         isOpenCalendar,

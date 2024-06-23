@@ -5,6 +5,31 @@ interface ByFieldParams {
     value: any
 }
 
+export const getTimeslotByHours = (
+    timeslotsMap: TimeslotsMap[], 
+    hours: string
+): TimeslotMapItem[] | false => {
+    const slot = timeslotsMap.find(item => item[0] === hours);
+    if (slot) {
+        return slot[1];
+    }
+
+    return false;
+}
+
+export const getTimeslotByField = (
+    timeslotsMap: TimeslotMapItem[], 
+    field: string,
+    value: any
+): TimeslotMapItem | false => {
+    const slot = timeslotsMap.find((item: any) => item[field] === value);
+    if (slot) {
+        return slot;
+    }
+
+    return false;
+}
+
 export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldValue: any, hours: string, byField?: ByFieldParams) => {
     const slot = timeslotsMap.find((item: TimeslotsMap) => item[0] === hours);
     if (slot?.length) {
@@ -35,20 +60,20 @@ export const changeOpenFieldByHour = (timeslotsMap: TimeslotsMap[], hours: strin
     }
 
     return changeField(
-        newTimeslots, 
-        'is_open', 
-        isOpen, 
+        newTimeslots,
+        'is_open',
+        isOpen,
         hours
     )
 }
 
 export const changeSelectedFieldBySlotTime = (timeslotsMap: TimeslotsMap[], slotDate: string, selected: boolean) => {
-    const {time, hours} = formatTime({time: slotDate});
+    const { time, hours } = formatTime({ time: slotDate });
     return changeField(
         timeslotsMap,
-        'selected', 
+        'selected',
         selected,
         hours,
-        {field: 'time', value: time}
+        { field: 'time', value: time }
     );
 }
