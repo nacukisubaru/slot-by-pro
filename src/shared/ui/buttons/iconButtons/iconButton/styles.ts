@@ -7,13 +7,13 @@ interface Image {
 
 interface Button {
     $primary?: boolean
-    padding?: string
+    $padding?: string
 }
 
 export const Button = styled.button<Button>`
     height: 36px;
     width: 36px;
-    padding: ${props => props.padding || '7px'};;
+    padding: ${props => props.$padding || '7px'};;
 
     ${props =>
      props.$primary &&

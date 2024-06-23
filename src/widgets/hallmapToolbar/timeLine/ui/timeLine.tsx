@@ -7,7 +7,7 @@ import { DatePickerInput } from "shared/ui/datepicker";
 import { SlotsContainer } from "./styles";
 import { Flex } from "shared/ui/flex";
 
-export const Timeslots = () => {
+export const TimeLine = () => {
 
     const dispatch = useAppDispatch();
   
@@ -38,7 +38,7 @@ export const Timeslots = () => {
                 isOpenCalendar={isOpenCalendar}
                 selected={selectedDate}
             />
-            <Flex justify="center">
+            <Flex $justify="center">
                 <CurrentTimeSwitch switchTime={selectDay} />
             </Flex>
             <TimeslotsTool changeDay={selectDay} />

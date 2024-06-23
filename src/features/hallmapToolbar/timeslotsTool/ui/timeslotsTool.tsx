@@ -95,7 +95,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
     }
 
     return (
-        <Flex alignItems="center" justify="space-between">
+        <Flex $alignItems="center" $justify="space-between">
             <ArrowLeftIconButton onClick={scrollToLeft} />
                 {isLoadingTimeslots ? (
                     <PreloaderContainer>
@@ -110,6 +110,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
                                 openSlotsList={openSlotsList}
                                 closeSlotsList={closeSlotsList}
                                 selectSlot={selectSlot}
+                                key={item[0]}
                             />
                         })}
                         <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({last: inView})}/>

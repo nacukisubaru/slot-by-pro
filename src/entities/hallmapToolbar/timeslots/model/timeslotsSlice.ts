@@ -52,7 +52,6 @@ const timeslotsSlice = createSlice({
                 state.selectedTimeslot = slot;
             }
         },
-
     },
     extraReducers: (builder) =>
         builder

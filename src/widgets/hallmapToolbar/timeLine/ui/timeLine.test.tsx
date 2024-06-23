@@ -1,12 +1,13 @@
 import { screen, render, fireEvent  } from "@testing-library/react"
-import { DatePickerInput } from "./datePickerInput";
+
 import { it, expect, describe } from 'vitest'
 import { formatDateToDayMonthAndWeek, formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { addDays } from "date-fns";
+import { TimeLine } from "./timeLine";
 
 describe('<DatePickerInput />', () => {
     it('open and close calendar', () => {
-        render(<DatePickerInput />);
+        render(<TimeLine />);
         const dateText = screen.getByRole("date-text");
         expect(dateText).toBeInTheDocument();
         fireEvent.click(dateText);
@@ -21,7 +22,7 @@ describe('<DatePickerInput />', () => {
     });
 
     it('switch date in calendar', () => {
-        render(<DatePickerInput />);
+        render(<TimeLine />);
         
         const dateText = screen.getByRole("date-text");
         fireEvent.click(dateText);
@@ -43,7 +44,7 @@ describe('<DatePickerInput />', () => {
     });
 
     it('switch date after click by icon buttons', () => {
-        render(<DatePickerInput />);
+        render(<TimeLine />);
         
         const day = new Date();
         const nextDay = addDays(day, 1);

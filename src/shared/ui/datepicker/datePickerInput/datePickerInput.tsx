@@ -24,17 +24,17 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
             <Container>
                 <Input width="190px" />
                 <Flex 
-                    alignItems="center" 
-                    justify="space-between" 
-                    position="absolute" top="1px" width="191px" height="29px">
+                    $alignItems="center" 
+                    $justify="space-between" 
+                    $position="absolute" $top="1px" $width="191px" $height="29px">
                     <ArrowLeftIconButton onClick={leftControlClick}/>
-                    <Flex role="date-text" alignItems="center" height="35px" cursor="pointer" onClick={dateTextClick}>
+                    <Flex role="date-text" $alignItems="center" $height="35px" $cursor="pointer" onClick={dateTextClick}>
                         {formatDateToDayMonthAndWeek(selected)}
                     </Flex>
                     <ArrowRightIconButton onClick={rightControlClick} />
                 </Flex>
             </Container>
-            <Container left="-16px">
+            <Container $left="-16px">
                 <CalendarDatePicker
                     mode="single"
                     selected={selected}

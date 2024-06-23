@@ -19,7 +19,7 @@ export const IconButton: FC<IconButtonProps> = ({ iconSrc, isPrimary = false, st
         <Button
             role="icon-button"
             $primary={isPrimary}
-            padding={styles?.paddingButton}
+            $padding={styles?.paddingButton}
             onClick={onClick}
         >
             <Image role="image" src={iconSrc} height={styles?.iconHeight} />

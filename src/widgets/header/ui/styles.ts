@@ -16,3 +16,10 @@ export const Wrapper = styled.div`
         gap: 15px;
     }
 `;
+
+export const MenuContainer = styled.div`
+    margin-right: auto;
+    display: flex;
+    gap: 15px;
+    flex-basis: 60%;
+`;

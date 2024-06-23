@@ -1,12 +1,12 @@
 import styled from "styled-components";
 
 interface Container {
-    left?: string
+    $left?: string
 }
 
 export const Container = styled.div<Container>`
     position: relative;
-    left: ${props => props.left || 'initial'};
+    left: ${props => props.$left || 'initial'};
     cursor: pointer;
 `;
 

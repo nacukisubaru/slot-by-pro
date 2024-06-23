@@ -13,25 +13,30 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
 
     return (
         <Flex
-            justify="center"
-            position="relative"
-            gap="5px"
-            padding="13px 0 0 0"
-            cursor="pointer"
+            $justify="center"
+            $position="relative"
+            $gap="5px"
+            $padding="13px 0 0 0"
+            $cursor="pointer"
             onClick={() => {openSlotsList(timeslot)}}
         >
             <Flex
-                position="absolute"
-                bottom="22px"
-                padding="0 27px"
-                cursor="pointer"
+                $position="absolute"
+                $bottom="22px"
+                $padding="0 27px"
+                $cursor="pointer"
                 onClick={() => {closeSlotsList(timeslot[0])}}
                 id={`hour-${timeslot[0]}`}
             >
                 {timeslot[0]}
             </Flex>
             {timeslot[1].map((slot: TimeslotMapItem) => {
-                return <SlotButton isOpen={slot.is_open} isSelected={slot.selected} color={slot.color} onClick={() => {selectSlot(slot)}}>
+                return <SlotButton 
+                    key={slot.dt_start} 
+                    isOpen={slot.is_open} 
+                    isSelected={slot.selected} 
+                    color={slot.color} onClick={() => {selectSlot(slot)}}
+                >
                     {slot.time}
                 </SlotButton>
             })}

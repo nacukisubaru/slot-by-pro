@@ -12,8 +12,8 @@ interface IMenu {
 export const LeftMenu: FC<IMenu> = ({children}) => {
     return (
         <MenuListWrapper>
-            <Flex justify='space-between' direction='column' height='100%'>
-                <Flex as="ul" direction="column" alignItems="center" gap="8px" padding="0">
+            <Flex $justify='space-between' $direction='column' $height='100%'>
+                <Flex as="ul" $direction="column" $alignItems="center" $gap="8px" $padding="0">
                     {children}
                 </Flex>
                 <ProfileButton>A</ProfileButton>

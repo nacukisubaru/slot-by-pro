@@ -1,10 +1,10 @@
 import { DashboardContainer } from "widgets/dashboardContainer";
-import { HallmapToolbar } from "widgets/hallmapToolbar/hallmapTool/ui/hallmapTool";
+import { TimeLine } from "widgets/hallmapToolbar";
 
 export const HomePage = () => {
     return (
         <DashboardContainer>
-            <HallmapToolbar></HallmapToolbar>
+            <TimeLine />
         </DashboardContainer>
     );
 }
