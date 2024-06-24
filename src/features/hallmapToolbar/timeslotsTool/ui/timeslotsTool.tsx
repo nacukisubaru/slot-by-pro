@@ -52,7 +52,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
 
     const scrollToRight = () => {
         if (!enableSlotUpdatesBy.last) {
-            const coord = scrollCoord + 120;
+            const coord = scrollCoord + 135;
             setScrollCoord(coord);
             scroll({ left: coord });
         }
@@ -62,7 +62,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
 
     const scrollToLeft = () => {
         if (!enableSlotUpdatesBy.first) {
-            const coord = scrollCoord - 120;
+            const coord = scrollCoord - 135;
             setScrollCoord(coord);
             scroll({ left: coord });
         }
@@ -102,7 +102,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
                     </PreloaderContainer>
                 ) : (
                     <TimeslotsScroll ref={ref}>
-                        <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({first: inView})} />
+                        <InView as="div" style={{padding: '2px'}} onChange={(inView, _) => enableSlotUpdatesHandler({first: inView})} />
                         {timeslots.map((item: TimeslotsMap) => {          
                             return <TimeslotsList
                                 timeslot={item}
@@ -112,7 +112,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
                                 key={item[0]}
                             />
                         })}
-                        <InView as="span" onChange={(inView, _) => enableSlotUpdatesHandler({last: inView})}/>
+                        <InView as="div" style={{padding: '2px'}} onChange={(inView, _) => enableSlotUpdatesHandler({last: inView})}/>
                     </ TimeslotsScroll>
                 )}
                
