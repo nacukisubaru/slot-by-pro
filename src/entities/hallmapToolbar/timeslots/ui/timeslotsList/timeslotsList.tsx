@@ -25,6 +25,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
             <Timeslot 
                 isOpenSlot={timeslot[1][0].is_open}
                 onClick={() => {closeSlotsList(timeslot[0])}}
+                id={`hour-${timeslot[0]}`}
             >
                 {timeslot[0]}
             </Timeslot>
