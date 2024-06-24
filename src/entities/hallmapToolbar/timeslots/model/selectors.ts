@@ -15,6 +15,11 @@ export const selectTimeslots = createSelector(
     (state: TimeslotState) => state.timeslots
 );
 
+export const selectLastTimeUse = createSelector(
+    selectBase,
+    (state: TimeslotState) => state.lastTimeUsed
+);
+
 export const selectTimeslotsLoader = createSelector(
     selectBase,
     (state: TimeslotState) => state.loading

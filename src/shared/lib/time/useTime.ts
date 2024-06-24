@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { formatTime } from './timeHelper';
+import { FormatTimeObject } from './types';
 
 export const useTime = () => {
     const [time, setTime] = useState(new Date());
@@ -11,7 +12,7 @@ export const useTime = () => {
             setTime(day);
             setFormattedTime(formatTime({day, byUtc: false}));
         }, 1000);
-
+       
         return () => {
             clearInterval(interval);
         };

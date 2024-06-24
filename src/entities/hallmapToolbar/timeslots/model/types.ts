@@ -31,6 +31,7 @@ interface TimeslotState {
     timeslots: Timeslot[],
     timeslotsMap: TimeslotsMap[],
     selectedTimeslot: TimeslotMapItem,
+    lastTimeUsed: Date,
     loading: boolean,
     error: any
 }

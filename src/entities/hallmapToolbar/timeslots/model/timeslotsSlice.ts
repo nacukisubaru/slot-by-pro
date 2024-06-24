@@ -19,6 +19,7 @@ const initialState: TimeslotState = {
         vacancies: 0,
         is_overbooked: false
     },
+    lastTimeUsed: new Date(),
     loading: false,
     error: null,
 }
@@ -27,9 +28,12 @@ const timeslotsSlice = createSlice({
     name: 'timeslots',
     initialState,
     reducers: {
-        openSlots: (state, action: PayloadAction<{hours: string}>) => {
+        openSlots: (state, action: PayloadAction<{hours: string, isAuto?: boolean}>) => {
             const hours = action.payload.hours;
             changeOpenFieldByHour(state.timeslotsMap, hours, true);
+            if (!action.payload.isAuto) {
+                state.lastTimeUsed = new Date();
+            }
         },
         closeSlots: (state, action: PayloadAction<{hours: string}>) => {
             const hours = action.payload.hours;
@@ -50,6 +54,7 @@ const timeslotsSlice = createSlice({
                     selected
                 );
                 state.selectedTimeslot = slot;
+                state.lastTimeUsed = new Date();
             }
         },
     },

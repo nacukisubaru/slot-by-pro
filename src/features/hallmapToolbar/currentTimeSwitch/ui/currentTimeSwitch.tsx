@@ -1,7 +1,7 @@
-import { getTimeslotByField, getTimeslotByHours, openSlots, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
+import { getTimeslotByField, getTimeslotByHours, openSlots, selectLastTimeUse, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
 import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { formatTime, useTime } from "shared/lib/time";
+import { formatTime, FormatTimeObject, getDiffBetweenDates, useTime } from "shared/lib/time";
 import { TimeButton } from "shared/ui/buttons/iconButtons/timeButton/TimeButton";
 
 interface CurrentTimeSwitchProps {
@@ -11,8 +11,9 @@ interface CurrentTimeSwitchProps {
 export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) => {
     const dispatch = useAppDispatch();
     const timeslotsMap = useAppSelector(selectTimeslotsMap);
+    const lastTimeUsed = useAppSelector(selectLastTimeUse);
     const [currentTimeText, setCurrentTimeText] = useState<string>('');
-    const { formattedTime } = useTime();
+    const { formattedTime, time } = useTime();
 
     const setCurrentTime = async () => {
         const date = new Date();
@@ -30,14 +31,17 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
         });
     }
 
-    const autoScrollByTime = async () => {
+    const autoScrollByTime = async (formattedTime: FormatTimeObject | undefined, time: Date) => {
         if (formattedTime) {
-            const { hours, time } = formattedTime;
+            const { hours } = formattedTime;
             const slotsByHours = getTimeslotByHours(timeslotsMap, hours);
             if (slotsByHours) {
-                const slotByTime = getTimeslotByField(slotsByHours, 'time', time);
+                const slotByTime = getTimeslotByField(slotsByHours, 'time', formattedTime.time);
                 const notEqualsTime = currentTimeText !== formattedTime.time;
                 const notEqualsHours = currentTimeText !== `${hours}:00`;
+                
+                const diffTimes = getDiffBetweenDates(time , lastTimeUsed);
+                const diffMinutes = diffTimes && diffTimes.minutes <= -3;
 
                 if (slotByTime) {
                     if (notEqualsTime) {
@@ -48,9 +52,9 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
                         setCurrentTimeText(`${hours}:00`);
                     }
                 }
-
-                if (notEqualsTime && notEqualsHours) {
-                    await dispatch(openSlots({ hours }));
+                
+                if (notEqualsTime && notEqualsHours && diffMinutes) {
+                    await dispatch(openSlots({ hours, isAuto: true }));
                     scrollByHours(hours);
                 }
             }
@@ -58,8 +62,8 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
     }
 
     useEffect(() => {
-        autoScrollByTime();  
-    }, [formattedTime]);
+        autoScrollByTime(formattedTime, time);  
+    }, [formattedTime, time]);
 
 return (
     <>
