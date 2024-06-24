@@ -18,7 +18,7 @@ export const SlotButton: FC<SlotButtonProps> = ({
 }) => {
     return (
         <>
-            <Button $isOpen={isOpen} $isSelected={isSelected} color={color} onClick={onClick}>{children}</Button>
+            <Button $isOpen={isOpen} $isSelected={isSelected} color={color} onClick={onClick}>{isOpen && children}</Button>
         </>
     );
 }
