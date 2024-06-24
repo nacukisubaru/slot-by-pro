@@ -1,6 +1,7 @@
 import { FC } from "react";
 import { SlotButton } from "shared/ui/buttons/slotButton/slotButton";
 import { Flex } from "shared/ui/flex";
+import { TimeslotMapItem, TimeslotsMap, TimeslotsMap } from "../../model/types";
 
 interface TimeslotsListProps {
     timeslot: TimeslotsMap

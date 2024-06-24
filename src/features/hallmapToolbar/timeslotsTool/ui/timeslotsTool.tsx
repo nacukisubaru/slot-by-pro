@@ -1,4 +1,4 @@
-import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
+import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap, TimeslotMapItem, TimeslotsMap, UpdateTimeslotParams } from "entities/hallmapToolbar/timeslots";
 import { TimeslotsList } from "entities/hallmapToolbar/timeslots";
 import { FC, LegacyRef, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
@@ -9,7 +9,6 @@ import { Flex } from "shared/ui/flex";
 import { addDays, subDays } from "date-fns";
 import { InView } from "react-intersection-observer";
 import { Preloader, PreloaderContainer } from "shared/ui/spinner";
-
 
 interface TimeslotsToolProps {
     changeDay: (day: Date) => void

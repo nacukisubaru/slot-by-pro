@@ -39,9 +39,9 @@ export const TimeLine = () => {
                 selected={selectedDate}
             />
             <Flex $justify="center">
-                <CurrentTimeSwitch switchTime={selectDay} />
+                <CurrentTimeSwitch switchTime={selectDay}/>
             </Flex>
-            <TimeslotsTool changeDay={selectDay} />
+            <TimeslotsTool changeDay={selectDay}/>
         </SlotsContainer>
     );
 }

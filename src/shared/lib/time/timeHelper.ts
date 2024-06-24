@@ -12,16 +12,19 @@ export const formatTime = ({time, day, byUtc = true}: FormatTimeParams): FormatT
 
     let hours = date.getHours();
     let minutes = date.getMinutes();
+    let seconds = date.getSeconds();
 
     if (byUtc) {
         hours = date.getUTCHours();
         minutes = date.getUTCMinutes();
+        seconds = date.getUTCSeconds();
     }
 
     const timeObject: FormatTimeObject = {
         hours: "",
         minutes: "",
-        time: ""
+        time: "",
+        timeWithSec: ""
     };
     
     let formatTime = '';
@@ -37,10 +40,19 @@ export const formatTime = ({time, day, byUtc = true}: FormatTimeParams): FormatT
         timeObject.minutes =`0${minutes}`;
     } else {
         formatTime += `:${minutes}`
-        timeObject.minutes =`0${minutes}`;
+        timeObject.minutes =`${minutes}`;
     }
 
     timeObject.time = formatTime;
+    timeObject.timeWithSec = formatTime;
+    
+    if (seconds < 10) {
+        timeObject.timeWithSec +=`:0${seconds}`;
+    } else {
+        timeObject.timeWithSec +=`:${seconds}`;
+    }
+
+
     return timeObject;
 }
 

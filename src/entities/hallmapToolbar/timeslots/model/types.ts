@@ -1,10 +1,10 @@
 
 
-interface TimeslotsParams {
+export interface TimeslotsParams {
     date_slot: string
 }
 
-interface Timeslot {
+export interface Timeslot {
     dt_start: string,
     dt_end: string,
     max_capacity: number,
@@ -14,20 +14,20 @@ interface Timeslot {
     is_overbooked: boolean
 }
 
-interface TimeslotMapItem extends Timeslot {
+export interface TimeslotMapItem extends Timeslot {
     time: string,
     is_open: boolean,
     color: TColorSlot
     selected: boolean
 }
 
-interface TimeslotsMap extends Array<any> {
+export interface TimeslotsMap extends Array<any> {
     0: string,
     1: TimeslotMapItem[]
 }
 
 
-interface TimeslotState {
+export interface TimeslotState {
     timeslots: Timeslot[],
     timeslotsMap: TimeslotsMap[],
     selectedTimeslot: TimeslotMapItem,
@@ -36,7 +36,7 @@ interface TimeslotState {
     error: any
 }
 
-interface UpdateTimeslotParams {
+export interface UpdateTimeslotParams {
     first?: boolean
     last?: boolean
 }

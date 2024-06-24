@@ -31,18 +31,18 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
         });
     }
 
-    const autoScrollByTime = async (formattedTime: FormatTimeObject | undefined, time: Date) => {
+    const autoScrollByTime = async (formattedTime: FormatTimeObject, time: Date) => {
         if (formattedTime) {
             const { hours } = formattedTime;
+            const notEqualsHours = currentTimeText !== `${hours}:00`;
             const slotsByHours = getTimeslotByHours(timeslotsMap, hours);
             if (slotsByHours) {
                 const slotByTime = getTimeslotByField(slotsByHours, 'time', formattedTime.time);
                 const notEqualsTime = currentTimeText !== formattedTime.time;
-                const notEqualsHours = currentTimeText !== `${hours}:00`;
                 
                 const diffTimes = getDiffBetweenDates(time, lastTimeUsed);
                 const diffMinutes = diffTimes && diffTimes.minutes <= -5;
-                
+
                 if (slotByTime) {
                     if (notEqualsTime) {
                         setCurrentTimeText(formattedTime.time);
@@ -57,12 +57,22 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
                     await dispatch(openSlots({ hours, isAuto: true }));
                     scrollByHours(hours);
                 }
+            } else {
+                if (notEqualsHours) {
+                    setCurrentTimeText(`${hours}:00`);
+                }
             }
         }
     }
 
     useEffect(() => {
-        autoScrollByTime(formattedTime, time);  
+        if (formattedTime) {
+            if (formattedTime.timeWithSec === '00:00:00') {
+                switchTime(time);
+            } else {
+                autoScrollByTime(formattedTime, time);
+            }
+        }
     }, [formattedTime, time]);
 
 return (
