@@ -11,9 +11,11 @@ const loggerMiddleware = (store: { getState: () => any; }) => (next: (arg0: any)
   };
 
 const arrayMiddlewares: any[] = [
-    loggerMiddleware
 ];
 
+if (import.meta.env.VITE_LOGS_REDUX_ENABLE) {
+    arrayMiddlewares.push(loggerMiddleware);
+}
 
 export const makeStore = () => configureStore({
     reducer: {
