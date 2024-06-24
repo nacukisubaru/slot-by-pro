@@ -14,7 +14,8 @@ export const Button = styled.button<Button>`
     padding: 6px;
     font-size: 12px;
     font-weight: 600;
-
+    user-select: none;
+    
     ${props => props.$isOpen &&
         css`
             padding: 0px 3px 0px 3px;
