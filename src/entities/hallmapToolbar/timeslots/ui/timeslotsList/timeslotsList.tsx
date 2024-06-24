@@ -1,7 +1,8 @@
 import { FC } from "react";
 import { SlotButton } from "shared/ui/buttons/slotButton/slotButton";
 import { Flex } from "shared/ui/flex";
-import { TimeslotMapItem, TimeslotsMap, TimeslotsMap } from "../../model/types";
+import { TimeslotMapItem, TimeslotsMap } from "../../model/types";
+import { Timeslot } from "./styles";
 
 interface TimeslotsListProps {
     timeslot: TimeslotsMap
@@ -21,16 +22,12 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
             $cursor="pointer"
             onClick={() => {openSlotsList(timeslot)}}
         >
-            <Flex
-                $position="absolute"
-                $bottom="22px"
-                $padding="0 27px"
-                $cursor="pointer"
+            <Timeslot 
+                isOpenSlot={timeslot[1][0].is_open}
                 onClick={() => {closeSlotsList(timeslot[0])}}
-                id={`hour-${timeslot[0]}`}
             >
                 {timeslot[0]}
-            </Flex>
+            </Timeslot>
             {timeslot[1].map((slot: TimeslotMapItem) => {
                 return <SlotButton 
                     key={slot.dt_start} 
