@@ -2,8 +2,18 @@ import { configureStore } from "@reduxjs/toolkit";
 import { timeslotsReducer } from "entities/hallmapToolbar/timeslots";
 import { authReducer } from "entities/user/auth/model/authSlice";
 
+const loggerMiddleware = (store: { getState: () => any; }) => (next: (arg0: any) => any) => (action: any) => {
+    console.log('Текущее состояние:', store.getState());
+    console.log('Выполняемое действие:', action);
+    const result = next(action);
+    console.log('Новое состояние:', store.getState());
+    return result;
+  };
+
 const arrayMiddlewares: any[] = [
+    loggerMiddleware
 ];
+
 
 export const makeStore = () => configureStore({
     reducer: {
