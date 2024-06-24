@@ -1,3 +1,5 @@
+import { FormatTimeObject, FormatTimeParams } from "./types";
+
 export const formatTime = ({time, day, byUtc = true}: FormatTimeParams): FormatTimeObject => {
     let date = new Date();
     if (time) {

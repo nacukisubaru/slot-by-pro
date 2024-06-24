@@ -40,9 +40,9 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
                 const notEqualsTime = currentTimeText !== formattedTime.time;
                 const notEqualsHours = currentTimeText !== `${hours}:00`;
                 
-                const diffTimes = getDiffBetweenDates(time , lastTimeUsed);
-                const diffMinutes = diffTimes && diffTimes.minutes <= -3;
-
+                const diffTimes = getDiffBetweenDates(time, lastTimeUsed);
+                const diffMinutes = diffTimes && diffTimes.minutes <= -5;
+                
                 if (slotByTime) {
                     if (notEqualsTime) {
                         setCurrentTimeText(formattedTime.time);
@@ -53,7 +53,7 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
                     }
                 }
                 
-                if (notEqualsTime && notEqualsHours && diffMinutes) {
+                if (notEqualsTime && notEqualsHours && (diffMinutes || !currentTimeText)) {
                     await dispatch(openSlots({ hours, isAuto: true }));
                     scrollByHours(hours);
                 }
