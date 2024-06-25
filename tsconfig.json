@@ -29,7 +29,8 @@
       "pages/*": ["pages/*"],
       "shared/*": ["shared/*"],
       "entities/*": ["entities/*"],
-      "app": ["app/*"]
+      "app": ["app/*"],
+      "assets/*": ["shared/assets/*"]
     },
 
 

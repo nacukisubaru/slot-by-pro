@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { IconButton } from "shared/ui/buttons/iconButton";
-import { IconButtonStyles } from "../buttons/iconButton/iconButton";
+import { IconButton } from "shared/ui/buttons/iconButtons/iconButton";
+import { IconButtonStyles } from "../buttons/iconButtons/iconButton/iconButton";
 
 export interface IMenuItem {
     link: string

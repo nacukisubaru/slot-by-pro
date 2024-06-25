@@ -6,6 +6,7 @@ export interface IconButtonProps {
     iconSrc: string
     isPrimary?: boolean
     styles?: IconButtonStyles
+    onClick?: () => void
 }
 
 export interface IconButtonStyles {
@@ -13,12 +14,13 @@ export interface IconButtonStyles {
     paddingButton?: string
 }
 
-export const IconButton: FC<IconButtonProps> = ({ iconSrc, isPrimary = false, styles }) => {
+export const IconButton: FC<IconButtonProps> = ({ iconSrc, isPrimary = false, styles, onClick }) => {
     return (
         <Button
-            role="menu-icon-button"
+            role="icon-button"
             $primary={isPrimary}
-            padding={styles?.paddingButton}
+            $padding={styles?.paddingButton}
+            onClick={onClick}
         >
             <Image role="image" src={iconSrc} height={styles?.iconHeight} />
         </Button>

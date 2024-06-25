@@ -1,0 +1,1 @@
+type TColorSlot = '#80ED76' | '#F9F0A2' | '#F45F5F';
