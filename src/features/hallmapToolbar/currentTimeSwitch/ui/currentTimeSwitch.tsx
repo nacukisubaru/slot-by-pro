@@ -53,7 +53,6 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
                 if (slotByTime) {
                     const timeText = formatTime({time: slotByTime.dt_start}).time;
                     const notEqualsTime = currentTimeText !== timeText;
-                    console.log({timeText})
                     if (notEqualsTime) {
                         setCurrentTimeText(timeText);
                     }
