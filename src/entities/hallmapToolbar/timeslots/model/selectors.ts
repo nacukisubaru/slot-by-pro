@@ -1,4 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit'
+import { TimeslotState } from './types';
 
 const selectBase = createSelector(
     (state: RootState) => state,

@@ -10,11 +10,11 @@ import { Flex } from "shared/ui/flex";
 export const TimeLine = () => {
 
     const dispatch = useAppDispatch();
-  
-    const getSlotsByDate = (date: Date) => {
+
+    const getSlotsByDate = (date: Date) => { 
         return dispatch(getTimeslots({
             date_slot: formatWithLocale(date, 'yyyy-MM-dd')
-        }));
+        }));    
     }
     
     const {

@@ -1,5 +1,6 @@
-import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, selectLastTimeUse, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
+import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
 import { FC, useEffect, useRef, useState } from "react";
+import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { formatTime, FormatTimeObject, getDiffBetweenDates, useTime } from "shared/lib/time";
 import { TimeButton } from "shared/ui/buttons/iconButtons/timeButton/TimeButton";
@@ -11,6 +12,7 @@ interface CurrentTimeSwitchProps {
 export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) => {
     const dispatch = useAppDispatch();
     const timeslotsMap = useAppSelector(selectTimeslotsMap);
+    const timeslots = useAppSelector(selectTimeslots);
     const lastTimeUsed = useAppSelector(selectLastTimeUse);
     const [currentTimeText, setCurrentTimeText] = useState<string>('');
     const prevTimeText = useRef<string>(currentTimeText);
@@ -18,12 +20,20 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
     const { formattedTime, time } = useTime();
 
     const setCurrentTime = async () => {
-        const date = new Date();
-        const { hours } = formatTime({ byUtc: false });
+        if (timeslots.length) {
+            const dateFromSlots = new Date(timeslots[0].dt_start); 
+            const date = new Date();
 
-        await switchTime(date);
-        await dispatch(openSlots({ hours }));
-        scrollByHours(hours);
+            const { hours } = formatTime({ byUtc: false });
+            
+            const formatStr = 'yyyy-MM-dd';
+            if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
+                await switchTime(date);
+            }
+            
+            await dispatch(openSlots({ hours }));
+            scrollByHours(hours);
+        }
     }
 
     const scrollByHours = (hours: string) => {

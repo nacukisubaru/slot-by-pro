@@ -2,6 +2,7 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit'
 import { getTimeslots } from './timeslotsThunk'
 import { mappingTimeslots } from '../lib/helpers/mappingTimeslots';
 import { changeOpenFieldByHour, changeSelectedFieldBySlotTime } from '../lib/helpers/changeFields';
+import { Timeslot, TimeslotMapItem, TimeslotState } from './types';
 
 const initialState: TimeslotState = {
     timeslots: [],
@@ -17,7 +18,9 @@ const initialState: TimeslotState = {
         max_excess: 0,
         booked: 0,
         vacancies: 0,
-        is_overbooked: false
+        is_overbooked: false,
+        minuteBeginSlot: 0,
+        minuteEndSlot: 0
     },
     lastTimeUsed: new Date(),
     loading: false,
