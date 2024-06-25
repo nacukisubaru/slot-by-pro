@@ -9,4 +9,5 @@ export const Timeslot = styled.div<SlotHour>`
     bottom: 22px;
     padding: ${props => props.isOpenSlot ? '0 77px' : '0 27px'};
     cursor: pointer;
+    user-select: none;
 `;

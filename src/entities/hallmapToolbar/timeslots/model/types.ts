@@ -17,8 +17,10 @@ export interface Timeslot {
 export interface TimeslotMapItem extends Timeslot {
     time: string,
     is_open: boolean,
-    color: TColorSlot
-    selected: boolean
+    color: TColorSlot,
+    selected: boolean,
+    minuteBeginSlot: number,
+    minuteEndSlot: number
 }
 
 export interface TimeslotsMap extends Array<any> {

@@ -1,4 +1,5 @@
 import { formatTime } from "shared/lib/time";
+import { TimeslotMapItem, TimeslotsMap } from "../../model/types";
 
 
 interface ByFieldParams {
@@ -24,6 +25,20 @@ export const getTimeslotByField = (
     value: any
 ): TimeslotMapItem | false => {
     const slot = timeslotsMap.find((item: any) => item[field] === value);
+    if (slot) {
+        return slot;
+    }
+
+    return false;
+}
+
+export const getTimeslotByMinutesRange = (timeslotsMap: TimeslotMapItem[], time: Date) => {
+    let minute = time.getUTCMinutes();
+    if (minute === 59) {
+        minute = minute -1;
+    }
+    
+    const slot = timeslotsMap.find((item: TimeslotMapItem) => minute >= item.minuteBeginSlot && minute < item.minuteEndSlot);
     if (slot) {
         return slot;
     }

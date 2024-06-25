@@ -52,7 +52,6 @@ export const formatTime = ({time, day, byUtc = true}: FormatTimeParams): FormatT
         timeObject.timeWithSec +=`:${seconds}`;
     }
 
-
     return timeObject;
 }
 
@@ -63,9 +62,9 @@ export const getDiffBetweenDates = (timestampOne: Date, timestampTwo: Date) => {
 
         const difference = timestamp2 - timestamp1;
 
-        const minutes = Math.floor(difference / 60000);
-        const hours = Math.floor(difference / 3600000);
-        const days = Math.floor(difference / (3600000 * 24));
+        const minutes = Math.floor(Math.abs(difference / 60000));
+        const hours = Math.floor(Math.abs(difference / 3600000));
+        const days = Math.floor(Math.abs(difference / (3600000 * 24)));
 
         return {difference, minutes, hours, days};
     }
