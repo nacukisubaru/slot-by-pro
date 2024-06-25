@@ -12,7 +12,7 @@ interface TimeslotsListProps {
 }
 
 export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList, closeSlotsList, selectSlot }) => {
-
+    
     return (
         <Flex
             $justify="center"
@@ -23,7 +23,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
             onClick={() => {openSlotsList(timeslot)}}
         >
             <Timeslot 
-                isOpenSlot={timeslot[1][0].is_open}
+                $isOpenSlot={timeslot[1][0].is_open}
                 onClick={() => {closeSlotsList(timeslot[0])}}
                 id={`hour-${timeslot[0]}`}
             >

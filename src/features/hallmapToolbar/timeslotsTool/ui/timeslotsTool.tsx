@@ -14,7 +14,7 @@ interface TimeslotsToolProps {
     changeDay: (day: Date) => void
 }
 
-export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
+export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
     const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
     const dispatch = useAppDispatch();
     const timeslots = useAppSelector(selectTimeslotsMap);
@@ -26,7 +26,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
         first: true,
         last: false
     });
-    
+
     useEffect(() => {
         if (isComponentInit) {
             changeDay(new Date());
@@ -47,7 +47,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
     }
 
     const scroll = (scrollOptions: ScrollToOptions) => {
-       ref.current && ref.current.scroll(scrollOptions)
+        ref.current && ref.current.scroll(scrollOptions)
     }
 
     const scrollToRight = () => {
@@ -56,7 +56,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
             setScrollCoord(coord);
             scroll({ left: coord });
         }
-        
+
         updateTimeslots('last');
     }
 
@@ -77,7 +77,7 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
             changeDay(currentDay);
             scroll({ left: 0 });
             setScrollCoord(0);
-        } else if ( checkBy === 'first' && enableSlotUpdatesBy.first) {
+        } else if (checkBy === 'first' && enableSlotUpdatesBy.first) {
             currentDay = subDays(currentDay, 1);
             changeDay(currentDay);
         }
@@ -85,38 +85,53 @@ export const TimeslotsTool:FC<TimeslotsToolProps> = ({changeDay}) => {
 
     const enableSlotUpdatesHandler = (options: UpdateTimeslotParams) => {
         setEnableSlotUpdatesByOptions(prev => {
-             return {...prev, ...options};
+            return { ...prev, ...options };
         })
     }
 
     const selectSlot = (slot: TimeslotMapItem) => {
-        dispatch(selectTimeslot({slot}));
+        dispatch(selectTimeslot({ slot }));
     }
+
+    useEffect(() => {
+        if (!isLoadingTimeslots && ref.current) {
+            const scrollContainer = ref.current;
+
+            const handleScroll = () => {
+                const scrollLeft = scrollContainer.scrollLeft;
+                setScrollCoord(scrollLeft);
+            };
+
+            scrollContainer.addEventListener('scroll', handleScroll);
+            return () => scrollContainer.removeEventListener('scroll', handleScroll);
+        }
+
+    }, [isLoadingTimeslots]);
 
     return (
         <Flex $alignItems="center" $justify="space-between">
             <ArrowLeftIconButton onClick={scrollToLeft} />
-                {isLoadingTimeslots ? (
-                    <PreloaderContainer>
-                        <Preloader />
-                    </PreloaderContainer>
-                ) : (
-                    <TimeslotsScroll ref={ref}>
-                        <InView as="div" style={{padding: '2px'}} onChange={(inView, _) => enableSlotUpdatesHandler({first: inView})} />
-                        {timeslots.map((item: TimeslotsMap) => {          
-                            return <TimeslotsList
-                                timeslot={item}
-                                openSlotsList={openSlotsList}
-                                closeSlotsList={closeSlotsList}
-                                selectSlot={selectSlot}
-                                key={item[0]}
-                            />
-                        })}
-                        <InView as="div" style={{padding: '2px'}} onChange={(inView, _) => enableSlotUpdatesHandler({last: inView})}/>
-                    </ TimeslotsScroll>
-                )}
-               
-           
+            {isLoadingTimeslots ? (
+                <PreloaderContainer>
+                    <Preloader />
+                </PreloaderContainer>
+            ) : (
+                <TimeslotsScroll ref={ref}>
+                    <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ first: inView })} />
+                    {timeslots.map((item: TimeslotsMap) => {
+                        return <TimeslotsList
+                            timeslot={item}
+                            openSlotsList={openSlotsList}
+                            closeSlotsList={closeSlotsList}
+                            selectSlot={selectSlot}
+                            key={item[0]}
+                        />
+                    })}
+                    <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ last: inView })} />
+                </ TimeslotsScroll>
+            )}
+
+
             <ArrowRightIconButton onClick={scrollToRight} />
         </Flex>
     );
