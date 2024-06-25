@@ -5,12 +5,6 @@ import * as Konva from 'konva';
 import Table from './table/table';
 import Zone from './zone';
 
-// export const stage = new Konva.Stage({
-// 	container: 'hallmap',   // id of container <div>
-// 	width: window.innerWidth,
-// 	height: window.innerHeight,
-// 	draggable: true,
-// });
 
 const loadImages = () => {
 	const urls = {
@@ -42,10 +36,9 @@ export class Game {
 	private layer: Konva.Layer;
 	private stage: Konva.Stage
 
-	constructor(onReady: () => void, stage) {
+	constructor(onReady: () => void, stage: Konva.default.Stage) {
 		this.onReady = onReady;
 		this.stage = stage;
-		console.log({stageInGame: stage})
 		this.init();
 		this.scaling();
 		this.setMode(MODES.EDITOR);
@@ -115,7 +108,7 @@ export class Game {
 				return
 			}
 			if(this.stage.scaleX() <= MIN_SCALE && deltaY > 0){
-				stage.scaleX(MIN_SCALE); 
+				this.stage.scaleX(MIN_SCALE); 
 				return
 			}
 
