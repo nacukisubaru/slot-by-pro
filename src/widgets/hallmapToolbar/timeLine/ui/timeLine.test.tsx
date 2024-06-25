@@ -4,10 +4,23 @@ import { it, expect, describe } from 'vitest'
 import { formatDateToDayMonthAndWeek, formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { addDays } from "date-fns";
 import { TimeLine } from "./timeLine";
+import { configureStore } from "@reduxjs/toolkit";
+import { authReducer } from "entities/user/auth";
+import { timeslotsReducer } from "entities/hallmapToolbar/timeslots";
+import { Provider } from "react-redux"
 
+const makeStore = () => configureStore({
+    reducer: {
+        authReducer,
+        timeslotsReducer
+    }
+});
+const store = makeStore();
 describe('<DatePickerInput />', () => {
     it('open and close calendar', () => {
-        render(<TimeLine />);
+        render(
+            <Provider store={store}><TimeLine /></Provider>
+        );
         const dateText = screen.getByRole("date-text");
         expect(dateText).toBeInTheDocument();
         fireEvent.click(dateText);
@@ -22,7 +35,7 @@ describe('<DatePickerInput />', () => {
     });
 
     it('switch date in calendar', () => {
-        render(<TimeLine />);
+        render(   <Provider store={store}><TimeLine /></Provider>);
         
         const dateText = screen.getByRole("date-text");
         fireEvent.click(dateText);
@@ -44,7 +57,7 @@ describe('<DatePickerInput />', () => {
     });
 
     it('switch date after click by icon buttons', () => {
-        render(<TimeLine />);
+        render(   <Provider store={store}><TimeLine /></Provider>);
         
         const day = new Date();
         const nextDay = addDays(day, 1);
