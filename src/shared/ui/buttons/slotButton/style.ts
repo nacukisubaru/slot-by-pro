@@ -15,6 +15,8 @@ export const Button = styled.button<Button>`
     font-size: 12px;
     font-weight: 600;
     user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
     
     ${props => props.$isOpen &&
         css`
