@@ -53,7 +53,7 @@ export class Game {
 
 	resize() {
 		window.addEventListener('resize', () => {
-		  this.stage.width(window.innerWidth);
+		  this.stage.width(window.innerWidth - 20);
 		  this.stage.height(window.innerHeight);
 		  // Обновите позиции или размеры других элементов, если это необходимо
 		  this.layer.batchDraw(); // Перерисовка слоя для применения изменений

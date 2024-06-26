@@ -6,7 +6,7 @@ export const HallMap = () => {
     useEffect(() => {
         const stage = new Konva.Stage({
             container: 'hallmap',
-            width: window.innerWidth,
+            width: window.innerWidth - 20,
             height: window.innerHeight,
             draggable: true,
         });
