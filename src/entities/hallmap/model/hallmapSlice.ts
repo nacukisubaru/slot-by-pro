@@ -1,0 +1,40 @@
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { getHallmapResources } from './hallmapThunk';
+import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
+
+const initialState: HallmapState = {
+    resources: [],
+    resourceTypes: [],
+    layoutItems: [],
+    hallmapTables: [],
+    loading: false,
+    error: null
+};
+
+const hallmapSlice = createSlice({
+    name: 'resources',
+    initialState,
+    reducers: {
+    },
+    extraReducers: (builder) => {
+        builder.addCase(getHallmapResources.fulfilled, (state, action: PayloadAction<HallmapResources>) => {
+            state.resources = action.payload.resources;
+            state.resourceTypes = action.payload.resourceTypes;
+            state.layoutItems = action.payload.layoutItems;
+
+            const hallmapTables = mapResourcesHallmap({
+                resources: state.resources,
+                resourceTypes: state.resourceTypes,
+                layoutItems: state.layoutItems
+            });
+
+            if (hallmapTables) {
+                state.hallmapTables = hallmapTables;
+            }
+        });
+    }
+});
+
+export const { actions, reducer } = hallmapSlice;
+export const hallmapReducer = reducer;
+export const { } = actions;

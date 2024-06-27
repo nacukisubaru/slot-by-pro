@@ -2,6 +2,13 @@ import axios from "axios";
 import $api from "./axios.middlewares";
 import { HTTP_HOST } from "shared/consts/https";
 
+interface ThunkAxiosParams {
+    path: string, 
+    params?: Object, 
+    isApi?: boolean, 
+    rejectWithValue: any
+}
+
 export interface IQueryBuilder {
     action: string,
     params: any
@@ -28,7 +35,12 @@ export const queryBuilder = (path: string, params: any) => {
 }
 
 
-export const thunkAxiosPost = async (path = "", params = {}, isApi = false, rejectWithValue: any) => {
+export const thunkAxiosPost = async ({
+    path = "", 
+    params = {}, 
+    isApi = true, 
+    rejectWithValue
+}: ThunkAxiosParams) => {
     const url = HTTP_HOST + path;
     let request = axios;
     if (isApi) {
@@ -48,7 +60,12 @@ export const thunkAxiosPost = async (path = "", params = {}, isApi = false, reje
     }
 }
 
-export const thunkAxiosGet = async (path = "", params = {}, isApi = false, rejectWithValue: any) => {
+export const thunkAxiosGet = async ({
+    path = "", 
+    params = {}, 
+    isApi = true, 
+    rejectWithValue}: ThunkAxiosParams
+) => {
     const url = queryBuilder(path, params);
     let request = axios;
     if (isApi) {

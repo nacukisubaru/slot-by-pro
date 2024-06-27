@@ -196,8 +196,8 @@ export class Game {
 		});
 		t6.isSelectable = false;
 		t6.setStatus(STATUSES.WAITING);
-		t6.element.y(-300);
-		t6.element.x(150);
+		// t6.element.y(-300);
+		// t6.element.x(150);
 
 		const t71 = this.addTable({
 			form: TABLE.FORMS.SQUARE,
