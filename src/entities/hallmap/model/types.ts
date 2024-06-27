@@ -1,22 +1,24 @@
-interface HallmapResources {
+import { TSize } from "shared/lib/core"
+
+export export interface HallmapResources {
     resources: Resource[],
     resourceTypes: ResourceType[],
     layoutItems: LayoutItem[]
 }
 
-interface HallmapTable {
+export export interface HallmapTable {
     resourceType: ResourceType,
     resource: Resource,
     config: TConfig
 }
 
-interface HallmapState extends HallmapResources {
+export export interface HallmapState extends HallmapResources {
     hallmapTables: HallmapTable[],
     loading: boolean,
     error: object | null
 }
 
-interface Resource {
+export export interface Resource {
     id: number,
     uid: string,
     name: string,
@@ -27,41 +29,41 @@ interface Resource {
     place: number
 }
 
-interface ResourceType {
+export interface ResourceType {
     id: number,
     name: string,
     capacity: number,
-    size: string,
+    size: TSize,
     form: string
 }
 
-type TConfig = Config | null;
+export type TConfig = Config | null;
 
-interface Config {
+export interface Config {
     x: number,
     y: number
 }
 
-interface LayoutItem {
+export interface LayoutItem {
     id: number,
     config: TConfig,
     layout: number,
     resource: number
 }
 
-type TNext = string | null;
+export type TNext = string | null;
 
-interface ResourceResponce {
+export interface ResourceResponce {
     next: TNext,
     results: Resource[]
 }
 
-interface ResourceTypeResponce {
+export interface ResourceTypeResponce {
     next: TNext,
     results: ResourceType[]
 }
 
-interface LayoutItemResponce {
+export interface LayoutItemResponce {
     next: TNext,
     results: LayoutItem[]
 }

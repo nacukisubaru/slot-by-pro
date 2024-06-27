@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getHallmapResources } from './hallmapThunk';
 import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
+import { HallmapResources, HallmapState } from './types';
 
 const initialState: HallmapState = {
     resources: [],

@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import * as Konva from 'konva';
 import Table from './table/table';
 import Zone from './zone';
+import { TSize } from './types';
 
 
 const loadImages = () => {
@@ -136,7 +137,9 @@ export class Game {
 			const form = table.resourceType.form;
 			const capacity = table.resourceType.capacity;
 			const name = table.resource.name;
-			const size = table.resourceType.size;
+			const size: TSize = table.resourceType.size;
+
+			//To do позже разобраться
 			//const booked = table.resourceType.;
 
 			const isActive = table.resource.is_active;
@@ -155,7 +158,8 @@ export class Game {
 			if (table.config && table.config.y) {
 				coord.y = table.config.y;
 			}
-		
+			
+			const tableSizes = TABLE.SIZES;
 
 			if (coord.x || coord.y) {
 				console.log({coord2: coord})
@@ -163,7 +167,7 @@ export class Game {
 					form,
 					capacity,
 					name,
-					size: TABLE.SIZES[size],
+					size: tableSizes[size],
 					booked: 0,
 				});
 				
