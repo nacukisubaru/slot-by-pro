@@ -34,7 +34,8 @@ export const HallMap = () => {
             }
 
             setHallmapInit(true);
-            new Game({ onReady, stage, tables });
+            const game = new Game({ onReady, stage, tables });
+            game.focusOnTablesByPlace(3);
         }
 
     }, [tables, stage]);
