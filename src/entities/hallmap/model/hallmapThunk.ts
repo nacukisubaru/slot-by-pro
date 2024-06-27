@@ -26,12 +26,6 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
             }
         } while (next);
 
-        console.log({
-            resources,
-            resourceTypes,
-            layoutItems,
-        })
-
         return {
             resources,
             resourceTypes,
