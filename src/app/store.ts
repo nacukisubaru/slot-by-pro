@@ -1,4 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { hallmapReducer } from "entities/hallmap/model/hallmapSlice";
 import { timeslotsReducer } from "entities/hallmapToolbar/timeslots";
 import { authReducer } from "entities/user/auth/model/authSlice";
 
@@ -20,7 +21,8 @@ if (import.meta.env.VITE_LOGS_REDUX_ENABLE) {
 export const makeStore = () => configureStore({
     reducer: {
         authReducer,
-        timeslotsReducer
+        timeslotsReducer,
+        hallmapReducer
     },
     middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck: false }).concat(arrayMiddlewares),
 });

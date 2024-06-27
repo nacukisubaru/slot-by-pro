@@ -4,11 +4,11 @@ export const mapResourcesHallmap = ({
     layoutItems
 }: HallmapResources) => {
     if ((!resources || !resources.length) ||
-        (!resourceTypes || resourceTypes.length) ||
-        (!layoutItems || layoutItems.length)) {
+        (!resourceTypes || !resourceTypes.length) ||
+        (!layoutItems || !layoutItems.length)) {
         return false;
     }
-
+  
     const layoutItemsMap = new Map();
     layoutItems.map(item => {
         layoutItemsMap.set(item.resource, item);

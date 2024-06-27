@@ -7,7 +7,7 @@ interface HallmapResources {
 interface HallmapTable {
     resourceType: ResourceType,
     resource: Resource,
-    config: {x: number, y: number}
+    config: TConfig
 }
 
 interface HallmapState extends HallmapResources {
@@ -35,13 +35,28 @@ interface ResourceType {
     form: string
 }
 
+type TConfig = Config | string | object;
+
+interface Config {
+    x: number,
+    y: number
+}
 
 interface LayoutItem {
     id: number,
-    config: {
-        x: number,
-        y: number
-    },
+    config: TConfig,
     layout: number,
     resource: number
+}
+
+interface ResourceResponce {
+    results: Resource[]
+}
+
+interface ResourceTypeResponce {
+    results: ResourceType[]
+}
+
+interface LayoutItemResponce {
+    results: LayoutItem[]
 }

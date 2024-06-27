@@ -18,10 +18,11 @@ const hallmapSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder.addCase(getHallmapResources.fulfilled, (state, action: PayloadAction<HallmapResources>) => {
+            
             state.resources = action.payload.resources;
             state.resourceTypes = action.payload.resourceTypes;
             state.layoutItems = action.payload.layoutItems;
-
+            
             const hallmapTables = mapResourcesHallmap({
                 resources: state.resources,
                 resourceTypes: state.resourceTypes,

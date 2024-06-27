@@ -1,8 +1,13 @@
 import { useEffect } from "react"
 import { Game } from "shared/lib/core";
 import * as Konva from 'konva';
+import { useDispatch } from "react-redux";
+import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 
 export const HallMap = () => {
+
+    const dispatch = useDispatch();
+
     useEffect(() => {
         const stage = new Konva.Stage({
             container: 'hallmap',
@@ -14,7 +19,7 @@ export const HallMap = () => {
         const onReady = () => {
             console.log('table map ready!');
         }
-        
+        dispatch(getHallmapResources());
         new Game(onReady, stage);
         return () => stage.destroy();
     }, []);
