@@ -4,7 +4,8 @@ import { gsap } from 'gsap';
 import * as Konva from 'konva';
 import Table from './table/table';
 import Zone from './zone';
-import { TSize } from './types';
+import { GameConstructorParams, TSize } from './types';
+import { HallmapTable } from 'entities/hallmap';
 
 
 const loadImages = () => {
@@ -27,12 +28,6 @@ const loadImages = () => {
 }
 
 export const assets = loadImages();
-
-interface GameConstructorParams {
-	onReady: () => void
-	stage: Konva.default.stage
-	tables: HallmapTable[]
-}
 
 export class Game {
 	resources: Table[] = [];
@@ -162,7 +157,6 @@ export class Game {
 			const tableSizes = TABLE.SIZES;
 
 			if (coord.x || coord.y) {
-				console.log({coord2: coord})
 				const newTable = this.addTable({
 					form,
 					capacity,
