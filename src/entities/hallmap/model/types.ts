@@ -49,14 +49,19 @@ interface LayoutItem {
     resource: number
 }
 
+type TNext = string | null;
+
 interface ResourceResponce {
+    next: TNext,
     results: Resource[]
 }
 
 interface ResourceTypeResponce {
+    next: TNext,
     results: ResourceType[]
 }
 
 interface LayoutItemResponce {
+    next: TNext,
     results: LayoutItem[]
 }
