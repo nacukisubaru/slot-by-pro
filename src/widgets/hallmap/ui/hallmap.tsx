@@ -1,12 +1,16 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { Game } from "shared/lib/core";
 import * as Konva from 'konva';
-import { useDispatch } from "react-redux";
 import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
+import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { selectHallmapTables } from "entities/hallmap";
 
 export const HallMap = () => {
 
-    const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
+    const tables = useAppSelector(selectHallmapTables);
+    const [stage, setStage] = useState(null);
+    const [isInitHallmap, setHallmapInit] = useState(false);
 
     useEffect(() => {
         const stage = new Konva.Stage({
@@ -15,14 +19,25 @@ export const HallMap = () => {
             height: window.innerHeight,
             draggable: true,
         });
-        
-        const onReady = () => {
-            console.log('table map ready!');
-        }
+
         dispatch(getHallmapResources());
-        new Game(onReady, stage);
+        setStage(stage);
         return () => stage.destroy();
     }, []);
+
+
+    useEffect(() => {
+        if (tables.length && stage && !isInitHallmap) {
+            console.log({ tables })
+            const onReady = () => {
+                console.log('table map ready!');
+            }
+
+            setHallmapInit(true);
+            new Game({ onReady, stage, tables });
+        }
+
+    }, [tables, stage]);
 
     return (<div id="hallmap"></div>);
 }

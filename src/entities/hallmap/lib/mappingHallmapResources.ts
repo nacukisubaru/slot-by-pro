@@ -22,8 +22,12 @@ export const mapResourcesHallmap = ({
     const hallmapTables: HallmapTable[] = [];
     resources.map(resource => {
         const layoutItem: LayoutItem = layoutItemsMap.get(resource.id);
-        const config = layoutItem.config;
         
+        let config = layoutItem.config;
+        if (config && !config.x && !config.y) {
+            config = null;
+        }
+
         const resourceType = resourceTypesMap.get(resource.resource_type);
 
         const hallmapTable: HallmapTable = {

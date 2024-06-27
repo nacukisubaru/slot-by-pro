@@ -27,5 +27,4 @@ export const makeStore = () => configureStore({
     middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck: false }).concat(arrayMiddlewares),
 });
 
-const store = makeStore();
-export default store;
+export const store = makeStore();

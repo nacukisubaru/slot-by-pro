@@ -26,19 +26,28 @@ const loadImages = () => {
 }
 
 export const assets = loadImages();
+
+interface GameConstructorParams {
+	onReady: () => void
+	stage: Konva.default.stage
+	tables: HallmapTable[]
+}
+
 export class Game {
 	resources: Table[] = [];
 	zones: Zone[] = []; 
-	onReady: () => void;
+	onReady: (this: Game) => void;
 	private mode = '';
 	private backgroundImage: Konva.Image;
 
 	private layer: Konva.Layer;
-	private stage: Konva.Stage
+	private stage: Konva.Stage;
+	private tables: HallmapTable[] = [];
 
-	constructor(onReady: () => void, stage: Konva.default.Stage) {
+	constructor({onReady, stage, tables}: GameConstructorParams) {
 		this.onReady = onReady;
 		this.stage = stage;
+		this.tables = tables;
 		this.init();
 		this.scaling();
 		this.setMode(MODES.EDITOR);
@@ -62,7 +71,8 @@ export class Game {
 	  
 
 	private init() {
-		this.onAssetsLoad();
+		//this.onAssetsLoad();
+		this.createTables();
 
 		if(this.onReady){
 			this.onReady(this)
@@ -117,8 +127,56 @@ export class Game {
 
 		}, { passive: false })
 	}
+
+	private createTables() {
+		this.initStage();
+		this.initBg();
+
+		this.tables.map((table) => {
+			const form = table.resourceType.form;
+			const capacity = table.resourceType.capacity;
+			const name = table.resource.name;
+			const size = table.resourceType.size;
+			//const booked = table.resourceType.;
+
+			const isActive = table.resource.is_active;
+			//TO DO позже вернутся к зонам
+			//const place = table.resource.place;
+
+			let coord:{x: number, y: number} = {
+				x: 0,
+				y: 0
+			};
+
+			if (table.config && table.config.x) {
+				coord.x = table.config.x;
+			}
+
+			if (table.config && table.config.y) {
+				coord.y = table.config.y;
+			}
+		
+
+			if (coord.x || coord.y) {
+				console.log({coord2: coord})
+				const newTable = this.addTable({
+					form,
+					capacity,
+					name,
+					size: TABLE.SIZES[size],
+					booked: 0,
+				});
+				
+				newTable.element.x(coord.x);
+				newTable.element.y(coord.y);
+				newTable.isActive = isActive;
+			}
+		})
+		
+	}
 	
 	private onAssetsLoad() {
+
 		this.initStage();
 		this.initBg();
 
@@ -196,8 +254,8 @@ export class Game {
 		});
 		t6.isSelectable = false;
 		t6.setStatus(STATUSES.WAITING);
-		// t6.element.y(-300);
-		// t6.element.x(150);
+		t6.element.y(-300);
+		t6.element.x(150);
 
 		const t71 = this.addTable({
 			form: TABLE.FORMS.SQUARE,

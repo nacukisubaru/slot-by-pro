@@ -35,7 +35,7 @@ interface ResourceType {
     form: string
 }
 
-type TConfig = Config | string | object;
+type TConfig = Config | null;
 
 interface Config {
     x: number,

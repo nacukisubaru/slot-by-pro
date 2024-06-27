@@ -1,0 +1,1 @@
+export { selectHallmapTables } from "./model/selectors";
