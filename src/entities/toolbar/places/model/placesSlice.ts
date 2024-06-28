@@ -21,7 +21,8 @@ export const placesSlice = createSlice({
             })
             .addCase(getPlaces.fulfilled, (state, action: PayloadAction<PlacesResponce>) => {
                 state.loading = false;
-                state.places = action.payload.results;
+                const places = action.payload.results;
+                state.places = places.sort((a, b) => a.id - b.id);
             })
             .addCase(getPlaces.rejected, (state, action) => {
                 state.loading = false;

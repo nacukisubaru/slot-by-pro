@@ -1,10 +1,11 @@
 
-import { FC, useEffect } from "react";
+import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { Place } from "../model/types";
 import { getPlaces } from "entities/hallmap/model/hallmapThunk";
 import { selectPlaces } from "../model/selectors";
 import { Container } from "./styles";
+import { PlacesItem } from "./placesItem";
 
 interface PlacesListProps {
     selectPlace: (placeId: number) => void
@@ -13,15 +14,26 @@ interface PlacesListProps {
 export const PlacesList: FC<PlacesListProps> = ({ selectPlace }) => {
     const places = useAppSelector(selectPlaces);
     const dispatch = useAppDispatch();
+    const [selectedItem, setSelectedItem] = useState<number>(1);
 
     useEffect(() => {
         dispatch(getPlaces())
     }, [])
 
+    const selectPlaceHandler = (placeId: number) => {
+        setSelectedItem(placeId);
+        selectPlace(placeId);
+    }
+
     return (
         <Container>
             {places.map((place: Place) => {
-                return <button onClick={() => { selectPlace(place.id) }}>{place.name}</button>
+                return <PlacesItem 
+                    selectPlace={selectPlaceHandler} 
+                    placeId={place.id} 
+                    name={place.name}
+                    isSelected={place.id === selectedItem}
+                />
             })}
         </Container>
     );
