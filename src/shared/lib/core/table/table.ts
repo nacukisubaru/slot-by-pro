@@ -6,7 +6,7 @@ import { stage } from '../game';
 import ImageStatus from './imageStatus';
 import TableQuad from './tableQuad';
 import TableCircle from './tableCircle';
-class Table{
+export class Table{
 	options = {
 		id: 0,
 		form: '',

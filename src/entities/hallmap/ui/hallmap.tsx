@@ -1,8 +1,8 @@
 import { FC, useEffect, useState } from "react"
-import { Game } from "shared/lib/core";
+import { Game, Table } from "shared/lib/core";
 import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectHallmapLoader, selectHallmapTables } from "entities/hallmap";
+import { selectHallmapLoader, selectHallmapTables, selectResourcesState } from "entities/hallmap";
 import * as Konva from 'konva';
 
 interface HallmapProps {
@@ -16,7 +16,9 @@ export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
     const [stage, setStage] = useState(null);
     const [isInitHallmap, setHallmapInit] = useState(false);
     const loader = useAppSelector(selectHallmapLoader);
-
+    const resourcesState = useAppSelector(selectResourcesState);
+    const [game, setGame] = useState<Game | undefined>();
+    
     useEffect(() => {
         const stage = new Konva.Stage({
             container: 'hallmap',
@@ -33,7 +35,6 @@ export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
 
     useEffect(() => {
         if (tables.length && stage && !isInitHallmap) {
-            console.log({ tables })
             const onReady = () => {
                 console.log('table map ready!');
             }
@@ -41,9 +42,21 @@ export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
             setHallmapInit(true);
             const game = new Game({ onReady, stage, tables });
             setHallmap(game);
+            setGame(game);
         }
 
     }, [tables, stage]);
+
+    useEffect(() => {
+        if (game) {
+            resourcesState.map(currentState => {
+                const table: Table = game.resourcesMapByName.get(currentState.name);
+                table.setBooked(currentState.booked);
+                table.setActive(currentState.is_active);
+                table.setStatus(currentState.state);
+            });
+        }
+    }, [resourcesState, game]);
 
     return (
         <div id="hallmap"></div>

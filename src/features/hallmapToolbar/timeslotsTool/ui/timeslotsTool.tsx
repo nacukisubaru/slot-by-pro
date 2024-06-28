@@ -9,6 +9,7 @@ import { Flex } from "shared/ui/flex";
 import { addDays, subDays } from "date-fns";
 import { InView } from "react-intersection-observer";
 import { Preloader, PreloaderContainer } from "shared/ui/spinner";
+import { getResourcesState } from "entities/hallmap/model/hallmapThunk";
 
 interface TimeslotsToolProps {
     changeDay: (day: Date) => void
@@ -91,6 +92,7 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
 
     const selectSlot = (slot: TimeslotMapItem) => {
         dispatch(selectTimeslot({ slot }));
+        dispatch(getResourcesState({dt_requested: slot.dt_start}));
     }
 
     useEffect(() => {

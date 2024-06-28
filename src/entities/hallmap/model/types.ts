@@ -15,6 +15,7 @@ export interface HallmapTable {
 
 export interface HallmapState extends HallmapResources {
     hallmapTables: HallmapTable[],
+    resourcesState: ResourcesState[],
     loading: boolean,
     error: object | null
 }
@@ -65,4 +66,16 @@ export interface ResourceTypeResponce {
 export interface LayoutItemResponce {
     next: TNext,
     results: LayoutItem[]
+}
+
+export interface ResourcesState {
+    id: number;
+    name: string;
+    is_active: boolean;
+    state: string;
+    booked: number;
+}
+
+export interface ResourcesStateParams {
+    dt_requested: string
 }

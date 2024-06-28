@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { thunkAxiosGet } from 'shared/api/thunkQuery'
-import { HallmapResources, LayoutItem, LayoutItemResponce, Resource, ResourceResponce, ResourceType, ResourceTypeResponce } from './types';
+import { thunkAxiosGet, thunkAxiosPost } from 'shared/api/thunkQuery'
+import { HallmapResources, LayoutItem, LayoutItemResponce, Resource, ResourceResponce, ResourcesState, ResourcesStateParams, ResourceType, ResourceTypeResponce } from './types';
 import { TNext } from 'shared/types';
 
 export const getHallmapResources = createAsyncThunk<HallmapResources>(
@@ -55,5 +55,12 @@ export const getPlaces = createAsyncThunk(
     '/api/v1/places',
     async (_, { rejectWithValue }) => {
        return await thunkAxiosGet({ path: `/api/v1/places`, rejectWithValue });
+    }
+);
+
+export const getResourcesState = createAsyncThunk<ResourcesState[], ResourcesStateParams>(
+    '/api/v1/resources/state',
+    async (params, { rejectWithValue }) => {
+       return await thunkAxiosPost({ path: `/api/v1/resources/state`, params, rejectWithValue });
     }
 );

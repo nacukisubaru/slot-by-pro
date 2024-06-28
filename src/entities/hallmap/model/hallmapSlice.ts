@@ -1,13 +1,15 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { getHallmapResources } from './hallmapThunk';
+import { getHallmapResources, getResourcesState } from './hallmapThunk';
 import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
-import { HallmapResources, HallmapState } from './types';
+import { HallmapResources, HallmapState, ResourcesState } from './types';
+import { resourceStateMock } from './mock';
 
 const initialState: HallmapState = {
     resources: [],
     resourceTypes: [],
     layoutItems: [],
     hallmapTables: [],
+    resourcesState: [],
     loading: false,
     error: null
 };
@@ -40,6 +42,20 @@ const hallmapSlice = createSlice({
             state.loading = false;
         })  
         .addCase(getHallmapResources.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload ?? null;
+        })
+        
+        
+        .addCase(getResourcesState.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        })
+        .addCase(getResourcesState.fulfilled, (state, action: PayloadAction<ResourcesState[]>) => {
+            state.resourcesState = action.payload;
+            state.resourcesState = resourceStateMock;
+        })
+        .addCase(getResourcesState.rejected, (state, action) => {
             state.loading = false;
             state.error = action.payload ?? null;
         })

@@ -32,6 +32,7 @@ export const assets = loadImages();
 export class Game {
 	resources: Table[] = [];
 	resourcesMap = new Map();
+	resourcesMapByName = new Map();
 	zones: Zone[] = [];
 	onReady: (this: Game) => void;
 	private mode = '';
@@ -217,6 +218,8 @@ export class Game {
 				newTable.element.x(coord.x);
 				newTable.element.y(coord.y);
 				newTable.isActive = isActive;
+
+				this.resourcesMapByName.set(name, newTable);
 
 				const tables = this.resourcesMap.get(place);
 				if (tables) {
