@@ -1,47 +1,23 @@
-import { getTimeslots } from "entities/toolbar/timeslots";
 import { CurrentTimeSwitch, TimeslotsTool } from "features/hallmapToolbar";
-import { useDatePicker } from "shared/lib/datepicker";
-import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
-import { useAppDispatch } from "shared/lib/store";
-import { DatePickerInput } from "shared/ui/datepicker";
 import { SlotsContainer } from "./styles";
 import { Flex } from "shared/ui/flex";
+import { useRef } from "react";
+import { DatePicker } from "features/hallmapToolbar/datePicker";
+import { SelectDayFunction } from "features/hallmapToolbar/datePicker";
 
 export const TimeLine = () => {
-
-    const dispatch = useAppDispatch();
-
-    const getSlotsByDate = (date: Date) => { 
-        return dispatch(getTimeslots({
-            date_slot: formatWithLocale(date, 'yyyy-MM-dd')
-        }));    
+    const selectDayRef = useRef<SelectDayFunction>(()=>{});
+    const changeDay = (date: Date) => {
+        selectDayRef.current(date);
     }
-    
-    const {
-        selectedDate,
-        isOpenCalendar,
-        openCalendar,
-        selectDayAndCloseCalendar,
-        selectDay,
-        nextDay,
-        prevDay
-    } = useDatePicker({ select: getSlotsByDate });
-
+  
     return (
         <SlotsContainer>
-            <DatePickerInput
-                leftControlClick={prevDay}
-                rightControlClick={nextDay}
-                dateTextClick={openCalendar}
-                onSelect={selectDayAndCloseCalendar}
-                onMonthChange={selectDay}
-                isOpenCalendar={isOpenCalendar}
-                selected={selectedDate}
-            />
+            <DatePicker selectDateRef={selectDayRef} />
             <Flex $justify="center">
-                <CurrentTimeSwitch switchTime={selectDay}/>
+                <CurrentTimeSwitch switchTime={changeDay}/>
             </Flex>
-            <TimeslotsTool changeDay={selectDay}/>
+            <TimeslotsTool changeDay={changeDay}/>
         </SlotsContainer>
     );
 }

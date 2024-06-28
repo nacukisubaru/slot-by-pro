@@ -14,7 +14,7 @@ describe('<DatePickerRange />', () => {
         
         let calendar = screen.getByRole("calendar");
         expect(calendar).toBeInTheDocument();
-        expect(calendar).toHaveStyle(`display: 'block'`);
+        expect(calendar).toHaveStyle(`display: block`);
 
         fireEvent.click(dateInput);
         calendar = screen.getByRole("calendar");
