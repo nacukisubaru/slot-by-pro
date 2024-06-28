@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { hallmapReducer } from "entities/hallmap/model/hallmapSlice";
-import { timeslotsReducer } from "entities/hallmapToolbar/timeslots";
+import { placesReducer } from "entities/toolbar/places/model/placesSlice";
+import { timeslotsReducer } from "entities/toolbar/timeslots";
 import { authReducer } from "entities/user/auth/model/authSlice";
 
 const loggerMiddleware = (store: { getState: () => any; }) => (next: (arg0: any) => any) => (action: any) => {
@@ -22,7 +23,8 @@ export const makeStore = () => configureStore({
     reducer: {
         authReducer,
         timeslotsReducer,
-        hallmapReducer
+        hallmapReducer,
+        placesReducer
     },
     middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck: false }).concat(arrayMiddlewares),
 });

@@ -6,7 +6,7 @@ import { addDays } from "date-fns";
 import { TimeLine } from "./timeLine";
 import { configureStore } from "@reduxjs/toolkit";
 import { authReducer } from "entities/user/auth";
-import { timeslotsReducer } from "entities/hallmapToolbar/timeslots";
+import { timeslotsReducer } from "entities/toolbar/timeslots";
 import { Provider } from "react-redux"
 
 const makeStore = () => configureStore({
@@ -35,7 +35,7 @@ describe('<DatePickerInput />', () => {
     });
 
     it('switch date in calendar', () => {
-        render(   <Provider store={store}><TimeLine /></Provider>);
+        render( <Provider store={store}><TimeLine /></Provider>);
         
         const dateText = screen.getByRole("date-text");
         fireEvent.click(dateText);
@@ -57,7 +57,7 @@ describe('<DatePickerInput />', () => {
     });
 
     it('switch date after click by icon buttons', () => {
-        render(   <Provider store={store}><TimeLine /></Provider>);
+        render(<Provider store={store}><TimeLine /></Provider>);
         
         const day = new Date();
         const nextDay = addDays(day, 1);
@@ -76,4 +76,5 @@ describe('<DatePickerInput />', () => {
         const dateTextBeforeClick = screen.getByText(dayFormatBefore);
         expect(dateTextBeforeClick).toBeInTheDocument();
     });
-})
+});
+

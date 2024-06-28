@@ -1,24 +1,25 @@
 import { TSize } from "shared/lib/core"
+import { TNext } from "shared/types"
 
-export export interface HallmapResources {
+export interface HallmapResources {
     resources: Resource[],
     resourceTypes: ResourceType[],
     layoutItems: LayoutItem[]
 }
 
-export export interface HallmapTable {
+export interface HallmapTable {
     resourceType: ResourceType,
     resource: Resource,
     config: TConfig
 }
 
-export export interface HallmapState extends HallmapResources {
+export interface HallmapState extends HallmapResources {
     hallmapTables: HallmapTable[],
     loading: boolean,
     error: object | null
 }
 
-export export interface Resource {
+export interface Resource {
     id: number,
     uid: string,
     name: string,
@@ -50,8 +51,6 @@ export interface LayoutItem {
     layout: number,
     resource: number
 }
-
-export type TNext = string | null;
 
 export interface ResourceResponce {
     next: TNext,

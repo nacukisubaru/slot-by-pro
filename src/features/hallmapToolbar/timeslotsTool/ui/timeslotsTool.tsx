@@ -1,5 +1,5 @@
-import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap, TimeslotMapItem, TimeslotsMap, UpdateTimeslotParams } from "entities/hallmapToolbar/timeslots";
-import { TimeslotsList } from "entities/hallmapToolbar/timeslots";
+import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap, TimeslotMapItem, TimeslotsMap, UpdateTimeslotParams } from "entities/toolbar/timeslots";
+import { TimeslotsList } from "entities/toolbar/timeslots";
 import { FC, LegacyRef, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { TimeslotsScroll } from "./styles";

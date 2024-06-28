@@ -11,11 +11,6 @@ export const selectHallmapTables = createSelector(
     (state: HallmapState) => state.hallmapTables
 );
 
-export const selectHallmapPlaces = createSelector(
-    selectBase,
-    (state: HallmapState) => state.places
-);
-
 export const selectHallmapLoader = createSelector(
     selectBase,
     (state: HallmapState) => state.loading

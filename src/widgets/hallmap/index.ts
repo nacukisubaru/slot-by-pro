@@ -1,1 +1,0 @@
-export { HallMap } from "./ui/hallmap";

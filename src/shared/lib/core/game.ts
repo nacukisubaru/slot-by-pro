@@ -61,8 +61,7 @@ export class Game {
 		window.addEventListener('resize', () => {
 			this.stage.width(window.innerWidth - 20);
 			this.stage.height(window.innerHeight);
-			// Обновите позиции или размеры других элементов, если это необходимо
-			this.layer.batchDraw(); // Перерисовка слоя для применения изменений
+			this.layer.batchDraw();
 		});
 	}
 
@@ -188,7 +187,6 @@ export class Game {
 			//const booked = table.resourceType.;
 
 			const isActive = table.resource.is_active;
-			//TO DO позже вернутся к зонам
 			const place = table.resource.place;
 
 			let coord: { x: number, y: number } = {
@@ -214,7 +212,8 @@ export class Game {
 					size: tableSizes[size],
 					booked: 0
 				});
-				//console.log({width: newTable})
+				//TO DO попробовать update
+				//newTable.onUpdate()
 				newTable.element.x(coord.x);
 				newTable.element.y(coord.y);
 				newTable.isActive = isActive;
@@ -225,7 +224,6 @@ export class Game {
 				} else {
 					this.resourcesMap.set(place, [newTable]);
 				}
-				//tablesList.push(newTable);
 			}
 		})
 

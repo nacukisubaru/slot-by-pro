@@ -1,4 +1,4 @@
-import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/hallmapToolbar/timeslots";
+import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
 import { FC, useEffect, useRef, useState } from "react";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";

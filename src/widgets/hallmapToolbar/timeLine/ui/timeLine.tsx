@@ -1,4 +1,4 @@
-import { getTimeslots } from "entities/hallmapToolbar/timeslots";
+import { getTimeslots } from "entities/toolbar/timeslots";
 import { CurrentTimeSwitch, TimeslotsTool } from "features/hallmapToolbar";
 import { useDatePicker } from "shared/lib/datepicker";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";

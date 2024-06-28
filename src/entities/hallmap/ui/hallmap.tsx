@@ -1,24 +1,27 @@
-import { useEffect, useState } from "react"
+import { FC, useEffect, useState } from "react"
 import { Game } from "shared/lib/core";
-import * as Konva from 'konva';
 import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { PlacesList, selectHallmapLoader, selectHallmapTables } from "entities/hallmap";
+import { selectHallmapLoader, selectHallmapTables } from "entities/hallmap";
+import * as Konva from 'konva';
 
-export const HallMap = () => {
+interface HallmapProps {
+    setHallmap: (game: Game) => void
+}
+
+export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
 
     const dispatch = useAppDispatch();
     const tables = useAppSelector(selectHallmapTables);
     const [stage, setStage] = useState(null);
     const [isInitHallmap, setHallmapInit] = useState(false);
-    const [gameState, setGame] = useState();
     const loader = useAppSelector(selectHallmapLoader);
 
     useEffect(() => {
         const stage = new Konva.Stage({
             container: 'hallmap',
             width: window.innerWidth - 20,
-            height: window.innerHeight,
+            height: window.innerHeight - 150,
             draggable: true,
         });
 
@@ -37,27 +40,12 @@ export const HallMap = () => {
 
             setHallmapInit(true);
             const game = new Game({ onReady, stage, tables });
-            setGame(game);
-            //game.focusOnTablesByPlace(3);
+            setHallmap(game);
         }
 
     }, [tables, stage]);
 
-    useEffect(() => {
-        console.log({tables})
-    }, [tables])
-
-    const selectTablesByPlace = (place: number) => {
-        gameState.focusOnTablesByPlace(place);
-    }
-
     return (
-        <>
-            { tables && tables.map((table: { "": any; }) => {
-                <button>{table.resourceType.id}</button>
-            })} 
-            <PlacesList selectPlace={selectTablesByPlace} />
-             <div id="hallmap"></div>
-        </>
+        <div id="hallmap"></div>
     );
 }

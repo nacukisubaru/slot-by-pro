@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { thunkAxiosGet } from 'shared/api/thunkQuery'
-import { HallmapResources, LayoutItem, LayoutItemResponce, Resource, ResourceResponce, ResourceType, ResourceTypeResponce, TNext } from './types';
+import { HallmapResources, LayoutItem, LayoutItemResponce, Resource, ResourceResponce, ResourceType, ResourceTypeResponce } from './types';
+import { TNext } from 'shared/types';
 
 export const getHallmapResources = createAsyncThunk<HallmapResources>(
     '/api/v1/resources',
