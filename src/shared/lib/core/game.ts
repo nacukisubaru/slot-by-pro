@@ -34,7 +34,8 @@ export class Game {
 	resourcesMap = new Map();
 	resourcesMapByName = new Map();
 	zones: Zone[] = [];
-	onReady: (this: Game) => void;
+	onReady: (this: Game) => void = () => {};
+	onSelectTable: (table: Table) => void = () => {};
 	private mode = '';
 	private backgroundImage: Konva.Image;
 
@@ -42,8 +43,15 @@ export class Game {
 	private stage: Konva.Stage;
 	private tables: HallmapTable[] = [];
 
-	constructor({ onReady, stage, tables }: GameConstructorParams) {
-		this.onReady = onReady;
+	constructor({ onReady, onSelectTable, stage, tables }: GameConstructorParams) {
+		if (onReady) {
+			this.onReady = onReady;
+		}
+		
+		if (onSelectTable) {
+			this.onSelectTable = onSelectTable;
+		}
+
 		this.stage = stage;
 		this.tables = tables;
 		this.init();
@@ -184,9 +192,6 @@ export class Game {
 			const name = table.resource.name;
 			const size: TSize = table.resourceType.size;
 
-			//To do позже разобраться
-			//const booked = table.resourceType.;
-
 			const isActive = table.resource.is_active;
 			const place = table.resource.place;
 
@@ -211,10 +216,14 @@ export class Game {
 					capacity,
 					name,
 					size: tableSizes[size],
-					booked: 0
+					booked: 0,
+					config: table
 				});
-				//TO DO попробовать update
-				//newTable.onUpdate()
+
+				newTable.onSelect = (table: Table) => {
+					this.onSelectTable(table)
+				}
+				
 				newTable.element.x(coord.x);
 				newTable.element.y(coord.y);
 				newTable.isActive = isActive;
@@ -228,15 +237,7 @@ export class Game {
 					this.resourcesMap.set(place, [newTable]);
 				}
 			}
-		})
-
-		console.log({map: this.resourcesMap})
-
-		const t4 = [this.resources[4], this.resources[5],this.resources[6]];
-
-		//this.focusOnSquares(t4);
-		this.focusOnTables(t4);
-		
+		})	
 	}
 
 	private onAssetsLoad() {

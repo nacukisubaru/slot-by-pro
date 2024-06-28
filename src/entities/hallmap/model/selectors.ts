@@ -16,7 +16,6 @@ export const selectResourcesState = createSelector(
     (state: HallmapState) => state.resourcesState
 );
 
-
 export const selectHallmapLoader = createSelector(
     selectBase,
     (state: HallmapState) => state.loading

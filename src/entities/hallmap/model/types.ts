@@ -1,4 +1,4 @@
-import { TSize } from "shared/lib/core"
+import { Table, TSize } from "shared/lib/core"
 import { TNext } from "shared/types"
 
 export interface HallmapResources {
@@ -16,6 +16,7 @@ export interface HallmapTable {
 export interface HallmapState extends HallmapResources {
     hallmapTables: HallmapTable[],
     resourcesState: ResourcesState[],
+    selectedTables: Table[],
     loading: boolean,
     error: object | null
 }

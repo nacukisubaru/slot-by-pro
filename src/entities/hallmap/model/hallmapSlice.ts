@@ -3,6 +3,7 @@ import { getHallmapResources, getResourcesState } from './hallmapThunk';
 import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
 import { HallmapResources, HallmapState, ResourcesState } from './types';
 import { resourceStateMock } from './mock';
+import { Table } from 'shared/lib/core';
 
 const initialState: HallmapState = {
     resources: [],
@@ -10,6 +11,7 @@ const initialState: HallmapState = {
     layoutItems: [],
     hallmapTables: [],
     resourcesState: [],
+    selectedTables: [],
     loading: false,
     error: null
 };
@@ -18,6 +20,9 @@ const hallmapSlice = createSlice({
     name: 'resources',
     initialState,
     reducers: {
+        selectTable: (state, action: PayloadAction<{table: Table}>) => {
+            state.selectedTables.push(action.payload.table);
+        }
     },
     extraReducers: (builder) => {
         builder.addCase(getHallmapResources.pending, (state) => {
@@ -64,4 +69,4 @@ const hallmapSlice = createSlice({
 
 export const { actions, reducer } = hallmapSlice;
 export const hallmapReducer = reducer;
-export const { } = actions;
+export const { selectTable } = actions;

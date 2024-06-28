@@ -2,7 +2,7 @@ import { FC, useEffect, useState } from "react"
 import { Game, Table } from "shared/lib/core";
 import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectHallmapLoader, selectHallmapTables, selectResourcesState } from "entities/hallmap";
+import { selectHallmapLoader, selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import * as Konva from 'konva';
 
 interface HallmapProps {
@@ -35,12 +35,11 @@ export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
 
     useEffect(() => {
         if (tables.length && stage && !isInitHallmap) {
-            const onReady = () => {
-                console.log('table map ready!');
-            }
-
             setHallmapInit(true);
-            const game = new Game({ onReady, stage, tables });
+            const game = new Game({ stage, tables });
+            game.onSelectTable = (table: Table) => {
+                dispatch(selectTable({table}));
+            }
             setHallmap(game);
             setGame(game);
         }
