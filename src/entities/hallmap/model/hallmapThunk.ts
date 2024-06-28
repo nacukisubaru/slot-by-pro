@@ -9,15 +9,29 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
         let resources: Resource[] = [];
         let resourceTypes: ResourceType[] = [];
         let layoutItems: LayoutItem[] = [];
+        let places: LayoutItem[] = [];
 
         do {
             const resourcesResponse: ResourceResponce = await thunkAxiosGet({ path: `/api/v1/resources?next=${next}`, rejectWithValue });
             const resourceTypesResponse: ResourceTypeResponce = await thunkAxiosGet({ path: `/api/v1/resourcetypes?next=${next}`, rejectWithValue });
             const layoutItemsResponse: LayoutItemResponce = await thunkAxiosGet({ path: `/api/v1/layoutitems?next=${next}`, rejectWithValue });
+            const placesResponse: LayoutItemResponce =  await thunkAxiosGet({ path: `/api/v1/places`, rejectWithValue });
 
-            resources.push(...resourcesResponse.results);
-            resourceTypes.push(...resourceTypesResponse.results);
-            layoutItems.push(...layoutItemsResponse.results);
+            if (resourcesResponse.results.length) {
+                resources.push(...resourcesResponse.results);
+            }
+
+            if (resourceTypesResponse.results.length) {
+                resourceTypes.push(...resourceTypesResponse.results);
+            }
+
+            if (layoutItemsResponse.results.length) {
+                layoutItems.push(...layoutItemsResponse.results);
+            }
+
+            if (placesResponse.results.length) {
+                places.push(...placesResponse.results);
+            }
 
             next = resourcesResponse.next || resourceTypesResponse.next || layoutItemsResponse.next;
             
@@ -31,6 +45,14 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
             resources,
             resourceTypes,
             layoutItems,
+            places
         };
+    }
+);
+
+export const getPlaces = createAsyncThunk(
+    '/api/v1/places',
+    async (_, { rejectWithValue }) => {
+       return await thunkAxiosGet({ path: `/api/v1/places`, rejectWithValue });
     }
 );

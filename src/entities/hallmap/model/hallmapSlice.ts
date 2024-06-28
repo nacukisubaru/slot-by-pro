@@ -8,6 +8,7 @@ const initialState: HallmapState = {
     resourceTypes: [],
     layoutItems: [],
     hallmapTables: [],
+    places: [],
     loading: false,
     error: null
 };
@@ -18,11 +19,18 @@ const hallmapSlice = createSlice({
     reducers: {
     },
     extraReducers: (builder) => {
-        builder.addCase(getHallmapResources.fulfilled, (state, action: PayloadAction<HallmapResources>) => {
+        
+        builder
+        .addCase(getHallmapResources.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        }).
+        addCase(getHallmapResources.fulfilled, (state, action: PayloadAction<HallmapResources>) => {
             
             state.resources = action.payload.resources;
             state.resourceTypes = action.payload.resourceTypes;
             state.layoutItems = action.payload.layoutItems;
+            state.places = action.payload.places;
 
             const hallmapTables = mapResourcesHallmap({
                 resources: state.resources,
@@ -33,7 +41,16 @@ const hallmapSlice = createSlice({
             if (hallmapTables) {
                 state.hallmapTables = hallmapTables;
             }
-        });
+
+            state.loading = false;
+        })  
+        .addCase(getHallmapResources.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload ?? null;
+        })
+          // .addCase(getPlaces.fulfilled, (state, action) => {
+        //     state.places = action.payload.results;
+        // })
     }
 });
 

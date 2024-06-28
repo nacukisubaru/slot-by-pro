@@ -3,7 +3,7 @@ import { Game } from "shared/lib/core";
 import * as Konva from 'konva';
 import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectHallmapTables } from "entities/hallmap";
+import { PlacesList, selectHallmapLoader, selectHallmapTables } from "entities/hallmap";
 
 export const HallMap = () => {
 
@@ -11,6 +11,8 @@ export const HallMap = () => {
     const tables = useAppSelector(selectHallmapTables);
     const [stage, setStage] = useState(null);
     const [isInitHallmap, setHallmapInit] = useState(false);
+    const [gameState, setGame] = useState();
+    const loader = useAppSelector(selectHallmapLoader);
 
     useEffect(() => {
         const stage = new Konva.Stage({
@@ -35,10 +37,27 @@ export const HallMap = () => {
 
             setHallmapInit(true);
             const game = new Game({ onReady, stage, tables });
-            game.focusOnTablesByPlace(3);
+            setGame(game);
+            //game.focusOnTablesByPlace(3);
         }
 
     }, [tables, stage]);
 
-    return (<div id="hallmap"></div>);
+    useEffect(() => {
+        console.log({tables})
+    }, [tables])
+
+    const selectTablesByPlace = (place: number) => {
+        gameState.focusOnTablesByPlace(place);
+    }
+
+    return (
+        <>
+            { tables && tables.map((table: { "": any; }) => {
+                <button>{table.resourceType.id}</button>
+            })} 
+            <PlacesList selectPlace={selectTablesByPlace} />
+             <div id="hallmap"></div>
+        </>
+    );
 }
