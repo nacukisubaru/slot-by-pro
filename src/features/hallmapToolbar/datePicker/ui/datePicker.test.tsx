@@ -22,17 +22,17 @@ describe('<DatePickerInput />', () => {
         render(
             <Provider store={store}><DatePicker /></Provider>
         );
+
         const dateText = screen.getByRole("date-text");
         expect(dateText).toBeInTheDocument();
-        fireEvent.click(dateText);
-        
-        let calendar = screen.getByRole("calendar");
-        expect(calendar).toBeInTheDocument();
-        expect(calendar).toHaveStyle(`display: block`);
+
+        expect(screen.queryByRole("calendar")).not.toBeInTheDocument()
 
         fireEvent.click(dateText);
-        calendar = screen.getByRole("calendar");
-        expect(calendar).toHaveStyle(`display: 'none'`);
+        expect(screen.getByRole("calendar")).toBeInTheDocument();
+
+        fireEvent.click(dateText);
+        expect(screen.queryByRole("calendar")).not.toBeInTheDocument()
     });
 
     it('switch date in calendar', () => {

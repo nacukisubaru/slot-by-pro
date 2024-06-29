@@ -10,15 +10,12 @@ describe('<DatePickerRange />', () => {
         render(<DatePickerRange />);
         const dateInput = screen.getByRole("date-input");
         expect(dateInput).toBeInTheDocument();
-        fireEvent.click(dateInput);
         
-        let calendar = screen.getByRole("calendar");
-        expect(calendar).toBeInTheDocument();
-        expect(calendar).toHaveStyle(`display: block`);
-
+        expect(screen.queryByRole("calendar")).not.toBeInTheDocument();
         fireEvent.click(dateInput);
-        calendar = screen.getByRole("calendar");
-        expect(calendar).toHaveStyle(`display: 'none'`);
+        expect(screen.queryByRole("calendar")).toBeInTheDocument();
+        fireEvent.click(dateInput);
+        expect(screen.queryByRole("calendar")).not.toBeInTheDocument();
     });
 
     it('switch date in calendar', () => {
