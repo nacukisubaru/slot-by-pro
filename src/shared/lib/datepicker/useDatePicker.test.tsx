@@ -55,7 +55,6 @@ describe('useDatePicker', () => {
             result.current.setDay(new Date());
         });
 
-        console.log({date222: result.current.selectedDate})
         expect(result.current.selectedDate?.toLocaleDateString()).toBe(nextDateString);
 
         act(() => {

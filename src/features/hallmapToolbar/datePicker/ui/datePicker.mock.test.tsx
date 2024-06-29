@@ -19,15 +19,8 @@ const makeStore = () => configureStore({
 });
 const store = makeStore();
 
-
 vi.mock("shared/lib/datepicker", () => ({
-    useDatePicker: vi.fn(),
-}));
-
-beforeEach(() => {
-    vi.resetAllMocks();
-
-    useDatePicker.mockReturnValue({
+    useDatePicker: vi.fn().mockReturnValue({
         selectedDate: new Date(),
         isOpenCalendar: false,
         openCalendar: vi.fn(),
@@ -35,9 +28,8 @@ beforeEach(() => {
         selectDay: vi.fn(),
         nextDay: vi.fn(),
         prevDay: vi.fn(),
-    });
-});
-
+    }),
+}));
 
 describe('<DatePickerInput />', () => {
     it('check function openCalendar calling by click', () => {
