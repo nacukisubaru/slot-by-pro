@@ -7,7 +7,7 @@ interface useDatePickerParams {
     selectRange?: (date: TDaysRange) => void
 }
 
-export const useDatePicker = (params: useDatePickerParams) => {
+export const useDatePicker = (params?: useDatePickerParams) => {
     const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
     const [daysRange, setDaysRange] = useState<DateRange | undefined>();
     const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
@@ -37,7 +37,7 @@ export const useDatePicker = (params: useDatePickerParams) => {
         if (day) {
             day = new Date(day);
             setSelectedDate(day);
-            if (params.select) { 
+            if (params && params.select) { 
                 return params.select(day);
             }
         }
@@ -45,7 +45,7 @@ export const useDatePicker = (params: useDatePickerParams) => {
 
     const selectDaysRange = (daysRange: TDaysRange) => {
         setDaysRange(daysRange);
-        params.selectRange && params.selectRange(daysRange);
+        params && params.selectRange && params.selectRange(daysRange);
     }
 
     const increaseOrDecreaseDay = (day: TDay, action: string = 'plus') => {
@@ -65,9 +65,7 @@ export const useDatePicker = (params: useDatePickerParams) => {
     const setDay = (day: TDay, action: string = 'plus') => {
         day = increaseOrDecreaseDay(day, action);
         if (day) {
-            day = new Date(day);
-            setSelectedDate(day);
-            params.select && params.select(day);
+            selectDay(day);
         }
     }
 

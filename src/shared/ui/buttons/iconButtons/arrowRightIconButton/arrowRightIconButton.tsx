@@ -7,5 +7,5 @@ interface ArrowRightIconButtonProps {
 }
 
 export const ArrowRightIconButton: FC<ArrowRightIconButtonProps> = ({onClick}) => {
-    return <IconButton iconSrc={ContainerElementRight} onClick={onClick} />;
+    return <IconButton role="arrow-right-button" iconSrc={ContainerElementRight} onClick={onClick} />;
 }

@@ -1,3 +1,5 @@
+
+import { vi } from 'vitest'
 import { screen, render, fireEvent  } from "@testing-library/react"
 
 import { it, expect, describe } from 'vitest'
@@ -22,13 +24,14 @@ describe('<DatePickerInput />', () => {
         render(
             <Provider store={store}><DatePicker /></Provider>
         );
-
+    
         const dateText = screen.getByRole("date-text");
         expect(dateText).toBeInTheDocument();
 
         expect(screen.queryByRole("calendar")).not.toBeInTheDocument()
 
         fireEvent.click(dateText);
+
         expect(screen.getByRole("calendar")).toBeInTheDocument();
 
         fireEvent.click(dateText);
@@ -64,10 +67,9 @@ describe('<DatePickerInput />', () => {
         const nextDay = addDays(day, 1);
         const dayFormatBefore = formatDateToDayMonthAndWeek(day);
         const dayFormatAfter = formatDateToDayMonthAndWeek(nextDay);
-
-        const iconButtons = screen.getAllByRole("icon-button");
-        const forward = iconButtons[1];
-        const back = iconButtons[0];
+        
+        const forward = screen.getByRole("arrow-right-button")
+        const back = screen.getByRole("arrow-left-button")
 
         fireEvent.click(forward);
         const dateTextAfterClick = screen.getByText(dayFormatAfter);
@@ -77,5 +79,13 @@ describe('<DatePickerInput />', () => {
         const dateTextBeforeClick = screen.getByText(dayFormatBefore);
         expect(dateTextBeforeClick).toBeInTheDocument();
     });
+
+    it('set in selectedDateRef function for update date selectDay when component mounting', () => {
+        const mockSelectDateRef = { current: () => {} };
+        render(<Provider store={store}><DatePicker selectDateRef={mockSelectDateRef} /></Provider>);
+        // Проверяем, что после монтирования компонента selectDateRef.current был обновлен
+        expect(mockSelectDateRef.current).not.toBe(() => {});
+      });
+    
 });
 

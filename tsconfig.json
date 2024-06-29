@@ -41,5 +41,6 @@
     "src/core"
   ],
   "include": ["src"],
+  "types": ["jest"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
