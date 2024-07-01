@@ -3,14 +3,13 @@ import { vi } from 'vitest'
 import { screen, render, fireEvent, waitFor, within } from "@testing-library/react"
 import { it, expect, describe } from 'vitest'
 import { configureStore } from "@reduxjs/toolkit";
-import { getTimeslotByHours, getTimeslots, mockData, timeslotsReducer } from "entities/toolbar/timeslots";
+import { getTimeslots, mockData, timeslotsReducer } from "entities/toolbar/timeslots";
 import { Provider } from "react-redux"
 import { TimeLine } from './timeLine';
-import * as thunkQ from 'shared/api/thunkQuery';
 import { formatTime } from 'shared/lib/time';
 import { mockMapData } from 'entities/toolbar/timeslots/model/mock';
 import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
-
+import * as thunkQ from 'shared/api/thunkQuery';
 
 const makeStore = () => configureStore({
     reducer: {
@@ -20,17 +19,7 @@ const makeStore = () => configureStore({
 
 const store = makeStore();
 
-
-
-// vi.mock("shared/lib/time/useTime", () => ({
-//     useTime: vi.fn().mockReturnValue({
-//         time: new Date('2024-06-14T00:15:00Z'), 
-//         formattedTime: '00:15'
-//     })
-// }));
-
-
-   
+window.HTMLElement.prototype.scrollIntoView = function() {};   
 
 describe('<Timeline />', () => {
     it('renders slots after axios click by date picker control button', async () => {
@@ -52,9 +41,6 @@ describe('<Timeline />', () => {
 
             const timeslots = screen.getByTestId('timeslots-list');
             expect(within(timeslots).getByRole('hour-12')).toBeInTheDocument();
-
-            // const slotButtons = within(timeslots).getAllByRole('slot-button');
-            // expect(slotButtons[0]).toHaveTextContent('12:00');
         });
 
 
