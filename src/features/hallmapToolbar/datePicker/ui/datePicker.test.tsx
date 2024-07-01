@@ -17,7 +17,7 @@ const makeStore = () => configureStore({
 const store = makeStore();
 
 describe('<DatePickerInput />', () => {
-
+    
 
     it('open and close calendar', () => {
         render(
@@ -37,24 +37,6 @@ describe('<DatePickerInput />', () => {
         expect(screen.queryByRole("calendar")).not.toBeInTheDocument()
     });
 
-    it('switch date in calendar', () => {
-        render(<Provider store={store}><DatePicker /></Provider>);
-
-        const dateText = screen.getByRole("date-text");
-        fireEvent.click(dateText);
-
-        const day = new Date('2024-06-14T11:34:09.758348Z');
-        const nextDay = addDays(day, 1);
-
-        const dayFormatAfter = formatDateToDayMonthAndWeek(nextDay);
-
-        const nextDayStr = screen.getByText(formatWithLocale(nextDay, `dd`));
-        fireEvent.click(nextDayStr);
-
-        expect(screen.getByRole("date-text")).toHaveTextContent(dayFormatAfter);
-    });
-
-
     it('switch date after click by icon buttons', () => {
         render(<Provider store={store}><DatePicker /></Provider>);
 
@@ -67,12 +49,44 @@ describe('<DatePickerInput />', () => {
         const back = screen.getByRole("arrow-left-button")
 
         fireEvent.click(forward);
-        const dateTextAfterClick = screen.getByText(dayFormatAfter);
-        expect(dateTextAfterClick).toBeInTheDocument();
+        expect(screen.getByRole("date-text")).toHaveTextContent(dayFormatAfter);
 
         fireEvent.click(back);
-        const dateTextBeforeClick = screen.getByText(dayFormatBefore);
-        expect(dateTextBeforeClick).toBeInTheDocument();
+        expect(screen.getByRole("date-text")).toHaveTextContent(dayFormatBefore);
+    });
+
+    it('switch date in calendar', () => {
+        render(<Provider store={store}><DatePicker /></Provider>);
+
+        const dateText = screen.getByRole("date-text");
+        fireEvent.click(dateText);
+
+        const day = new Date();
+        const nextDay = addDays(day, 1);
+        const dayFormatAfter = formatDateToDayMonthAndWeek(nextDay);
+
+        const map = new Map([
+            ['01', '1'],
+            ['02', '2'],
+            ['03', '3'],
+            ['04', '4'],
+            ['05', '5'],
+            ['06', '6'],
+            ['07', '7'],
+            ['08', '8'],
+            ['09', '9']
+          ]);
+
+        let dateStr = formatWithLocale(nextDay, `dd`);
+        const findedDate = map.get(dateStr);
+        if (findedDate) {
+            dateStr = findedDate;
+        }
+
+        const nextDayStr = screen.getByText(dateStr);
+        fireEvent.click(nextDayStr);
+
+        expect(screen.getByRole("date-text")).toHaveTextContent(dayFormatAfter);
     });
 
     it('set in selectedDateRef function for update date selectDay when component mounting', () => {

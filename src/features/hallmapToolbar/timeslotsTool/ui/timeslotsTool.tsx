@@ -118,7 +118,7 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
                     <Preloader />
                 </PreloaderContainer>
             ) : (
-                <TimeslotsScroll ref={ref}>
+                <TimeslotsScroll data-testid="timeslots-scroll" ref={ref}>
                     {/* <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ first: inView })} /> */}
                     {timeslots.map((item: TimeslotsMap) => {
                         return <TimeslotsList

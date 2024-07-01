@@ -33,7 +33,7 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
                     minuteEndSlot: 59,
                     color
                 };
-
+               
                 const nextSlot = timeslots[index + 1];   
                 if (nextSlot) {
                     const minuteEndSlot = new Date(nextSlot.dt_start).getUTCMinutes();
@@ -45,7 +45,7 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
                 slots.push(cloneSlot);
             }
         });
-
+        
         map.set(hours, slots);
     });
 

@@ -70,6 +70,7 @@ const timeslotsSlice = createSlice({
             .addCase(getTimeslots.fulfilled, (state, action: PayloadAction<Timeslot[]>) => {
                 const timeslots = action.payload;
                 const timeslotsMap = mappingTimeslots(timeslots);
+
                 state.timeslotsMap = timeslotsMap;
                 state.timeslots = action.payload;
                 

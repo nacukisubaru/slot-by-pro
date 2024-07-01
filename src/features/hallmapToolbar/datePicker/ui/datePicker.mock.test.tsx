@@ -92,5 +92,5 @@ describe('<DatePickerInput />', () => {
         const date = formatDateToDayMonthAndWeek(new Date('2024-06-14T11:34:09.758348Z'));
         expect(screen.getByRole("date-text")).toHaveTextContent(date);
     })
-
+    
 });
