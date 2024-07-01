@@ -98,9 +98,9 @@ export const CurrentTimeSwitch: FC<CurrentTimeSwitchProps> = ({ switchTime }) =>
         prevTimeText.current = currentTimeText;
     }, [currentTimeText, time, formattedTime]);
 
-return (
-    <>
-        {currentTimeText && (<TimeButton text={currentTimeText} onClick={setCurrentTime} />)}
-    </>
-);
+    return (
+        <div data-testid='current-time-switch'>
+            <TimeButton text={currentTimeText} onClick={setCurrentTime} />
+        </div>
+    );
 }

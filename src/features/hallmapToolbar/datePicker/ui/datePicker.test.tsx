@@ -1,14 +1,11 @@
-
-import { vi } from 'vitest'
-import { screen, render, fireEvent  } from "@testing-library/react"
-
+import { screen, render, fireEvent } from "@testing-library/react"
 import { it, expect, describe } from 'vitest'
 import { formatDateToDayMonthAndWeek, formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { addDays } from "date-fns";
 import { configureStore } from "@reduxjs/toolkit";
 import { authReducer } from "entities/user/auth";
 import { timeslotsReducer } from "entities/toolbar/timeslots";
-import { Provider  } from "react-redux"
+import { Provider } from "react-redux"
 import { DatePicker } from "./datePicker";
 
 const makeStore = () => configureStore({
@@ -20,11 +17,13 @@ const makeStore = () => configureStore({
 const store = makeStore();
 
 describe('<DatePickerInput />', () => {
+
+
     it('open and close calendar', () => {
         render(
             <Provider store={store}><DatePicker /></Provider>
         );
-    
+
         const dateText = screen.getByRole("date-text");
         expect(dateText).toBeInTheDocument();
 
@@ -40,34 +39,30 @@ describe('<DatePickerInput />', () => {
 
     it('switch date in calendar', () => {
         render(<Provider store={store}><DatePicker /></Provider>);
-        
+
         const dateText = screen.getByRole("date-text");
         fireEvent.click(dateText);
-      
-        const day = new Date();
-        const nextDay = addDays(day, 1);
-        const dayFormatBefore = formatDateToDayMonthAndWeek(day);
 
-        const dateTextBeforeClick = screen.getByText(dayFormatBefore);
-        expect(dateTextBeforeClick).toBeInTheDocument();
+        const day = new Date('2024-06-14T11:34:09.758348Z');
+        const nextDay = addDays(day, 1);
 
         const dayFormatAfter = formatDateToDayMonthAndWeek(nextDay);
 
         const nextDayStr = screen.getByText(formatWithLocale(nextDay, `dd`));
         fireEvent.click(nextDayStr);
 
-        const dateTextAfterClick = screen.getByText(dayFormatAfter);
-        expect(dateTextAfterClick).toBeInTheDocument();
+        expect(screen.getByRole("date-text")).toHaveTextContent(dayFormatAfter);
     });
+
 
     it('switch date after click by icon buttons', () => {
         render(<Provider store={store}><DatePicker /></Provider>);
-        
+
         const day = new Date();
         const nextDay = addDays(day, 1);
         const dayFormatBefore = formatDateToDayMonthAndWeek(day);
         const dayFormatAfter = formatDateToDayMonthAndWeek(nextDay);
-        
+
         const forward = screen.getByRole("arrow-right-button")
         const back = screen.getByRole("arrow-left-button")
 
@@ -86,6 +81,6 @@ describe('<DatePickerInput />', () => {
         // Проверяем, что после монтирования компонента selectDateRef.current был обновлен
         expect(mockSelectDateRef.current).not.toBe(() => {});
       });
-    
+
 });
 

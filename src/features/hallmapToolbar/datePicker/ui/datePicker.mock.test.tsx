@@ -10,7 +10,6 @@ import { Provider } from "react-redux"
 import { DatePicker } from "./datePicker";
 import { useDatePicker } from 'shared/lib/datepicker';
 
-
 const makeStore = () => configureStore({
     reducer: {
         authReducer,
@@ -21,7 +20,7 @@ const store = makeStore();
 
 vi.mock("shared/lib/datepicker", () => ({
     useDatePicker: vi.fn().mockReturnValue({
-        selectedDate: new Date(),
+        selectedDate: new Date('2024-06-14T11:34:09.758348Z'),
         isOpenCalendar: false,
         openCalendar: vi.fn(),
         selectDayAndCloseCalendar: vi.fn(),
@@ -74,7 +73,7 @@ describe('<DatePickerInput />', () => {
             <Provider store={store}><DatePicker /></Provider>
         );
 
-        const dateElement = screen.getByText(formatDateToDayMonthAndWeek(new Date()));
+        const dateElement = screen.getByRole("date-text");
         expect(dateElement).toBeInTheDocument();
         fireEvent.click(dateElement);
 
@@ -84,5 +83,14 @@ describe('<DatePickerInput />', () => {
 
         expect(useDatePicker().selectDayAndCloseCalendar).toHaveBeenCalled();
     });
+
+    it('check date text is 14 июня ПТ', () => {
+        render(
+            <Provider store={store}><DatePicker /></Provider>
+        );
+        
+        const date = formatDateToDayMonthAndWeek(new Date('2024-06-14T11:34:09.758348Z'));
+        expect(screen.getByRole("date-text")).toHaveTextContent(date);
+    })
 
 });

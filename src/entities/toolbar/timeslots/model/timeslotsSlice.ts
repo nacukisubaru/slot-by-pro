@@ -31,27 +31,27 @@ const timeslotsSlice = createSlice({
     name: 'timeslots',
     initialState,
     reducers: {
-        openSlots: (state, action: PayloadAction<{hours: string, isAuto?: boolean}>) => {
+        openSlots: (state, action: PayloadAction<{ hours: string, isAuto?: boolean }>) => {
             const hours = action.payload.hours;
             changeOpenFieldByHour(state.timeslotsMap, hours, true);
             if (!action.payload.isAuto) {
                 state.lastTimeUsed = new Date();
             }
         },
-        closeSlots: (state, action: PayloadAction<{hours: string}>) => {
+        closeSlots: (state, action: PayloadAction<{ hours: string }>) => {
             const hours = action.payload.hours;
             changeOpenFieldByHour(state.timeslotsMap, hours, false);
         },
-        selectTimeslot: (state, action: PayloadAction<{slot: TimeslotMapItem}>) => {
+        selectTimeslot: (state, action: PayloadAction<{ slot: TimeslotMapItem }>) => {
             const slot = action.payload.slot;
             let selected = true;
             if (slot.selected) {
                 selected = false;
             }
-            
+
             if (slot.is_open) {
                 changeSelectedFieldBySlotTime(
-                    state.timeslotsMap, 
+                    state.timeslotsMap,
                     slot,
                     state.selectedTimeslot,
                     selected
@@ -70,9 +70,9 @@ const timeslotsSlice = createSlice({
             .addCase(getTimeslots.fulfilled, (state, action: PayloadAction<Timeslot[]>) => {
                 const timeslots = action.payload;
                 const timeslotsMap = mappingTimeslots(timeslots);
-                state.timeslotsMap = timeslotsMap; 
+                state.timeslotsMap = timeslotsMap;
                 state.timeslots = action.payload;
-
+                
                 state.loading = false;
                 state.error = null;
             })
@@ -83,4 +83,4 @@ const timeslotsSlice = createSlice({
 })
 
 export const timeslotsReducer = timeslotsSlice.reducer;
-export const {openSlots, closeSlots, selectTimeslot} = timeslotsSlice.actions;
+export const { openSlots, closeSlots, selectTimeslot } = timeslotsSlice.actions;

@@ -10,15 +10,22 @@ interface SlotButtonProps {
 }
 
 export const SlotButton: FC<SlotButtonProps> = ({
-    children, 
-    isOpen = false, 
-    isSelected = false, 
+    children,
+    isOpen = false,
+    isSelected = false,
     color,
     onClick
 }) => {
     return (
         <>
-            <Button $isOpen={isOpen} $isSelected={isSelected} color={color} onClick={onClick}>{isOpen && children}</Button>
+            <Button 
+                role='slot-button'
+                $isOpen={isOpen}
+                $isSelected={isSelected}
+                color={color}
+                onClick={onClick}>
+                {isOpen && children}
+            </Button>
         </>
     );
 }

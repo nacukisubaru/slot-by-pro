@@ -14,7 +14,7 @@ export const TimeLine = () => {
     return (
         <SlotsContainer>
             <DatePicker selectDateRef={selectDayRef} />
-            <Flex $justify="center">
+            <Flex  $justify="center">
                 <CurrentTimeSwitch switchTime={changeDay}/>
             </Flex>
             <TimeslotsTool changeDay={changeDay}/>

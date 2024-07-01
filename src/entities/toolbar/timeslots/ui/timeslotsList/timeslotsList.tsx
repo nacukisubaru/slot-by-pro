@@ -20,12 +20,14 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
             $gap="5px"
             $padding="13px 0 0 0"
             $cursor="pointer"
+            role={`hour-${timeslot[0]}-open`}
             onClick={() => {openSlotsList(timeslot)}}
         >
             <Timeslot 
                 $isOpenSlot={timeslot[1][0].is_open}
                 onClick={() => {closeSlotsList(timeslot[0])}}
                 id={`hour-${timeslot[0]}`}
+                role={`hour-${timeslot[0]}`}
             >
                 {timeslot[0]}
             </Timeslot>

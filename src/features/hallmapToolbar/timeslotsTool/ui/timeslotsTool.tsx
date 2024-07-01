@@ -111,7 +111,7 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
     }, [isLoadingTimeslots]);
 
     return (
-        <Flex $alignItems="center" $justify="space-between">
+        <Flex $alignItems="center" data-testid="timeslots-list" $justify="space-between">
             <ArrowLeftIconButton onClick={scrollToLeft} />
             {isLoadingTimeslots ? (
                 <PreloaderContainer>
@@ -119,7 +119,7 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
                 </PreloaderContainer>
             ) : (
                 <TimeslotsScroll ref={ref}>
-                    <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ first: inView })} />
+                    {/* <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ first: inView })} /> */}
                     {timeslots.map((item: TimeslotsMap) => {
                         return <TimeslotsList
                             timeslot={item}
@@ -129,7 +129,7 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
                             key={item[0]}
                         />
                     })}
-                    <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ last: inView })} />
+                    {/* <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ last: inView })} /> */}
                 </ TimeslotsScroll>
             )}
 
