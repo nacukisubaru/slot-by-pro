@@ -10,8 +10,8 @@ interface TimeButtonProps {
 
 export const TimeButton: FC<TimeButtonProps> = ({onClick, text}) => {
     return (
-        <Flex $direction="column" $alignItems="center">
-            <IconButton role="time-button" iconSrc={time} onClick={onClick} />
+        <Flex $direction="column" role="time-button" $alignItems="center" onClick={onClick}>
+            <IconButton iconSrc={time} />
             {text}
         </Flex>
     );
