@@ -172,7 +172,7 @@ describe('useCurrentTime', () => {
         const { result } = renderHook(() => useTimeslots(vi.fn()), { wrapper });
         await store.dispatch(setTimeslotsState(timeslotsMock));
         await store.dispatch(setTimeslotsMapState(mockMap));
-        
+
         await act(async () => result.current.selectSlot({
             "dt_start": "2024-06-14T12:00:00Z",
             "dt_end": "2024-06-14T12:15:00Z",
@@ -191,7 +191,7 @@ describe('useCurrentTime', () => {
 
         const slots = result.current.timeslots[0];
         const slot: TimeslotMapItem = slots[1][0];
-       
+
         expect(slot.selected).toBe(true);
     })
 
@@ -219,7 +219,7 @@ describe('useCurrentTime', () => {
 
         const slots = result.current.timeslots[0];
         const slot: TimeslotMapItem = slots[1][0];
-       
+
         expect(slot.selected).toBe(false);
     })
 
@@ -247,7 +247,7 @@ describe('useCurrentTime', () => {
 
         const slots = result.current.timeslots[0];
         const slot: TimeslotMapItem = slots[1][0];
-       
+
         expect(slot.selected).toBe(false);
     })
 
