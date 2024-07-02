@@ -14,18 +14,13 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 
     const { formattedTime, time } = useTime();
 
-    const setCurrentTime = async () => {
-        //console.log({timeslots22: timeslots})
+    const setCurrentTime = async () => {        
         if (timeslots.length) {
-            console.log({timeslots})
             const dateFromSlots = new Date(timeslots[0].dt_start);
-            console.log({dateFromSlots})
             const date = new Date();
 
             const { hours } = formatTime({ byUtc: false });
-            
             const formatStr = 'yyyy-MM-dd';
-            console.log({dat1: formatWithLocale(dateFromSlots, formatStr), dat2: formatWithLocale(date, formatStr)})
             if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
                 await switchTime(date);
             }
@@ -43,14 +38,13 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     }
 
     const autoScrollByTime = async (formattedTime: FormatTimeObject, time: Date) => {
-        
+   
         if (formattedTime) {
             const { hours } = formattedTime;
             const notEqualsHours = currentTimeText !== `${hours}:00`;
             const slotsByHours = getTimeslotByHours(timeslotsMap, hours);
             if (slotsByHours) {
                 const slotByTime = getTimeslotByMinutesRange(slotsByHours, time);
-                console.log({slotByTime})
                 if (slotByTime) {
                     const timeText = formatTime({time: slotByTime.dt_start}).time;
                     const notEqualsTime = currentTimeText !== timeText;

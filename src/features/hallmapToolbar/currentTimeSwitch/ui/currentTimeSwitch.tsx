@@ -1,4 +1,4 @@
-import { FC} from "react";
+import { FC } from "react";
 import { TimeButton } from "shared/ui/buttons/iconButtons/timeButton/TimeButton";
 import { useCurrentTime } from "../lib/useCurrentTime";
 

@@ -3,13 +3,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import * as timeUtils from 'shared/lib/time';
 import * as reduxHooks from 'shared/lib/store';
 import * as timeslotSelectors from 'entities/toolbar/timeslots';
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { useCurrentTime } from './useCurrentTime';
-import { Provider } from 'react';
+
 import { configureStore } from '@reduxjs/toolkit';
-import { mockData } from 'entities/toolbar/timeslots';
-import { mockMapData } from 'entities/toolbar/timeslots/model/mock';
 import { mappingTimeslots } from 'entities/toolbar/timeslots/lib/helpers/mappingTimeslots';
+import { Provider } from 'react-redux';
 
 // Мокаем зависимости
 vi.mock('shared/lib/store', () => ({
@@ -18,20 +17,71 @@ vi.mock('shared/lib/store', () => ({
 }));
 
 vi.mock('shared/lib/time/useTime.ts', () => ({
-    // formatTime: vi.fn(),
-    //getDiffBetweenDates: vi.fn(),
     useTime: vi.fn()
 }));
 
-vi.mock('entities/toolbar/timeslots', () => ({
-    getTimeslotByHours: vi.fn(),
-    getTimeslotByMinutesRange: vi.fn(),
-    openSlots: vi.fn(),
-    selectLastTimeUse: vi.fn(),
-    selectTimeslots: vi.fn(),
-    selectTimeslotsMap: vi.fn()
-}));
+const initialState = {
+    timeslots: [
+        {
+            "dt_start": `2024-06-14T00:00:00Z`,
+            "dt_end": `2024-06-14T00:15:00Z`,
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+        {
+            "dt_start": `2024-06-14T00:15:00Z`,
+            "dt_end": `2024-06-14T00:30:00Z`,
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+    ],
+    timeslotsMap: mappingTimeslots([
+        {
+            "dt_start": `2024-06-14T00:00:00Z`,
+            "dt_end": `2024-06-14T00:15:00Z`,
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+        {
+            "dt_start": `2024-06-14T00:15:00Z`,
+            "dt_end": `2024-06-14T00:30:00Z`,
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+    ]),
+    lastTimeUsed: new Date(),
+    loading: false,
+    error: null,
+}
 
+// Создаем моковую функцию редьюсера
+const mockReducer = (state = initialState, action) => {
+    // Обрабатываем действия или возвращаем неизмененное состояние
+    switch (action.type) {
+        // Обработка действий...
+        default:
+            return state;
+    }
+};
+
+// Создаем моковое хранилище с начальным состоянием
+const store = configureStore({ reducer: { timeslotsReducer: mockReducer } });
+
+function getWrapper(store: Store<any, AnyAction>): React.FC {
+    return ({ children }: { children?: React.ReactNode }) => <Provider store={store}>{children}</Provider>;
+}
 
 describe('useCurrentTime', () => {
     beforeEach(() => {
@@ -57,115 +107,152 @@ describe('useCurrentTime', () => {
         expect(switchTimeMock).toHaveBeenCalled();
     });
 
-    it('should perform actions on useEffect call', async () => {
+    const mockarray = [
+        {
+            "dt_start": `2024-06-14T00:00:00Z`,
+            "dt_end": `2024-06-14T00:15:00Z`,
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+        {
+            "dt_start": `2024-06-14T00:15:00Z`,
+            "dt_end": `2024-06-14T00:30:00Z`,
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+    ];
 
-        reduxHooks.useAppSelector.mockImplementation((selector) => {
+    const mockMap = mappingTimeslots(
+        [
+            {
+                "dt_start": `2024-06-14T00:00:00Z`,
+                "dt_end": `2024-06-14T00:15:00Z`,
+                "max_capacity": 12,
+                "max_excess": 2,
+                "booked": 0,
+                "vacancies": 12,
+                "is_overbooked": false
+            },
+            {
+                "dt_start": `2024-06-14T00:15:00Z`,
+                "dt_end": `2024-06-14T00:30:00Z`,
+                "max_capacity": 12,
+                "max_excess": 2,
+                "booked": 0,
+                "vacancies": 12,
+                "is_overbooked": false
+            },
+        ]
+    );
+
+    const mockDateTime = ({
+        hoursStr = '00',
+        hours = 0,
+        minutes = 0,
+        timeWithSec = '00:00:00'
+    }) => {
+        const formattedTimeMock = { hours: hoursStr, timeWithSec };
+        const dateMock = new Date();
+        dateMock.setHours(hours);
+        dateMock.setMinutes(minutes)
+
+        reduxHooks.useAppDispatch.mockReturnValue(dispatchMock);
+        return timeUtils.useTime.mockReturnValue({
+            formattedTime: formattedTimeMock,
+            time: dateMock
+        });
+    }
+
+    const mockSelectors = () => {
+        return reduxHooks.useAppSelector.mockImplementation((selector) => {
             if (selector === timeslotSelectors.selectTimeslots) {
-                return [
-                    {
-                        "dt_start": `2024-06-14T00:00:00Z`,
-                        "dt_end": `2024-06-14T00:15:00Z`,
-                        "max_capacity": 12,
-                        "max_excess": 2,
-                        "booked": 0,
-                        "vacancies": 12,
-                        "is_overbooked": false
-                    },
-                    {
-                        "dt_start": `2024-06-14T00:15:00Z`,
-                        "dt_end": `2024-06-14T00:30:00Z`,
-                        "max_capacity": 12,
-                        "max_excess": 2,
-                        "booked": 0,
-                        "vacancies": 12,
-                        "is_overbooked": false
-                    },
-                ]
+                return mockarray;
 
+            } else if (selector === timeslotSelectors.selectTimeslotsMap) {
+                return mockMap;
             }
             return undefined;
         });
+    }
 
-        const formattedTimeMock = { hours: '10', timeWithSec: '10:00:00' };
-
-        reduxHooks.useAppDispatch.mockReturnValue(dispatchMock);
-        timeUtils.useTime.mockReturnValue({
-            formattedTime: formattedTimeMock,
-            time: timeMock
+    it('should perform actions after setCurrentTime call', async () => {
+        mockSelectors();
+        mockDateTime({
+            hoursStr: '00',
+            timeWithSec: '00:20:00',
+            hours: 0,
+            minutes: 20
         });
 
-        const { result } = renderHook(() => useCurrentTime(switchTimeMock));
+        const wrapper = getWrapper(store);
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock), { wrapper });
 
         await act(async () => {
             result.current.setCurrentTime();
         });
 
-
         expect(dispatchMock).toHaveBeenCalled();
         expect(switchTimeMock).toHaveBeenCalled();
     })
 
-    it('should perform actions on useEffect call', async () => {
-        const formattedTimeMock = { hours: '10', timeWithSec: '10:00:00' };
 
-        timeUtils.useTime.mockReturnValue({
-            formattedTime: formattedTimeMock,
-            time: timeMock
+    it('should update currentTimeText state to 00:00 on useEffect call', async () => {
+        mockSelectors();
+        mockDateTime({
+            hoursStr: '00',
+            timeWithSec: '00:06:00',
+            hours: 0,
+            minutes: 6
         });
 
-        const { result } = renderHook(() => useCurrentTime(switchTimeMock));
-        expect(result.current.currentTimeText).toEqual('10:00');
+        const wrapper = getWrapper(store);
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock), { wrapper });
+
+        expect(result.current.currentTimeText).toEqual('00:00');
     })
 
+    it('should update currentTimeText state to 00:15 on useEffect call', async () => {
+        mockSelectors();
+        mockDateTime({
+            hoursStr: '00',
+            timeWithSec: '00:16:00',
+            hours: 0,
+            minutes: 16
+        });
 
-    // it('should perform actions on useEffect call', async () => {
+        const wrapper = getWrapper(store);
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock), { wrapper });
 
-    //     const mockSlots = [
-    //         {
-    //             "dt_start": `2024-06-14T10:00:00Z`,
-    //             "dt_end": `2024-06-14T10:15:00Z`,
-    //             "max_capacity": 12,
-    //             "max_excess": 2,
-    //             "booked": 0,
-    //             "vacancies": 12,
-    //             "is_overbooked": false
-    //         },
-    //         {
-    //             "dt_start": `2024-06-14T10:15:00Z`,
-    //             "dt_end": `2024-06-14T10:30:00Z`,
-    //             "max_capacity": 12,
-    //             "max_excess": 2,
-    //             "booked": 0,
-    //             "vacancies": 12,
-    //             "is_overbooked": false
-    //         },
-    //     ];
+        expect(result.current.currentTimeText).toEqual('00:15');
+    })
 
-    //     reduxHooks.useAppSelector.mockImplementation((selector) => {
-    //         if (selector === timeslotSelectors.selectTimeslots) {
-    //             return mockSlots;
+    it('should update currentTimeText state to 00:15 on useEffect call', async () => {
+        mockSelectors();
+        mockDateTime({
+            hoursStr: '00',
+            timeWithSec: '00:15:00',
+            hours: 0,
+            minutes: 15
+        });
 
-    //         } else if (selector === timeslotSelectors.selectTimeslotsMap) {
-    //             return mappingTimeslots(mockSlots);
-    //         }
-    //         return undefined;
-    //     });
+        const wrapper = getWrapper(store);
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock), { wrapper });
 
+        expect(result.current.currentTimeText).toEqual('00:15');
+    })
 
-    //     const formattedTimeMock = { hours: '10', timeWithSec: '10:00:00' };
+    it('should perform action switchTimeMock on useEffect call', async () => {
+        mockSelectors();
+        mockDateTime({});
 
-    //     const dateMock = new Date();
-    //     dateMock.setHours(10);
-    //     dateMock.setMinutes(15);
-
-    //     timeUtils.useTime.mockReturnValue({
-    //         formattedTime: formattedTimeMock,
-    //         time: dateMock
-    //     });
-
-       
-    //     const { result } = renderHook(() => useCurrentTime(switchTimeMock));
-    //     expect(result.current.currentTimeText).toEqual('10:00');
-    // })
-
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock));
+        expect(switchTimeMock).toHaveBeenCalled();
+        expect(result.current.currentTimeText).toBe('');
+    })
 });

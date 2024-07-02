@@ -11,7 +11,7 @@ export const getTimeslotByHours = (
     timeslotsMap: TimeslotsMap[], 
     hours: string
 ): TimeslotMapItem[] | false => {
-    const slot = timeslotsMap.find(item => item[0] === hours);
+    const slot = timeslotsMap.find(item => item[0] == hours);
     if (slot) {
         return slot[1];
     }
