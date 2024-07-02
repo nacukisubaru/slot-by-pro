@@ -21,9 +21,9 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 
             const { hours } = formatTime({ byUtc: false });
             const formatStr = 'yyyy-MM-dd';
-            if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
+            //if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
                 await switchTime(date);
-            }
+            //}
             
             await dispatch(openSlots({ hours }));
             scrollByHours(hours);
