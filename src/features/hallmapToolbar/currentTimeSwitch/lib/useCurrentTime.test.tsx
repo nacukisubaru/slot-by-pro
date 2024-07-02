@@ -5,10 +5,7 @@ import * as reduxHooks from 'shared/lib/store';
 import * as timeslotSelectors from 'entities/toolbar/timeslots';
 import { act, renderHook } from '@testing-library/react';
 import { useCurrentTime } from './useCurrentTime';
-
-import { configureStore } from '@reduxjs/toolkit';
 import { mappingTimeslots } from 'entities/toolbar/timeslots/lib/helpers/mappingTimeslots';
-import { Provider } from 'react-redux';
 
 // Мокаем зависимости
 vi.mock('shared/lib/store', () => ({
@@ -19,69 +16,6 @@ vi.mock('shared/lib/store', () => ({
 vi.mock('shared/lib/time/useTime.ts', () => ({
     useTime: vi.fn()
 }));
-
-const initialState = {
-    timeslots: [
-        {
-            "dt_start": `2024-06-14T00:00:00Z`,
-            "dt_end": `2024-06-14T00:15:00Z`,
-            "max_capacity": 12,
-            "max_excess": 2,
-            "booked": 0,
-            "vacancies": 12,
-            "is_overbooked": false
-        },
-        {
-            "dt_start": `2024-06-14T00:15:00Z`,
-            "dt_end": `2024-06-14T00:30:00Z`,
-            "max_capacity": 12,
-            "max_excess": 2,
-            "booked": 0,
-            "vacancies": 12,
-            "is_overbooked": false
-        },
-    ],
-    timeslotsMap: mappingTimeslots([
-        {
-            "dt_start": `2024-06-14T00:00:00Z`,
-            "dt_end": `2024-06-14T00:15:00Z`,
-            "max_capacity": 12,
-            "max_excess": 2,
-            "booked": 0,
-            "vacancies": 12,
-            "is_overbooked": false
-        },
-        {
-            "dt_start": `2024-06-14T00:15:00Z`,
-            "dt_end": `2024-06-14T00:30:00Z`,
-            "max_capacity": 12,
-            "max_excess": 2,
-            "booked": 0,
-            "vacancies": 12,
-            "is_overbooked": false
-        },
-    ]),
-    lastTimeUsed: new Date(),
-    loading: false,
-    error: null,
-}
-
-// Создаем моковую функцию редьюсера
-const mockReducer = (state = initialState, action) => {
-    // Обрабатываем действия или возвращаем неизмененное состояние
-    switch (action.type) {
-        // Обработка действий...
-        default:
-            return state;
-    }
-};
-
-// Создаем моковое хранилище с начальным состоянием
-const store = configureStore({ reducer: { timeslotsReducer: mockReducer } });
-
-function getWrapper(store: Store<any, AnyAction>): React.FC {
-    return ({ children }: { children?: React.ReactNode }) => <Provider store={store}>{children}</Provider>;
-}
 
 describe('useCurrentTime', () => {
     beforeEach(() => {
@@ -190,8 +124,8 @@ describe('useCurrentTime', () => {
             minutes: 20
         });
 
-        const wrapper = getWrapper(store);
-        const { result } = renderHook(() => useCurrentTime(switchTimeMock), { wrapper });
+    
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock));
 
         await act(async () => {
             result.current.setCurrentTime();
@@ -211,8 +145,7 @@ describe('useCurrentTime', () => {
             minutes: 6
         });
 
-        const wrapper = getWrapper(store);
-        const { result } = renderHook(() => useCurrentTime(switchTimeMock), { wrapper });
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock));
 
         expect(result.current.currentTimeText).toEqual('00:00');
     })
@@ -226,8 +159,7 @@ describe('useCurrentTime', () => {
             minutes: 16
         });
 
-        const wrapper = getWrapper(store);
-        const { result } = renderHook(() => useCurrentTime(switchTimeMock), { wrapper });
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock));
 
         expect(result.current.currentTimeText).toEqual('00:15');
     })
@@ -241,8 +173,7 @@ describe('useCurrentTime', () => {
             minutes: 15
         });
 
-        const wrapper = getWrapper(store);
-        const { result } = renderHook(() => useCurrentTime(switchTimeMock), { wrapper });
+        const { result } = renderHook(() => useCurrentTime(switchTimeMock));
 
         expect(result.current.currentTimeText).toEqual('00:15');
     })

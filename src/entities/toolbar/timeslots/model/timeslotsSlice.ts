@@ -60,6 +60,12 @@ const timeslotsSlice = createSlice({
                 state.lastTimeUsed = new Date();
             }
         },
+        setTimeslotsState(state, action) {
+            state.timeslots = action.payload;
+        },
+        setTimeslotsMapState(state, action) {
+            state.timeslotsMap = action.payload;
+        },
     },
     extraReducers: (builder) =>
         builder
@@ -84,4 +90,4 @@ const timeslotsSlice = createSlice({
 })
 
 export const timeslotsReducer = timeslotsSlice.reducer;
-export const { openSlots, closeSlots, selectTimeslot } = timeslotsSlice.actions;
+export const { openSlots, closeSlots, selectTimeslot, setTimeslotsState, setTimeslotsMapState } = timeslotsSlice.actions;
