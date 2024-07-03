@@ -4,6 +4,7 @@ import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapLoader, selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import * as Konva from 'konva';
+import { getStageFreeSpaceByMedia } from "../lib/utils";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
@@ -20,16 +21,28 @@ export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
     const [game, setGame] = useState<Game | undefined>();
     
     useEffect(() => {
+        const width = getStageFreeSpaceByMedia();
         const stage = new Konva.Stage({
             container: 'hallmap',
-            width: window.innerWidth - 20,
+            width: window.innerWidth - width,
             height: window.innerHeight - 150,
             draggable: true,
         });
 
+        const updateStageSize = () => {
+			stage.width(window.innerWidth - width);
+			stage.height(window.innerHeight);
+			stage.layer.batchDraw();
+		}
+
+        window.addEventListener('resize', updateStageSize);
+        
         dispatch(getHallmapResources());
         setStage(stage);
-        return () => stage.destroy();
+        return () => {
+            stage.destroy();
+            window.removeEventListener('resize', updateStageSize);
+        }
     }, []);
 
 

@@ -58,20 +58,11 @@ export class Game {
 		this.scaling();
 		this.setMode(MODES.EDITOR);
 		console.log(this);
-		this.resize();
 		// this.setBg(assets.car);
 	}
 
 	getStageContent() {
 		return this.stage.content;
-	}
-
-	resize() {
-		window.addEventListener('resize', () => {
-			this.stage.width(window.innerWidth - 20);
-			this.stage.height(window.innerHeight);
-			this.layer.batchDraw();
-		});
 	}
 
 	findTablesByPlace(place: number) {
