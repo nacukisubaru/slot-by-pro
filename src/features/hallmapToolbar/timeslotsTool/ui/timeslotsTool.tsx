@@ -5,7 +5,7 @@ import { TimeslotsScroll } from "./styles";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
 import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIconButton";
 import { Flex } from "shared/ui/flex";
-import { InView } from "react-intersection-observer";
+import { InView, } from "react-intersection-observer";
 import { Preloader, PreloaderContainer } from "shared/ui/spinner";
 import { useTimeslots } from "../lib/timeslots/useTimeslots";
 
@@ -14,7 +14,6 @@ interface TimeslotsToolProps {
 }
 
 export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
-   
     const {
         timeslots,
         ref,

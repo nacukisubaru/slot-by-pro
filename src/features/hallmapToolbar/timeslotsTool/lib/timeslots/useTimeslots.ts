@@ -76,6 +76,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     }
 
     const enableSlotUpdatesHandler = (options: UpdateTimeslotParams) => {
+        console.log({opt: options})
         setEnableSlotUpdatesByOptions(prev => {
             return { ...prev, ...options };
         })

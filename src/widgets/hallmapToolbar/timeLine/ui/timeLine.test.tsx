@@ -9,6 +9,7 @@ import { TimeLine } from './timeLine';
 import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
 import * as thunkQ from 'shared/api/thunkQuery';
 import * as timeUtils from 'shared/lib/time';
+import { setupIntersectionMocking, mockAllIsIntersecting, resetIntersectionMocking} from "react-intersection-observer/test-utils";
 
 const makeStore = () => configureStore({
     reducer: {
@@ -25,20 +26,17 @@ vi.mock('shared/lib/time/useTime.ts', () => ({
 
 describe('<Timeline />', () => {
     beforeEach(() => {
-        vi.resetAllMocks();
+        setupIntersectionMocking(vi.fn as unknown as typeof jest.fn);
+        timeUtils.useTime.mockReturnValue({
+            formattedTime: { hours: '12', timeWithSec: '12:00:00' },
+            time: dateMock
+        });
     });
 
-    const mockIntersectionObserver = () => {
-        global.IntersectionObserver = vi.fn().mockImplementation((callback, options) => {
-            return {
-              observe: (element) => {
-                callback([{ isIntersecting: true, target: element }], this)
-              },
-              unobserve: vi.fn(),
-              disconnect: vi.fn()
-            }
-          })
-    }
+    afterEach(() => {
+        resetIntersectionMocking();
+        vi.resetAllMocks();
+    })
 
     const dateMock = new Date();
     dateMock.setHours(12);
@@ -154,12 +152,6 @@ describe('<Timeline />', () => {
     ];
 
     it('renders slots after axios click by date picker control button', async () => {
-        timeUtils.useTime.mockReturnValue({
-            formattedTime: { hours: '12', timeWithSec: '12:00:00' },
-            time: dateMock
-        });
-        
-        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeLine />
@@ -182,13 +174,6 @@ describe('<Timeline />', () => {
     });
 
     it('renders slots after axios click by date picker control button', async () => {
-
-        timeUtils.useTime.mockReturnValue({
-            formattedTime: { hours: '12', timeWithSec: '12:00:00' },
-            time: dateMock
-        });
-
-        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeLine />
@@ -212,12 +197,6 @@ describe('<Timeline />', () => {
     })
 
     it('renders slots after axios click by date picker control button', async () => {
-        timeUtils.useTime.mockReturnValue({
-            formattedTime: { hours: '12', timeWithSec: '12:00:00' },
-            time: dateMock
-        });
-
-        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeLine />
@@ -244,12 +223,6 @@ describe('<Timeline />', () => {
     })
 
     it('renders slots after getTimeslots action is dispatched', async () => {
-        timeUtils.useTime.mockReturnValue({
-            formattedTime: { hours: '12', timeWithSec: '12:00:00' },
-            time: dateMock
-        });
-        
-        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeLine />

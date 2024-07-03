@@ -5,6 +5,7 @@ import { Provider } from 'react-redux';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TimeslotsTool } from './timeslotsTool';
 import { MAIN_COLOR } from 'shared/consts/styleValues';
+import { setupIntersectionMocking, mockAllIsIntersecting, resetIntersectionMocking} from "react-intersection-observer/test-utils";
 
 const store = configureStore({ reducer: { timeslotsReducer } });
 
@@ -219,29 +220,19 @@ const mockMap = [
 describe('timeslotsTool', () => {
     
     beforeEach(() => {
-        vi.resetAllMocks();
-        if (global.IntersectionObserver) {
-            global.IntersectionObserver.mockRestore();
-        }
+        setupIntersectionMocking(vi.fn as unknown as typeof jest.fn);
     });
 
-    const mockIntersectionObserver = () => {
-        global.IntersectionObserver = vi.fn().mockImplementation((callback, options) => {
-            return {
-              observe: (element) => {
-                callback([{ isIntersecting: true, target: element }], this)
-              },
-              unobserve: vi.fn(),
-              disconnect: vi.fn()
-            }
-          })
+    afterEach(() => {
+        resetIntersectionMocking();
+        vi.resetAllMocks();
+    })
 
-    }
-  
+
     const changeDayMock = vi.fn();
 
     it('should open and close slots after click', async () => {
-        mockIntersectionObserver();
+        //TO DO mockAllIsIntersecting
         render(
             <Provider store={store}>
                 <TimeslotsTool changeDay={changeDayMock} />
@@ -270,7 +261,6 @@ describe('timeslotsTool', () => {
     })
 
     it('should open next slots and close previous slots after click', async () => {
-        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeslotsTool changeDay={changeDayMock} />
@@ -306,7 +296,6 @@ describe('timeslotsTool', () => {
     })
 
     it('should select slot after click', async () => {
-        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeslotsTool changeDay={changeDayMock} />
