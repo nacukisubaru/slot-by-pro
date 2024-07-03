@@ -1,8 +1,9 @@
 import styled from "styled-components";
 
 export const Panel = styled.div`
-    background: #F5F5F5;
+    background: #e9e9e9;
     width: 420px;
+    padding: 16px;
     @media only screen and (min-device-width : 768px) and (max-device-width : 1024px) {
         width: 270px;
     }
@@ -10,4 +11,24 @@ export const Panel = styled.div`
     @media only screen and (min-device-width : 240px) and (max-device-width : 540px) {
         width: 120px;
     }
+`;
+
+export const CardContent = styled.div`
+    padding: 16px;
+    color: black;
+    margin-bottom: 15px;
+`;
+
+export const Title = styled.p`
+    color: #000000;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0;
+`;
+
+export const TimeContent = styled.p`
+    color: #666666;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
 `;

@@ -1,0 +1,6 @@
+import styled from "styled-components";
+
+export const Card = styled.div`
+    background: #f5f5f5f5;
+    border-radius: 4px;
+`;
