@@ -39,7 +39,8 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
                     {/* <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ first: inView })} /> */}
                     {timeslots.map((item: TimeslotsMap) => {
                         return <TimeslotsList
-                            timeslot={item}
+                            time={item[0]}
+                            slots={item[1]}
                             openSlotsList={openSlotsList}
                             closeSlotsList={closeSlotsList}
                             selectSlot={selectSlot}

@@ -5,13 +5,14 @@ import { TimeslotMapItem, TimeslotsMap } from "../../model/types";
 import { Timeslot } from "./styles";
 
 interface TimeslotsListProps {
-    timeslot: TimeslotsMap
+    time: string
+    slots: TimeslotMapItem[]
     openSlotsList: (timeslot: TimeslotsMap) => void
     closeSlotsList: (hours: string) => void
     selectSlot: (slot: TimeslotMapItem) => void
 }
 
-export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList, closeSlotsList, selectSlot }) => {
+export const TimeslotsList: FC<TimeslotsListProps> = ({time = '', slots = [], openSlotsList, closeSlotsList, selectSlot }) => {
     
     return (
         <Flex
@@ -20,17 +21,18 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({ timeslot, openSlotsList,
             $gap="5px"
             $padding="13px 0 0 0"
             $cursor="pointer"
-            onClick={() => {openSlotsList(timeslot)}}
+            onClick={() => {openSlotsList([time, slots])}}
+            data-testid="slots-box"
         >
             <Timeslot 
-                $isOpenSlot={timeslot[1][0].is_open}
-                onClick={() => {closeSlotsList(timeslot[0])}}
-                id={`hour-${timeslot[0]}`}
-                role={`hour-${timeslot[0]}`}
+                $isOpenSlot={slots[0].is_open}
+                onClick={() => {closeSlotsList(time)}}
+                id={`hour-${time}`}
+                role={`hour-${time}`}
             >
-                {timeslot[0]}
+                {time}
             </Timeslot>
-            {timeslot[1].map((slot: TimeslotMapItem) => {
+            {slots.map((slot: TimeslotMapItem) => {
                 return <SlotButton 
                     key={slot.dt_start} 
                     isOpen={slot.is_open} 

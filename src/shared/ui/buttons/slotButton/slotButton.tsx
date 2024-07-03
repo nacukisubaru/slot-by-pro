@@ -19,7 +19,7 @@ export const SlotButton: FC<SlotButtonProps> = ({
     return (
         <>
             <Button
-                role={`slot-button-${children}`}
+                role={`slot-button`}
                 $isOpen={isOpen}
                 $isSelected={isSelected}
                 color={color}
