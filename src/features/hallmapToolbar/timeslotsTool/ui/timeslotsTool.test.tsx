@@ -217,13 +217,31 @@ const mockMap = [
 ];
 
 describe('timeslotsTool', () => {
+    
     beforeEach(() => {
         vi.resetAllMocks();
+        if (global.IntersectionObserver) {
+            global.IntersectionObserver.mockRestore();
+        }
     });
 
+    const mockIntersectionObserver = () => {
+        global.IntersectionObserver = vi.fn().mockImplementation((callback, options) => {
+            return {
+              observe: (element) => {
+                callback([{ isIntersecting: true, target: element }], this)
+              },
+              unobserve: vi.fn(),
+              disconnect: vi.fn()
+            }
+          })
+
+    }
+  
     const changeDayMock = vi.fn();
 
     it('should open and close slots after click', async () => {
+        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeslotsTool changeDay={changeDayMock} />
@@ -252,6 +270,7 @@ describe('timeslotsTool', () => {
     })
 
     it('should open next slots and close previous slots after click', async () => {
+        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeslotsTool changeDay={changeDayMock} />
@@ -287,6 +306,7 @@ describe('timeslotsTool', () => {
     })
 
     it('should select slot after click', async () => {
+        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeslotsTool changeDay={changeDayMock} />

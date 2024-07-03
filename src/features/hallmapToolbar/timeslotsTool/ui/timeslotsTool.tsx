@@ -36,7 +36,7 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
                 </PreloaderContainer>
             ) : (
                 <TimeslotsScroll data-testid="timeslots-scroll" ref={ref}>
-                    {/* <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ first: inView })} /> */}
+                    <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ first: inView })} />
                     {timeslots.map((item: TimeslotsMap) => {
                         return <TimeslotsList
                             time={item[0]}
@@ -47,7 +47,7 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
                             key={item[0]}
                         />
                     })}
-                    {/* <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ last: inView })} /> */}
+                    <InView as="div" style={{ padding: '2px' }} onChange={(inView, _) => enableSlotUpdatesHandler({ last: inView })} />
                 </ TimeslotsScroll>
             )}
             <ArrowRightIconButton onClick={scrollToRight} />

@@ -28,6 +28,18 @@ describe('<Timeline />', () => {
         vi.resetAllMocks();
     });
 
+    const mockIntersectionObserver = () => {
+        global.IntersectionObserver = vi.fn().mockImplementation((callback, options) => {
+            return {
+              observe: (element) => {
+                callback([{ isIntersecting: true, target: element }], this)
+              },
+              unobserve: vi.fn(),
+              disconnect: vi.fn()
+            }
+          })
+    }
+
     const dateMock = new Date();
     dateMock.setHours(12);
     dateMock.setMinutes(0)
@@ -146,7 +158,8 @@ describe('<Timeline />', () => {
             formattedTime: { hours: '12', timeWithSec: '12:00:00' },
             time: dateMock
         });
-
+        
+        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeLine />
@@ -175,6 +188,7 @@ describe('<Timeline />', () => {
             time: dateMock
         });
 
+        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeLine />
@@ -203,6 +217,7 @@ describe('<Timeline />', () => {
             time: dateMock
         });
 
+        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeLine />
@@ -233,7 +248,8 @@ describe('<Timeline />', () => {
             formattedTime: { hours: '12', timeWithSec: '12:00:00' },
             time: dateMock
         });
-
+        
+        mockIntersectionObserver();
         render(
             <Provider store={store}>
                 <TimeLine />
