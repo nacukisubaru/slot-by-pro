@@ -5,7 +5,6 @@ import * as reduxHooks from 'shared/lib/store';
 import * as timeslotSelectors from 'entities/toolbar/timeslots';
 import { act, renderHook } from '@testing-library/react';
 import { useCurrentTime } from './useCurrentTime';
-import { mappingTimeslots } from 'entities/toolbar/timeslots/lib/helpers/mappingTimeslots';
 
 // Мокаем зависимости
 vi.mock('shared/lib/store', () => ({
@@ -62,28 +61,43 @@ describe('useCurrentTime', () => {
         },
     ];
 
-    const mockMap = mappingTimeslots(
+    const mockMap =[
         [
-            {
-                "dt_start": `2024-06-14T00:00:00Z`,
-                "dt_end": `2024-06-14T00:15:00Z`,
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false
-            },
-            {
-                "dt_start": `2024-06-14T00:15:00Z`,
-                "dt_end": `2024-06-14T00:30:00Z`,
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false
-            },
+            "00",
+            [
+                {
+                    "dt_start": "2024-06-14T00:00:00Z",
+                    "dt_end": "2024-06-14T00:15:00Z",
+                    "max_capacity": 12,
+                    "max_excess": 2,
+                    "booked": 0,
+                    "vacancies": 12,
+                    "is_overbooked": false,
+                    "time": "00:00",
+                    "is_open": false,
+                    "selected": false,
+                    "minuteBeginSlot": 0,
+                    "minuteEndSlot": 15,
+                    "color": "#80ED76"
+                },
+                {
+                    "dt_start": "2024-06-14T00:15:00Z",
+                    "dt_end": "2024-06-14T00:30:00Z",
+                    "max_capacity": 12,
+                    "max_excess": 2,
+                    "booked": 0,
+                    "vacancies": 12,
+                    "is_overbooked": false,
+                    "time": "00:15",
+                    "is_open": false,
+                    "selected": false,
+                    "minuteBeginSlot": 15,
+                    "minuteEndSlot": 30,
+                    "color": "#80ED76"
+                },
+            ]
         ]
-    );
+    ];
 
     const mockDateTime = ({
         hoursStr = '00',
@@ -101,6 +115,7 @@ describe('useCurrentTime', () => {
             formattedTime: formattedTimeMock,
             time: dateMock
         });
+        
     }
 
     const mockSelectors = () => {
@@ -124,7 +139,6 @@ describe('useCurrentTime', () => {
             minutes: 20
         });
 
-    
         const { result } = renderHook(() => useCurrentTime(switchTimeMock));
 
         await act(async () => {

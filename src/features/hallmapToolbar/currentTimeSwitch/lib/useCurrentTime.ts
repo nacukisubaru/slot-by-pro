@@ -21,9 +21,9 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 
             const { hours } = formatTime({ byUtc: false });
             const formatStr = 'yyyy-MM-dd';
-            //if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
+            if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
                 await switchTime(date);
-            //}
+            }
             
             await dispatch(openSlots({ hours }));
             scrollByHours(hours);
@@ -82,6 +82,8 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 
     useEffect(() => {
         if (formattedTime) {
+
+           
             const hours = formattedTime.hours;
             const diffTimes = getDiffBetweenDates(time, lastTimeUsed);
             const diffMinutes = diffTimes && (diffTimes.minutes >= 10 || prevTimeText.current === '');
@@ -95,6 +97,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 
     return {
         setCurrentTime,
+        formattedTime,
         currentTimeText
     }
 }
