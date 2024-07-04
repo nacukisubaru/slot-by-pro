@@ -16,7 +16,7 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders }) => {
                             return <GuestsCard
                                 guestName={order.person.name}
                                 guestVisit={{ visitStart: order.appointment.dt_visit_start, visitEnd: order.appointment.dt_visit_end }}
-                                guestQuantity={2}
+                                guestQuantity={order.participants_count}
                                 tableName={resource.name}
                             />
                         })}

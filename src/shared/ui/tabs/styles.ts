@@ -2,7 +2,7 @@ import { TabElementProps } from "shared/types/tabsTypes";
 import styled, { css } from "styled-components";
 
 export const TabElement = styled.div<TabElementProps>`
-    padding: 10px 20px 10px 20px;
+    padding: 10px;
     cursor: pointer;
     color: #666666;
     border-radius: 4px;

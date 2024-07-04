@@ -63,21 +63,19 @@ export const Guests = () => {
                 <Tab value='Ожидание' currentTab={currentTab} onClick={selectTab}>
                     <Flex $gap="10px">
                         Ожидание
-                        <SmallCircleButton color="#BBBBBB" onClick={() => { }} >2</SmallCircleButton>
+                        <SmallCircleButton color="#BBBBBB" onClick={() => { }} >{orders.length}</SmallCircleButton>
                     </Flex>
                 </Tab>
 
                 <Tab value='Зал' currentTab={currentTab} onClick={selectTab}>
                     <Flex $gap="10px">
                         Зал
-                        <SmallCircleButton color="#BBBBBB" onClick={() => { }} >2</SmallCircleButton>
                     </Flex>
                 </Tab>
             </Tabs>
 
             <TabPanel value='Опаздывают' state={currentTab}>
                 <GuestsCard guestName={"Тест тестович"} guestVisit={{ visitStart: '12:00', visitEnd: '12:30' }} guestQuantity={2} tableName={"101"} />
-
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>

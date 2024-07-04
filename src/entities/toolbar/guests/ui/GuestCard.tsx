@@ -6,6 +6,7 @@ import { Flex } from "shared/ui/flex";
 import { FC, ReactNode } from "react";
 import { GuestsCardProps } from "../types/types";
 import { BasicCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
+import { formatTime } from "shared/lib/time";
 
 
 export const GuestsCard: FC<GuestsCardProps> = ({
@@ -14,6 +15,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     guestQuantity,
     tableName
 }) => {
+
     return (
         <BasicCard>
             <CardContent>
@@ -21,11 +23,12 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                     <div>
                         <Title>{guestName}</Title>
                         <TimeContent>
-                            {guestVisit.visitStart} - {guestVisit.visitEnd} {guestQuantity}
+                            {formatTime({ time: guestVisit.visitStart }).time} - 
+                            {formatTime({ time: guestVisit.visitEnd }).time} {guestQuantity}
                         </TimeContent>
                     </div>
                     <div>
-                        <BasicCircleButton onClick={() => {}}>{tableName}</BasicCircleButton>
+                        <BasicCircleButton onClick={() => { }}>{tableName}</BasicCircleButton>
                     </div>
                 </Flex>
                 <ButtonContained>
@@ -40,7 +43,7 @@ interface GuestsPanelProps {
     children: ReactNode
 }
 
-export const GuestsPanel:FC<GuestsPanelProps> = ({children}) => {
+export const GuestsPanel: FC<GuestsPanelProps> = ({ children }) => {
     return (
         <Panel>
             {children}
