@@ -117,7 +117,7 @@ export const ordersByDate: any = {
     }]
 };
 
-const orders: any =
+export const orders: any =
     [
         {
             "id": 2,

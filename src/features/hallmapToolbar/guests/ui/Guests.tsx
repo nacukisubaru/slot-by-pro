@@ -1,6 +1,7 @@
-import { getOrdersByDateTime, selectOrders } from "entities/orders";
+import { getOrdersByDateTime, getOrdersByStatus, selectOrders } from "entities/orders";
 import { GuestsPanel, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
 import { GuestsCard } from "entities/toolbar/guests/ui/GuestCard";
+import { GuestsCardsList } from "entities/toolbar/guests/ui/GuestsCardsList";
 import { selectOpenedTimeslots } from "entities/toolbar/timeslots";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { SmallCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
@@ -13,18 +14,37 @@ export const Guests = () => {
     const openedTimeslots = useAppSelector(selectOpenedTimeslots);
     const dispatch = useAppDispatch();
 
-    const selectTab = (selectedTab: TGuestsTab | any) => {
-        dispatch(setSelectedGuestsTab({ selectedTab }));
-        console.log('test1')
-        if (selectedTab === 'Ожидание') {
-            if (openedTimeslots.length) {
-                const dt_start__lte = openedTimeslots[0].dt_start;
-                if (dt_start__lte) {
-                    console.log({dt_start__lte})
-                    dispatch(getOrdersByDateTime({ dt_start__lte }));
-                }
+    const getWaitingGuests = () => {
+        if (openedTimeslots.length) {
+            const dt_start__lte = openedTimeslots[0].dt_start;
+            if (dt_start__lte) {
+                console.log({dt_start__lte})
+                dispatch(getOrdersByDateTime({ dt_start__lte }));
             }
         }
+    }
+
+
+    const selectTab = (selectedTab: TGuestsTab | any) => {
+        dispatch(setSelectedGuestsTab({ selectedTab }));
+        
+        switch (selectedTab) {
+            case 'Опаздывают':
+    
+              break;
+            case 'Ожидание':
+                getWaitingGuests();
+            break;
+            case 'Зал':
+                dispatch(getOrdersByStatus({status: 'visit_started'}))
+            break;
+            default:
+            
+              break;
+          }
+        
+
+        //getOrdersByStatus
     }
 
     return (
@@ -61,22 +81,10 @@ export const Guests = () => {
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
-                {orders.map(order => {
-                    return (
-                        <>
-                            {order.appointment.resources.map((resource) => {
-                                return <GuestsCard
-                                    guestName={order.person.name}
-                                    guestVisit={{ visitStart: order.appointment.dt_visit_start, visitEnd: order.appointment.dt_visit_end }}
-                                    guestQuantity={2}
-                                    tableName={resource.name}
-                                />
-
-                            })}
-                        </>
-                    )
-                })}
-
+                <GuestsCardsList orders={orders} />
+            </TabPanel>
+            <TabPanel value='Зал' state={currentTab}>
+                <GuestsCardsList orders={orders} />
             </TabPanel>
         </GuestsPanel>
     );
