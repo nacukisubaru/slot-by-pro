@@ -1,5 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { hallmapReducer } from "entities/hallmap/model/hallmapSlice";
+import { ordersReducer } from "entities/orders";
 import { placesReducer } from "entities/toolbar/places/model/placesSlice";
 import { timeslotsReducer } from "entities/toolbar/timeslots";
 import { authReducer } from "entities/user/auth/model/authSlice";
@@ -24,7 +25,8 @@ export const makeStore = () => configureStore({
         authReducer,
         timeslotsReducer,
         hallmapReducer,
-        placesReducer
+        placesReducer,
+        ordersReducer
     },
     middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck: false }).concat(arrayMiddlewares),
 });
