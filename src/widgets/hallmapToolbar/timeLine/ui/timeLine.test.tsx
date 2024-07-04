@@ -237,33 +237,4 @@ describe('<Timeline />', () => {
         expect(store.getState().timeslotsReducer.timeslots).toEqual(mockarray);
         expect(store.getState().timeslotsReducer.timeslotsMap).toEqual(mockMap);
     });
-
-    // it('renders slots after click by time button', async () => {
-    //     timeUtils.useTime.mockReturnValue({
-    //         formattedTime:  { hours: '12', timeWithSec: '12:00:00' },
-    //         time: dateMock
-    //     });
-
-    //     render(
-    //         <Provider store={store}>
-    //             <TimeLine />
-    //         </Provider>
-    //     );
-
-    //     //vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
-
-    //     await store.dispatch(setTimeslotsState(mockarray))
-    //     await store.dispatch(setTimeslotsMapState(mockMap))
-
-    //     const currentTimeSwitch = screen.getByTestId('current-time-switch');
-    //     const timeButton = within(currentTimeSwitch).getByRole('time-button');    
-
-    //     fireEvent.click(timeButton);
-
-    //     await waitFor(() => {
-    //       //  console.log({sttroe: store.getState().timeslotsReducer.timeslotsMap[0][1]})
-    //         const testHour = within(screen.getByTestId('timeslots-scroll')).getByRole(`slot-button-12:00`);
-    //         expect(testHour).toHaveTextContent(`12:00`);
-    //     });
-    // })
 });

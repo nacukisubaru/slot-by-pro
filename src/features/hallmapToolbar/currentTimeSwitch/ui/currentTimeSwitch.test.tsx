@@ -46,7 +46,7 @@ describe('currentTimeSwitch', () => {
         expect(switchTime).toHaveBeenCalled();
     })
 
-    it('should call setCurrentTime function after click', () => {
+    it('should show time by mock data', () => {
         utilsSwitchTime.useCurrentTime.mockReturnValue({
             setCurrentTime: vi.fn(),
             currentTimeText: '12:00'
