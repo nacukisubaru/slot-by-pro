@@ -38,7 +38,6 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     }
 
     const autoScrollByTime = async (formattedTime: FormatTimeObject, time: Date) => {
-   
         if (formattedTime) {
             const { hours } = formattedTime;
             const notEqualsHours = currentTimeText !== `${hours}:00`;
@@ -82,8 +81,6 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 
     useEffect(() => {
         if (formattedTime) {
-
-           
             const hours = formattedTime.hours;
             const diffTimes = getDiffBetweenDates(time, lastTimeUsed);
             const diffMinutes = diffTimes && (diffTimes.minutes >= 10 || prevTimeText.current === '');

@@ -1,4 +1,4 @@
-import { GuestsPanel } from "entities/toolbar/guests";
+import { Guests } from "features/hallmapToolbar/guests";
 import { Flex } from "shared/ui/flex";
 import { DashboardContainer } from "widgets/dashboardContainer";
 import { HallmapTables } from "widgets/hallmapTables";
@@ -11,7 +11,7 @@ export const HomePage = () => {
             <TimeLine />
             <Flex>
                 <HallmapTables />
-                <GuestsPanel />
+                <Guests />
             </Flex>
         </DashboardContainer>
     );

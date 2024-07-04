@@ -1,1 +1,2 @@
-export { GuestsPanel } from "./ui/GuestsPanel";
+export { GuestsCard } from "./ui/GuestCard";
+export { GuestsPanel } from "./ui/GuestCard";

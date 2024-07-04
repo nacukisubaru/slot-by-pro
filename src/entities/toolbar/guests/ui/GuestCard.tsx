@@ -1,11 +1,12 @@
 
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { CardContent, TimeContent, Title } from "./styles";
+import { CardContent, Panel, TimeContent, Title } from "./styles";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { Flex } from "shared/ui/flex";
-import { CircleButton } from "shared/ui/buttons/iconButtons/circleButton";
-import { FC } from "react";
+import { FC, ReactNode } from "react";
 import { GuestsCardProps } from "../types/types";
+import { BasicCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
+
 
 export const GuestsCard: FC<GuestsCardProps> = ({
     guestName,
@@ -24,7 +25,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                         </TimeContent>
                     </div>
                     <div>
-                        <CircleButton onClick={() => {}}>{tableName}</CircleButton>
+                        <BasicCircleButton onClick={() => {}}>{tableName}</BasicCircleButton>
                     </div>
                 </Flex>
                 <ButtonContained>
@@ -32,5 +33,17 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                 </ButtonContained>
             </CardContent>
         </BasicCard>
+    );
+}
+
+interface GuestsPanelProps {
+    children: ReactNode
+}
+
+export const GuestsPanel:FC<GuestsPanelProps> = ({children}) => {
+    return (
+        <Panel>
+            {children}
+        </Panel>
     );
 }

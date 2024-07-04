@@ -5,12 +5,14 @@ interface ButtonProps {
 }
 
 export const Button = styled.div<ButtonProps>`
-    width: 37px;
-    height: 37px;
+    max-width: 34px;
+    min-width: 22px;
+    min-height: 21px;
     border-radius: 100%;
     background:  ${props => props.$color || "#FBA351"};
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 13px;
+    color: black;
 `;
