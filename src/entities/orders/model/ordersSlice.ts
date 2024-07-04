@@ -1,9 +1,12 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { getOrdersByDateTime, getOrdersByStatus } from "./ordersThunk";
+import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed } from "./ordersThunk";
 import { OrdersResponce, OrdersState } from "./types";
 
 const initialState: OrdersState = {
     orders: [],
+    ordersDelayed: [],
+    quantityOrdersByStatus: 0,
+    quantityDelayedOrders: 0,
     loading: true,
     error: null,
 };
@@ -22,6 +25,7 @@ export const ordersSlice = createSlice({
             .addCase(getOrdersByDateTime.fulfilled, (state, action: PayloadAction<OrdersResponce>) => {
                 state.loading = false;
                 state.orders = action.payload.results;
+                state.quantityOrdersByStatus = state.orders.length;
             })
             .addCase(getOrdersByDateTime.rejected, (state, action) => {
                 state.loading = false;
@@ -36,6 +40,19 @@ export const ordersSlice = createSlice({
                 state.orders = action.payload.results;
             })
             .addCase(getOrdersByStatus.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            })
+
+            .addCase(getOrdersDelayed.pending, (state) => {
+                state.loading = true;
+            })
+            .addCase(getOrdersDelayed.fulfilled, (state, action: PayloadAction<OrdersResponce>) => {
+                state.loading = false;
+                state.ordersDelayed = action.payload.results;
+                state.quantityDelayedOrders = state.ordersDelayed.length;
+            })
+            .addCase(getOrdersDelayed.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
             });

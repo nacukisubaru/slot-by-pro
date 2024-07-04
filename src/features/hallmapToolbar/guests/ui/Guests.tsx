@@ -1,8 +1,8 @@
-import { getOrdersByDateTime, getOrdersByStatus, selectOrders } from "entities/orders";
+import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, selectOrders, selectOrdersDelayed, selectQuanOrdersByStatus, selectQuanOrdersDelayed } from "entities/orders";
 import { GuestsPanel, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
-import { GuestsCard } from "entities/toolbar/guests/ui/GuestCard";
 import { GuestsCardsList } from "entities/toolbar/guests/ui/GuestsCardsList";
 import { selectOpenedTimeslots } from "entities/toolbar/timeslots";
+import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { SmallCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { Flex } from "shared/ui/flex";
@@ -12,6 +12,9 @@ export const Guests = () => {
     const orders = useAppSelector(selectOrders);
     const currentTab = useAppSelector(selectGuestsTab);
     const openedTimeslots = useAppSelector(selectOpenedTimeslots);
+    const ordersDelayed = useAppSelector(selectOrdersDelayed);
+    const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
+    const quanOrders = useAppSelector(selectQuanOrdersDelayed);
     const dispatch = useAppDispatch();
 
     const getWaitingGuests = () => {
@@ -30,7 +33,7 @@ export const Guests = () => {
         
         switch (selectedTab) {
             case 'Опаздывают':
-    
+                dispatch(getOrdersDelayed());
               break;
             case 'Ожидание':
                 getWaitingGuests();
@@ -39,13 +42,18 @@ export const Guests = () => {
                 dispatch(getOrdersByStatus({status: 'visit_started'}))
             break;
             default:
-            
-              break;
+                dispatch(getOrdersDelayed());
+            break;
           }
-        
-
-        //getOrdersByStatus
     }
+
+    useEffect(() => {
+        dispatch(getOrdersDelayed());
+    }, []);
+
+    useEffect(() => {
+        console.log({ordersDelayed})
+    }, [ordersDelayed])
 
     return (
         <GuestsPanel>
@@ -57,13 +65,13 @@ export const Guests = () => {
                 >
                     <Flex $gap="10px">
                         <div>Опаздывают</div>
-                        <SmallCircleButton onClick={() => { }} >6</SmallCircleButton>
+                        <SmallCircleButton onClick={() => { }} >{quanOrders}</SmallCircleButton>
                     </Flex>
                 </Tab>
                 <Tab value='Ожидание' currentTab={currentTab} onClick={selectTab}>
                     <Flex $gap="10px">
                         Ожидание
-                        <SmallCircleButton color="#BBBBBB" onClick={() => { }} >{orders.length}</SmallCircleButton>
+                        <SmallCircleButton color="#BBBBBB" onClick={() => { }} >{quanOrdersByStatus}</SmallCircleButton>
                     </Flex>
                 </Tab>
 
@@ -75,7 +83,10 @@ export const Guests = () => {
             </Tabs>
 
             <TabPanel value='Опаздывают' state={currentTab}>
-                <GuestsCard guestName={"Тест тестович"} guestVisit={{ visitStart: '12:00', visitEnd: '12:30' }} guestQuantity={2} tableName={"101"} />
+                {ordersDelayed && (
+                      <GuestsCardsList orders={ordersDelayed} />
+                )}
+              
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>

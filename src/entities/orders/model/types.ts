@@ -15,7 +15,10 @@ export interface OrdersResponce {
 }
 
 export interface OrdersState {
-    orders: Order[]
+    orders: Order[],
+    ordersDelayed: Order[],
+    quantityOrdersByStatus: number,
+    quantityDelayedOrders: number,
     loading: boolean,
     error: object | null
 }
@@ -45,7 +48,7 @@ type Person = {
     notes: string;
 };
 
-type Order = {
+export type Order = {
     id: number;
     appointment: Appointment;
     person: Person;
