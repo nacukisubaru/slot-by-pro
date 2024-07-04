@@ -4,6 +4,8 @@ import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { addDays, subDays } from "date-fns";
 
 import { getResourcesState } from "entities/hallmap/model/hallmapThunk";
+import { getOrdersByDateTime } from "entities/orders/model/ordersThunk";
+import { selectGuestsTab } from "entities/toolbar/guests";
 
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
@@ -12,6 +14,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     const timeslots = useAppSelector(selectTimeslotsMap);
     const timeslotsList = useAppSelector(selectTimeslots);
     const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
+    const guestsTab = useAppSelector(selectGuestsTab);
     const [scrollCoord, setScrollCoord] = useState(0);
     const [isComponentInit, setComponentInit] = useState(false);
     const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] = useState<UpdateTimeslotParams>({
@@ -85,6 +88,9 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     const selectSlot = (slot: TimeslotMapItem) => {
         dispatch(selectTimeslot({ slot }));
         dispatch(getResourcesState({dt_requested: slot.dt_start}));
+        if (guestsTab === 'Ожидание') {
+            dispatch(getOrdersByDateTime({dt_start__lte: slot.dt_start}));
+        }
     }
 
     useEffect(() => {

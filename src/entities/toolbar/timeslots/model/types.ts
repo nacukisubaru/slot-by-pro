@@ -33,6 +33,7 @@ export interface TimeslotState {
     timeslots: Timeslot[],
     timeslotsMap: TimeslotsMap[],
     selectedTimeslot: TimeslotMapItem,
+    openedTimeslots: TimeslotMapItem[]
     lastTimeUsed: Date,
     loading: boolean,
     error: any

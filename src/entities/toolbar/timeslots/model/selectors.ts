@@ -25,3 +25,9 @@ export const selectTimeslotsLoader = createSelector(
     selectBase,
     (state: TimeslotState) => state.loading
 );
+
+export const selectOpenedTimeslots = createSelector(
+    selectBase,
+    (state: TimeslotState) => state.openedTimeslots
+);
+

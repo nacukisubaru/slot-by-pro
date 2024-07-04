@@ -22,6 +22,7 @@ const initialState: TimeslotState = {
         minuteBeginSlot: 0,
         minuteEndSlot: 0
     },
+    openedTimeslots: [],
     lastTimeUsed: new Date(),
     loading: false,
     error: null,
@@ -33,7 +34,8 @@ const timeslotsSlice = createSlice({
     reducers: {
         openSlots: (state, action: PayloadAction<{ hours: string, isAuto?: boolean }>) => {
             const hours = action.payload.hours;
-            changeOpenFieldByHour(state.timeslotsMap, hours, true);
+            const changedSlots = changeOpenFieldByHour(state.timeslotsMap, hours, true);
+            state.openedTimeslots = changedSlots;
             if (!action.payload.isAuto) {
                 state.lastTimeUsed = new Date();
             }

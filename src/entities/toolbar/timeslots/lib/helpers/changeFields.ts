@@ -48,6 +48,7 @@ export const getTimeslotByMinutesRange = (timeslotsMap: TimeslotMapItem[], time:
 
 export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldValue: any, hours: string, byField?: ByFieldParams) => {
     const slots = getTimeslotByHours(timeslotsMap, hours);
+    const changedSlots: TimeslotMapItem[] = [];
     if (slots) {
         slots.map((slot: any) => {
             if (byField) {
@@ -56,11 +57,12 @@ export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldVa
                 }
             } else {
                 slot[field] = fieldValue;
+                changedSlots.push(slot);
             }
         });
     }
 
-    return timeslotsMap;
+    return changedSlots;
 }
 
 export const changeOpenFieldByHour = (timeslotsMap: TimeslotsMap[], hours: string, isOpen: boolean) => {
