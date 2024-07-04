@@ -1,8 +1,5 @@
-import { getTimeslots } from "entities/toolbar/timeslots";
 import { FC, MutableRefObject, useEffect } from "react";
 import { useDatePicker } from "shared/lib/datepicker";
-import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
-import { useAppDispatch } from "shared/lib/store";
 import { DatePickerInput } from "shared/ui/datepicker"
 import { SelectDayFunction } from "../lib/types";
 import { useGetSlotsByDate } from "../lib/useGetSlotsByDate";
@@ -14,15 +11,6 @@ interface DatePickerProps {
 export const DatePicker: FC<DatePickerProps> = ({
     selectDateRef
 }) => {
-
-    // const dispatch = useAppDispatch();
-    // const getSlotsByDate = (date: Date) => {
-    //     const asyncTimeslots = getTimeslots({
-    //         date_slot: formatWithLocale(date, 'yyyy-MM-dd')
-    //     });
-    //     console.log({asyncTimeslots})
-    //     return dispatch(asyncTimeslots);
-    // }
 
     const {getSlotsByDate} = useGetSlotsByDate();
 

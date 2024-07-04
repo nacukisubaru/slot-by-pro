@@ -28,7 +28,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                         </TimeContent>
                     </div>
                     <div>
-                        <BasicCircleButton onClick={() => { }}>{tableName}</BasicCircleButton>
+                        <BasicCircleButton>{tableName}</BasicCircleButton>
                     </div>
                 </Flex>
                 <ButtonContained>

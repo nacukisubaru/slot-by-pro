@@ -1,4 +1,4 @@
-import { TabElementProps } from "shared/types/tabsTypes";
+import { TabElementProps, TabsWrapperProps } from "shared/types/tabsTypes";
 import styled, { css } from "styled-components";
 
 export const TabElement = styled.div<TabElementProps>`
@@ -12,9 +12,9 @@ export const TabElement = styled.div<TabElementProps>`
     `}
 `;
 
-export const TabsWrapper = styled.div`
+export const TabsWrapper = styled.div<TabsWrapperProps>`
     display: flex;
     gap: 5px;
-    margin-bottom: 25px;
+    margin-bottom: ${props => props.$margin || '25px'}
 `;
 

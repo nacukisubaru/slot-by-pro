@@ -2,9 +2,9 @@ import { FC } from "react";
 import { TabElement, TabsWrapper } from "./styles";
 import { TabProps, TabsPanelProps, TabsProps } from "shared/types/tabsTypes";
 
-export const Tabs: FC<TabsProps> = ({children}) => {
+export const Tabs: FC<TabsProps> = ({children, styles}) => {
     return (
-        <TabsWrapper>{children}</TabsWrapper>
+        <TabsWrapper $margin={styles.tabwrapperMargin}>{children}</TabsWrapper>
     );
 }
 

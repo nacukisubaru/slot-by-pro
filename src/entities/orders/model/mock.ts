@@ -114,6 +114,64 @@ export const ordersByDate: any = {
         "has_preorder": false,
         "notes": "",
         "status": "new"
+    }],
+    '2024-06-14T18:15:00Z': [{
+        "id": 1,
+        "appointment": {
+            "id": 1,
+            "resources": [
+                {
+                    "id": 1,
+                    "uid": "2623b566-57c3-4c12-9c16-afbd33bc83e7",
+                    "name": "101",
+                    "is_active": true,
+                    "notes": "",
+                    "use_by": null,
+                    "resource_type": 1,
+                    "place": 1
+                },
+                // {
+                //     "id": 2,
+                //     "uid": "7a4d8bb3-fb17-4537-a0ff-71d1a9d3c484",
+                //     "name": "102",
+                //     "is_active": true,
+                //     "notes": "",
+                //     "use_by": null,
+                //     "resource_type": 1,
+                //     "place": 1
+                // }
+            ],
+            "uid": "6215794a-5599-4cff-b892-0ec3db4fc544",
+            "dt_created": "2024-06-14T11:58:32.021700Z",
+            "dt_start": "2024-06-14T18:00:00Z",
+            "dt_end": "2024-06-14T18:15:00Z",
+            "duration": 15,
+            "participants_count": 2,
+            "dt_visit_start": "2024-06-14T18:00:00Z",
+            "dt_visit_end": "2024-06-14T18:15:00Z",
+            "hold_resources": false,
+            "bypass": false
+        },
+        "person": {
+            "id": 1,
+            "uid": "5ca805e6-07ce-409d-b93d-84a485819137",
+            "dt_created": "2024-06-14T12:03:00.546859Z",
+            "name": "гость1",
+            "phone": "+79953276845",
+            "email": "incloudff@gmail.com",
+            "notes": ""
+        },
+        "uid": "6b6d87d0-7812-49e1-a32b-ff93361ad3c8",
+        "dt_created": "2024-06-14T12:03:46.678963Z",
+        "dt_start": "2024-06-14T18:00:00Z",
+        "dt_end": "2024-06-14T18:15:00Z",
+        "duration": 15,
+        "participants_count": 2,
+        "prepayment_amount": "200.00",
+        "prepayment_method": "cash",
+        "has_preorder": false,
+        "notes": "",
+        "status": "new"
     }]
 };
 
@@ -192,16 +250,6 @@ export const orders: any =
                         "resource_type": 1,
                         "place": 1
                     },
-                    {
-                        "id": 2,
-                        "uid": "7a4d8bb3-fb17-4537-a0ff-71d1a9d3c484",
-                        "name": "102",
-                        "is_active": true,
-                        "notes": "",
-                        "use_by": null,
-                        "resource_type": 1,
-                        "place": 1
-                    }
                 ],
                 "uid": "6215794a-5599-4cff-b892-0ec3db4fc544",
                 "dt_created": "2024-06-14T11:58:32.021700Z",

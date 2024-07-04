@@ -1,7 +1,8 @@
 import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, selectOrders, selectOrdersDelayed, selectQuanOrdersByStatus, selectQuanOrdersDelayed } from "entities/orders";
 import { GuestsPanel, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
 import { GuestsCardsList } from "entities/toolbar/guests/ui/GuestsCardsList";
-import { selectOpenedTimeslots } from "entities/toolbar/timeslots";
+import { selectOpenedTimeslots, TimeslotMapItem } from "entities/toolbar/timeslots";
+import { Timebar } from "features/hallmapToolbar/timebar";
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { SmallCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
@@ -17,16 +18,15 @@ export const Guests = () => {
     const quanOrders = useAppSelector(selectQuanOrdersDelayed);
     const dispatch = useAppDispatch();
 
-    const getWaitingGuests = () => {
-        if (openedTimeslots.length) {
-            const dt_start__lte = openedTimeslots[0].dt_start;
+    const getWaitingGuests = (timeslot: TimeslotMapItem) => {
+        if (timeslot) {
+            const dt_start__lte = timeslot.dt_start;
             if (dt_start__lte) {
                 console.log({dt_start__lte})
                 dispatch(getOrdersByDateTime({ dt_start__lte }));
             }
         }
     }
-
 
     const selectTab = (selectedTab: TGuestsTab | any) => {
         dispatch(setSelectedGuestsTab({ selectedTab }));
@@ -36,7 +36,7 @@ export const Guests = () => {
                 dispatch(getOrdersDelayed());
               break;
             case 'Ожидание':
-                getWaitingGuests();
+                getWaitingGuests(openedTimeslots[0]);
             break;
             case 'Зал':
                 dispatch(getOrdersByStatus({status: 'visit_started'}))
@@ -57,7 +57,7 @@ export const Guests = () => {
 
     return (
         <GuestsPanel>
-            <Tabs>
+            <Tabs styles={{tabwrapperMargin: currentTab === "Ожидание" && '0' }}>
                 <Tab
                     value='Опаздывают'
                     currentTab={currentTab}
@@ -90,6 +90,7 @@ export const Guests = () => {
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
+                <Timebar callback={getWaitingGuests} />
                 <GuestsCardsList orders={orders} />
             </TabPanel>
             <TabPanel value='Зал' state={currentTab}>

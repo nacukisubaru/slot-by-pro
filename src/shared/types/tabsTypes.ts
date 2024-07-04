@@ -20,3 +20,7 @@ export interface TabsPanelProps {
 export interface TabElementProps {
     $isHighlighted?: boolean
 }
+
+export interface TabsWrapperProps {
+    $margin?: string
+}
