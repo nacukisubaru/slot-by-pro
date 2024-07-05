@@ -86,7 +86,6 @@ export const Guests = () => {
                 {ordersDelayed && (
                       <GuestsCardsList orders={ordersDelayed} />
                 )}
-              
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>

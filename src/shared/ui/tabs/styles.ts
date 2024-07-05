@@ -15,6 +15,6 @@ export const TabElement = styled.div<TabElementProps>`
 export const TabsWrapper = styled.div<TabsWrapperProps>`
     display: flex;
     gap: 5px;
-    margin-bottom: ${props => props.$margin || '25px'}
+    margin-bottom: ${props => props.$margin || '25px'};
+    overflow-x: auto;
 `;
-
