@@ -5,9 +5,10 @@ import { GuestCardContainer } from "./styles";
 
 interface GuestsCardsListProps {
     orders: Order[]
+    showButton?: boolean
 }
 
-export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders }) => {
+export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders, showButton = true }) => {
     return (
         <GuestCardContainer>
             {orders.map(order => {
@@ -19,6 +20,7 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders }) => {
                                 guestVisit={{ visitStart: order.appointment.dt_visit_start, visitEnd: order.appointment.dt_visit_end }}
                                 guestQuantity={order.participants_count}
                                 tableName={resource.name}
+                                showButton={showButton}
                             />
                         })}
                     </>

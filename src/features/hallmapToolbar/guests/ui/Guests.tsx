@@ -62,15 +62,17 @@ export const Guests = () => {
                     currentTab={currentTab}
                     onClick={selectTab}
                 >
-                    <Flex $gap="10px">
+                    <Flex $gap="10px" $cursor="pointer">
                         <div>Опаздывают</div>
-                        <SmallCircleButton onClick={() => { }} >{quanOrders}</SmallCircleButton>
+                        {quanOrders && (
+                             <SmallCircleButton color="#F75D61" >{quanOrders}</SmallCircleButton>
+                        )}
                     </Flex>
                 </Tab>
                 <Tab value='Ожидание' currentTab={currentTab} onClick={selectTab}>
-                    <Flex $gap="10px">
+                    <Flex $gap="10px" $cursor="pointer">
                         Ожидание
-                        <SmallCircleButton color="#BBBBBB" onClick={() => { }} >{quanOrdersByStatus}</SmallCircleButton>
+                        <SmallCircleButton color="#BBBBBB">{quanOrdersByStatus}</SmallCircleButton>
                     </Flex>
                 </Tab>
 
@@ -82,9 +84,7 @@ export const Guests = () => {
             </Tabs>
 
             <TabPanel value='Опаздывают' state={currentTab}>
-                {ordersDelayed && (
-                      <GuestsCardsList orders={ordersDelayed} />
-                )}
+                <GuestsCardsList orders={ordersDelayed} />
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
@@ -92,7 +92,7 @@ export const Guests = () => {
                 <GuestsCardsList orders={orders} />
             </TabPanel>
             <TabPanel value='Зал' state={currentTab}>
-                <GuestsCardsList orders={orders} />
+                <GuestsCardsList orders={orders} showButton={false} />
             </TabPanel>
         </GuestsPanel>
     );

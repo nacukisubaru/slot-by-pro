@@ -13,12 +13,13 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     guestName,
     guestVisit,
     guestQuantity,
-    tableName
+    tableName,
+    showButton = true
 }) => {
 
     return (
         <BasicCard>
-            <CardContent>
+            <CardContent $paddingBottom={!showButton}>
                 <Flex $justify="space-between">
                     <div>
                         <Title>{guestName}</Title>
@@ -31,9 +32,11 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                         <BasicCircleButton>{tableName}</BasicCircleButton>
                     </div>
                 </Flex>
-                <ButtonContained>
-                    Гости пришли
-                </ButtonContained>
+                {showButton && (
+                    <ButtonContained>
+                        Разместить
+                    </ButtonContained>
+                )}
             </CardContent>
         </BasicCard>
     );

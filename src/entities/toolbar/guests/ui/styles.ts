@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const Panel = styled.div`
     background: #e9e9e9;
@@ -13,8 +13,15 @@ export const GuestCardContainer = styled.div`
     height: 100%;
 `;
 
-export const CardContent = styled.div`
+interface CardContentProps {
+    $paddingBottom?: boolean 
+}
+
+export const CardContent = styled.div<CardContentProps>`
     padding: 16px;
+    ${props => props.$paddingBottom && css`
+        padding-bottom: 0;
+    `}
     color: black;
     margin-bottom: 15px;
 `;
