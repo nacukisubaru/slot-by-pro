@@ -1,6 +1,7 @@
 import { Order } from "entities/orders";
 import { FC } from "react";
 import { GuestsCard } from "./GuestCard";
+import { GuestCardContainer } from "./styles";
 
 interface GuestsCardsListProps {
     orders: Order[]
@@ -8,7 +9,7 @@ interface GuestsCardsListProps {
 
 export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders }) => {
     return (
-        <>
+        <GuestCardContainer>
             {orders.map(order => {
                 return (
                     <>
@@ -23,6 +24,6 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders }) => {
                     </>
                 )
             })}
-        </>
+       </GuestCardContainer>
     )
 }

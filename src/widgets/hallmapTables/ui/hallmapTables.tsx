@@ -20,8 +20,8 @@ export const HallmapTables = () => {
 
     return (
         <HallmapWrapper>
-            <Hallmap setHallmap={setHallmap} />
             <PlacesList selectPlace={selectTablesByPlace} />
+            <Hallmap setHallmap={setHallmap} />
         </HallmapWrapper>
     );
 }

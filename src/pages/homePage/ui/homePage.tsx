@@ -9,7 +9,7 @@ export const HomePage = () => {
     return (
         <DashboardContainer>
             <TimeLine />
-            <Flex>
+            <Flex $height="100%">
                 <HallmapTables />
                 <Guests />
             </Flex>

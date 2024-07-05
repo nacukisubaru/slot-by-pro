@@ -4,7 +4,8 @@ export const Container = styled.div`
     display: flex;
     gap: 10px;
     position: absolute;
-    bottom: 25px;
+    top: 25px;
+    z-index: 1;
     left: 70px;
     padding: 11px 15px 11px 15px;
     background: #F5F5F5;
