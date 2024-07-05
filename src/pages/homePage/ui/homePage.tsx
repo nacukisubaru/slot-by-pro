@@ -1,18 +1,18 @@
 import { Guests } from "features/hallmapToolbar/guests";
-import { Flex } from "shared/ui/flex";
 import { DashboardContainer } from "widgets/dashboardContainer";
 import { HallmapTables } from "widgets/hallmapTables";
 import { TimeLine } from "widgets/hallmapToolbar";
+import { Container } from "./styles";
 
 export const HomePage = () => {
 
     return (
         <DashboardContainer>
             <TimeLine />
-            <Flex $height="100%">
+            <Container>
                 <HallmapTables />
                 <Guests />
-            </Flex>
+            </Container>
         </DashboardContainer>
     );
 }

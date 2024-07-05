@@ -4,13 +4,12 @@ import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapLoader, selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import * as Konva from 'konva';
-import { getStageFreeSpaceByMedia } from "../lib/utils";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
 }
 
-export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
+export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
 
     const dispatch = useAppDispatch();
     const tables = useAppSelector(selectHallmapTables);
@@ -19,29 +18,39 @@ export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
     const loader = useAppSelector(selectHallmapLoader);
     const resourcesState = useAppSelector(selectResourcesState);
     const [game, setGame] = useState<Game | undefined>();
-    
+
     useEffect(() => {
-        const width = getStageFreeSpaceByMedia();
         const stage = new Konva.Stage({
             container: 'hallmap',
-            width: window.innerWidth - width,
+            width: window.innerWidth,
             height: window.innerHeight - 150,
             draggable: true,
         });
 
-        const updateStageSize = () => {
-			stage.width(window.innerWidth - width);
-			stage.height(window.innerHeight);
-			stage.layer.batchDraw();
-		}
+        const updateLayout = () => {
+            const guestsPanelContainer = document.getElementById("guests-panel");
+            let offsetWidth = 0;
+            if (guestsPanelContainer) {
+                offsetWidth = guestsPanelContainer.offsetWidth; 
+            }
 
-        window.addEventListener('resize', updateStageSize);
-        
+            stage.width(window.innerWidth - offsetWidth);
+            stage.height(window.innerHeight - 150);
+            stage.layer.batchDraw();
+        }
+
+        window.addEventListener('orientationchange', () => {
+            setTimeout(updateLayout, 150);
+        });
+
+        window.addEventListener('resize', updateLayout);
+
         dispatch(getHallmapResources());
         setStage(stage);
         return () => {
             stage.destroy();
-            window.removeEventListener('resize', updateStageSize);
+            window.removeEventListener('resize', updateLayout);
+            window.removeEventListener('orientationchange', updateLayout);
         }
     }, []);
 
@@ -51,7 +60,7 @@ export const Hallmap: FC<HallmapProps> = ({setHallmap}) => {
             setHallmapInit(true);
             const game = new Game({ stage, tables });
             game.onSelectTable = (table: Table) => {
-                dispatch(selectTable({table}));
+                dispatch(selectTable({ table }));
             }
             setHallmap(game);
             setGame(game);

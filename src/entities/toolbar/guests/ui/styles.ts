@@ -2,28 +2,8 @@ import styled from "styled-components";
 
 export const Panel = styled.div`
     background: #e9e9e9;
-    width: 420px;
     height: auto;
-    /* width: 100%; */
     padding: 16px;
-    @media only screen and (min-device-width : 768px) and (max-device-width : 1024px) {
-        width: 270px;
-    }
-
-    @media only screen and (min-device-width : 240px) and (max-device-width : 540px) {
-        width: 120px;
-    }
-
-    @media only screen and (min-device-width : 768px) and (max-device-width : 1024px) {
-        width: 270px;
-    }
-
-    @media only screen 
-    and (min-device-width : 768px) 
-    and (max-device-width : 1024px) 
-    and (orientation : landscape) {
-        width: 238px;
-    }
 
 `;
 

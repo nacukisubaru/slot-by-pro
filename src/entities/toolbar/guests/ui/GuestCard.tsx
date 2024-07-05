@@ -45,7 +45,7 @@ interface GuestsPanelProps {
 
 export const GuestsPanel: FC<GuestsPanelProps> = ({ children }) => {
     return (
-        <Panel>
+        <Panel id="guests-panel">
             {children}
         </Panel>
     );
