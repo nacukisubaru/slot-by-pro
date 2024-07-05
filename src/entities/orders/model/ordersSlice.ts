@@ -21,6 +21,7 @@ export const ordersSlice = createSlice({
         builder
             .addCase(getOrdersByDateTime.pending, (state) => {
                 state.loading = true;
+                state.orders = [];
             })
             .addCase(getOrdersByDateTime.fulfilled, (state, action: PayloadAction<OrdersResponce>) => {
                 state.loading = false;
@@ -34,6 +35,7 @@ export const ordersSlice = createSlice({
 
             .addCase(getOrdersByStatus.pending, (state) => {
                 state.loading = true;
+                state.orders = [];
             })
             .addCase(getOrdersByStatus.fulfilled, (state, action: PayloadAction<OrdersResponce>) => {
                 state.loading = false;
