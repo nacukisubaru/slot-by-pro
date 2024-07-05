@@ -22,7 +22,6 @@ export const Guests = () => {
         if (timeslot) {
             const dt_start__lte = timeslot.dt_start;
             if (dt_start__lte) {
-                console.log({dt_start__lte})
                 dispatch(getOrdersByDateTime({ dt_start__lte }));
             }
         }

@@ -4,6 +4,7 @@ export const Panel = styled.div`
     background: #e9e9e9;
     height: auto;
     padding: 16px;
+    z-index: 0;
 
 `;
 
