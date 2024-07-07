@@ -86,8 +86,19 @@ export const changeOpenFieldByHour = (timeslotsMap: TimeslotsMap[], hours: strin
 }
 
 export const changeSelectedFieldBySlotTime = (timeslotsMap: TimeslotsMap[], slot: TimeslotMapItem, prevSlot: TimeslotMapItem, selected: boolean) => {
-    const { time, hours } = formatTime({ time: slot.dt_start });
-    const prevSlotHours = formatTime({ time: prevSlot.dt_start }).hours;
+    const formatedTime = formatTime({ time: slot.dt_start });
+    if (!formatedTime) {
+        return false;
+    }
+
+    const { time, hours } = formatedTime;
+
+    const prevSlotFormatedTime = formatTime({ time: prevSlot.dt_start });
+    if (!prevSlotFormatedTime) {
+        return false;
+    }
+
+    const prevSlotHours = prevSlotFormatedTime.hours;
 
     const slotsByHours = getTimeslotByHours(timeslotsMap, prevSlotHours);
     if (slotsByHours) {

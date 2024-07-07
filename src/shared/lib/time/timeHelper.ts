@@ -1,9 +1,13 @@
 import { FormatTimeObject, FormatTimeParams } from "./types";
 
-export const formatTime = ({time, day, byUtc = true}: FormatTimeParams): FormatTimeObject => {
+export const formatTime = ({time, day, byUtc = true}: FormatTimeParams): FormatTimeObject | false => {
     let date = new Date();
     if (time) {
         date = new Date(time);
+    }
+
+    if (isNaN(date.getTime())) {
+        return false;
     }
     
     if (day) {

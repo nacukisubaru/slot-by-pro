@@ -5,9 +5,10 @@ import { Provider } from 'react-redux';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TimeslotsTool } from './timeslotsTool';
 import { MAIN_COLOR } from 'shared/consts/styleValues';
-import { setupIntersectionMocking, mockAllIsIntersecting, resetIntersectionMocking} from "react-intersection-observer/test-utils";
+import { setupIntersectionMocking, resetIntersectionMocking} from "react-intersection-observer/test-utils";
+import { guestsReducer } from 'entities/toolbar/guests/model/guestsSlice';
 
-const store = configureStore({ reducer: { timeslotsReducer } });
+const store = configureStore({ reducer: { timeslotsReducer, guestsReducer } });
 
 const mockarray = [
     {

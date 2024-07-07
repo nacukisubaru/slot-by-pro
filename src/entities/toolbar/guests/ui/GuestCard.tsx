@@ -3,7 +3,7 @@ import { BasicCard } from "shared/ui/cards/basicCard";
 import { CardContent, Panel, TimeContent, Title } from "./styles";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { Flex } from "shared/ui/flex";
-import { FC, ReactNode } from "react";
+import { FC, ReactNode, useEffect, useState } from "react";
 import { GuestsCardProps } from "../types/types";
 import { BasicCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { formatTime } from "shared/lib/time";
@@ -17,6 +17,18 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     showButton = true
 }) => {
 
+    const [visitStart, setVisitStart] = useState('');
+    const [visitEnd, setVisitEnd] = useState('');
+
+    useEffect(() => {
+        const start = formatTime({ time: guestVisit.visitStart });
+        const end = formatTime({ time: guestVisit.visitEnd });
+        if (start && end) {
+            setVisitStart(start.time);
+            setVisitEnd(end.time);
+        }
+    }, [guestVisit.visitStart, guestVisit.visitEnd]);
+
     return (
         <BasicCard>
             <CardContent $paddingBottom={!showButton}>
@@ -24,8 +36,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                     <div>
                         <Title>{guestName}</Title>
                         <TimeContent>
-                            {formatTime({ time: guestVisit.visitStart }).time} - 
-                            {formatTime({ time: guestVisit.visitEnd }).time} {guestQuantity}
+                            {visitStart} - {visitEnd} {guestQuantity}
                         </TimeContent>
                     </div>
                     <div>

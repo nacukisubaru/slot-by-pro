@@ -3,17 +3,19 @@ import { vi } from 'vitest'
 import { screen, render, fireEvent, waitFor, within } from "@testing-library/react"
 import { it, expect, describe } from 'vitest'
 import { configureStore } from "@reduxjs/toolkit";
-import { getTimeslots, openSlots, setTimeslotsMapState, setTimeslotsState, timeslotsReducer } from "entities/toolbar/timeslots";
+import { getTimeslots, timeslotsReducer } from "entities/toolbar/timeslots";
 import { Provider } from "react-redux"
 import { TimeLine } from './timeLine';
 import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
 import * as thunkQ from 'shared/api/thunkQuery';
 import * as timeUtils from 'shared/lib/time';
-import { setupIntersectionMocking, mockAllIsIntersecting, resetIntersectionMocking} from "react-intersection-observer/test-utils";
+import { setupIntersectionMocking, resetIntersectionMocking} from "react-intersection-observer/test-utils";
+import { guestsReducer } from 'entities/toolbar/guests/model/guestsSlice';
 
 const makeStore = () => configureStore({
     reducer: {
-        timeslotsReducer
+        timeslotsReducer,
+        guestsReducer
     }
 });
 

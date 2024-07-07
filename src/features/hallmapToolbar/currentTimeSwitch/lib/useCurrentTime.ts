@@ -19,15 +19,17 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         if (timeslots.length) {
             const dateFromSlots = new Date(timeslots[0].dt_start);
             const date = new Date();
-
-            const { hours } = formatTime({ byUtc: false });
-            const formatStr = 'yyyy-MM-dd';
-            if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
-                await switchTime(date);
+            const formattedTime = formatTime({ byUtc: false });
+            if (formattedTime) {
+                const hours = formattedTime.hours;
+                const formatStr = 'yyyy-MM-dd';
+                if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
+                    await switchTime(date);
+                }
+                
+                await dispatch(openSlots({ hours }));
+                scrollByHours(hours);
             }
-            
-            await dispatch(openSlots({ hours }));
-            scrollByHours(hours);
         }
     }
 
@@ -46,10 +48,13 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
             if (slotsByHours) {
                 const slotByTime = getTimeslotByMinutesRange(slotsByHours, time);
                 if (slotByTime) {
-                    const timeText = formatTime({time: slotByTime.dt_start}).time;
-                    const notEqualsTime = currentTimeText !== timeText;
-                    if (notEqualsTime) {
-                        setCurrentTimeText(timeText);
+                    const formatedTime = formatTime({time: slotByTime.dt_start});
+                    if (formatedTime) {
+                        const timeText = formatedTime.time;
+                        const notEqualsTime = currentTimeText !== timeText;
+                        if (notEqualsTime) {
+                            setCurrentTimeText(timeText);
+                        }
                     }
                 } else {
                     if (notEqualsHours) {
