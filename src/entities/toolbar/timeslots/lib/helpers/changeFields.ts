@@ -1,49 +1,10 @@
 import { formatTime } from "shared/lib/time";
 import { TimeslotMapItem, TimeslotsMap } from "../../model/types";
-
+import { getTimeslotByField, getTimeslotByHours } from "./findTimeslots";
 
 interface ByFieldParams {
     field: string
     value: any
-}
-
-export const getTimeslotByHours = (
-    timeslotsMap: TimeslotsMap[], 
-    hours: string
-): TimeslotMapItem[] | false => {
-    const slot = timeslotsMap.find(item => item[0] == hours);
-    if (slot) {
-        return slot[1];
-    }
-
-    return false;
-}
-
-export const getTimeslotByField = (
-    timeslotsMap: TimeslotMapItem[], 
-    field: string,
-    value: any
-): TimeslotMapItem | false => {
-    const slot = timeslotsMap.find((item: any) => item[field] === value);
-    if (slot) {
-        return slot;
-    }
-
-    return false;
-}
-
-export const getTimeslotByMinutesRange = (timeslotsMap: TimeslotMapItem[], time: Date) => {
-    let minute = time.getUTCMinutes();
-    if (minute === 59) {
-        minute = minute -1;
-    }
-    
-    const slot = timeslotsMap.find((item: TimeslotMapItem) => minute >= item.minuteBeginSlot && minute < item.minuteEndSlot);
-    if (slot) {
-        return slot;
-    }
-
-    return false;
 }
 
 export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldValue: any, hours: string, byField?: ByFieldParams) => {
@@ -51,17 +12,23 @@ export const changeField = (timeslotsMap: TimeslotsMap[], field: string, fieldVa
     const changedSlots: TimeslotMapItem[] = [];
     if (slots) {
         slots.map((slot: any) => {
+
+            if (!(field in slot)) {
+                throw new Error(`Field ${field} does not exist in the slot object.`);
+            }
+
             if (byField) {
                 if (slot[byField['field']] === byField['value']) {
                     slot[field] = fieldValue;
                 }
             } else {
                 slot[field] = fieldValue;
-                changedSlots.push(slot);
             }
+
+            changedSlots.push(slot);
         });
     }
-
+    
     return changedSlots;
 }
 

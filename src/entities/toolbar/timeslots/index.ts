@@ -3,5 +3,5 @@ export { getTimeslots } from "./model/timeslotsThunk";
 export { mockData } from './model/mock';
 export { selectTimeslotsMap, selectTimeslots, selectTimeslotsLoader, selectLastTimeUse, selectOpenedTimeslots } from "./model/selectors";
 export { timeslotsReducer, openSlots, closeSlots, selectTimeslot, setTimeslotsState, setTimeslotsMapState } from "./model/timeslotsSlice";
-export { getTimeslotByField, getTimeslotByHours, getTimeslotByMinutesRange } from "./lib/helpers/changeFields";
+export { getTimeslotByField, getTimeslotByHours, getTimeslotByMinutesRange } from "./lib/helpers/findTimeslots";
 export type {UpdateTimeslotParams, TimeslotsMap, TimeslotMapItem} from './model/types';

@@ -8,7 +8,7 @@ export const useGetSlotsByDate = () => {
         const asyncTimeslots = getTimeslots({
             date_slot: formatWithLocale(date, 'yyyy-MM-dd')
         });
-        console.log({asyncTimeslots})
+        
         return dispatch(asyncTimeslots);
     }
 

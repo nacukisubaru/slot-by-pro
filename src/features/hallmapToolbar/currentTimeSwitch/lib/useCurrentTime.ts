@@ -1,5 +1,5 @@
 import { getOrdersByDateTime } from "entities/orders";
-import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, selectLastTimeUse, selectOpenedTimeslots, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
+import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
 import { useEffect, useRef, useState } from "react";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
@@ -83,7 +83,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     //TO DO REFACTOR выделить отдельно в хелпер
     const getWaitingGuests = async (hours: string) => {
         const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
-        if (openedTimeslots.length) {
+        if (openedTimeslots) {
             const dt_start__lte = openedTimeslots[0].dt_start;
             if (dt_start__lte) {
                 dispatch(getOrdersByDateTime({ dt_start__lte }));
