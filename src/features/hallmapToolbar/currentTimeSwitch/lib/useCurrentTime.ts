@@ -24,16 +24,17 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
             if (formattedTime) {
                 const hours = formattedTime.hours;
                 const formatStr = 'yyyy-MM-dd';
+                
                 if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
                     await switchTime(date);
+                } else {
+                    await dispatch(openSlots({ hours }));
+                    scrollByHours(hours);
                 }
                 
                 if (guestsTab === 'Ожидание') {
                     dispatch(getOrdersByDateTime({dt_start: timeslots[0].dt_start}));
                 }
-
-                await dispatch(openSlots({ hours }));
-                scrollByHours(hours);
             }
         }
     }
@@ -84,6 +85,16 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
             }
         }
     }, [formattedTime, time]);
+
+    useEffect(() => {
+        if (timeslotsMap) {
+            const formattedTime = formatTime({ byUtc: false });
+            if (formattedTime) {
+                const hours = formattedTime.hours;
+                scrollByHours(hours);
+            }
+        }
+    }, [timeslotsMap]);
 
     //TO DO REFACTOR выделить отдельно в хелпер
     const getWaitingGuests = async (hours: string) => {

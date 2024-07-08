@@ -18,6 +18,7 @@ const getFormatTime = (slot: Timeslot, getTime: Boolean = false): string | false
 export const mappingTimeslots = (timeslots: Timeslot[]) => {
     const map = new Map();
     if (timeslots && timeslots.length) {
+        const currentHours = new Date().getHours();
         timeslots.map((slot) => {
             let slots: TimeslotMapItem[] = [];
             const hours = getFormatTime(slot);
@@ -42,12 +43,16 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
                         color = FULL_SLOT;
                     }
 
+                    let is_open = false;
+                    if (currentHours == Number(hours)) {
+                        is_open = true;
+                    }
                         
                     const minuteBeginSlot = new Date(slot.dt_start).getUTCMinutes();
                     const cloneSlot: TimeslotMapItem = {
                         ...slot,
                         time,
-                        is_open: false,
+                        is_open,
                         selected: false,
                         minuteBeginSlot,
                         minuteEndSlot: 59,
