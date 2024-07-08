@@ -1,4 +1,5 @@
 import { getOrdersByDateTime } from "entities/orders";
+import { selectGuestsTab } from "entities/toolbar/guests";
 import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
 import { useEffect, useRef, useState } from "react";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
@@ -12,7 +13,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     const lastTimeUsed = useAppSelector(selectLastTimeUse);
     const [currentTimeText, setCurrentTimeText] = useState<string>('');
     const prevTimeText = useRef<string>(currentTimeText);
-
+    const guestsTab = useAppSelector(selectGuestsTab);
     const { formattedTime, time } = useTime();
 
     const setCurrentTime = async () => {        
@@ -27,6 +28,10 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
                     await switchTime(date);
                 }
                 
+                if (guestsTab === 'Ожидание') {
+                    dispatch(getOrdersByDateTime({dt_start: timeslots[0].dt_start}));
+                }
+
                 await dispatch(openSlots({ hours }));
                 scrollByHours(hours);
             }
