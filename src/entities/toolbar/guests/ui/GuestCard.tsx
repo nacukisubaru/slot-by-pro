@@ -7,19 +7,24 @@ import { FC, ReactNode, useEffect, useState } from "react";
 import { GuestsCardProps } from "../types/types";
 import { BasicCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { formatTime } from "shared/lib/time";
-
+import { toStartVisitForOrder } from "entities/orders";
+import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { selectGuestsTab } from "../model/selectors";
 
 export const GuestsCard: FC<GuestsCardProps> = ({
+    id,
     guestName,
     guestVisit,
     guestQuantity,
     tableName,
-    showButton = true
+    showButton = true,
+    buttonCallback
 }) => {
 
     const [visitStart, setVisitStart] = useState('');
     const [visitEnd, setVisitEnd] = useState('');
-
+    const currentTab = useAppSelector(selectGuestsTab);
+    
     useEffect(() => {
         const start = formatTime({ time: guestVisit.visitStart });
         const end = formatTime({ time: guestVisit.visitEnd });
@@ -28,6 +33,12 @@ export const GuestsCard: FC<GuestsCardProps> = ({
             setVisitEnd(end.time);
         }
     }, [guestVisit.visitStart, guestVisit.visitEnd]);
+
+    const dispatch = useAppDispatch();
+    const accomodateGuests = async () => {
+        await dispatch(toStartVisitForOrder({id}));
+        buttonCallback && buttonCallback(currentTab);
+    }
 
     return (
         <BasicCard>
@@ -44,7 +55,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                     </div>
                 </Flex>
                 {showButton && (
-                    <ButtonContained>
+                    <ButtonContained onClick={accomodateGuests}>
                         Разместить
                     </ButtonContained>
                 )}

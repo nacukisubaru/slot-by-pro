@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { thunkAxiosGet } from "shared/api/thunkQuery";
+import { thunkAxiosGet, thunkAxiosPost } from "shared/api/thunkQuery";
 import { OrdersByDateTimeParams, OrdersByStatusParams, OrdersResponce,  } from "./types";
 import { orders, ordersByDate, ordersDelayed } from "./mock";
 
@@ -36,5 +36,12 @@ export const getOrdersDelayed = createAsyncThunk<OrdersResponce>(
         }
 
        return await thunkAxiosGet({ path: `/api/v1/orders/delayed`, rejectWithValue });
+    }
+);
+
+export const toStartVisitForOrder = createAsyncThunk<OrdersResponce, {id: number}>(
+    'toStartVisitForOrder',
+    async (params, { rejectWithValue }) => {
+       return await thunkAxiosPost({ path: `/api/v1/orders/${params.id}/status/start_visit`, rejectWithValue });
     }
 );

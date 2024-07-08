@@ -45,21 +45,8 @@ export const ordersSlice = createSlice({
                 state.loading = false;
                 state.error = action.payload;
             })
-
-            .addCase(getOrdersDelayed.pending, (state) => {
-                state.loading = true;
-            })
-            .addCase(getOrdersDelayed.fulfilled, (state, action: PayloadAction<OrdersResponce>) => {
-                state.loading = false;
-                state.ordersDelayed = action.payload.results;
-                state.quantityDelayedOrders = state.ordersDelayed.length;
-            })
-            .addCase(getOrdersDelayed.rejected, (state, action) => {
-                state.loading = false;
-                state.error = action.payload;
-            });
     },
 });
 
 export const ordersReducer = ordersSlice.reducer;
-export const {} = ordersSlice.actions;
+export const { } = ordersSlice.actions;

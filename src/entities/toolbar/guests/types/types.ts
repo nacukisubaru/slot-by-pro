@@ -4,9 +4,11 @@ export interface GuestVisit {
 }
 
 export interface GuestsCardProps {
+    id: number
     guestName: string
     guestVisit: GuestVisit
     guestQuantity: number
     tableName: string,
     showButton: boolean
+    buttonCallback?: (value: any) => void
 }
