@@ -1,0 +1,1 @@
+export { MAIN_BG_COLOR } from "./styleValues";

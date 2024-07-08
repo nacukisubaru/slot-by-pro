@@ -7,7 +7,6 @@ export const Wrapper = styled.div`
     margin-top: -4px;
     margin: 0 10px;
 
-
     @media only screen and (min-device-width : 768px) and (max-device-width : 820px) and (orientation : portrait) {
         gap: 15px;
     }

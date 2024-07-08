@@ -29,6 +29,8 @@ input {
 
 body {
   margin: 0;
+  background: #F3F4F7;
+  color: black;
 }
 
 ul {
