@@ -22,12 +22,9 @@ export const Button = styled.button<Button>`
     display: flex;
     justify-content: center;
     align-items: center;
-
-    /* color: ${MAIN_COLOR}; */
     
     ${props => props.$isOpen &&
         css`
-            /* padding: 0px 3px 0px 3px; */
             width: 65px;
             border-radius: 50px;
         `
