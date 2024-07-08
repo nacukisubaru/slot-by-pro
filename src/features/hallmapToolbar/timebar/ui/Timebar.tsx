@@ -17,6 +17,7 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
     const slots = useAppSelector(selectOpenedTimeslots);
     const [selectedSlotIndex, setSelectedSlotIndex] = useState(0);
     const [timebarSlots, setTimebarSlots] = useState<TimeslotMapItem[]>([]);
+    const [isPrevClick, setPrevClick] = useState(false);
     const dispatch = useAppDispatch();
 
     const previousSlot = () => {
@@ -29,7 +30,7 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
                 dispatch(openSlots({ hours }));
             }
         }
-
+        setPrevClick(true);
         setSelectedSlotIndex(prevIndex => Math.max(prevIndex - 1, 0));
     };
 
@@ -48,8 +49,9 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
 
     useEffect(() => {
         if (slots.length) {
-            if (selectedSlotIndex === 0 && timebarSlots.length) {
-                setSelectedSlotIndex(slots.length - 1)
+            if (selectedSlotIndex === 0 && isPrevClick) {
+                setSelectedSlotIndex(slots.length - 1);
+                setPrevClick(false);
             } else {
                 setSelectedSlotIndex(0)
             }

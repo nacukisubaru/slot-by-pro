@@ -3,7 +3,7 @@ import { GuestsPanel, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "
 import { GuestsCardsList } from "entities/toolbar/guests/ui/GuestsCardsList";
 import { selectOpenedTimeslots, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { Timebar } from "features/hallmapToolbar/timebar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { SmallCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { Flex } from "shared/ui/flex";
@@ -17,6 +17,7 @@ export const Guests = () => {
     const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
     const quanOrders = useAppSelector(selectQuanOrdersDelayed);
     const dispatch = useAppDispatch();
+    const [isGuestsInit, setGuestsInit] = useState(false);
 
     const getWaitingGuests = (timeslot: TimeslotMapItem) => {
         if (timeslot) {
@@ -47,16 +48,15 @@ export const Guests = () => {
     }
 
     useEffect(() => {
-        dispatch(getOrdersDelayed());
-    }, []);
-
-    useEffect(() => {
-        console.log({ordersDelayed})
-    }, [ordersDelayed])
+        if (isGuestsInit) {
+            dispatch(getOrdersDelayed());
+        }
+        setGuestsInit(true);
+    }, [isGuestsInit]);
 
     return (
         <GuestsPanel>
-            <Tabs styles={{tabwrapperMargin: currentTab === "Ожидание" && '0' }}>
+            <Tabs styles={{tabwrapperMargin: currentTab === "Ожидание" ? '0' : '25px' }}>
                 <Tab
                     value='Опаздывают'
                     currentTab={currentTab}
@@ -64,8 +64,8 @@ export const Guests = () => {
                 >
                     <Flex $gap="10px" $cursor="pointer">
                         <div>Опаздывают</div>
-                        {quanOrders && (
-                             <SmallCircleButton color="#F75D61" >{quanOrders}</SmallCircleButton>
+                        {quanOrders > 0 && (
+                            <SmallCircleButton color="#F75D61" />
                         )}
                     </Flex>
                 </Tab>

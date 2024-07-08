@@ -10,13 +10,11 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
         let resources: Resource[] = [];
         let resourceTypes: ResourceType[] = [];
         let layoutItems: LayoutItem[] = [];
-        let places: LayoutItem[] = [];
 
         do {
             const resourcesResponse: ResourceResponce = await thunkAxiosGet({ path: `/api/v1/resources?next=${next}`, rejectWithValue });
             const resourceTypesResponse: ResourceTypeResponce = await thunkAxiosGet({ path: `/api/v1/resourcetypes?next=${next}`, rejectWithValue });
             const layoutItemsResponse: LayoutItemResponce = await thunkAxiosGet({ path: `/api/v1/layoutitems?next=${next}`, rejectWithValue });
-            const placesResponse: LayoutItemResponce =  await thunkAxiosGet({ path: `/api/v1/places`, rejectWithValue });
 
             if (resourcesResponse.results.length) {
                 resources.push(...resourcesResponse.results);
@@ -30,10 +28,6 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
                 layoutItems.push(...layoutItemsResponse.results);
             }
 
-            if (placesResponse.results.length) {
-                places.push(...placesResponse.results);
-            }
-
             next = resourcesResponse.next || resourceTypesResponse.next || layoutItemsResponse.next;
             
             if (next) {
@@ -45,8 +39,7 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
         return {
             resources,
             resourceTypes,
-            layoutItems,
-            places
+            layoutItems
         };
     }
 );

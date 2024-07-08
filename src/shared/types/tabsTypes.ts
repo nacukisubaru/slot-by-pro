@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 export interface TabsProps {
     children: ReactNode
+    styles?: {tabwrapperMargin: string}
 }
 
 export interface TabProps {

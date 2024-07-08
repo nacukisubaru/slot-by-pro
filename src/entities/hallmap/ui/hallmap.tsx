@@ -18,41 +18,47 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
     const loader = useAppSelector(selectHallmapLoader);
     const resourcesState = useAppSelector(selectResourcesState);
     const [game, setGame] = useState<Game | undefined>();
+    const [mapInit, setMapInit] = useState(false);
 
     useEffect(() => {
-        const stage = new Konva.Stage({
-            container: 'hallmap',
-            width: window.innerWidth,
-            height: window.innerHeight - 150,
-            draggable: true,
-        });
+        if (mapInit) {
+            const stage = new Konva.Stage({
+                container: 'hallmap',
+                width: window.innerWidth,
+                height: window.innerHeight - 150,
+                draggable: true,
+            });
 
-        const updateLayout = () => {
-            const guestsPanelContainer = document.getElementById("guests-panel");
-            let offsetWidth = 0;
-            if (guestsPanelContainer) {
-                offsetWidth = guestsPanelContainer.offsetWidth; 
+            const updateLayout = () => {
+                const guestsPanelContainer = document.getElementById("guests-panel");
+                let offsetWidth = 0;
+                if (guestsPanelContainer) {
+                    offsetWidth = guestsPanelContainer.offsetWidth; 
+                }
+
+                stage.width(window.innerWidth - offsetWidth);
+                stage.height(window.innerHeight - 150);
+                stage.layer.batchDraw();
             }
 
-            stage.width(window.innerWidth - offsetWidth);
-            stage.height(window.innerHeight - 150);
-            stage.layer.batchDraw();
+            window.addEventListener('orientationchange', () => {
+                setTimeout(updateLayout, 150);
+            });
+
+            window.addEventListener('resize', updateLayout);
+
+            dispatch(getHallmapResources());
+            setStage(stage);
+
+            return () => {
+                stage.destroy();
+                window.removeEventListener('resize', updateLayout);
+                window.removeEventListener('orientationchange', updateLayout);
+            }
         }
 
-        window.addEventListener('orientationchange', () => {
-            setTimeout(updateLayout, 150);
-        });
-
-        window.addEventListener('resize', updateLayout);
-
-        dispatch(getHallmapResources());
-        setStage(stage);
-        return () => {
-            stage.destroy();
-            window.removeEventListener('resize', updateLayout);
-            window.removeEventListener('orientationchange', updateLayout);
-        }
-    }, []);
+        setMapInit(true);
+    }, [mapInit]);
 
 
     useEffect(() => {

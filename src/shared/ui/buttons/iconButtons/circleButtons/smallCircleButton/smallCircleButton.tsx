@@ -3,7 +3,7 @@ import { Button } from "./styles";
 
 interface SmallCircleButtonProps {
     onClick?: () => void
-    children: ReactNode
+    children?: ReactNode
     color?: string
 }
 

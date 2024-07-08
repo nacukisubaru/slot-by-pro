@@ -15,10 +15,15 @@ export const PlacesList: FC<PlacesListProps> = ({ selectPlace }) => {
     const places = useAppSelector(selectPlaces);
     const dispatch = useAppDispatch();
     const [selectedItem, setSelectedItem] = useState<number>(1);
+    const [isPlacesInit, setPlacesInit] = useState(false);
 
     useEffect(() => {
-        dispatch(getPlaces())
-    }, [])
+        if (isPlacesInit) {
+            dispatch(getPlaces());
+        }
+        
+        setPlacesInit(true)
+    }, [isPlacesInit])
 
     const selectPlaceHandler = (placeId: number) => {
         setSelectedItem(placeId);
