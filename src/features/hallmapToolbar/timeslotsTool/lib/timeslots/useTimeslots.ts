@@ -89,7 +89,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
         dispatch(selectTimeslot({ slot }));
         dispatch(getResourcesState({dt_requested: slot.dt_start}));
         if (guestsTab === 'Ожидание') {
-            dispatch(getOrdersByDateTime({dt_start__lte: slot.dt_start}));
+            dispatch(getOrdersByDateTime({dt_start: slot.dt_start}));
         }
     }
 

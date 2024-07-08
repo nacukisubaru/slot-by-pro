@@ -20,9 +20,9 @@ export const Guests = () => {
 
     const getWaitingGuests = (timeslot: TimeslotMapItem) => {
         if (timeslot) {
-            const dt_start__lte = timeslot.dt_start;
-            if (dt_start__lte) {
-                dispatch(getOrdersByDateTime({ dt_start__lte }));
+            const dt_start = timeslot.dt_start;
+            if (dt_start) {
+                dispatch(getOrdersByDateTime({ dt_start }));
             }
         }
     }

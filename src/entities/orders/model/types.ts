@@ -3,7 +3,7 @@ import { Resource } from "entities/hallmap/model/types";
 type Status = 'new' | 'appointed' | 'visit_started' | 'visit_ended' | 'visit_missed' | 'waiting_list' | 'canceled' | 'in_progress';
 
 export interface OrdersByDateTimeParams {
-    dt_start__lte: string
+    dt_start: string
 }
 
 export interface OrdersByStatusParams {

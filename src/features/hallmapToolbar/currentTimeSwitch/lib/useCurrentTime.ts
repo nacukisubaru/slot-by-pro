@@ -84,9 +84,9 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     const getWaitingGuests = async (hours: string) => {
         const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
         if (openedTimeslots) {
-            const dt_start__lte = openedTimeslots[0].dt_start;
-            if (dt_start__lte) {
-                dispatch(getOrdersByDateTime({ dt_start__lte }));
+            const dt_start = openedTimeslots[0].dt_start;
+            if (dt_start) {
+                dispatch(getOrdersByDateTime({ dt_start }));
             }
         }
     }
