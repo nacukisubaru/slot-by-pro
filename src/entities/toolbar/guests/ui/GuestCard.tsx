@@ -16,7 +16,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     guestName,
     guestVisit,
     guestQuantity,
-    tableName,
+    tables,
     showButton = true,
     buttonCallback
 }) => {
@@ -50,9 +50,11 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                             {visitStart} - {visitEnd} {guestQuantity}
                         </TimeContent>
                     </div>
-                    <div>
-                        <BasicCircleButton>{tableName}</BasicCircleButton>
-                    </div>
+                    <Flex $gap="5px">
+                        {tables.map(table => {
+                            return <BasicCircleButton>{table}</BasicCircleButton>;
+                        })}
+                    </Flex>
                 </Flex>
                 {showButton && (
                     <ButtonContained onClick={accomodateGuests}>

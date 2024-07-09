@@ -8,7 +8,7 @@ export interface GuestsCardProps {
     guestName: string
     guestVisit: GuestVisit
     guestQuantity: number
-    tableName: string,
+    tables: string[],
     showButton: boolean
     buttonCallback?: (value: any) => void
 }

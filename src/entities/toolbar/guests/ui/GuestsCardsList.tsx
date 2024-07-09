@@ -13,22 +13,16 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders, showButton =
     return (
         <GuestCardContainer>
             {orders.map(order => {
-                return (
-                    <>
-                        {order.appointment.resources.map((resource) => {
-                            return <GuestsCard
-                                id={order.id}
-                                guestName={order.person.name}
-                                guestVisit={{ visitStart: order.appointment.dt_visit_start, visitEnd: order.appointment.dt_visit_end }}
-                                guestQuantity={order.participants_count}
-                                tableName={resource.name}
-                                showButton={showButton}
-                                buttonCallback={buttonCallback}
-                            />
-                        })}
-                    </>
-                )
+                return <GuestsCard
+                    id={order.id}
+                    guestName={order.person.name}
+                    guestVisit={{ visitStart: order.appointment.dt_visit_start, visitEnd: order.appointment.dt_visit_end }}
+                    guestQuantity={order.participants_count}
+                    showButton={showButton}
+                    tables={order.appointment.resources.map((resource) => resource.name)}
+                    buttonCallback={buttonCallback}
+                />
             })}
-       </GuestCardContainer>
+        </GuestCardContainer>
     )
 }

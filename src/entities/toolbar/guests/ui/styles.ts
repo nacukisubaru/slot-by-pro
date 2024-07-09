@@ -10,7 +10,7 @@ export const Panel = styled.div`
 
 export const GuestCardContainer = styled.div`
     overflow-y: auto;
-    height: 100%;
+    height: 70vh;
 `;
 
 interface CardContentProps {
