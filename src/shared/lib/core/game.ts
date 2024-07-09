@@ -39,8 +39,8 @@ export class Game {
 	private mode = '';
 	private backgroundImage: Konva.Image;
 
-	private layer: Konva.Layer;
-	private stage: Konva.Stage;
+	private layer: Konva.default.Layer;
+	private stage: Konva.default.Stage;
 	private tables: HallmapTable[] = [];
 
 	constructor({ onReady, onSelectTable, stage, tables }: GameConstructorParams) {
@@ -55,7 +55,7 @@ export class Game {
 		this.stage = stage;
 		this.tables = tables;
 		this.init();
-		this.scaling();
+		this.stage.on('wheel', this.scaling);
 		this.setMode(MODES.EDITOR);
 		console.log(this);
 		// this.setBg(assets.car);
@@ -143,34 +143,13 @@ export class Game {
 		this.layer.add(bg)
 	}
 
-	private scaling() {
-		window.addEventListener('wheel', (e) => {
-			e.preventDefault()
 
-			let deltaY = e.deltaY;
-
-			if (deltaY < 0) {
-				deltaY = -100;
-			}
-			if (deltaY > 0) {
-				deltaY = 100;
-			}
-
-			const scaleFactor = deltaY * -0.01;
-
-			if (this.stage.scaleX() >= MAX_SCALE && deltaY < 0) {
-				this.stage.scaleX(MAX_SCALE);
-				return
-			}
-			if (this.stage.scaleX() <= MIN_SCALE && deltaY > 0) {
-				this.stage.scaleX(MIN_SCALE);
-				return
-			}
-
-			this.stage.scaleX(this.stage.scaleX() + scaleFactor * .05);
-			this.stage.scaleY(this.stage.scaleY() + scaleFactor * .05);
-
-		}, { passive: false })
+	private scaling(event: Konva.default.KonvaEventObject<WheelEvent>) {
+		event.evt.preventDefault();
+		const oldScale = event.currentTarget.scaleX();
+		const wheel = event.evt.deltaY > 0 ? 1.1 : 0.9;
+		const newScale = oldScale * wheel;
+		event.currentTarget.scale({ x: newScale, y: newScale });
 	}
 
 	private createTables() {
