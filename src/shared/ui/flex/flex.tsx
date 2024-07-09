@@ -13,6 +13,7 @@ interface Flex {
     $margin?: string
     $gap?: string
     $cursor?: string
+    $color?: string
 }
 
 export const Flex = styled.div<Flex>`
