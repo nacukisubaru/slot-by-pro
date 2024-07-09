@@ -1,6 +1,6 @@
 
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { CardContent, Panel, TimeContent, Title } from "./styles";
+import { CardContent, CardInfo, Panel, TimeContent, Icon, TimeText, Title } from "./styles";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { Flex } from "shared/ui/flex";
 import { FC, ReactNode, useEffect, useState } from "react";
@@ -10,6 +10,9 @@ import { formatTime } from "shared/lib/time";
 import { toStartVisitForOrder } from "entities/orders";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectGuestsTab } from "../model/selectors";
+import { Time } from "shared/ui/buttons/icons/time";
+import { GuestsIcon } from "shared/ui/buttons/icons/guests";
+
 
 export const GuestsCard: FC<GuestsCardProps> = ({
     id,
@@ -24,7 +27,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     const [visitStart, setVisitStart] = useState('');
     const [visitEnd, setVisitEnd] = useState('');
     const currentTab = useAppSelector(selectGuestsTab);
-    
+
     useEffect(() => {
         const start = formatTime({ time: guestVisit.visitStart });
         const end = formatTime({ time: guestVisit.visitEnd });
@@ -36,18 +39,23 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 
     const dispatch = useAppDispatch();
     const accomodateGuests = async () => {
-        await dispatch(toStartVisitForOrder({id}));
+        await dispatch(toStartVisitForOrder({ id }));
         buttonCallback && buttonCallback(currentTab);
     }
 
     return (
         <BasicCard>
             <CardContent $paddingBottom={!showButton}>
-                <Flex $justify="space-between">
+                <CardInfo>
                     <div>
                         <Title>{guestName}</Title>
                         <TimeContent>
-                            {visitStart} - {visitEnd} {guestQuantity}
+                            <Icon><Time /></Icon>
+                            <TimeText>{visitStart} - {visitEnd}</TimeText>
+                            <div>
+                                <GuestsIcon />
+                            </div>
+                            <TimeText>{guestQuantity}</TimeText>
                         </TimeContent>
                     </div>
                     <Flex $gap="5px">
@@ -55,9 +63,9 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                             return <BasicCircleButton>{table}</BasicCircleButton>;
                         })}
                     </Flex>
-                </Flex>
+                </CardInfo>
                 {showButton && (
-                    <ButtonContained onClick={accomodateGuests}>
+                    <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
                         Разместить
                     </ButtonContained>
                 )}

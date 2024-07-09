@@ -1,7 +1,8 @@
+import { SECONDARY_BG_COLOR } from "shared/consts";
 import styled, { css } from "styled-components";
 
 export const Panel = styled.div`
-    background: #e9e9e9;
+    background: ${SECONDARY_BG_COLOR};
     height: auto;
     padding: 16px;
     z-index: 0;
@@ -26,16 +27,40 @@ export const CardContent = styled.div<CardContentProps>`
     margin-bottom: 15px;
 `;
 
-export const Title = styled.p`
-    color: #000000;
-    font-weight: 600;
-    font-size: 14px;
-    margin: 0;
+export const CardInfo = styled.div`
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-family: Open Sans;
 `;
 
-export const TimeContent = styled.p`
+export const Title = styled.div`
+    color: #000000;
+    font-weight: 600;
+    font-size: 18px;
+    margin: 0;
+    line-height: 21.6px;
+    margin-bottom: 10px;
+`;
+
+export const TimeContent = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 7px;
     color: #666666;
     font-weight: 500;
     font-size: 14px;
     line-height: 18px;
+`;
+
+export const TimeText = styled.div`
+    font-size: 16px;
+    color: #060913;
+    font-weight: 400;
+    line-height: 19.2px;
+`;
+
+export const Icon = styled.div`
+    position: relative;
+    top: 1px;
 `;

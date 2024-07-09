@@ -1,1 +1,1 @@
-export { MAIN_BG_COLOR } from "./styleValues";
+export { MAIN_BG_COLOR, MAIN_HOVER_COLOR, SECONDARY_BG_COLOR } from "./styleValues";
