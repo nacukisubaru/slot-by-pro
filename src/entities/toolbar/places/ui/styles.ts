@@ -1,3 +1,5 @@
+import { SECONDARY_BG_COLOR } from "shared/consts";
+import { MAIN_COLOR, TEXT_COLOR } from "shared/consts/styleValues";
 import styled, { css } from "styled-components";
 
 export const Container = styled.div`
@@ -7,22 +9,22 @@ export const Container = styled.div`
     top: 25px;
     z-index: 1;
     left: 70px;
-    padding: 11px 15px 11px 15px;
-    background: #F5F5F5;
-    border-radius: 6px;
+    padding: 5px;
+    background: ${SECONDARY_BG_COLOR};
+    border-radius: 17px;
 `;
 
 export const Button = styled.button<Button>`
-    background: #D9D9D9;
-    color: #000000;
-    //TO DO скачать поставить шрифт
-    /* font-family: Roboto; */
+    background: ${MAIN_COLOR};
+    color: white;
+    font-family: Open Sans;
     font-weight: 400;
 
     ${props => !props.$isSelected && css`
         background: transparent;
-        color: #666666;
+        color: ${TEXT_COLOR};
     `}
-    padding: 4px 20px 4px 20px;
-    border-radius: 4px;
+    
+    padding: 10px 35px 10px 35px;
+    border-radius: 17px;
 `;
