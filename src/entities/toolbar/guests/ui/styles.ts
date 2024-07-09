@@ -30,7 +30,7 @@ export const CardContent = styled.div<CardContentProps>`
 export const CardInfo = styled.div`
     display: flex;
     justify-content: space-between;
-    margin-bottom: 10px;
+    padding-bottom: 10px;
     font-family: Open Sans;
 `;
 
@@ -40,7 +40,7 @@ export const Title = styled.div`
     font-size: 18px;
     margin: 0;
     line-height: 21.6px;
-    margin-bottom: 10px;
+    padding-bottom: 10px;
 `;
 
 export const TimeContent = styled.div`

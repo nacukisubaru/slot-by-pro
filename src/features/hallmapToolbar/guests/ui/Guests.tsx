@@ -4,6 +4,7 @@ import { GuestsCardsList } from "entities/toolbar/guests/ui/GuestsCardsList";
 import { selectOpenedTimeslots, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { Timebar } from "features/hallmapToolbar/timebar";
 import { useEffect, useState } from "react";
+import { FULL_SLOT, MAIN_COLOR } from "shared/consts/styleValues";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { SmallCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { Flex } from "shared/ui/flex";
@@ -65,14 +66,14 @@ export const Guests = () => {
                     <Flex $gap="10px" $cursor="pointer">
                         <div>Опаздывают</div>
                         {quanOrders > 0 && (
-                            <SmallCircleButton color="#F75D61" />
+                            <SmallCircleButton color={FULL_SLOT} />
                         )}
                     </Flex>
                 </Tab>
                 <Tab value='Ожидание' currentTab={currentTab} onClick={selectTab}>
                     <Flex $gap="10px" $cursor="pointer">
                         Ожидание
-                        <SmallCircleButton color="#BBBBBB">{quanOrdersByStatus}</SmallCircleButton>
+                        <SmallCircleButton color={MAIN_COLOR}>{quanOrdersByStatus}</SmallCircleButton>
                     </Flex>
                 </Tab>
 

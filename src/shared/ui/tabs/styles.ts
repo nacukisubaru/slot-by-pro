@@ -1,18 +1,23 @@
+import { MAIN_TEXT_COLOR, TEXT_COLOR } from "shared/consts/styleValues";
 import { TabElementProps, TabsWrapperProps } from "shared/types/tabsTypes";
 import styled, { css } from "styled-components";
 
 export const TabElement = styled.div<TabElementProps>`
     padding: 10px;
     cursor: pointer;
-    color: #666666;
+    color: ${TEXT_COLOR};
     border-radius: 4px;
+    font-family: Open Sans;
+    font-weight: 600;
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
     
     ${props => props.$isHighlighted && css`
-        background: #D9D9D9;
-        color: black;
+        color: ${MAIN_TEXT_COLOR};
+        text-decoration: underline;
+        text-underline-offset: 7px;
+        text-decoration-thickness: 2px;
     `}
 `;
 
