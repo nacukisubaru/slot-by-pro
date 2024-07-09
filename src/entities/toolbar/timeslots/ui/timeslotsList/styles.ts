@@ -1,3 +1,4 @@
+import { STAFF_COLOR } from "shared/consts";
 import styled from "styled-components";
 
 interface SlotHour {
@@ -12,4 +13,18 @@ export const Timeslot = styled.div<SlotHour>`
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
+`;
+
+export const Container = styled.div`
+    display: flex;
+    justify-content: center;
+    position: relative;
+    gap: 5px;
+    cursor: pointer;
+    
+    border-right: 2px solid  ${STAFF_COLOR};
+    padding-right: 7px;
+
+    margin-top: -10px;
+    padding-top: 25px;
 `;

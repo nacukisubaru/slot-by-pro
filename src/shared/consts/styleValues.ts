@@ -7,3 +7,4 @@ export const MAIN_BG_COLOR = '#F3F4F7';
 export const SECONDARY_BG_COLOR = '#E3EBF4';
 export const MAIN_TEXT_COLOR = '#577CF0';
 export const TEXT_COLOR = '#060913';
+export const STAFF_COLOR = '#A1AAC6';
