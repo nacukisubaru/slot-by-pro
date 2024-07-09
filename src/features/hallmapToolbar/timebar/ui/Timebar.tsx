@@ -1,4 +1,4 @@
-import { openSlots, selectOpenedTimeslots, selectSelectedTimeslot, TimeslotMapItem } from "entities/toolbar/timeslots";
+import { findTimeslotIndexByMinutesRange, openSlots, selectOpenedTimeslots, selectSelectedTimeslot, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
@@ -40,23 +40,35 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
             if (formatedTime) {
                 const { hours } = formatedTime;
                 dispatch(openSlots({ hours }));
-                setSelectedSlotIndex(0);
             }
         }
 
         setSelectedSlotIndex(prevIndex => Math.min(prevIndex + 1, slots.length - 1));
     };
 
-    useEffect(() => {
+    const timebarSlotsInit = (slots: TimeslotMapItem[]) => {
         if (slots.length) {
             if (selectedSlotIndex === 0 && isPrevClick) {
                 setSelectedSlotIndex(slots.length - 1);
                 setPrevClick(false);
             } else {
-                setSelectedSlotIndex(0)
+                setSelectedSlotIndex(0);
             }
+
+            const slotDay = new Date(slots[0].dt_start);
+            if (slotDay.getUTCHours() === new Date().getHours()) {
+                const slotIndex = findTimeslotIndexByMinutesRange(slots, new Date());
+                if (slotIndex) {
+                    setSelectedSlotIndex(slotIndex);
+                }
+            }
+
             setTimebarSlots(slots);
         }
+    }
+
+    useEffect(() => {
+        timebarSlotsInit(slots);
     }, [slots]);
 
     useEffect(() => {

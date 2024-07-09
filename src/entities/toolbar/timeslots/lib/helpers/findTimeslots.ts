@@ -1,7 +1,7 @@
 import { TimeslotMapItem, TimeslotsMap } from "../..";
 
 export const getTimeslotByHours = (
-    timeslotsMap: TimeslotsMap[], 
+    timeslotsMap: TimeslotsMap[],
     hours: string
 ): TimeslotMapItem[] | false => {
     const slot = timeslotsMap.find(item => item[0] == hours);
@@ -13,7 +13,7 @@ export const getTimeslotByHours = (
 }
 
 export const getTimeslotByField = (
-    timeslotsMap: TimeslotMapItem[], 
+    timeslotsMap: TimeslotMapItem[],
     field: string,
     value: any
 ): TimeslotMapItem | false => {
@@ -25,15 +25,34 @@ export const getTimeslotByField = (
     return false;
 }
 
-export const getTimeslotByMinutesRange = (timeslotsMap: TimeslotMapItem[], time: Date) => {
+export const prepareFuncForFindSlotByMinutesRange = (time: Date) => {
     let minute = time.getUTCMinutes();
     if (minute === 59) {
-        minute = minute -1;
+        minute = minute - 1;
     }
-    
-    const slot = timeslotsMap.find((item: TimeslotMapItem) => minute >= item.minuteBeginSlot && minute < item.minuteEndSlot);
+
+    const findFunction = (item: TimeslotMapItem) => minute >= item.minuteBeginSlot && minute < item.minuteEndSlot;
+    return findFunction;
+}
+
+export const getTimeslotByMinutesRange = (timeslotsMap: TimeslotMapItem[], time: Date) => {
+    const func = prepareFuncForFindSlotByMinutesRange(time);
+
+    const slot = timeslotsMap.find(func);
     if (slot) {
         return slot;
+    }
+
+    return false;
+}
+
+
+export const findTimeslotIndexByMinutesRange = (timeslotsMap: TimeslotMapItem[], time: Date) => {
+    const func = prepareFuncForFindSlotByMinutesRange(time);
+
+    const slotIndex = timeslotsMap.findIndex(func);
+    if (slotIndex) {
+        return slotIndex;
     }
 
     return false;
