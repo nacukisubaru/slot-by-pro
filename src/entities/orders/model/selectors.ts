@@ -1,0 +1,28 @@
+import { createSelector } from '@reduxjs/toolkit'
+import { OrdersState } from './types';
+
+
+const selectBase = createSelector(
+    (state: RootState) => state,
+    (state: RootState) => state.ordersReducer
+);
+
+export const selectOrders = createSelector(
+    selectBase,
+    (state: OrdersState) => state.orders
+);
+
+export const selectOrdersDelayed = createSelector(
+    selectBase,
+    (state: OrdersState) => state.ordersDelayed
+);
+
+export const selectQuanOrdersByStatus = createSelector(
+    selectBase,
+    (state: OrdersState) => state.quantityOrdersByStatus
+);
+
+export const selectQuanOrdersDelayed = createSelector(
+    selectBase,
+    (state: OrdersState) => state.quantityDelayedOrders
+);

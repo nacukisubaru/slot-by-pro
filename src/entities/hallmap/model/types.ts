@@ -1,0 +1,82 @@
+import { Table, TSize } from "shared/lib/core"
+import { TNext } from "shared/types"
+
+export interface HallmapResources {
+    resources: Resource[],
+    resourceTypes: ResourceType[],
+    layoutItems: LayoutItem[]
+}
+
+export interface HallmapTable {
+    resourceType: ResourceType,
+    resource: Resource,
+    config: TConfig
+}
+
+export interface HallmapState extends HallmapResources {
+    hallmapTables: HallmapTable[],
+    resourcesState: ResourcesState[],
+    selectedTables: Table[],
+    loading: boolean,
+    error: object | null
+}
+
+export interface Resource {
+    id: number,
+    uid: string,
+    name: string,
+    is_active: boolean,
+    notes: string,
+    use_by: string,
+    resource_type: number,
+    place: number
+}
+
+export interface ResourceType {
+    id: number,
+    name: string,
+    capacity: number,
+    size: TSize,
+    form: string
+}
+
+export type TConfig = Config | null;
+
+export interface Config {
+    x: number,
+    y: number
+}
+
+export interface LayoutItem {
+    id: number,
+    config: TConfig,
+    layout: number,
+    resource: number
+}
+
+export interface ResourceResponce {
+    next: TNext,
+    results: Resource[]
+}
+
+export interface ResourceTypeResponce {
+    next: TNext,
+    results: ResourceType[]
+}
+
+export interface LayoutItemResponce {
+    next: TNext,
+    results: LayoutItem[]
+}
+
+export interface ResourcesState {
+    id: number;
+    name: string;
+    is_active: boolean;
+    state: string;
+    booked: number;
+}
+
+export interface ResourcesStateParams {
+    dt_requested: string
+}

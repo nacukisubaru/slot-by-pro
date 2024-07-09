@@ -1,0 +1,1 @@
+type TChangeDayFunc = (day: Date) => void

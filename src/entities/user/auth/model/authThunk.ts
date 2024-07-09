@@ -5,6 +5,6 @@ import { IAuthResponse, IUserCredentials } from './types'
 export const authorize = createAsyncThunk<IAuthResponse, IUserCredentials>(
     '/api/token/',
     async(userCredentials: IUserCredentials, {rejectWithValue}) => {
-        return thunkAxiosPost('/api/token/', userCredentials, false, rejectWithValue);
+        return thunkAxiosPost({path: '/api/token/', params: userCredentials, isApi: false, rejectWithValue});
     }
 );

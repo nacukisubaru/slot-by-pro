@@ -3,10 +3,11 @@ import { Button } from "./styles";
 
 interface ButtonContained {
     children: ReactNode
+    onClick?: () => void
 }
 
-export const ButtonContained: FC<ButtonContained> = ({children}) => {
+export const ButtonContained: FC<ButtonContained> = ({children, onClick}) => {
     return (
-        <Button role="button-contained">{children}</Button>
+        <Button role="button-contained" onClick={onClick}>{children}</Button>
     );
 }

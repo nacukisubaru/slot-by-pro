@@ -1,79 +1,242 @@
-import { screen, render, fireEvent  } from "@testing-library/react"
 
+import { vi } from 'vitest'
+import { screen, render, fireEvent, waitFor, within } from "@testing-library/react"
 import { it, expect, describe } from 'vitest'
-import { formatDateToDayMonthAndWeek, formatWithLocale } from "shared/lib/datepicker/dateHelper";
-import { addDays } from "date-fns";
-import { TimeLine } from "./timeLine";
 import { configureStore } from "@reduxjs/toolkit";
-import { authReducer } from "entities/user/auth";
-import { timeslotsReducer } from "entities/hallmapToolbar/timeslots";
+import { getTimeslots, timeslotsReducer } from "entities/toolbar/timeslots";
 import { Provider } from "react-redux"
+import { TimeLine } from './timeLine';
+import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
+import * as thunkQ from 'shared/api/thunkQuery';
+import * as timeUtils from 'shared/lib/time';
+import { setupIntersectionMocking, resetIntersectionMocking} from "react-intersection-observer/test-utils";
+import { guestsReducer } from 'entities/toolbar/guests/model/guestsSlice';
 
 const makeStore = () => configureStore({
     reducer: {
-        authReducer,
-        timeslotsReducer
+        timeslotsReducer,
+        guestsReducer
     }
 });
+
 const store = makeStore();
-describe('<DatePickerInput />', () => {
-    it('open and close calendar', () => {
+
+window.HTMLElement.prototype.scrollIntoView = function () { };
+vi.mock('shared/lib/time/useTime.ts', () => ({
+    useTime: vi.fn()
+}));
+
+describe('<Timeline />', () => {
+    beforeEach(() => {
+        setupIntersectionMocking(vi.fn as unknown as typeof jest.fn);
+        timeUtils.useTime.mockReturnValue({
+            formattedTime: { hours: '12', timeWithSec: '12:00:00' },
+            time: dateMock
+        });
+    });
+
+    afterEach(() => {
+        resetIntersectionMocking();
+        vi.resetAllMocks();
+    })
+
+    const dateMock = new Date();
+    dateMock.setHours(12);
+    dateMock.setMinutes(0)
+
+    const mockarray = [
+        {
+            "dt_start": "2024-06-14T12:00:00Z",
+            "dt_end": "2024-06-14T12:15:00Z",
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+        {
+            "dt_start": "2024-06-14T12:15:00Z",
+            "dt_end": "2024-06-14T12:30:00Z",
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+        {
+            "dt_start": "2024-06-14T12:30:00Z",
+            "dt_end": "2024-06-14T12:45:00Z",
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+
+        {
+            "dt_start": "2024-06-14T12:45:00Z",
+            "dt_end": "2024-06-14T13:00:00Z",
+            "max_capacity": 12,
+            "max_excess": 2,
+            "booked": 0,
+            "vacancies": 12,
+            "is_overbooked": false
+        },
+
+    ];
+
+    const mockMap = [
+        [
+            "12",
+            [
+                {
+                    "dt_start": "2024-06-14T12:00:00Z",
+                    "dt_end": "2024-06-14T12:15:00Z",
+                    "max_capacity": 12,
+                    "max_excess": 2,
+                    "booked": 0,
+                    "vacancies": 12,
+                    "is_overbooked": false,
+                    "time": "12:00",
+                    "is_open": false,
+                    "selected": false,
+                    "minuteBeginSlot": 0,
+                    "minuteEndSlot": 15,
+                    "color": "#80ED76"
+                },
+                {
+                    "dt_start": "2024-06-14T12:15:00Z",
+                    "dt_end": "2024-06-14T12:30:00Z",
+                    "max_capacity": 12,
+                    "max_excess": 2,
+                    "booked": 0,
+                    "vacancies": 12,
+                    "is_overbooked": false,
+                    "time": "12:15",
+                    "is_open": false,
+                    "selected": false,
+                    "minuteBeginSlot": 15,
+                    "minuteEndSlot": 30,
+                    "color": "#80ED76"
+                },
+                {
+                    "dt_start": "2024-06-14T12:30:00Z",
+                    "dt_end": "2024-06-14T12:45:00Z",
+                    "max_capacity": 12,
+                    "max_excess": 2,
+                    "booked": 0,
+                    "vacancies": 12,
+                    "is_overbooked": false,
+                    "time": "12:30",
+                    "is_open": false,
+                    "selected": false,
+                    "minuteBeginSlot": 30,
+                    "minuteEndSlot": 45,
+                    "color": "#80ED76"
+                },
+                {
+                    "dt_start": "2024-06-14T12:45:00Z",
+                    "dt_end": "2024-06-14T13:00:00Z",
+                    "max_capacity": 12,
+                    "max_excess": 2,
+                    "booked": 0,
+                    "vacancies": 12,
+                    "is_overbooked": false,
+                    "time": "12:45",
+                    "is_open": false,
+                    "selected": false,
+                    "minuteBeginSlot": 45,
+                    "minuteEndSlot": 59,
+                    "color": "#80ED76"
+                }
+            ]
+        ]
+    ];
+
+    it('renders slots after axios click by date picker control button', async () => {
         render(
-            <Provider store={store}><TimeLine /></Provider>
+            <Provider store={store}>
+                <TimeLine />
+            </Provider>
         );
-        const dateText = screen.getByRole("date-text");
-        expect(dateText).toBeInTheDocument();
-        fireEvent.click(dateText);
-        
-        let calendar = screen.getByRole("calendar");
-        expect(calendar).toBeInTheDocument();
-        expect(calendar).toHaveStyle(`display: 'block'`);
 
-        fireEvent.click(dateText);
-        calendar = screen.getByRole("calendar");
-        expect(calendar).toHaveStyle(`display: 'none'`);
-    });
+        vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
 
-    it('switch date in calendar', () => {
-        render(   <Provider store={store}><TimeLine /></Provider>);
-        
-        const dateText = screen.getByRole("date-text");
-        fireEvent.click(dateText);
-      
-        const day = new Date();
-        const nextDay = addDays(day, 1);
-        const dayFormatBefore = formatDateToDayMonthAndWeek(day);
-
-        const dateTextBeforeClick = screen.getByText(dayFormatBefore);
-        expect(dateTextBeforeClick).toBeInTheDocument();
-
-        const dayFormatAfter = formatDateToDayMonthAndWeek(nextDay);
-
-        const nextDayStr = screen.getByText(formatWithLocale(nextDay, `dd`));
-        fireEvent.click(nextDayStr);
-
-        const dateTextAfterClick = screen.getByText(dayFormatAfter);
-        expect(dateTextAfterClick).toBeInTheDocument();
-    });
-
-    it('switch date after click by icon buttons', () => {
-        render(   <Provider store={store}><TimeLine /></Provider>);
-        
-        const day = new Date();
-        const nextDay = addDays(day, 1);
-        const dayFormatBefore = formatDateToDayMonthAndWeek(day);
-        const dayFormatAfter = formatDateToDayMonthAndWeek(nextDay);
-
-        const iconButtons = screen.getAllByRole("icon-button");
-        const forward = iconButtons[1];
-        const back = iconButtons[0];
-
+        const datePickerInputComponent = screen.getByTestId('date-picker-input');
+        const forward = within(datePickerInputComponent).getByRole('arrow-right-button');
         fireEvent.click(forward);
-        const dateTextAfterClick = screen.getByText(dayFormatAfter);
-        expect(dateTextAfterClick).toBeInTheDocument();
+
+        await waitFor(() => {
+            expect(store.getState().timeslotsReducer.timeslotsMap).toEqual(mockMap);
+            expect(store.getState().timeslotsReducer.timeslots).toEqual(mockarray);
+
+            const timeslots = screen.getByTestId('timeslots-list');
+            expect(within(timeslots).getByRole('hour-12')).toBeInTheDocument();
+        });
+    });
+
+    it('renders slots after axios click by date picker control button', async () => {
+        render(
+            <Provider store={store}>
+                <TimeLine />
+            </Provider>
+        );
+
+        vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
+
+        const datePickerInputComponent = screen.getByTestId('date-picker-input');
+        const back = within(datePickerInputComponent).getByRole('arrow-left-button');
 
         fireEvent.click(back);
-        const dateTextBeforeClick = screen.getByText(dayFormatBefore);
-        expect(dateTextBeforeClick).toBeInTheDocument();
+
+        await waitFor(() => {
+            expect(store.getState().timeslotsReducer.timeslotsMap).toEqual(mockMap);
+            expect(store.getState().timeslotsReducer.timeslots).toEqual(mockarray);
+
+            const timeslots = screen.getByTestId('timeslots-list');
+            expect(within(timeslots).getByRole('hour-12')).toBeInTheDocument();
+        });
+    })
+
+    it('renders slots after axios click by date picker control button', async () => {
+        render(
+            <Provider store={store}>
+                <TimeLine />
+            </Provider>
+        );
+
+        vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
+
+        const dateElement = screen.getByRole("date-text");
+        expect(dateElement).toBeInTheDocument();
+        fireEvent.click(dateElement);
+
+        const datePickerInputComponent = screen.getByTestId('date-picker-input');
+        const dayToSelect = within(datePickerInputComponent).getByText('14');
+        fireEvent.click(dayToSelect);
+
+        await waitFor(() => {
+            expect(store.getState().timeslotsReducer.timeslotsMap).toEqual(mockMap);
+            expect(store.getState().timeslotsReducer.timeslots).toEqual(mockarray);
+
+            const timeslots = screen.getByTestId('timeslots-list');
+            expect(within(timeslots).getByRole('hour-12')).toBeInTheDocument();
+        });
+    })
+
+    it('renders slots after getTimeslots action is dispatched', async () => {
+        render(
+            <Provider store={store}>
+                <TimeLine />
+            </Provider>
+        );
+
+        vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
+
+        const args = { date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd') };
+        await store.dispatch(getTimeslots(args));
+
+        expect(store.getState().timeslotsReducer.timeslots).toEqual(mockarray);
+        expect(store.getState().timeslotsReducer.timeslotsMap).toEqual(mockMap);
     });
-})
+});

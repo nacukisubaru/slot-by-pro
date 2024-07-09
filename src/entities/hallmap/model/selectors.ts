@@ -1,0 +1,22 @@
+import { createSelector } from '@reduxjs/toolkit'
+import { HallmapState } from './types';
+
+const selectBase = createSelector(
+    (state: RootState) => state,
+    (state: RootState) => state.hallmapReducer
+);
+
+export const selectHallmapTables = createSelector(
+    selectBase,
+    (state: HallmapState) => state.hallmapTables
+);
+
+export const selectResourcesState = createSelector(
+    selectBase,
+    (state: HallmapState) => state.resourcesState
+);
+
+export const selectHallmapLoader = createSelector(
+    selectBase,
+    (state: HallmapState) => state.loading
+);

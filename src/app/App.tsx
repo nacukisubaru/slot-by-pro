@@ -5,7 +5,7 @@ function App() {
   return (
     <>
       <Providers>
-        <AppRouter />
+          <AppRouter />
       </Providers>
     </>
   )
