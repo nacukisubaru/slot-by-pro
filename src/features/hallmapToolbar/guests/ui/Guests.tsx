@@ -9,6 +9,7 @@ import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { SmallCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { Flex } from "shared/ui/flex";
 import { Tab, TabPanel, Tabs } from "shared/ui/tabs";
+import { TabContainer, TabCounter } from "./styles";
 
 export const Guests = () => {
     const orders = useAppSelector(selectOrders);
@@ -31,21 +32,21 @@ export const Guests = () => {
 
     const selectTab = (selectedTab: TGuestsTab | any) => {
         dispatch(setSelectedGuestsTab({ selectedTab }));
-        
+
         switch (selectedTab) {
             case 'Опаздывают':
                 dispatch(getOrdersDelayed());
-              break;
+                break;
             case 'Ожидание':
                 getWaitingGuests(openedTimeslots[0]);
-            break;
+                break;
             case 'Зал':
-                dispatch(getOrdersByStatus({status: 'visit_started'}))
-            break;
+                dispatch(getOrdersByStatus({ status: 'visit_started' }))
+                break;
             default:
                 dispatch(getOrdersDelayed());
-            break;
-          }
+                break;
+        }
     }
 
     useEffect(() => {
@@ -57,25 +58,30 @@ export const Guests = () => {
 
     return (
         <GuestsPanel>
-            <Tabs styles={{tabwrapperMargin: currentTab === "Ожидание" ? '0' : '25px' }}>
-                <Tab
-                    value='Опаздывают'
-                    currentTab={currentTab}
-                    onClick={selectTab}
-                >
-                    <Flex $gap="10px" $cursor="pointer">
-                        <div>Опаздывают</div>
-                        {quanOrders > 0 && (
+            <Tabs styles={{ tabwrapperMargin: currentTab === "Ожидание" ? '0' : '25px' }}>
+                <TabContainer>
+                    <Tab
+                        value='Опаздывают'
+                        currentTab={currentTab}
+                        onClick={selectTab}
+                    >
+                        Опаздывают
+                    </Tab>
+                    {quanOrders > 0 && (
+                        <TabCounter $left="127px">
                             <SmallCircleButton color={FULL_SLOT} />
-                        )}
-                    </Flex>
-                </Tab>
-                <Tab value='Ожидание' currentTab={currentTab} onClick={selectTab}>
-                    <Flex $gap="10px" $cursor="pointer">
+                        </TabCounter>
+                    )}
+                </TabContainer>
+
+                <TabContainer>
+                    <Tab value='Ожидание' currentTab={currentTab} onClick={selectTab}>
                         Ожидание
+                    </Tab>
+                    <TabCounter>
                         <SmallCircleButton color={MAIN_COLOR}>{quanOrdersByStatus}</SmallCircleButton>
-                    </Flex>
-                </Tab>
+                    </TabCounter>
+                </TabContainer>
 
                 <Tab value='Зал' currentTab={currentTab} onClick={selectTab}>
                     <Flex $gap="10px">

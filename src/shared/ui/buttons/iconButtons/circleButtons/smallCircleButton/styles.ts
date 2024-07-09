@@ -6,7 +6,7 @@ interface ButtonProps {
 
 export const Button = styled.div<ButtonProps>`
     max-width: 34px;
-    min-width: 23px;
+    min-width: 21px;
     min-height: 21px;
     border-radius: 100%;
     background:  ${props => props.$color || "#FBA351"};
