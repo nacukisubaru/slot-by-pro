@@ -22,21 +22,21 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
 
     useEffect(() => {
         if (mapInit) {
+            const hallmapContainer = document.getElementById("hallmap-container");
             const stage = new Konva.Stage({
                 container: 'hallmap',
-                width: window.innerWidth,
+                width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
                 height: window.innerHeight - 150,
                 draggable: true,
             });
 
             const updateLayout = () => {
-                const guestsPanelContainer = document.getElementById("guests-panel");
-                let offsetWidth = 0;
-                if (guestsPanelContainer) {
-                    offsetWidth = guestsPanelContainer.offsetWidth; 
+                let width = window.innerWidth;
+                if (hallmapContainer) {
+                    width = hallmapContainer.offsetWidth;
                 }
 
-                stage.width(window.innerWidth - offsetWidth);
+                stage.width(width);
                 stage.height(window.innerHeight - 150);
                 stage.layer.batchDraw();
             }

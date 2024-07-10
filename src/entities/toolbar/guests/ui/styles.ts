@@ -32,6 +32,7 @@ export const CardInfo = styled.div`
     justify-content: space-between;
     padding-bottom: 10px;
     font-family: Open Sans;
+    gap: 70px;
 `;
 
 export const Title = styled.div`
@@ -63,4 +64,11 @@ export const TimeText = styled.div`
 export const Icon = styled.div`
     position: relative;
     top: 1px;
+`;
+
+export const TablesList = styled.div`
+    display: flex;
+    gap: 5px;
+    flex-basis: 70px;
+    flex-wrap: wrap;
 `;

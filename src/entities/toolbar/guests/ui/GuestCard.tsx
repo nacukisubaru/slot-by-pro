@@ -1,8 +1,7 @@
 
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { CardContent, CardInfo, Panel, TimeContent, Icon, TimeText, Title } from "./styles";
+import { CardContent, CardInfo, Panel, TimeContent, Icon, TimeText, Title, TablesList } from "./styles";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
-import { Flex } from "shared/ui/flex";
 import { FC, ReactNode, useEffect, useState } from "react";
 import { GuestsCardProps } from "../types/types";
 import { BasicCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
@@ -58,11 +57,11 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                             <TimeText>{guestQuantity}</TimeText>
                         </TimeContent>
                     </div>
-                    <Flex $gap="5px">
+                    <TablesList>
                         {tables.map(table => {
                             return <BasicCircleButton>{table}</BasicCircleButton>;
                         })}
-                    </Flex>
+                    </TablesList>
                 </CardInfo>
                 {showButton && (
                     <ButtonContained isFullWidth={true} onClick={accomodateGuests}>

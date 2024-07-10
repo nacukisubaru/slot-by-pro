@@ -4,19 +4,16 @@ export const Container = styled.div`
     display: grid;
     grid-template-columns: minmax(50px, auto) minmax(50px, auto);
 
-    @media only screen and (min-device-width : 820px) and (max-device-width : 820px) {
-        grid-template-columns: minmax(50px, auto) minmax(50px, 250px);
-    }
-
     @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
-        grid-template-columns: minmax(50px, auto) minmax(50px, 250px);
+        grid-template-columns: minmax(50px, auto) minmax(50px, 280px);
     }
 
     @media only screen and (min-device-width : 820px) and (max-device-width : 820px) {
-        grid-template-columns: minmax(50px, auto) minmax(50px, 250px);
+        grid-template-columns: minmax(50px, auto) minmax(50px, 300px);
     }
 
     @media (min-width: 1024px) {
         grid-template-columns: minmax(50px, auto) minmax(50px, 380px);
     }
+    column-gap: 20px;
 `;

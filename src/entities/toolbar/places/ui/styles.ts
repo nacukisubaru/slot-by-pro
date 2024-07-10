@@ -4,14 +4,13 @@ import styled, { css } from "styled-components";
 
 export const Container = styled.div`
     display: flex;
-    gap: 10px;
     position: absolute;
     top: 25px;
     z-index: 1;
-    left: 70px;
     padding: 5px;
     background: ${SECONDARY_BG_COLOR};
     border-radius: 17px;
+    left: 15px;
 `;
 
 export const Button = styled.button<Button>`
