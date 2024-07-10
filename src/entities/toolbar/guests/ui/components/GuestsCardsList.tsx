@@ -1,13 +1,7 @@
-import { Order } from "entities/orders";
 import { FC } from "react";
+import { GuestCardContainer } from "../styles/card";
 import { GuestsCard } from "./GuestCard";
-import { GuestCardContainer } from "./styles";
-
-interface GuestsCardsListProps {
-    orders: Order[]
-    showButton?: boolean
-    buttonCallback?: (value: any) => void
-}
+import { GuestsCardsListProps } from "../types/components";
 
 export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders, showButton = true, buttonCallback }) => {
     return (

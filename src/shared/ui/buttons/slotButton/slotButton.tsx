@@ -22,7 +22,7 @@ export const SlotButton: FC<SlotButtonProps> = ({
                 role={`slot-button`}
                 $isOpen={isOpen}
                 $isSelected={isSelected}
-                color={color}
+                $color={color}
                 onClick={onClick}>
                 {isOpen && children}
             </Button>

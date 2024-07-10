@@ -11,7 +11,7 @@ export const Container = styled.div`
     justify-content: space-around;
     gap: 65px;
     border-radius: 22px;
-    margin: 10px 0 10px 0px;
+    margin-bottom: 16px;
     background: white;
     align-items: center;
 `;

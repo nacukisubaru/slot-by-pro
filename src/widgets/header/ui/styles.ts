@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const Wrapper = styled.div`
     display: flex;
     align-items: center;
-    gap: 50px;
+    gap: 34px;
     margin-top: -4px;
     margin: 0 25px;
 

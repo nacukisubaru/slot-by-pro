@@ -1,37 +1,23 @@
-import { SECONDARY_BG_COLOR } from "shared/consts";
 import styled, { css } from "styled-components";
-
-export const Panel = styled.div`
-    background: ${SECONDARY_BG_COLOR};
-    height: auto;
-    padding: 16px;
-    z-index: 0;
-
-`;
+import { CardContentProps } from "../types/styles";
 
 export const GuestCardContainer = styled.div`
     overflow-y: auto;
     height: 70vh;
 `;
 
-interface CardContentProps {
-    $paddingBottom?: boolean 
-}
-
 export const CardContent = styled.div<CardContentProps>`
-    padding: 16px;
+    padding: 12px 16px;
     ${props => props.$paddingBottom && css`
         padding-bottom: 0;
     `}
     color: black;
-    margin-bottom: 15px;
 `;
 
 export const CardInfo = styled.div`
     display: flex;
     justify-content: space-between;
     padding-bottom: 10px;
-    font-family: Open Sans;
     gap: 70px;
 `;
 

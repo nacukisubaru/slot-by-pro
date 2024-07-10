@@ -1,17 +1,16 @@
 
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { CardContent, CardInfo, Panel, TimeContent, Icon, TimeText, Title, TablesList } from "./styles";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
-import { FC, ReactNode, useEffect, useState } from "react";
-import { GuestsCardProps } from "../types/types";
+import { FC, useEffect, useState } from "react";
 import { BasicCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { formatTime } from "shared/lib/time";
 import { toStartVisitForOrder } from "entities/orders";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectGuestsTab } from "../model/selectors";
+import { selectGuestsTab } from "../../model/selectors";
 import { Time } from "shared/ui/buttons/icons/time";
 import { GuestsIcon } from "shared/ui/buttons/icons/guests";
-
+import { CardContent, CardInfo, Icon, TablesList, TimeContent, TimeText, Title } from "../styles/card";
+import { GuestsCardProps } from "../types/components";
 
 export const GuestsCard: FC<GuestsCardProps> = ({
     id,
@@ -70,17 +69,5 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                 )}
             </CardContent>
         </BasicCard>
-    );
-}
-
-interface GuestsPanelProps {
-    children: ReactNode
-}
-
-export const GuestsPanel: FC<GuestsPanelProps> = ({ children }) => {
-    return (
-        <Panel id="guests-panel">
-            {children}
-        </Panel>
     );
 }

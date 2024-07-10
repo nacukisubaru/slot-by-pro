@@ -5,7 +5,7 @@ export const SlotsContainer = styled.div`
     grid-template-columns: 170px 69px minmax(50px, auto);
     align-items: center;
     gap: 8px;
-    margin-bottom: 15px;
+    margin-bottom: 24px;
     margin-left: 25px;
     margin-right: 25px;
 `;

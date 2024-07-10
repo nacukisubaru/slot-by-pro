@@ -16,7 +16,6 @@ export const Container = styled.div`
 export const Button = styled.button<Button>`
     background: ${MAIN_COLOR};
     color: white;
-    font-family: Open Sans;
     font-weight: 400;
 
     ${props => !props.$isSelected && css`

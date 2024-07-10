@@ -3,7 +3,6 @@ import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
 import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIconButton";
-import { Flex } from "shared/ui/flex";
 import { Container, TimeText } from "./styles";
 import { formatTime } from "shared/lib/time";
 import { subHours } from "date-fns";

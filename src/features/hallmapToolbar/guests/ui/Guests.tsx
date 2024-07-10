@@ -1,6 +1,5 @@
 import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, selectOrders, selectOrdersDelayed, selectQuanOrdersByStatus, selectQuanOrdersDelayed } from "entities/orders";
-import { GuestsPanel, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
-import { GuestsCardsList } from "entities/toolbar/guests/ui/GuestsCardsList";
+import { GuestsPanel, GuestsCardsList, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
 import { selectOpenedTimeslots, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { Timebar } from "features/hallmapToolbar/timebar";
 import { useEffect, useState } from "react";
@@ -58,7 +57,7 @@ export const Guests = () => {
 
     return (
         <GuestsPanel>
-            <Tabs styles={{ tabwrapperMargin: currentTab === "Ожидание" ? '0' : '25px' }}>
+            <Tabs>
                 <TabContainer>
                     <Tab
                         value='Опаздывают'

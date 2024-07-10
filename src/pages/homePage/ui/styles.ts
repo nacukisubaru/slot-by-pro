@@ -15,5 +15,5 @@ export const Container = styled.div`
     @media (min-width: 1024px) {
         grid-template-columns: minmax(50px, auto) minmax(50px, 380px);
     }
-    column-gap: 20px;
+    column-gap: 19px;
 `;

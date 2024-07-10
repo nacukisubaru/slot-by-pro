@@ -4,17 +4,18 @@ import { styled, css } from "styled-components";
 interface Button {
     $isOpen: boolean
     $isSelected: boolean
-    color?: TColorSlot
+    $color?: TColorSlot
 }
 
 export const Button = styled.button<Button>`
-    background: ${props => props.$isSelected ? MAIN_COLOR : props.color || FREE_SLOT};
+    background: ${props => props.$isSelected ? MAIN_COLOR : props.$color || FREE_SLOT};
+    color: ${props => props.$isSelected ? 'white' : MAIN_COLOR};
     height: 22px;
     width: 22px;
     border-radius: 100%;
     padding: 6px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;

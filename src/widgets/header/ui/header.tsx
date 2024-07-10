@@ -29,10 +29,10 @@ export const Header = () => {
                         link="/applications" />
                 </Menu>
                 <Search />
-            <Flex $gap="18px" $height="41px">
+            {/* <Flex $gap="25px" $height="41px"> */}
                 <ButtonContained>Забронировать</ButtonContained>
                 <ProfileButton>A</ProfileButton>
-            </Flex>
+            {/* </Flex> */}
         </Wrapper>
     );
 }

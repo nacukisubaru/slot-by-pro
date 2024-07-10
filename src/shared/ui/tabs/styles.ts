@@ -7,9 +7,9 @@ export const TabElement = styled.div<TabElementProps>`
     cursor: pointer;
     color: ${TEXT_COLOR};
     border-radius: 4px;
-    font-family: Open Sans;
     font-weight: 600;
     font-size: 18px;
+    
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -25,7 +25,7 @@ export const TabElement = styled.div<TabElementProps>`
 export const TabsWrapper = styled.div<TabsWrapperProps>`
     display: flex;
     gap: 10px;
-    margin-bottom: ${props => props.$margin || '25px'};
+    margin-bottom: 16px;
     overflow-x: auto;
 `;
 
