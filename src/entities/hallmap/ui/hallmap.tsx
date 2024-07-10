@@ -4,6 +4,7 @@ import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapLoader, selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import * as Konva from 'konva';
+import { HallmapContainer } from "./styles";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
@@ -86,6 +87,6 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
     }, [resourcesState, game]);
 
     return (
-        <div id="hallmap"></div>
+        <HallmapContainer id="hallmap" />
     );
 }

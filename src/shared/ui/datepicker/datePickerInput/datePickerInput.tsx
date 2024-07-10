@@ -6,7 +6,7 @@ import { Input } from 'shared/ui/Inputs/Input';
 import { CalendarDatePicker } from "../calendarDatePicker";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
 import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIconButton";
-import { formatDateToDayMonthAndWeek, formatWithLocale } from "shared/lib/datepicker/dateHelper";
+import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import "react-day-picker/dist/style.css";
 import { capitalizeFirstLetter } from "shared/lib/string";
 

@@ -6,4 +6,5 @@ export const SlotsContainer = styled.div`
     align-items: center;
     padding: 0 10px;
     gap: 8px;
+    margin-bottom: 15px;
 `;

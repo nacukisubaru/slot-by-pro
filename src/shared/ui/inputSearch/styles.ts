@@ -6,7 +6,7 @@ export const Input = styled.input`
     border-width: 1px;
     border-radius: 20px;
     height: 37px;
-    border: 1px solid #DDDDDD;
+    border: 1px solid white;
     padding-left: 40px;
     font-size: 17px;
     width: 80%;

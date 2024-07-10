@@ -12,7 +12,7 @@ interface InputProps {
 export const Input = styled.input<InputProps>`
     border-width: 1px;
     border-radius: ${props => props.borderRadius || '5px'};
-    border: 1px solid #DDDDDD;
+    border: 1px solid white;
     font-size: ${props => props.fontSize || '14px'};
     height: ${props => props.height || '29px'};
     width: ${props => props.width || 'initial'};

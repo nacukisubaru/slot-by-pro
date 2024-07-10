@@ -22,9 +22,9 @@ export const Container = styled.div`
     gap: 5px;
     cursor: pointer;
     
-    border-right: 2px solid  ${STAFF_COLOR};
+    border-right: 1px solid  ${STAFF_COLOR};
     padding-right: 7px;
 
-    margin-top: -10px;
-    padding-top: 25px;
+    margin-top: -35px;
+    padding-top: 35px;
 `;
