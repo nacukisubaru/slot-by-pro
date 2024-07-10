@@ -1,7 +1,7 @@
 import { Search } from "features/searchTables";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { Logo } from "shared/ui/logo";
-import { MenuContainer, Wrapper } from "./styles";
+import { Wrapper } from "./styles";
 import { Menu, MenuItem } from "shared/ui/menu";
 import { ProfileButton } from "shared/ui/buttons/profileButton/profileButton";
 import { Flex } from "shared/ui/flex";
@@ -19,18 +19,16 @@ export const Header = () => {
     return (
         <Wrapper>
             <Logo />
-                <MenuContainer>
-                    <Menu>
-                        <MenuItem iconSrc={menuTableIcon} iconSrcActive={menuTableIconActive}
-                            link="/" />
-                        <MenuItem iconSrc={menuListIcon} iconSrcActive={menuListIconActive}
-                            iconButtonStyles={{ iconHeight: '17px', paddingButton: '9px 6px' }}
-                            link="/reservations" />
-                        <MenuItem iconSrc={menuLayersIcon} iconSrcActive={menuLayersIconActive}
-                            link="/applications" />
-                    </Menu>
-                    <Search />
-                </MenuContainer>
+                <Menu>
+                    <MenuItem iconSrc={menuTableIcon} iconSrcActive={menuTableIconActive}
+                        link="/" />
+                    <MenuItem iconSrc={menuListIcon} iconSrcActive={menuListIconActive}
+                        iconButtonStyles={{ iconHeight: '17px', paddingButton: '9px 6px' }}
+                        link="/reservations" />
+                    <MenuItem iconSrc={menuLayersIcon} iconSrcActive={menuLayersIconActive}
+                        link="/applications" />
+                </Menu>
+                <Search />
             <Flex $gap="18px" $height="41px">
                 <ButtonContained>Забронировать</ButtonContained>
                 <ProfileButton>A</ProfileButton>

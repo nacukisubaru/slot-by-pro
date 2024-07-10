@@ -7,7 +7,7 @@ export const Container = styled.div`
     position: absolute;
     top: 25px;
     z-index: 1;
-    padding: 5px;
+    padding: 3px 5px;
     background: ${SECONDARY_BG_COLOR};
     border-radius: 17px;
     left: 15px;

@@ -9,7 +9,8 @@ export const Input = styled.input`
     border: 1px solid white;
     padding-left: 40px;
     font-size: 17px;
-    width: 80%;
+    width: 100%;
+    box-sizing: border-box;
     background: white;
     color: black;
 
@@ -20,7 +21,7 @@ export const Input = styled.input`
 `;
 
 export const InputWrapper = styled.div`
-    position:relative;
+    position: relative;
     flex-grow: 1;
     &:before {
         content: "";
@@ -29,7 +30,7 @@ export const InputWrapper = styled.div`
         position: absolute;
         z-index: 1;
         width: 50px;
-        bottom: 7px;
+        bottom: 4px;
         left: -3px;
     }
 `;
