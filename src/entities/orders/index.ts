@@ -1,3 +1,4 @@
+export { OrderInfoPanel } from "./ui/OrderInfoPanel";
 export type { Order } from "./model/types";
 export { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, toStartVisitForOrder } from "./model/ordersThunk";
 export { selectOrders, selectOrdersDelayed, selectQuanOrdersDelayed, selectQuanOrdersByStatus } from "./model/selectors";

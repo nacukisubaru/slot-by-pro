@@ -1,1 +1,9 @@
-export { MAIN_BG_COLOR, MAIN_HOVER_COLOR, SECONDARY_BG_COLOR, STAFF_COLOR } from "./styleValues";
+export {
+    MAIN_BG_COLOR, MAIN_HOVER_COLOR, SECONDARY_BG_COLOR,
+    STAFF_COLOR,
+    MAIN_TEXT_COLOR,
+    TEXT_COLOR,
+    FREE_SLOT,
+    BOOKED_SLOT,
+    FULL_SLOT,
+} from "./styleValues";
