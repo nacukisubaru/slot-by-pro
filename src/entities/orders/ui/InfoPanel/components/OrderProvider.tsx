@@ -4,7 +4,7 @@ import { createContext, useContext, useState, ReactNode } from 'react';
 interface OrderInfoContextType {
     isOpen: boolean;
     toggleOpen: () => void;
-    selectedId: number | null;
+    selectedId: number;
     setSelectedId: (id: number) => void;
 }
 
@@ -14,7 +14,7 @@ const OrderInfoContext = createContext<OrderInfoContextType | undefined>(undefin
 // Провайдер контекста
 const OrderInfoProvider = ({ children }: { children: ReactNode }) => {
     const [isOpen, setIsOpen] = useState(false);
-    const [selectedId, setSelectedId] = useState<number | null>(null);
+    const [selectedId, setSelectedId] = useState<number>(0);
 
     const toggleOpen = () => {
         setIsOpen(prev => !prev);

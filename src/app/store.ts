@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { hallmapReducer } from "entities/hallmap/model/hallmapSlice";
-import { ordersReducer } from "entities/orders";
+import { ordersApi, ordersReducer } from "entities/orders";
 import { guestsReducer } from "entities/toolbar/guests/model/guestsSlice";
 import { placesReducer } from "entities/toolbar/places/model/placesSlice";
 import { timeslotsReducer } from "entities/toolbar/timeslots";
@@ -15,6 +15,7 @@ const loggerMiddleware = (store: { getState: () => any; }) => (next: (arg0: any)
   };
 
 const arrayMiddlewares: any[] = [
+    ordersApi.middleware
 ];
 
 if (import.meta.env.VITE_LOGS_REDUX_ENABLE) {
@@ -28,7 +29,8 @@ export const makeStore = () => configureStore({
         hallmapReducer,
         placesReducer,
         ordersReducer,
-        guestsReducer
+        guestsReducer,
+        [ordersApi.reducerPath]: ordersApi.reducer,
     },
     middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck: false }).concat(arrayMiddlewares),
 });

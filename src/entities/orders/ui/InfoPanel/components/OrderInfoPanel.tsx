@@ -7,23 +7,21 @@ import { ButtonsContainer, TopButtonsContainer } from "../styles/content";
 import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { Flex } from "shared/ui/flex";
 import { useOrderInfo } from "./OrderProvider";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { PenIconButton } from "shared/ui/buttons/iconButtons/penButton";
 import { useAppDispatch } from "shared/lib/store";
 import { toStartVisitForOrder } from "../../../model/ordersThunk";
+import { useGetOrderQuery } from "entities/orders/model/ordersApi";
 
 const Title = withTypographyContainer(Typography, '16px');
 
 export const OrderInfoPanel = () => {
 
     const { isOpen, selectedId, toggleOpen } = useOrderInfo();
+    const [shouldFetch, setShouldFetch] = useState(false);
+    const { data, error, isLoading, refetch } = useGetOrderQuery(selectedId, {skip: !shouldFetch});
 
-    useEffect(() => {
-        if (selectedId) {
-            //отправялем запрос на получение
-        }
-    }, [selectedId]);
 
     const dispatch = useAppDispatch();
     
@@ -32,6 +30,12 @@ export const OrderInfoPanel = () => {
             await dispatch(toStartVisitForOrder({ id: selectedId }));
         } 
     }
+
+    useEffect(() => {
+        if (selectedId) {
+            setShouldFetch(true);
+        }
+    }, [selectedId])
 
     return (
         <Panel $isOpen={isOpen}>
