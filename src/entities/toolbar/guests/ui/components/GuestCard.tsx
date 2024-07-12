@@ -1,12 +1,8 @@
 
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { FC, useEffect, useState } from "react";
 import { BasicCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { formatTime } from "shared/lib/time";
-import { toStartVisitForOrder } from "entities/orders";
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectGuestsTab } from "../../model/selectors";
 import { CardContent, CardInfo, Icon, TablesList, TimeContent, TimeText, Title } from "../styles/card";
 import { GuestsCardProps } from "../types/components";
 import { TimeIcon } from "shared/ui/icons/time";
@@ -19,13 +15,11 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     guestQuantity,
     tables,
     showButton = true,
-    buttonCallback,
     select
 }) => {
 
     const [visitStart, setVisitStart] = useState('');
     const [visitEnd, setVisitEnd] = useState('');
-    const currentTab = useAppSelector(selectGuestsTab);
 
     useEffect(() => {
         const start = formatTime({ time: guestVisit.visitStart });
@@ -35,12 +29,6 @@ export const GuestsCard: FC<GuestsCardProps> = ({
             setVisitEnd(end.time);
         }
     }, [guestVisit.visitStart, guestVisit.visitEnd]);
-
-    const dispatch = useAppDispatch();
-    const accomodateGuests = async () => {
-        await dispatch(toStartVisitForOrder({ id }));
-        buttonCallback && buttonCallback(currentTab);
-    }
 
     const selectCardId = () => {
         select && select(id)
@@ -67,11 +55,6 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                         })}
                     </TablesList>
                 </CardInfo>
-                {showButton && (
-                    <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
-                        Разместить
-                    </ButtonContained>
-                )}
             </CardContent>
         </BasicCard>
     );

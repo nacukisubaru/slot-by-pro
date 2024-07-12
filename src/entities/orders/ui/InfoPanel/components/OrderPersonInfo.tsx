@@ -1,5 +1,5 @@
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { AdditionalContent, Content, SubContent } from "./styles/content";
+import { AdditionalContent, Content, SubContent } from "../styles/content";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
 
 const EnhancedTypography = withTypographyContainer(Typography);

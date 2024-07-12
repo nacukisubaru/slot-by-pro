@@ -3,7 +3,7 @@ import { GuestCardContainer } from "../styles/card";
 import { GuestsCard } from "./GuestCard";
 import { GuestsCardsListProps } from "../types/components";
 
-export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders, showButton = true, buttonCallback, select }) => {
+export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders, showButton = true, select }) => {
     return (
         <GuestCardContainer>
             {orders.map(order => {
@@ -14,7 +14,6 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders, showButton =
                     guestQuantity={order.participants_count}
                     showButton={showButton}
                     tables={order.appointment.resources.map((resource) => resource.name)}
-                    buttonCallback={buttonCallback}
                     select={select}
                 />
             })}

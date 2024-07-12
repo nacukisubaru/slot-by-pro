@@ -1,6 +1,6 @@
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
-import { CardContent, Container, Content } from "./styles/content";
+import { CardContent, Container, Content } from "../styles/content";
 import { Flex } from "shared/ui/flex";
 import { FC } from "react";
 

@@ -13,7 +13,6 @@ export interface GuestsCardProps {
     guestQuantity: number
     tables: string[],
     showButton: boolean,
-    buttonCallback?: (value: any) => void,
     select?: (selectedId: number) => void
 }
 

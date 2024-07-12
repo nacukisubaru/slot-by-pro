@@ -97,12 +97,12 @@ export const Guests = () => {
             </Tabs>
 
             <TabPanel value='Опаздывают' state={currentTab}>
-                <GuestsCardsList orders={ordersDelayed} buttonCallback={selectTab} select={select} />
+                <GuestsCardsList orders={ordersDelayed} select={select} />
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
                 <Timebar callback={getWaitingGuests} />
-                <GuestsCardsList orders={orders} buttonCallback={selectTab} select={select} />
+                <GuestsCardsList orders={orders} select={select} />
             </TabPanel>
             <TabPanel value='Зал' state={currentTab}>
                 <GuestsCardsList orders={orders} showButton={false} select={select} />
