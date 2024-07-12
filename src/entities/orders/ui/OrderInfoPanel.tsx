@@ -13,11 +13,16 @@ export const OrderInfoPanel = () => {
     return (
         <Panel>
             <Title mode="large" isBold={true}>Информация о бронировании</ Title>
-            <Title mode="large" isMainColor={true}>Контактная информация</ Title>
-            <OrderPersonInfo />
             
-            <Title mode="large" isMainColor={true}>Детали бронирования</Title>
-            <OrderReservationInfo />
+            <div>
+                <Title mode="large" isMainColor={true}>Контактная информация</ Title>
+                <OrderPersonInfo />
+            </div>
+
+            <div>
+                <Title mode="large" isMainColor={true}>Детали бронирования</Title>
+                <OrderReservationInfo />
+            </div>
             
             <ButtonsContainer>
                 <ButtonContained isFullWidth={true}>Гости пришли</ButtonContained>

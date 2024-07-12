@@ -23,5 +23,5 @@ export const CardContent = styled.div`
 `;
 
 export const ButtonsContainer = styled.div`
-    margin-top: 49px;
+    margin-top: auto;
 `;

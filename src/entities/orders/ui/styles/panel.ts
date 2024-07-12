@@ -7,4 +7,7 @@ export const Panel = styled.div`
     padding: 12px;
     padding-top: 16px;
     z-index: 0;
+
+    display: flex;
+    flex-direction: column;
 `;
