@@ -8,12 +8,20 @@ interface Image {
 interface Button {
     $primary?: boolean
     $padding?: string
+    $background?: string
 }
 
 export const Button = styled.button<Button>`
-    height: 36px;
-    width: 36px;
+    height: 40px;
+    width: 40px;
     padding: ${props => props.$padding || '7px'};;
+    border-radius: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: ${props => props.$background || 'transparent'};
 
     ${props =>
      props.$primary &&
@@ -24,5 +32,5 @@ export const Button = styled.button<Button>`
 `;
 
 export const Image = styled.img<Image>`
-    height: ${props => props.height || '20px'};
+    height: '15px';
 `;

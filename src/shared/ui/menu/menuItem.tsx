@@ -28,7 +28,7 @@ export const MenuItem: FC<IMenuItem> = ({iconSrc, link, iconSrcActive, iconButto
                 <IconButton 
                     iconSrc={isActive ? iconSrcActive : iconSrc} 
                     isPrimary={isActive}
-                    styles={iconButtonStyles}
+                    styles={{...iconButtonStyles, background: 'white'}}
                 />
             </li>
         </Link>

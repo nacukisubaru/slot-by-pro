@@ -1,3 +1,5 @@
+import { ReactNode } from "react"
+
 export interface GuestVisit {
     visitStart: string
     visitEnd: string
@@ -11,4 +13,8 @@ export interface GuestsCardProps {
     tables: string[],
     showButton: boolean
     buttonCallback?: (value: any) => void
+}
+
+export interface GuestsPanelProps {
+    children: ReactNode
 }

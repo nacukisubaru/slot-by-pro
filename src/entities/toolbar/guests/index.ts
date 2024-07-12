@@ -1,5 +1,5 @@
 export { selectGuestsTab } from "./model/selectors";
 export { setSelectedGuestsTab } from "./model/guestsSlice";
-export { GuestsCard } from "./ui/GuestCard";
-export { GuestsPanel } from "./ui/GuestCard";
+export { GuestsCardsList } from "./ui/components/GuestsCardsList";
+export { GuestsPanel } from "./ui/components/GuestsPanel";
 export type { TGuestsTab } from "./model/types";

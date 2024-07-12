@@ -4,6 +4,7 @@ import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapLoader, selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import * as Konva from 'konva';
+import { HallmapContainer } from "./styles";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
@@ -22,21 +23,21 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
 
     useEffect(() => {
         if (mapInit) {
+            const hallmapContainer = document.getElementById("hallmap-container");
             const stage = new Konva.Stage({
                 container: 'hallmap',
-                width: window.innerWidth,
+                width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
                 height: window.innerHeight - 150,
                 draggable: true,
             });
 
             const updateLayout = () => {
-                const guestsPanelContainer = document.getElementById("guests-panel");
-                let offsetWidth = 0;
-                if (guestsPanelContainer) {
-                    offsetWidth = guestsPanelContainer.offsetWidth; 
+                let width = window.innerWidth;
+                if (hallmapContainer) {
+                    width = hallmapContainer.offsetWidth;
                 }
 
-                stage.width(window.innerWidth - offsetWidth);
+                stage.width(width);
                 stage.height(window.innerHeight - 150);
                 stage.layer.batchDraw();
             }
@@ -86,6 +87,6 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
     }, [resourcesState, game]);
 
     return (
-        <div id="hallmap"></div>
+        <HallmapContainer id="hallmap" />
     );
 }
