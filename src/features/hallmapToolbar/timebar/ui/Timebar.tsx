@@ -3,8 +3,7 @@ import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
 import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIconButton";
-import { Flex } from "shared/ui/flex";
-import { TimeText } from "./styles";
+import { Container, TimeText } from "./styles";
 import { formatTime } from "shared/lib/time";
 import { subHours } from "date-fns";
 
@@ -88,12 +87,12 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
     }, [selectedTimeslot])
 
     return (
-        <Flex $justify="center" $alignItems="center" $margin="10px 0 10px 0px">
+        <Container>
             <ArrowLeftIconButton onClick={previousSlot} />
             <TimeText>
                 {timebarSlots[selectedSlotIndex]?.time}
             </TimeText>
             <ArrowRightIconButton onClick={nextSlot} />
-        </Flex>
+        </Container>
     );
 }

@@ -15,5 +15,5 @@ export const DayOfWeek = styled.div`
 `;
 
 export const DateText = styled.div`
-    margin-right: auto;
+    color: black;
 `;

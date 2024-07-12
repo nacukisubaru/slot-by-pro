@@ -6,16 +6,18 @@ interface InputProps {
     padding?: string
     fontSize?: string
     $cursorPointer?: boolean
+    borderRadius: string
 }
 
 export const Input = styled.input<InputProps>`
     border-width: 1px;
-    border-radius: 5px;
-    border: 1px solid #DDDDDD;
+    border-radius: ${props => props.borderRadius || '5px'};
+    border: 1px solid white;
     font-size: ${props => props.fontSize || '14px'};
     height: ${props => props.height || '29px'};
     width: ${props => props.width || 'initial'};
     padding: ${props => props.padding || 'initial'};
+    background: white;
     
     ${props => props.$cursorPointer
         && css`

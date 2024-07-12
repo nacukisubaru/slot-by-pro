@@ -13,6 +13,7 @@ export interface IconButtonProps {
 export interface IconButtonStyles {
     iconHeight?: string
     paddingButton?: string
+    background?: string
 }
 
 export const IconButton: FC<IconButtonProps> = ({ iconSrc, isPrimary = false, styles, onClick, role="icon-button"}) => {
@@ -21,6 +22,7 @@ export const IconButton: FC<IconButtonProps> = ({ iconSrc, isPrimary = false, st
             role={role}
             $primary={isPrimary}
             $padding={styles?.paddingButton}
+            $background={styles?.background}
             onClick={onClick}
         >
             <Image role="image" src={iconSrc} height={styles?.iconHeight} />
