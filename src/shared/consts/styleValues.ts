@@ -8,3 +8,5 @@ export const SECONDARY_BG_COLOR = '#E3EBF4';
 export const MAIN_TEXT_COLOR = '#577CF0';
 export const TEXT_COLOR = '#060913';
 export const STAFF_COLOR = '#A1AAC6';
+export const DISABLED_COLOR = '#E1E2E6';
+export const DANGER_COLOR = '#F15D5D';

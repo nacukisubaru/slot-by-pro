@@ -1,12 +1,9 @@
-import { FC, ReactNode } from "react";
+import { FC } from "react";
 import { Card } from "./styles";
+import { BasicCardProps } from "./types";
 
-interface BasicCardProps {
-    children: ReactNode
-}
-
-export const BasicCard: FC<BasicCardProps> = ({children}) => {
+export const BasicCard: FC<BasicCardProps> = ({children, variant, fitContent = false}) => {
     return (
-        <Card>{children}</Card>
+        <Card $variant={variant} $fitContent={fitContent}>{children}</Card>
     );
 }

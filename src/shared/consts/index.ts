@@ -6,4 +6,7 @@ export {
     FREE_SLOT,
     BOOKED_SLOT,
     FULL_SLOT,
+    DISABLED_COLOR,
+    DANGER_COLOR,
+    MAIN_COLOR
 } from "./styleValues";

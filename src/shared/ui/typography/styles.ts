@@ -27,3 +27,7 @@ export const TypographyText = styled.p<TypographyTextProps>`
     color: ${props => props.$isMainColor ? MAIN_TEXT_COLOR : TEXT_COLOR};
     margin: 0;
 `;
+
+export const TypographyContainer = styled.div<{$marginBottom?: string}>`
+    margin-bottom: ${props => props.$marginBottom || '6px'};
+`;
