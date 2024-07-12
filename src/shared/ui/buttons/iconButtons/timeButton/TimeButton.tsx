@@ -2,7 +2,7 @@ import { FC } from "react";
 import { Flex } from "shared/ui/flex";
 import styled from "styled-components";
 import { Container } from "./styles";
-import { Time } from "../../icons/time";
+import { TimeIcon } from "shared/ui/icons/time";
 
 interface TimeButtonProps {
     onClick: () => void
@@ -18,7 +18,7 @@ export const TimeButton: FC<TimeButtonProps> = ({onClick, text}) => {
         <Container onClick={onClick}>
             <Flex $direction="column" $alignItems="center" $cursor="pointer" $padding="3px">
                 <ImageContainer>
-                    <Time />
+                    <TimeIcon />
                 </ImageContainer>
                 <div>{text}</div>
             </Flex>

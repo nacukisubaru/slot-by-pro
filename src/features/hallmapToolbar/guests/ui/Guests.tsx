@@ -1,4 +1,4 @@
-import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, selectOrders, selectOrdersDelayed, selectQuanOrdersByStatus, selectQuanOrdersDelayed } from "entities/orders";
+import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, selectOrders, selectOrdersDelayed, selectQuanOrdersByStatus, selectQuanOrdersDelayed, useOrderInfo } from "entities/orders";
 import { GuestsPanel, GuestsCardsList, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
 import { selectOpenedTimeslots, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { Timebar } from "features/hallmapToolbar/timebar";
@@ -18,6 +18,7 @@ export const Guests = () => {
     const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
     const quanOrders = useAppSelector(selectQuanOrdersDelayed);
     const dispatch = useAppDispatch();
+    const { toggleOpen, setSelectedId } = useOrderInfo();
     const [isGuestsInit, setGuestsInit] = useState(false);
 
     const getWaitingGuests = (timeslot: TimeslotMapItem) => {
@@ -48,6 +49,11 @@ export const Guests = () => {
         }
     }
 
+    const select = (selectedId: number) => {
+        toggleOpen();
+        setSelectedId(selectedId);
+    }
+
     useEffect(() => {
         if (isGuestsInit) {
             dispatch(getOrdersDelayed());
@@ -56,6 +62,7 @@ export const Guests = () => {
     }, [isGuestsInit]);
 
     return (
+        
         <GuestsPanel>
             <Tabs>
                 <TabContainer>
@@ -90,15 +97,15 @@ export const Guests = () => {
             </Tabs>
 
             <TabPanel value='Опаздывают' state={currentTab}>
-                <GuestsCardsList orders={ordersDelayed} buttonCallback={selectTab} />
+                <GuestsCardsList orders={ordersDelayed} buttonCallback={selectTab} select={select} />
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
                 <Timebar callback={getWaitingGuests} />
-                <GuestsCardsList orders={orders} buttonCallback={selectTab} />
+                <GuestsCardsList orders={orders} buttonCallback={selectTab} select={select} />
             </TabPanel>
             <TabPanel value='Зал' state={currentTab}>
-                <GuestsCardsList orders={orders} showButton={false} />
+                <GuestsCardsList orders={orders} showButton={false} select={select} />
             </TabPanel>
         </GuestsPanel>
     );

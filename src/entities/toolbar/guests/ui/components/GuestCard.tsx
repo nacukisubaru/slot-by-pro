@@ -7,10 +7,10 @@ import { formatTime } from "shared/lib/time";
 import { toStartVisitForOrder } from "entities/orders";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectGuestsTab } from "../../model/selectors";
-import { Time } from "shared/ui/buttons/icons/time";
-import { GuestsIcon } from "shared/ui/buttons/icons/guests";
 import { CardContent, CardInfo, Icon, TablesList, TimeContent, TimeText, Title } from "../styles/card";
 import { GuestsCardProps } from "../types/components";
+import { TimeIcon } from "shared/ui/icons/time";
+import { GuestsIcon } from "shared/ui/icons/guests";
 
 export const GuestsCard: FC<GuestsCardProps> = ({
     id,
@@ -19,7 +19,8 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     guestQuantity,
     tables,
     showButton = true,
-    buttonCallback
+    buttonCallback,
+    select
 }) => {
 
     const [visitStart, setVisitStart] = useState('');
@@ -41,14 +42,18 @@ export const GuestsCard: FC<GuestsCardProps> = ({
         buttonCallback && buttonCallback(currentTab);
     }
 
+    const selectCardId = () => {
+        select && select(id)
+    }
+
     return (
         <BasicCard>
             <CardContent $paddingBottom={!showButton}>
                 <CardInfo>
                     <div>
-                        <Title>{guestName}</Title>
+                        <Title onClick={selectCardId}>{guestName}</Title>
                         <TimeContent>
-                            <Icon><Time /></Icon>
+                            <Icon><TimeIcon /></Icon>
                             <TimeText>{visitStart} - {visitEnd}</TimeText>
                             <div>
                                 <GuestsIcon />

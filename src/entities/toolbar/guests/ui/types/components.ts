@@ -12,8 +12,9 @@ export interface GuestsCardProps {
     guestVisit: GuestVisit
     guestQuantity: number
     tables: string[],
-    showButton: boolean
-    buttonCallback?: (value: any) => void
+    showButton: boolean,
+    buttonCallback?: (value: any) => void,
+    select?: (selectedId: number) => void
 }
 
 export interface GuestsPanelProps {
@@ -24,4 +25,5 @@ export interface GuestsCardsListProps {
     orders: Order[]
     showButton?: boolean
     buttonCallback?: (value: any) => void
+    select?: (selectedId: number) => void
 }

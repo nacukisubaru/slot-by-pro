@@ -3,25 +3,41 @@ import { Typography, withTypographyContainer } from "shared/ui/typography";
 import { OrderPersonInfo } from "./OrderPersonInfo";
 import { OrderReservationInfo } from "./OrderReservationInfo";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
-import { ButtonsContainer } from "./styles/content";
+import { ButtonsContainer, TopButtonsContainer } from "./styles/content";
 import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { Flex } from "shared/ui/flex";
+import { useOrderInfo } from "./OrderProvider";
+import { useEffect } from "react";
+import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
+import { PenIconButton } from "shared/ui/buttons/iconButtons/penButton";
 
 const Title = withTypographyContainer(Typography, '16px');
 
 export const OrderInfoPanel = () => {
+
+    const { isOpen, selectedId, toggleOpen } = useOrderInfo();
+
+    useEffect(() => {
+        if (selectedId) {
+            //отправялем запрос на получение
+        }
+    }, [selectedId])
+
     return (
-        <Panel>
-            <Title mode="large" isBold={true}>Информация о бронировании</ Title>
-            
-            <div>
-                <Title mode="large" isMainColor={true}>Контактная информация</ Title>
-                <OrderPersonInfo />
-            </div>
+        <Panel $isOpen={isOpen}>
+            <TopButtonsContainer>
+                <PenIconButton onClick={()=>{}} />
+                <CloseIconButton onClick={toggleOpen}/>
+            </TopButtonsContainer>
 
             <div>
                 <Title mode="large" isMainColor={true}>Детали бронирования</Title>
                 <OrderReservationInfo />
+            </div>
+
+            <div>
+                <Title mode="large" isMainColor={true}>Контактная информация</ Title>
+                <OrderPersonInfo />
             </div>
             
             <ButtonsContainer>

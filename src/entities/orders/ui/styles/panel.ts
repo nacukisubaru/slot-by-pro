@@ -1,7 +1,7 @@
 import { SECONDARY_BG_COLOR } from "shared/consts";
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
-export const Panel = styled.div`
+export const Panel = styled.div<{$isOpen: boolean}>`
     background: ${SECONDARY_BG_COLOR};
     height: auto;
     padding: 12px;
@@ -10,4 +10,8 @@ export const Panel = styled.div`
 
     display: flex;
     flex-direction: column;
+
+    ${props => !props.$isOpen && css`
+        display: none;
+    `}
 `;

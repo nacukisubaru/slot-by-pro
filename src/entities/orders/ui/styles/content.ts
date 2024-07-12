@@ -25,3 +25,8 @@ export const CardContent = styled.div`
 export const ButtonsContainer = styled.div`
     margin-top: auto;
 `;
+
+export const TopButtonsContainer = styled.div`
+    display: flex;
+    justify-content: flex-end;
+`;
