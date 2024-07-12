@@ -1,8 +1,10 @@
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
-import { CardContent, Container, Content } from "../styles/content";
+import { CardContent, Container, Content, TablesList } from "../styles/content";
 import { Flex } from "shared/ui/flex";
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
+import { OrderReservationInfoProps } from "../types/props";
+import { formatDuration, formatTime } from "shared/lib/time";
 
 interface CardProps {
     children: React.ReactNode
@@ -21,9 +23,19 @@ const Card: FC<CardProps> = ({ children, fitContent = true}) => {
     );
 };
 
-export const OrderReservationInfo = () => {
+export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({appointment, notes}) => {
     const EnhancedTypography = withTypographyContainer(Typography);
-    
+
+    const [visitStart, setVisitStart] = useState('');
+    useEffect(() => {
+        if (appointment && appointment.dt_visit_start) {
+            const start = formatTime({ time: appointment.dt_visit_start });
+            if (start) {
+                setVisitStart(start.time);
+            }
+        }
+    }, [appointment]);
+
     return (
         <BasicCard>
             <Content>
@@ -31,28 +43,36 @@ export const OrderReservationInfo = () => {
                     <Container>
                         <EnhancedTypography mode="small">Время</EnhancedTypography >
                         <BasicCard variant="main">
-                            <Card>18:00</Card>
+                            <Card>{visitStart}</Card>
                         </BasicCard>
                     </Container>
                     <Container>
                         <EnhancedTypography  mode="small">Количество гостей</EnhancedTypography >
-                        <Card>4</Card>
+                        <Card>{appointment.participants_count}</Card>
                     </Container>
                 </Flex>
 
-                <Flex $justify="space-between" $width="90%">
+                <Flex $justify="space-between" $width="90%" $gap="33px">
                     <Container>
                         <EnhancedTypography  mode="small">Продолжительность</EnhancedTypography >
-                        <Card>2 часа 30 минут</Card>
+                        <Card>{formatDuration(appointment.dt_visit_start, appointment.duration)}</Card>
                     </Container>
                     <Container>
-                        <EnhancedTypography  mode="small">Стол</EnhancedTypography >
-                        <Card>123</Card>
+                        <EnhancedTypography mode="small">Стол</EnhancedTypography>
+                        <TablesList>
+                            {appointment.resources.map((resource) => {
+                                return <Card>{resource.name}</Card>;
+                            })}
+                        </TablesList>
                     </Container>
                 </Flex>
-
-                <EnhancedTypography  mode="small">Комментарий по бронированию</EnhancedTypography >
-                <Card fitContent={false}>Попросил посадить на веранде</Card>
+    
+                {notes && (
+                    <>
+                        <EnhancedTypography mode="small">Комментарий по бронированию</EnhancedTypography >
+                        <Card fitContent={false}>{notes}</Card>
+                    </>
+                )}
              
             </Content>
         </BasicCard>

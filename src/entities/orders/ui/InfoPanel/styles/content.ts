@@ -30,3 +30,10 @@ export const TopButtonsContainer = styled.div`
     display: flex;
     justify-content: flex-end;
 `;
+
+export const TablesList = styled.div`
+    display: flex;
+    gap: 5px;
+    flex-basis: 70px;
+    flex-wrap: wrap;
+`;

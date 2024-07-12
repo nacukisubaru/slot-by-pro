@@ -13,6 +13,7 @@ import { PenIconButton } from "shared/ui/buttons/iconButtons/penButton";
 import { useAppDispatch } from "shared/lib/store";
 import { toStartVisitForOrder } from "../../../model/ordersThunk";
 import { useGetOrderQuery } from "entities/orders/model/ordersApi";
+import { formatTime } from "shared/lib/time";
 
 const Title = withTypographyContainer(Typography, '16px');
 
@@ -20,7 +21,7 @@ export const OrderInfoPanel = () => {
 
     const { isOpen, selectedId, toggleOpen } = useOrderInfo();
     const [shouldFetch, setShouldFetch] = useState(false);
-    const { data, error, isLoading, refetch } = useGetOrderQuery(selectedId, {skip: !shouldFetch});
+    const { data, error, isLoading} = useGetOrderQuery(selectedId, {skip: !shouldFetch});
 
 
     const dispatch = useAppDispatch();
@@ -44,15 +45,19 @@ export const OrderInfoPanel = () => {
                 <CloseIconButton onClick={toggleOpen}/>
             </TopButtonsContainer>
 
-            <div>
-                <Title mode="large" isMainColor={true}>Детали бронирования</Title>
-                <OrderReservationInfo />
-            </div>
+            {data && data.appointment && (
+                <div>
+                    <Title mode="large" isMainColor={true}>Детали бронирования</Title>
+                    <OrderReservationInfo appointment={data.appointment} notes={data.notes} />
+                </div>
+            )}
 
-            <div>
-                <Title mode="large" isMainColor={true}>Контактная информация</ Title>
-                <OrderPersonInfo />
-            </div>
+            {data && data.person && (
+                <div>
+                    <Title mode="large" isMainColor={true}>Контактная информация</ Title>
+                    <OrderPersonInfo person={data.person} />
+                </div>
+            )}
             
             <ButtonsContainer>
                 <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
