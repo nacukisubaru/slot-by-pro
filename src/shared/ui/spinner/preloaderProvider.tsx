@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { Preloader } from "./styles";
 import styled from "styled-components";
+import { WithPreloaderHOC } from "./types";
 
-export const withPreloader = (
-    Component: React.ComponentType<any>,
+export function withPreloader<P extends WithPreloaderHOC>(
+    Component: React.ComponentType<P>,
     PreloaderSpinnerContainer: React.ComponentType<any> = styled.div``,
     PreloaderSpinner: React.ComponentType<any> = Preloader,
-) => {
-    return (props: any) => {
+) {
+    return (props: Omit<P, keyof WithPreloaderHOC> & WithPreloaderHOC) => {
         const [showPreloader, setShowPreloader] = useState(true);
-        const {isLoading, error} = props;
+        const {isLoading, error, ...restProps} = props;
 
         useEffect(() => {
            
@@ -32,7 +33,7 @@ export const withPreloader = (
                     <PreloaderSpinner />
                 </PreloaderSpinnerContainer>
             ) : !error && (
-                <Component {...props} />
+                <Component {...(restProps as P)} />
             )}
 
             {error && (

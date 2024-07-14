@@ -3,9 +3,10 @@ import { FC, useEffect, useState } from "react"
 import { OrderReservationInfo } from "./OrderReservationInfo";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
 import { OrderPersonInfo } from "./OrderPersonInfo";
+import { WithPreloaderHOC } from "shared/ui/spinner";
 
-interface OrderInfoProps {
-    order: Order
+interface OrderInfoProps extends WithPreloaderHOC {
+    order: Order | undefined
 }
 
 export const OrderInfo: FC<OrderInfoProps> = ({order}) => {

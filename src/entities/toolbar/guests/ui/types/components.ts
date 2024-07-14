@@ -1,5 +1,6 @@
 import { Order } from "entities/orders"
 import { ReactNode } from "react"
+import { WithPreloaderHOC } from "shared/ui/spinner"
 
 export interface GuestVisit {
     visitStart: string
@@ -12,7 +13,6 @@ export interface GuestsCardProps {
     guestVisit: GuestVisit
     guestQuantity: number
     tables: string[],
-    showButton: boolean,
     select?: (selectedId: number) => void
 }
 
@@ -20,9 +20,8 @@ export interface GuestsPanelProps {
     children: ReactNode
 }
 
-export interface GuestsCardsListProps {
+export interface GuestsCardsListProps extends WithPreloaderHOC {
     orders: Order[]
-    showButton?: boolean
     buttonCallback?: (value: any) => void
     select?: (selectedId: number) => void
 }

@@ -14,7 +14,6 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     guestVisit,
     guestQuantity,
     tables,
-    showButton = true,
     select
 }) => {
 
@@ -36,7 +35,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 
     return (
         <BasicCard>
-            <CardContent $paddingBottom={!showButton}>
+            <CardContent>
                 <CardInfo>
                     <div>
                         <Title onClick={selectCardId}>{guestName}</Title>

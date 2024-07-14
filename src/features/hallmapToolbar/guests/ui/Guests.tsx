@@ -103,7 +103,7 @@ export const Guests = () => {
             </Tabs>
 
             <TabPanel value='Опаздывают' state={currentTab}>
-                <GuestsCardsList orders={ordersDelayed} select={select} />
+                <GuestsCardsListWithPreloader orders={ordersDelayed} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
@@ -111,7 +111,7 @@ export const Guests = () => {
                 <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
             <TabPanel value='Зал' state={currentTab}>
-                <GuestsCardsList orders={orders} showButton={false} select={select} />
+                <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
         </GuestsPanel>
     );

@@ -16,7 +16,6 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
     const tables = useAppSelector(selectHallmapTables);
     const [stage, setStage] = useState(null);
     const [isInitHallmap, setHallmapInit] = useState(false);
-    const loader = useAppSelector(selectHallmapLoader);
     const resourcesState = useAppSelector(selectResourcesState);
     const [game, setGame] = useState<Game | undefined>();
     const [mapInit, setMapInit] = useState(false);

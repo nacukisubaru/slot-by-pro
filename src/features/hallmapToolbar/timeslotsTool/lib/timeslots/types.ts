@@ -1,8 +1,9 @@
 import { TimeslotsMap } from "entities/toolbar/timeslots";
+import { WithPreloaderHOC } from "shared/ui/spinner";
 
 export type TChangeDayFunc = (day: Date) => void
 
-export interface TimeslotsListScrollProps {
+export interface TimeslotsListScrollProps extends WithPreloaderHOC {
     timeslots: TimeslotsMap[];
     openSlotsList: (timeslot: TimeslotsMap) => void;
     closeSlotsList: (hours: string) => void;

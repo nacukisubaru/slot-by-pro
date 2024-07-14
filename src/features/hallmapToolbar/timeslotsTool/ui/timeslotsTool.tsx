@@ -39,7 +39,6 @@ export const TimeslotsTool: FC<TimeslotsToolProps> = ({ changeDay }) => {
                     isLoading={isLoadingTimeslots}
                     error={error}
                     timeslots={timeslots}
-                    ref={ref}
                     openSlotsList={openSlotsList}
                     closeSlotsList={closeSlotsList}
                     enableSlotUpdatesHandler={enableSlotUpdatesHandler}
