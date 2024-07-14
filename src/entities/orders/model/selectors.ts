@@ -26,3 +26,13 @@ export const selectQuanOrdersDelayed = createSelector(
     selectBase,
     (state: OrdersState) => state.quantityDelayedOrders
 );
+
+export const selectOrdersError = createSelector(
+    selectBase,
+    (state: OrdersState) => state.error
+);
+
+export const selectOrdersLoader = createSelector(
+    selectBase,
+    (state: OrdersState) => state.loading
+);

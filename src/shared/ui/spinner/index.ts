@@ -1,1 +1,2 @@
-export { Preloader, PreloaderContainer } from "./styles";
+export { withPreloader } from "./preloaderProvider";
+export { Preloader } from "./styles";

@@ -6,7 +6,7 @@ import { GuestsCardsListProps } from "../types/components";
 export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders, showButton = true, select }) => {
     return (
         <GuestCardContainer>
-            {orders.map(order => {
+            {orders && orders.map(order => {
                 return <GuestsCard
                     id={order.id}
                     guestName={order.person.name}

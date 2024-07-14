@@ -35,3 +35,8 @@ export const selectSelectedTimeslot = createSelector(
     selectBase,
     (state: TimeslotState) => state.selectedTimeslot
 );
+
+export const selectErrorTimeslots = createSelector(
+    selectBase,
+    (state: TimeslotState) => state.error
+);

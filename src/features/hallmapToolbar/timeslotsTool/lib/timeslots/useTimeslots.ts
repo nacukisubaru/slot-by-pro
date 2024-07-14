@@ -1,4 +1,4 @@
-import { closeSlots, openSlots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap, TimeslotMapItem, TimeslotsMap, UpdateTimeslotParams } from "entities/toolbar/timeslots";
+import { closeSlots, openSlots, selectErrorTimeslots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap, TimeslotMapItem, TimeslotsMap, UpdateTimeslotParams } from "entities/toolbar/timeslots";
 import { LegacyRef, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { addDays, subDays } from "date-fns";
@@ -6,6 +6,7 @@ import { addDays, subDays } from "date-fns";
 import { getResourcesState } from "entities/hallmap/model/hallmapThunk";
 import { getOrdersByDateTime } from "entities/orders/model/ordersThunk";
 import { selectGuestsTab } from "entities/toolbar/guests";
+import { TChangeDayFunc } from "./types";
 
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
@@ -13,6 +14,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     const dispatch = useAppDispatch();
     const timeslots = useAppSelector(selectTimeslotsMap);
     const timeslotsList = useAppSelector(selectTimeslots);
+    const error = useAppSelector(selectErrorTimeslots);
     const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
     const guestsTab = useAppSelector(selectGuestsTab);
     const [scrollCoord, setScrollCoord] = useState(0);
@@ -82,10 +84,10 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     }
 
     const enableSlotUpdatesHandler = (options: UpdateTimeslotParams) => {
-        console.log({opt: options})
-        setEnableSlotUpdatesByOptions(prev => {
-            return { ...prev, ...options };
-        })
+        // console.log({opt: options})
+        // setEnableSlotUpdatesByOptions(prev => {
+        //     return { ...prev, ...options };
+        // })
     }
 
     const selectSlot = (slot: TimeslotMapItem) => {
@@ -115,6 +117,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
         timeslots,
         ref,
         isLoadingTimeslots,
+        error,
         openSlotsList,
         closeSlotsList,
         scrollToRight,

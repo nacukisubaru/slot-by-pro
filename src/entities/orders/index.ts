@@ -3,6 +3,7 @@ export { OrderInfoProvider } from "./ui/InfoPanel/components/OrderProvider";
 export { OrderInfoPanel } from "./ui/InfoPanel/components/OrderInfoPanel";
 export type { Order } from "./model/types";
 export { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, toStartVisitForOrder } from "./model/ordersThunk";
-export { selectOrders, selectOrdersDelayed, selectQuanOrdersDelayed, selectQuanOrdersByStatus } from "./model/selectors";
+export { selectOrders, selectOrdersDelayed, selectQuanOrdersDelayed, selectQuanOrdersByStatus, selectOrdersError, selectOrdersLoader } from "./model/selectors";
 export { ordersReducer } from "./model/ordersSlice";
 export { ordersApi } from "./model/ordersApi";
+export { PreloaderContainer } from "./ui/InfoPanel/styles/preloader";
