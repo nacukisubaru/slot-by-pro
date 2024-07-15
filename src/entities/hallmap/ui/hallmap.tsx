@@ -78,9 +78,11 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
         if (game) {
             resourcesState.map(currentState => {
                 const table: Table = game.resourcesMapByName.get(currentState.name);
-                table.setBooked(currentState.booked);
-                table.setActive(currentState.is_active);
-                table.setStatus(currentState.state);
+                if (table) {
+                    table.setBooked(currentState.booked);
+                    table.setActive(currentState.is_active);
+                    table.setStatus(currentState.state);
+                }
             });
         }
     }, [resourcesState, game]);
