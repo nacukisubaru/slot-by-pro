@@ -14,12 +14,14 @@ interface Flex {
     $gap?: string
     $cursor?: string
     $color?: string
+    $wrap?: string
 }
 
 export const Flex = styled.div<Flex>`
     display: flex;
     flex-direction: ${props => props.$direction || 'row'};
     justify-content: ${props => props.$justify || 'initial'};
+    flex-wrap: ${props => props.$wrap || 'nowrap'};
     height: ${props => props.$height || 'initial'};
     align-items: ${props => props.$alignItems || 'initial'};
     padding: ${props => props.$padding || 'initial'};

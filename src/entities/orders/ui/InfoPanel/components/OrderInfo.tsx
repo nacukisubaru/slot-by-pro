@@ -1,0 +1,80 @@
+import { Appointment, Order, Person } from "entities/orders/model/types"
+import { FC, useEffect, useState } from "react"
+import { OrderReservationInfo } from "./ReservarionInfo/OrderReservationInfo";
+import { Typography, withTypographyContainer } from "shared/ui/typography";
+import { OrderPersonInfo } from "./PersonInfo/OrderPersonInfo";
+import { WithPreloaderHOC } from "shared/ui/spinner";
+import { OrderTags } from "./OrderTags";
+import { BasicCard } from "shared/ui/cards/basicCard";
+import { CardContent } from "../styles/content";
+import { CardProps } from "shared/ui/cards/basicCard/types";
+
+interface OrderInfoProps extends WithPreloaderHOC {
+    order: Order | undefined
+}
+
+const EnhancedTypography = withTypographyContainer(Typography);
+const Title = withTypographyContainer(Typography, '16px');
+
+const Card: FC<CardProps> = ({ children, fitContent = true }) => {
+    return (
+        <BasicCard variant="default" fitContent={fitContent}>
+            <CardContent>
+                <Typography>
+                    {children}
+                </Typography>
+            </CardContent>
+        </BasicCard>
+    );
+};
+
+export const OrderInfo: FC<OrderInfoProps> = ({order}) => {
+
+    const [appointment, setAppointment] = useState<Appointment | null>(null);
+    const [notes, setNotes] = useState<string>('');
+
+    const [person, setPerson] = useState<Person | null>(null);
+
+    useEffect(() => {
+        if (order) {
+            const { appointment, person, notes } = order;
+            if (appointment) {
+                setAppointment(appointment);
+            }
+            if (person) {
+                setPerson(person);
+            }
+
+            if (notes) {
+                setNotes(notes);
+            }
+        }
+    }, [order]);
+
+    return (
+        <>
+            {appointment && (
+                <div>
+                    <Title mode="large" isMainColor={true}>Детали бронирования</Title>
+                    <OrderReservationInfo appointment={appointment} notes={notes} />
+                </div>
+            )}
+        
+            {person && (
+                <div>
+                    <Title mode="large" isMainColor={true}>Контактная информация</ Title>
+                    <OrderPersonInfo person={person} />
+                </div>
+            )}
+
+            <OrderTags />
+
+            <EnhancedTypography mode="small">Кол-во визитов</EnhancedTypography >
+            <BasicCard variant="main">
+                <Card>14</Card>
+            </BasicCard>
+        </>
+
+        
+    );
+}

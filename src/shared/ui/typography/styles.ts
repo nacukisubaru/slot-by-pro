@@ -1,0 +1,33 @@
+import styled from "styled-components";
+import { TypographyTextProps } from "./types";
+import { MAIN_TEXT_COLOR, TEXT_COLOR } from "shared/consts";
+
+export const TypographyText = styled.p<TypographyTextProps>`
+    font-family: Open Sans;
+    font-size: ${(props) => {
+        switch (props.$mode) {
+            case "small":
+                return "14px";
+            case "medium":
+                return "16px";
+            case "large":
+                return "18px";
+            case "h3":
+                return "20px";
+            case "h2":
+                return "22px";
+            case "h1":
+                return "34px";
+            default:
+                return "16px";
+        }
+    }};
+
+    font-weight: ${props => props.$isBold ? '600' : '400'};
+    color: ${props => props.$isMainColor ? MAIN_TEXT_COLOR : TEXT_COLOR};
+    margin: 0;
+`;
+
+export const TypographyContainer = styled.div<{$marginBottom?: string}>`
+    margin-bottom: ${props => props.$marginBottom || '6px'};
+`;

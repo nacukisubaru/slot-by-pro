@@ -3,6 +3,8 @@ import { DashboardContainer } from "widgets/dashboardContainer";
 import { HallmapTables } from "widgets/hallmapTables";
 import { TimeLine } from "widgets/hallmapToolbar";
 import { Container } from "./styles";
+import { OrderInfoPanel, OrderInfoProvider } from "entities/orders";
+
 
 export const HomePage = () => {
 
@@ -11,7 +13,10 @@ export const HomePage = () => {
             <TimeLine />
             <Container>
                 <HallmapTables />
-                <Guests />
+                <OrderInfoProvider>
+                    <OrderInfoPanel />
+                    <Guests />
+                </OrderInfoProvider>
             </Container>
         </DashboardContainer>
     );

@@ -19,7 +19,3 @@ export const Preloader = styled.div`
     }
   }
 `;
-
-export const PreloaderContainer = styled.div`
-    padding: 22px 0px 10px 0px;
-`;

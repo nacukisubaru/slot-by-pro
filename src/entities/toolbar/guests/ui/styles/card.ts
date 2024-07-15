@@ -11,6 +11,7 @@ export const CardContent = styled.div<CardContentProps>`
     ${props => props.$paddingBottom && css`
         padding-bottom: 0;
     `}
+    margin-bottom: 16px;
     color: black;
 `;
 
@@ -28,6 +29,7 @@ export const Title = styled.div`
     margin: 0;
     line-height: 21.6px;
     padding-bottom: 10px;
+    cursor: pointer;
 `;
 
 export const TimeContent = styled.div`

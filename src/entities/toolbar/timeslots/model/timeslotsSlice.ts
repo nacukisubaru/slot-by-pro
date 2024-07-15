@@ -24,7 +24,7 @@ const initialState: TimeslotState = {
     },
     openedTimeslots: [],
     lastTimeUsed: new Date(),
-    loading: false,
+    loading: true,
     error: null,
 }
 

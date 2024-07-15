@@ -1,4 +1,4 @@
-import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, selectOrders, selectOrdersDelayed, selectQuanOrdersByStatus, selectQuanOrdersDelayed } from "entities/orders";
+import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, PreloaderContainer, selectOrders, selectOrdersDelayed, selectOrdersError, selectOrdersLoader, selectQuanOrdersByStatus, selectQuanOrdersDelayed, useOrderInfo } from "entities/orders";
 import { GuestsPanel, GuestsCardsList, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
 import { selectOpenedTimeslots, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { Timebar } from "features/hallmapToolbar/timebar";
@@ -9,6 +9,9 @@ import { SmallCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { Flex } from "shared/ui/flex";
 import { Tab, TabPanel, Tabs } from "shared/ui/tabs";
 import { TabContainer, TabCounter } from "./styles";
+import { withPreloader } from "shared/ui/spinner";
+
+const GuestsCardsListWithPreloader = withPreloader(GuestsCardsList, PreloaderContainer);
 
 export const Guests = () => {
     const orders = useAppSelector(selectOrders);
@@ -17,7 +20,10 @@ export const Guests = () => {
     const ordersDelayed = useAppSelector(selectOrdersDelayed);
     const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
     const quanOrders = useAppSelector(selectQuanOrdersDelayed);
+    const error = useAppSelector(selectOrdersError);
+    const isLoading = useAppSelector(selectOrdersLoader);
     const dispatch = useAppDispatch();
+    const { toggleOpen, setSelectedId } = useOrderInfo();
     const [isGuestsInit, setGuestsInit] = useState(false);
 
     const getWaitingGuests = (timeslot: TimeslotMapItem) => {
@@ -48,6 +54,11 @@ export const Guests = () => {
         }
     }
 
+    const select = (selectedId: number) => {
+        toggleOpen();
+        setSelectedId(selectedId);
+    }
+
     useEffect(() => {
         if (isGuestsInit) {
             dispatch(getOrdersDelayed());
@@ -55,7 +66,9 @@ export const Guests = () => {
         setGuestsInit(true);
     }, [isGuestsInit]);
 
+
     return (
+        
         <GuestsPanel>
             <Tabs>
                 <TabContainer>
@@ -90,15 +103,15 @@ export const Guests = () => {
             </Tabs>
 
             <TabPanel value='Опаздывают' state={currentTab}>
-                <GuestsCardsList orders={ordersDelayed} buttonCallback={selectTab} />
+                <GuestsCardsListWithPreloader orders={ordersDelayed} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
                 <Timebar callback={getWaitingGuests} />
-                <GuestsCardsList orders={orders} buttonCallback={selectTab} />
+                <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
             <TabPanel value='Зал' state={currentTab}>
-                <GuestsCardsList orders={orders} showButton={false} />
+                <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
         </GuestsPanel>
     );

@@ -9,11 +9,13 @@ interface Button {
     $primary?: boolean
     $padding?: string
     $background?: string
+    $width?: string
+    $height?: string
 }
 
 export const Button = styled.button<Button>`
-    height: 40px;
-    width: 40px;
+    height: ${props => props.$height || '40px'};
+    width: ${props => props.$width || '40px'};
     padding: ${props => props.$padding || '7px'};;
     border-radius: 100%;
 

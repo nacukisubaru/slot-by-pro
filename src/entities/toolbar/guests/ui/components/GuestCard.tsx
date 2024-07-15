@@ -1,16 +1,12 @@
 
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { FC, useEffect, useState } from "react";
 import { BasicCircleButton } from "shared/ui/buttons/iconButtons/circleButtons";
 import { formatTime } from "shared/lib/time";
-import { toStartVisitForOrder } from "entities/orders";
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectGuestsTab } from "../../model/selectors";
-import { Time } from "shared/ui/buttons/icons/time";
-import { GuestsIcon } from "shared/ui/buttons/icons/guests";
 import { CardContent, CardInfo, Icon, TablesList, TimeContent, TimeText, Title } from "../styles/card";
 import { GuestsCardProps } from "../types/components";
+import { TimeIcon } from "shared/ui/icons/time";
+import { GuestsIcon } from "shared/ui/icons/guests";
 
 export const GuestsCard: FC<GuestsCardProps> = ({
     id,
@@ -18,13 +14,11 @@ export const GuestsCard: FC<GuestsCardProps> = ({
     guestVisit,
     guestQuantity,
     tables,
-    showButton = true,
-    buttonCallback
+    select
 }) => {
 
     const [visitStart, setVisitStart] = useState('');
     const [visitEnd, setVisitEnd] = useState('');
-    const currentTab = useAppSelector(selectGuestsTab);
 
     useEffect(() => {
         const start = formatTime({ time: guestVisit.visitStart });
@@ -35,20 +29,18 @@ export const GuestsCard: FC<GuestsCardProps> = ({
         }
     }, [guestVisit.visitStart, guestVisit.visitEnd]);
 
-    const dispatch = useAppDispatch();
-    const accomodateGuests = async () => {
-        await dispatch(toStartVisitForOrder({ id }));
-        buttonCallback && buttonCallback(currentTab);
+    const selectCardId = () => {
+        select && select(id)
     }
 
     return (
         <BasicCard>
-            <CardContent $paddingBottom={!showButton}>
+            <CardContent>
                 <CardInfo>
                     <div>
-                        <Title>{guestName}</Title>
+                        <Title onClick={selectCardId}>{guestName}</Title>
                         <TimeContent>
-                            <Icon><Time /></Icon>
+                            <Icon><TimeIcon /></Icon>
                             <TimeText>{visitStart} - {visitEnd}</TimeText>
                             <div>
                                 <GuestsIcon />
@@ -62,11 +54,6 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                         })}
                     </TablesList>
                 </CardInfo>
-                {showButton && (
-                    <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
-                        Разместить
-                    </ButtonContained>
-                )}
             </CardContent>
         </BasicCard>
     );

@@ -23,7 +23,7 @@ export interface OrdersState {
     error: object | null
 }
 
-type Appointment = {
+export type Appointment = {
     id: number;
     resources: Resource[];
     uid: string;
@@ -38,7 +38,7 @@ type Appointment = {
     bypass: boolean;
 };
 
-type Person = {
+export type Person = {
     id: number;
     uid: string;
     dt_created: string;
