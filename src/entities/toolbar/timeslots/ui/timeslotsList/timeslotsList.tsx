@@ -1,9 +1,9 @@
-import { FC, useEffect, useRef } from "react";
+import { FC, useEffect } from "react";
 import { SlotButton } from "shared/ui/buttons/slotButton/slotButton";
 import { TimeslotMapItem, TimeslotsMap } from "../../model/types";
 import { Container, Timeslot } from "./styles";
 import { formatTime } from "shared/lib/time";
-import { scrollToSlot } from "../../lib/helpers/scroll";
+import { scrollToSlot } from "../..";
 
 interface TimeslotsListProps {
     time: string
