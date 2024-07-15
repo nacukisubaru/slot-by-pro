@@ -1,5 +1,6 @@
 import { FC, ReactNode } from "react";
 import { Button } from "./style";
+import { TColorSlot } from "shared/types/stylesTypes";
 
 interface SlotButtonProps {
     children: ReactNode
@@ -23,7 +24,8 @@ export const SlotButton: FC<SlotButtonProps> = ({
                 $isOpen={isOpen}
                 $isSelected={isSelected}
                 $color={color}
-                onClick={onClick}>
+                onClick={onClick}
+            >
                 {isOpen && children}
             </Button>
         </>

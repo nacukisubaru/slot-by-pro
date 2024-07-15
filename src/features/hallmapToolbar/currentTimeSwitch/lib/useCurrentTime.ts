@@ -1,6 +1,6 @@
 import { getOrdersByDateTime } from "entities/orders";
 import { selectGuestsTab } from "entities/toolbar/guests";
-import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
+import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, scrollToSlot, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
 import { useEffect, useRef, useState } from "react";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
@@ -20,10 +20,9 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         if (timeslots.length) {
             const dateFromSlots = new Date(timeslots[0].dt_start);
             const date = new Date();
-           // const formattedTime = formatTime({ byUtc: false });
+
             if (formattedTime) {
                 const hours = formattedTime.hours;
-                console.log({hours})
                 const formatStr = 'yyyy-MM-dd';
                 
                 if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
@@ -41,10 +40,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     }
 
     const scrollByHours = (hours: string) => {
-        document.getElementById(`hour-${hours}`)?.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
+        scrollToSlot(hours);
     }
 
     const autoScrollByTime = async (formattedTime: FormatTimeObject, time: Date) => {
@@ -87,16 +83,6 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         }
     }, [formattedTime, time]);
 
-    useEffect(() => {
-        if (timeslotsMap) {
-            const formattedTime = formatTime({ byUtc: false });
-            if (formattedTime) {
-                const hours = formattedTime.hours;
-                scrollByHours(hours);
-            }
-        }
-    }, [timeslotsMap]);
-
    
     const getWaitingGuests = async (hours: string) => {
         const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
@@ -125,7 +111,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         }
 
         prevTimeText.current = currentTimeText;
-    }, [currentTimeText, time, formattedTime]);
+    }, [currentTimeText, time, formattedTime]); 
 
     return {
         setCurrentTime,

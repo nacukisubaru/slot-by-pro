@@ -1,7 +1,9 @@
-import { FC } from "react";
+import { FC, useEffect, useRef } from "react";
 import { SlotButton } from "shared/ui/buttons/slotButton/slotButton";
 import { TimeslotMapItem, TimeslotsMap } from "../../model/types";
 import { Container, Timeslot } from "./styles";
+import { formatTime } from "shared/lib/time";
+import { scrollToSlot } from "../../lib/helpers/scroll";
 
 interface TimeslotsListProps {
     time: string
@@ -12,7 +14,21 @@ interface TimeslotsListProps {
 }
 
 export const TimeslotsList: FC<TimeslotsListProps> = ({time = '', slots = [], openSlotsList, closeSlotsList, selectSlot }) => {
-    
+
+    useEffect(() => {
+        if (time && slots.length) {
+            const formattedTime = formatTime({byUtc: false});
+            if (formattedTime) {
+                if (time === formattedTime.hours) {
+                    const dateBySlot = new Date(slots[0].dt_start);
+                    if (dateBySlot.getUTCDate() === new Date().getDate()) {
+                        scrollToSlot(formattedTime.hours);
+                    }
+                }
+            }
+        }
+    }, [time, slots]);
+
     return (
         <Container 
             data-testid="slots-box" 

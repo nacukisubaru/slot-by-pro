@@ -100,7 +100,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     useEffect(() => {
         if (!isLoadingTimeslots && ref.current) {
             const scrollContainer = ref.current;
-
             const handleScroll = () => {
                 const scrollLeft = scrollContainer.scrollLeft;
                 setScrollCoord(scrollLeft);

@@ -5,3 +5,4 @@ export { selectTimeslotsMap, selectTimeslots, selectTimeslotsLoader, selectLastT
 export { timeslotsReducer, openSlots, closeSlots, selectTimeslot, setTimeslotsState, setTimeslotsMapState } from "./model/timeslotsSlice";
 export { getTimeslotByField, getTimeslotByHours, getTimeslotByMinutesRange, findTimeslotIndexByMinutesRange } from "./lib/helpers/findTimeslots";
 export type {UpdateTimeslotParams, TimeslotsMap, TimeslotMapItem} from './model/types';
+export { scrollToSlot } from "./lib/helpers/scroll";
