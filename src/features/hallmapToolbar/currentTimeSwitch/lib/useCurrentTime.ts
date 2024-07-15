@@ -16,13 +16,14 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     const guestsTab = useAppSelector(selectGuestsTab);
     const { formattedTime, time } = useTime();
 
-    const setCurrentTime = async () => {        
+    const setCurrentTime = async () => {
         if (timeslots.length) {
             const dateFromSlots = new Date(timeslots[0].dt_start);
             const date = new Date();
-            const formattedTime = formatTime({ byUtc: false });
+           // const formattedTime = formatTime({ byUtc: false });
             if (formattedTime) {
                 const hours = formattedTime.hours;
+                console.log({hours})
                 const formatStr = 'yyyy-MM-dd';
                 
                 if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
@@ -33,7 +34,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
                 }
                 
                 if (guestsTab === 'Ожидание') {
-                    dispatch(getOrdersByDateTime({dt_start: timeslots[0].dt_start}));
+                    getWaitingGuests(hours);
                 }
             }
         }
@@ -96,7 +97,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         }
     }, [timeslotsMap]);
 
-    //TO DO REFACTOR выделить отдельно в хелпер
+   
     const getWaitingGuests = async (hours: string) => {
         const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
         if (openedTimeslots) {
