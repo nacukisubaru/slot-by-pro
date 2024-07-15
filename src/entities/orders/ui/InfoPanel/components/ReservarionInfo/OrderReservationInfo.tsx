@@ -1,11 +1,11 @@
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
-import { CardContent, Container, Content, TablesList } from "../styles/content";
+import { CardContent, Container,TablesList } from "../../styles/content";
 import { Flex } from "shared/ui/flex";
 import { FC, useEffect, useState } from "react";
-import { OrderReservationInfoProps } from "../types/props";
+import { OrderReservationInfoProps } from "../../types/props";
 import { formatDuration, formatTime } from "shared/lib/time";
-import { Appointment } from "entities/orders/model/types";
+import { Content } from "./styles";
 
 interface CardProps {
     children: React.ReactNode

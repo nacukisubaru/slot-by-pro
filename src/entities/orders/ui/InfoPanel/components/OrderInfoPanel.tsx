@@ -14,7 +14,6 @@ import { withPreloader } from "shared/ui/spinner";
 import { OrderInfo } from "./OrderInfo";
 import { PreloaderContainer } from "../styles/preloader";
 
-
 export const OrderInfoPanel = () => {
 
     const { isOpen, selectedId, toggleOpen } = useOrderInfo();
