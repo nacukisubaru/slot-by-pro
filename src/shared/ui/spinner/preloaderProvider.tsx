@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Preloader } from "./styles";
 import styled from "styled-components";
-import { WithPreloaderHOC } from "./types";
+import { WithPreloaderHOC } from ".";
 
 export function withPreloader<P extends WithPreloaderHOC>(
     Component: React.ComponentType<P>,

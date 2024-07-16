@@ -1,0 +1,9 @@
+{
+    "extends": ["tslint:recommended"],
+    "exclude": [
+      "node_modules/**",
+      "dist/**",
+      "path/to/your/folder/**",
+      "src/shared/lib/core/**"
+    ]
+  }

@@ -2,7 +2,6 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getHallmapResources, getResourcesState } from './hallmapThunk';
 import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
 import { HallmapResources, HallmapState, ResourcesState } from './types';
-import { resourceStateMock } from './mock';
 import { Table } from 'shared/lib/core';
 
 const initialState: HallmapState = {

@@ -2,10 +2,9 @@ import { FC, useEffect, useState } from "react"
 import { Game, Table } from "shared/lib/core";
 import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectHallmapLoader, selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
-import * as Konva from 'konva';
+import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import { HallmapContainer } from "./styles";
-
+import { Stage } from "konva/lib/Stage";
 interface HallmapProps {
     setHallmap: (game: Game) => void
 }
@@ -23,7 +22,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
     useEffect(() => {
         if (mapInit) {
             const hallmapContainer = document.getElementById("hallmap-container");
-            const stage = new Konva.Stage({
+            const stage = new Stage({
                 container: 'hallmap',
                 width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
                 height: window.innerHeight - 150,

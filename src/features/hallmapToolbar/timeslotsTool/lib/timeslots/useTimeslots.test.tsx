@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { AnyAction, configureStore, Store } from '@reduxjs/toolkit';
+import { configureStore, Store, UnknownAction } from '@reduxjs/toolkit';
 import { Provider } from 'react-redux';
 import { setTimeslotsMapState, setTimeslotsState, TimeslotMapItem, TimeslotsMap, timeslotsReducer } from 'entities/toolbar/timeslots';
 import { useTimeslots } from './useTimeslots';
@@ -67,7 +67,7 @@ const mockMap: TimeslotsMap[] = [
 
 const store = configureStore({ reducer: { timeslotsReducer, guestsReducer } });
 
-function getWrapper(store: Store<any, AnyAction>): React.FC {
+function getWrapper(store: Store<any, UnknownAction>): React.FC {
     return ({ children }: { children?: React.ReactNode }) => <Provider store={store}>{children}</Provider>;
 }
 

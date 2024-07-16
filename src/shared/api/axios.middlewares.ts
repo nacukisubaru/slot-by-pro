@@ -5,12 +5,12 @@ export const $api = axios.create({
     baseURL: HTTP_HOST
 });
 
-$api.interceptors.request.use((config: any) => {
+$api.interceptors.request.use((config) => {
     config.headers.Authorization = `Bearer ${localStorage.getItem('access')}`;
     return config;
 });
 
-$api.interceptors.response.use((config: any) => {
+$api.interceptors.response.use((config) => {
     return config;
 },
     async (error:any) => {
