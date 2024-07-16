@@ -68,6 +68,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
             game.onSelectTable = (table: Table) => {
                 dispatch(selectTable({ table }));
             }
+
             setHallmap(game);
             setGame(game);
         }
@@ -76,10 +77,12 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
 
     useEffect(() => {
         if (game) {
-            resourcesState.map(currentState => {
+            resourcesState.map((currentState) => {
                 const table: Table = game.resourcesMapByName.get(currentState.name);
                 if (table) {
-                    table.setBooked(currentState.booked);
+                    if (currentState.booked) {
+                        table.setBooked(currentState.booked);
+                    }
                     table.setActive(currentState.is_active);
                     table.setStatus(currentState.state);
                 }

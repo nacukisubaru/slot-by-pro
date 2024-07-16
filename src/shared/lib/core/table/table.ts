@@ -321,7 +321,7 @@ export class Table{
 		}
 		if(status == STATUSES.WAITING){
 			this.changeAppearence(COLORS.TABLE.WAITING.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
-			this.setSoonIcon(true);
+			// this.setSoonIcon(true);
 		}
 		if(status == STATUSES.DELAY){
 			this.changeAppearence(COLORS.TABLE.DELAY.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);

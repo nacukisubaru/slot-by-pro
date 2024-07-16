@@ -58,7 +58,6 @@ const hallmapSlice = createSlice({
         })
         .addCase(getResourcesState.fulfilled, (state, action: PayloadAction<ResourcesState[]>) => {
             state.resourcesState = action.payload;
-            state.resourcesState = resourceStateMock;
         })
         .addCase(getResourcesState.rejected, (state, action) => {
             state.loading = false;
