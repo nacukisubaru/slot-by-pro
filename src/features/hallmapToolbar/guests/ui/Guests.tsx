@@ -17,7 +17,6 @@ export const Guests = () => {
     const orders = useAppSelector(selectOrders);
     const currentTab = useAppSelector(selectGuestsTab);
     const openedTimeslots = useAppSelector(selectOpenedTimeslots);
-    const ordersDelayed = useAppSelector(selectOrdersDelayed);
     const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
     const quanOrders = useAppSelector(selectQuanOrdersDelayed);
     const error = useAppSelector(selectOrdersError);
@@ -103,13 +102,14 @@ export const Guests = () => {
             </Tabs>
 
             <TabPanel value='Опаздывают' state={currentTab}>
-                <GuestsCardsListWithPreloader orders={ordersDelayed} select={select} isLoading={isLoading} error={error} />
+                <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
                 <Timebar callback={getWaitingGuests} />
                 <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
+            
             <TabPanel value='Зал' state={currentTab}>
                 <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
