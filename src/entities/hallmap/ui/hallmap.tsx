@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import { HallmapContainer } from "./styles";
 import { Stage } from "konva/lib/Stage";
+
 interface HallmapProps {
     setHallmap: (game: Game) => void
 }
@@ -37,7 +38,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
 
                 stage.width(width);
                 stage.height(window.innerHeight - 150);
-                stage.layer.batchDraw();
+                stage.batchDraw();
             }
 
             window.addEventListener('orientationchange', () => {

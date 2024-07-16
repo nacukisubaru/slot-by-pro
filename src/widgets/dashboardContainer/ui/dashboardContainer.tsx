@@ -17,7 +17,7 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
         if (!localStorage.getItem('access')) {
             dispatch(authorize({ username: 'admin', password: 'admin' }));
         }
-    }, []);
+    }, [dispatch]);
 
     return (
         <>

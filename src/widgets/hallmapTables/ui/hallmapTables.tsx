@@ -16,7 +16,7 @@ export const HallmapTables = () => {
         if (hallmap) {
             selectTablesByPlace(1);
         }
-    }, [hallmap])
+    }, [hallmap, selectTablesByPlace])
 
     return (
         <HallmapWrapper id="hallmap-container">

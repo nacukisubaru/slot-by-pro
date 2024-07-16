@@ -1,10 +1,11 @@
 import { getOrdersByDateTime } from "entities/orders";
 import { selectGuestsTab } from "entities/toolbar/guests";
 import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, scrollToSlot, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { formatTime, FormatTimeObject, getDiffBetweenDates, useTime } from "shared/lib/time";
+import { TSwitchTimeFunction } from "./types";
 
 export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     const dispatch = useAppDispatch();
@@ -15,6 +16,10 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     const prevTimeText = useRef<string>(currentTimeText);
     const guestsTab = useAppSelector(selectGuestsTab);
     const { formattedTime, time } = useTime();
+
+    const memoizedSwitchTime = useCallback((currentTime: Date) => {
+        switchTime(currentTime);
+      }, [switchTime]);
 
     const setCurrentTime = async () => {
         if (timeslots.length) {
@@ -64,19 +69,19 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
                         setCurrentTimeText(`${hours}:00`);
                     }
                 }
-            } 
-            else {
+            } else {
                 if (notEqualsHours) {
                     setCurrentTimeText(`${hours}:00`);
                 }
             }
         }
-    }
+    };
 
     useEffect(() => {
         if (formattedTime) {
             if (formattedTime.timeWithSec === '00:00:00') {
                 switchTime(time);
+                //memoizedSwitchTime(time);
             } else {
                 autoScrollByTime(formattedTime, time);
             }
@@ -111,7 +116,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         }
 
         prevTimeText.current = currentTimeText;
-    }, [currentTimeText, time, formattedTime]); 
+    }, [currentTimeText, time, formattedTime, lastTimeUsed, openSlotsAndScrollTimeline]); 
 
     return {
         setCurrentTime,

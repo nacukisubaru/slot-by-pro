@@ -23,7 +23,7 @@ export const PlacesList: FC<PlacesListProps> = ({ selectPlace }) => {
         }
         
         setPlacesInit(true)
-    }, [isPlacesInit])
+    }, [isPlacesInit, dispatch])
 
     const selectPlaceHandler = (placeId: number) => {
         setSelectedItem(placeId);

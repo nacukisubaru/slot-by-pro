@@ -1,5 +1,5 @@
-export { useOrderInfo } from "./ui/InfoPanel/components/OrderProvider";
-export { OrderInfoProvider } from "./ui/InfoPanel/components/OrderProvider";
+export { useOrderInfo } from "./ui/InfoPanel/components/provider/useOrderInfo";
+export { OrderInfoProvider } from "./ui/InfoPanel/components/provider/OrderProvider";
 export { OrderInfoPanel } from "./ui/InfoPanel/components/OrderInfoPanel";
 export type { Order } from "./model/types";
 export { getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed, toStartVisitForOrder } from "./model/ordersThunk";

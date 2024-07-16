@@ -22,7 +22,7 @@ describe('useCurrentTime', () => {
         vi.resetAllMocks();
     });
 
-    let timeMock = new Date();
+    const timeMock = new Date();
     const switchTimeMock = vi.fn();
     const dispatchMock = vi.fn(() => Promise.resolve());
     reduxHooks.useAppDispatch.mockReturnValue(dispatchMock);

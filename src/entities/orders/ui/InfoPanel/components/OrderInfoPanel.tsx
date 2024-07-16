@@ -3,7 +3,6 @@ import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { ButtonsContainer, TopButtonsContainer } from "../styles/content";
 import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { Flex } from "shared/ui/flex";
-import { useOrderInfo } from "./OrderProvider";
 import { useEffect, useState } from "react";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { PenIconButton } from "shared/ui/buttons/iconButtons/penButton";
@@ -13,6 +12,7 @@ import { useGetOrderQuery } from "entities/orders/model/ordersApi";
 import { withPreloader } from "shared/ui/spinner";
 import { OrderInfo } from "./OrderInfo";
 import { PreloaderContainer } from "../styles/preloader";
+import { useOrderInfo } from "./provider/useOrderInfo";
 
 export const OrderInfoPanel = () => {
 
