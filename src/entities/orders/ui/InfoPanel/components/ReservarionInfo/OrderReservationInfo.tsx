@@ -43,42 +43,43 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({ appointmen
         <BasicCard>
             {appointment && (
                 <Content>
-                    <Flex $justify="space-between" $width="90%">
-                        <Container>
-                            <EnhancedTypography mode="small">Время</EnhancedTypography >
-                            <BasicCard variant="main">
+                    <Flex $justify="space-between" $wrap="wrap">
+                        <Flex $direction="column">
+                            <Container>
+                                <EnhancedTypography mode="small">Время</EnhancedTypography >
                                 <Card>{visitStart}</Card>
-                            </BasicCard>
-                        </Container>
-                        <Container>
-                            {appointment.participants_count && (
-                                <>
-                                    <EnhancedTypography mode="small">Количество гостей</EnhancedTypography >
-                                    <Card>{appointment.participants_count}</Card>
-                                </>
+                            </Container>
+
+                            {visitStart && appointment.duration && (
+                                <Container>
+                                    <EnhancedTypography mode="small">Продолжительность</EnhancedTypography >
+                                    <Card>{formatDuration(appointment.dt_visit_start, appointment.duration)}</Card>
+                                </Container>
                             )}
-                        </Container>
-                    </Flex>
+                        </Flex>
 
-                    <Flex $justify="space-between" $width="90%" $gap="33px">
-                        {visitStart && appointment.duration && (
+                        <Flex $direction="column" $width="185px">
                             <Container>
-                                <EnhancedTypography mode="small">Продолжительность</EnhancedTypography >
-                                <Card>{formatDuration(appointment.dt_visit_start, appointment.duration)}</Card>
+                                {appointment.participants_count && (
+                                    <>
+                                        <EnhancedTypography mode="small">Количество гостей</EnhancedTypography >
+                                        <Card>{appointment.participants_count}</Card>
+                                    </>
+                                )}
                             </Container>
-                        )}
 
-                        {appointment.resources && (
-                            <Container>
-                                <EnhancedTypography mode="small">Стол</EnhancedTypography>
-                                <TablesList>
-                                    {appointment.resources.map((resource) => {
-                                        return <Card>{resource.name}</Card>;
-                                    })}
-                                </TablesList>
-                            </Container>
-                        )}
+                            {appointment.resources && (
+                                <Container>
+                                    <EnhancedTypography mode="small">Стол</EnhancedTypography>
+                                    <TablesList>
+                                        {appointment.resources.map((resource) => {
+                                            return <Card>{resource.name}</Card>;
+                                        })}
+                                    </TablesList>
+                                </Container>
+                            )}
 
+                        </Flex>
                     </Flex>
 
                     {notes && (
