@@ -12,6 +12,11 @@ export const selectOrders = createSelector(
     (state: OrdersState) => state.orders
 );
 
+export const selectOrdersDelayed = createSelector(
+    selectBase,
+    (state: OrdersState) => state.ordersDelayed
+);
+
 export const selectQuanOrdersByStatus = createSelector(
     selectBase,
     (state: OrdersState) => state.quantityOrdersByStatus
@@ -30,4 +35,9 @@ export const selectOrdersError = createSelector(
 export const selectOrdersLoader = createSelector(
     selectBase,
     (state: OrdersState) => state.loading
+);
+
+export const selectOrdersByVisit = createSelector(
+    selectBase,
+    (state: OrdersState) => state.ordersByVisit
 );

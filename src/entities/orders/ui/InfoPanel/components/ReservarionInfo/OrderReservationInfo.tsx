@@ -30,8 +30,8 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({ appointmen
 
     useEffect(() => {
         if (appointment) {
-            if (appointment.dt_visit_start) {
-                const start = formatTime({ time: appointment.dt_visit_start });
+            if (appointment.dt_start) {
+                const start = formatTime({ time: appointment.dt_start });
                 if (start) {
                     setVisitStart(start.time);
                 }

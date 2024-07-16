@@ -36,9 +36,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
         const timeslotItem: TimeslotMapItem[] = timeslot[1];
         if (!timeslotItem[0].is_open) {
             dispatch(openSlots({ hours }));
-            if (guestsTab === 'Ожидание') {
-                dispatch(getOrdersByDateTime({dt_start: timeslotItem[0].dt_start}));
-            }
+            dispatch(getOrdersByDateTime({dt_start: timeslotItem[0].dt_start}));
         }
     }
 

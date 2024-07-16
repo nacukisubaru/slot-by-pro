@@ -29,6 +29,10 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({time = '', slots = [], op
         }
     }, [time, slots]);
 
+    const close = () => {
+        closeSlotsList(time);
+    }
+
     return (
         <Container 
             data-testid="slots-box" 
@@ -36,7 +40,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({time = '', slots = [], op
         >
             <Timeslot 
                 $isOpenSlot={slots[0].is_open}
-                onClick={() => {closeSlotsList(time)}}
+                onClick={close}
                 id={`hour-${time}`}
                 role={`hour-${time}`}
             >
