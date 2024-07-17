@@ -1,5 +1,4 @@
 import { getOrdersByDateTime } from "entities/orders";
-import { selectGuestsTab } from "entities/toolbar/guests";
 import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, scrollToSlot, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
@@ -14,7 +13,6 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
     const lastTimeUsed = useAppSelector(selectLastTimeUse);
     const [currentTimeText, setCurrentTimeText] = useState<string>('');
     const prevTimeText = useRef<string>(currentTimeText);
-    const guestsTab = useAppSelector(selectGuestsTab);
     const { formattedTime, time } = useTime();
 
     const memoizedSwitchTime = useCallback((currentTime: Date) => {
@@ -37,9 +35,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
                     scrollByHours(hours);
                 }
                 
-                if (guestsTab === 'Ожидание') {
-                    getWaitingGuests(hours);
-                }
+                getWaitingGuests(hours);
             }
         }
     }
@@ -76,7 +72,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
             }
         }
     };
-
+    //TO DO разобраться с memo & dependency
     useEffect(() => {
         if (formattedTime) {
             if (formattedTime.timeWithSec === '00:00:00') {

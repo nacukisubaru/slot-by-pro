@@ -2,32 +2,33 @@ import axios from "axios";
 import $api from "./axios.middlewares";
 import { HTTP_HOST } from "shared/consts/https";
 
-interface ThunkAxiosParams {
+
+interface Params {
+    [key: string]: string | number | boolean | Array<string | number | boolean>;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface ThunkAxiosParams<T extends Params = any> {
     path: string, 
-    params?: Object, 
+    params?: T, 
     isApi?: boolean, 
-    rejectWithValue: any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    rejectWithValue: (value: any) => void;
 }
 
-export interface IQueryBuilder {
-    action: string,
-    params: any
-}
-
-export const queryBuilder = (path: string, params: any) => {
+export const queryBuilder = (path: string, params: Params): string => {
     let url: string = HTTP_HOST + path;
     if (params) {
         url += '?';
     }
-    //warning нужно исправить
-    for (let inc in params) {
+
+    for (const inc in params) {
         if (Array.isArray(params[inc])) {
-            params[inc].map((item: string) => {
-                url += inc + '[]=' + item + "&";
-                return url;
+            (params[inc] as Array<string | number | boolean>).forEach((item) => {
+                url += `${inc}[]=${item}&`;
             });
         } else {
-            url += inc + '=' + params[inc] + "&";
+            url += `${inc}=${params[inc]}&`;
         }
     }
 
@@ -42,13 +43,13 @@ export const thunkAxiosPost = async ({
     rejectWithValue
 }: ThunkAxiosParams) => {
     const url = HTTP_HOST + path;
-    let request = axios;
+    let request = axios.post;
     if (isApi) {
-        request = $api;
+        request = $api.post;
     }
 
     try {
-        const response = await request.post(url, params);
+        const response = await request(url, params);
         if (!response || !response.data) {
             throw new Error('error');
         }
@@ -67,19 +68,20 @@ export const thunkAxiosGet = async ({
     rejectWithValue}: ThunkAxiosParams
 ) => {
     const url = queryBuilder(path, params);
-    let request = axios;
+    let request = axios.get;
     if (isApi) {
-        request = $api;
+        request = $api.get;
     }
 
     try {
-        const response = await request.get(url);
+        const response = await request(url);
         if (!response || !response.data) {
             throw new Error('error');
         }
 
         return response.data;
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
         return rejectWithValue(error.response.data);
     }

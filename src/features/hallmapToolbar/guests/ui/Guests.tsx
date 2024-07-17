@@ -65,8 +65,7 @@ export const Guests = () => {
             dispatch(getOrdersDelayed());
         }
         setGuestsInit(true);
-    }, [isGuestsInit]);
-
+    }, [isGuestsInit, dispatch]);
 
     return (
         

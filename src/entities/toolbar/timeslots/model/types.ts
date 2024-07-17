@@ -1,3 +1,4 @@
+import { TColorSlot } from "shared/types/stylesTypes"
 
 
 export interface TimeslotsParams {
@@ -20,7 +21,8 @@ export interface TimeslotMapItem extends Timeslot {
     color: TColorSlot,
     selected: boolean,
     minuteBeginSlot: number,
-    minuteEndSlot: number
+    minuteEndSlot: number,
+    [key: string]: string | boolean | TColorSlot | number;
 }
 
 export interface TimeslotsMap extends Array<any> {

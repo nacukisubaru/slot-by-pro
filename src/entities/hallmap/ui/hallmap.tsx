@@ -14,7 +14,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
 
     const dispatch = useAppDispatch();
     const tables = useAppSelector(selectHallmapTables);
-    const [stage, setStage] = useState(null);
+    const [stage, setStage] = useState<Stage | null>(null);
     const [isInitHallmap, setHallmapInit] = useState(false);
     const resourcesState = useAppSelector(selectResourcesState);
     const [game, setGame] = useState<Game | undefined>();
@@ -58,7 +58,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
         }
 
         setMapInit(true);
-    }, [mapInit]);
+    }, [mapInit, dispatch]);
 
 
     useEffect(() => {

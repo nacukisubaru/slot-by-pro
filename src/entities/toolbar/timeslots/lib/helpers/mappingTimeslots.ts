@@ -1,8 +1,9 @@
 import { BOOKED_SLOT, FREE_SLOT, FULL_SLOT } from "shared/consts/styleValues";
 import { formatTime } from "shared/lib/time";
 import { Timeslot, TimeslotMapItem } from "../../model/types";
+import { TColorSlot } from "shared/types/stylesTypes";
 
-const getFormatTime = (slot: Timeslot, getTime: Boolean = false): string | false => {
+const getFormatTime = (slot: Timeslot, getTime: boolean = false): string | false => {
     const formatedTime = formatTime({time: slot.dt_start});
     if (!formatedTime || isNaN(new Date(slot.dt_start).getTime()) || isNaN(new Date(slot.dt_end).getTime())) {
         return false;
@@ -20,7 +21,7 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
     if (timeslots && timeslots.length) {
         const currentHours = new Date().getHours();
         timeslots.map((slot) => {
-            let slots: TimeslotMapItem[] = [];
+            const slots: TimeslotMapItem[] = [];
             const hours = getFormatTime(slot);
             if (!hours) {
                 return false;

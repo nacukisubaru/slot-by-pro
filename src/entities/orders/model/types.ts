@@ -21,7 +21,7 @@ export interface OrdersState {
     quantityOrdersByStatus: number,
     quantityDelayedOrders: number,
     loading: boolean,
-    error: object | null
+    error: unknown | null
 }
 
 export type Appointment = {

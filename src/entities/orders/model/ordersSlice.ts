@@ -64,4 +64,3 @@ export const ordersSlice = createSlice({
 });
 
 export const ordersReducer = ordersSlice.reducer;
-export const { } = ordersSlice.actions;

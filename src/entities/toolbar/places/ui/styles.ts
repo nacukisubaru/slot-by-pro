@@ -2,6 +2,10 @@ import { SECONDARY_BG_COLOR } from "shared/consts";
 import { MAIN_COLOR, TEXT_COLOR } from "shared/consts/styleValues";
 import styled, { css } from "styled-components";
 
+export interface Button {
+    $isSelected: boolean
+}
+
 export const Container = styled.div`
     display: flex;
     position: absolute;
