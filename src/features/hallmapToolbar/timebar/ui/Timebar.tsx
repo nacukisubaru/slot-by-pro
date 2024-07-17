@@ -1,4 +1,4 @@
-import { findTimeslotIndexByMinutesRange, openSlots, selectOpenedTimeslots, selectSelectedTimeslot, TimeslotMapItem } from "entities/toolbar/timeslots";
+import { findTimeslotIndexByMinutesRange, getTimeslotIndexByHours, openSlots, selectOpenedTimeslots, selectSelectedTimeslot, selectTimeslotsMap, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { FC, useCallback, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
@@ -6,16 +6,13 @@ import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIc
 import { Container, TimeText } from "./styles";
 import { formatTime } from "shared/lib/time";
 import { subHours } from "date-fns";
+import { getOrdersByDateTime } from "entities/orders";
 
-interface TimebarProps {
-    callback: (selectedTime: TimeslotMapItem) => void;
-}
-
-export const Timebar: FC<TimebarProps> = ({ callback }) => {
+export const Timebar: FC = () => {
     const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
     const slots = useAppSelector(selectOpenedTimeslots);
+    const timeslots = useAppSelector(selectTimeslotsMap);
     const [selectedSlotIndex, setSelectedSlotIndex] = useState(0);
-    const [timebarSlots, setTimebarSlots] = useState<TimeslotMapItem[]>([]);
     const dispatch = useAppDispatch();
 
     const previousSlot = () => {
@@ -25,9 +22,14 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
             const formatedTime = formatTime({ day: slotDate });
             if (formatedTime) {
                 const { hours } = formatedTime;
-                dispatch(openSlots({ hours }));
-                setSelectedSlotIndex(slots.length - 1);
-                return
+
+                const slotIndex = getTimeslotIndexByHours(timeslots, hours);
+                if (slotIndex > -1) {
+                    dispatch(openSlots({ hours }));
+                    setSelectedSlotIndex(slots.length - 1);
+                }
+
+                return;
             }
         }
 
@@ -37,10 +39,15 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
     const nextSlot = () => {
         if (selectedSlotIndex + 1 === slots.length) {
             const formatedTime = formatTime({ time: slots[selectedSlotIndex].dt_end });
+
             if (formatedTime) {
                 const { hours } = formatedTime;
-                dispatch(openSlots({ hours }));
-                setSelectedSlotIndex(0);
+                const slotIndex = getTimeslotIndexByHours(timeslots, hours);
+                if (slotIndex !== timeslots.length - 1) {
+                    dispatch(openSlots({ hours }));
+                    setSelectedSlotIndex(0);
+                }
+
                 return;
             }
         }
@@ -48,7 +55,7 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
         setSelectedSlotIndex(prevIndex => Math.min(prevIndex + 1, slots.length - 1));
     };
 
-    const setSlotsAndSelectCurrentTime = useCallback((slots: TimeslotMapItem[]) => {
+    const selectSlotByCurrentTime = useCallback((slots: TimeslotMapItem[]) => {
         if (slots.length) {
             const slotDay = new Date(slots[0].dt_start);
             if (slotDay.getUTCHours() === new Date().getHours()) {
@@ -57,36 +64,42 @@ export const Timebar: FC<TimebarProps> = ({ callback }) => {
                     setSelectedSlotIndex(slotIndex);
                 }
             }
-
-            setTimebarSlots(slots);
         }
     }, []);
 
-    useEffect(() => {
-        setSlotsAndSelectCurrentTime(slots);
-    }, [slots, setSlotsAndSelectCurrentTime]);
-
-    useEffect(() => {
-        const timeslot = timebarSlots[selectedSlotIndex];
-        if (timeslot) {
-            callback(timeslot);
-        }
-    }, [selectedSlotIndex])
-
-    useEffect(() => {
-        if (selectedTimeslot && timebarSlots.length) {
-            const index = timebarSlots.findIndex(item => item.dt_start === selectedTimeslot.dt_start);
-            if (index) {
+    const setSelectedSlot = useCallback((selectedTimeslot: TimeslotMapItem) => {
+        if (selectedTimeslot) {
+            const index = slots.findIndex(item => item.dt_start === selectedTimeslot.dt_start);
+            if (index != -1) {
                 setSelectedSlotIndex(index);
             }
         }
-    }, [selectedTimeslot])
+    }, [slots]);
+
+    const getOrderByDate = useCallback((timeslot: TimeslotMapItem) => {
+        dispatch(getOrdersByDateTime({dt_start: timeslot.dt_start}))
+    }, [dispatch])
+    
+    useEffect(() => {
+        selectSlotByCurrentTime(slots);
+    }, [slots, selectSlotByCurrentTime]);
+
+    useEffect(() => {
+        const timeslot = slots[selectedSlotIndex];
+        if (timeslot) {
+            getOrderByDate(timeslot);
+        }
+    }, [selectedSlotIndex, slots, getOrderByDate])
+    
+    useEffect(() => {
+        setSelectedSlot(selectedTimeslot);
+    }, [selectedTimeslot, setSelectedSlot])
 
     return (
         <Container>
             <ArrowLeftIconButton onClick={previousSlot} />
             <TimeText>
-                {timebarSlots[selectedSlotIndex]?.time}
+                {slots[selectedSlotIndex]?.time}
             </TimeText>
             <ArrowRightIconButton onClick={nextSlot} />
         </Container>

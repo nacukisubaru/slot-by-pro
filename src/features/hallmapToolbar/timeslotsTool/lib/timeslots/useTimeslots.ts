@@ -91,7 +91,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     const selectSlot = (slot: TimeslotMapItem) => {
         dispatch(selectTimeslot({ slot }));
         dispatch(getResourcesState({dt_requested: slot.dt_start}));
-        dispatch(getOrdersByDateTime({dt_start: slot.dt_start}));
     }
 
     useEffect(() => {

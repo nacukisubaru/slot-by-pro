@@ -107,7 +107,7 @@ export const Guests = () => {
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
-                <Timebar callback={getWaitingGuests} />
+                <Timebar />
                 <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
             

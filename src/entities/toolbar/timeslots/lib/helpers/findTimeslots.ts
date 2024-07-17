@@ -12,6 +12,13 @@ export const getTimeslotByHours = (
     return false;
 }
 
+export const getTimeslotIndexByHours = (
+    timeslotsMap: TimeslotsMap[],
+    hours: string
+) => {
+    return timeslotsMap.findIndex(item => item[0] == hours);
+}
+
 export const getTimeslotByField = (
     timeslotsMap: TimeslotMapItem[],
     field: string,
