@@ -73,7 +73,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
             setGame(game);
         }
 
-    }, [tables, stage]);
+    }, [tables, stage, isInitHallmap, setHallmap, dispatch]);
 
     useEffect(() => {
         if (game) {

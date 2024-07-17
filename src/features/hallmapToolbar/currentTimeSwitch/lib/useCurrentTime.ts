@@ -17,7 +17,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 
     const memoizedSwitchTime = useCallback((currentTime: Date) => {
         switchTime(currentTime);
-      }, [switchTime]);
+    }, [switchTime]);
 
     const setCurrentTime = async () => {
         if (timeslots.length) {
@@ -44,7 +44,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         scrollToSlot(hours);
     }
 
-    const autoScrollByTime = async (formattedTime: FormatTimeObject, time: Date) => {
+    const autoScrollByTime = useCallback(async (formattedTime: FormatTimeObject, time: Date) => {
         if (formattedTime) {
             const { hours } = formattedTime;
             const notEqualsHours = currentTimeText !== `${hours}:00`;
@@ -71,21 +71,21 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
                 }
             }
         }
-    };
+    }, [setCurrentTimeText, currentTimeText, timeslotsMap]);
+
     //TO DO разобраться с memo & dependency
     useEffect(() => {
         if (formattedTime) {
             if (formattedTime.timeWithSec === '00:00:00') {
-                switchTime(time);
-                //memoizedSwitchTime(time);
+                memoizedSwitchTime(time);
             } else {
                 autoScrollByTime(formattedTime, time);
             }
         }
-    }, [formattedTime, time]);
+    }, [formattedTime, time, memoizedSwitchTime, autoScrollByTime]);
 
    
-    const getWaitingGuests = async (hours: string) => {
+    const getWaitingGuests = useCallback(async (hours: string) => {
         const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
         if (openedTimeslots) {
             const dt_start = openedTimeslots[0].dt_start;
@@ -93,13 +93,13 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
                 dispatch(getOrdersByDateTime({ dt_start }));
             }
         }
-    }
+    }, [dispatch, timeslotsMap]);
 
-    const openSlotsAndScrollTimeline = async (hours: string) => {
+    const openSlotsAndScrollTimeline = useCallback(async (hours: string) => {
         await dispatch(openSlots({ hours, isAuto: true }));
         await getWaitingGuests(hours);
         scrollByHours(hours);
-    } 
+    }, [dispatch, getWaitingGuests]);
 
     useEffect(() => {
         if (formattedTime) {
