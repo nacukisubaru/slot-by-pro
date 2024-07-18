@@ -29,7 +29,9 @@ vi.mock('shared/lib/time/useTime.ts', () => ({
 describe('<Timeline />', () => {
     beforeEach(() => {
         setupIntersectionMocking(vi.fn as unknown as typeof jest.fn);
-        timeUtils.useTime.mockReturnValue({
+        //TO DO разобраться как типизировать эти моки или как их правильнее писать
+        const useTime: any = timeUtils.useTime;
+        useTime.mockReturnValue({
             formattedTime: { hours: '12', timeWithSec: '12:00:00' },
             time: dateMock
         });

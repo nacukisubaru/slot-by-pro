@@ -1,4 +1,3 @@
-import * as Konva from 'konva';
 import Table from './table/table';
 import { TABLE } from './constants';
 import { Rect } from 'konva/lib/shapes/Rect';
