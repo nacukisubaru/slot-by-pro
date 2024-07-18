@@ -2,6 +2,7 @@ import { BOOKED_SLOT, FREE_SLOT, FULL_SLOT } from "shared/consts/styleValues";
 import { formatTime } from "shared/lib/time";
 import { Timeslot, TimeslotMapItem } from "../../model/types";
 import { TColorSlot } from "shared/types/stylesTypes";
+import { isCurrentDateSlotDate } from "./timeslotDate";
 
 const getFormatTime = (slot: Timeslot, getTime: boolean = false): string | false => {
     const formatedTime = formatTime({time: slot.dt_start});
@@ -45,7 +46,7 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
                     }
 
                     let is_open = false;
-                    if (currentHours == Number(hours)) {
+                    if (currentHours.toString() == hours && isCurrentDateSlotDate(slot)) {
                         is_open = true;
                     }
                         

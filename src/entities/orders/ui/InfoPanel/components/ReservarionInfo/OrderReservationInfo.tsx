@@ -73,7 +73,7 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({ appointmen
                                     <EnhancedTypography mode="small">Стол</EnhancedTypography>
                                     <TablesList>
                                         {appointment.resources.map((resource) => {
-                                            return <Card>{resource.name}</Card>;
+                                            return <Card key={resource.id}>{resource.name}</Card>;
                                         })}
                                     </TablesList>
                                 </Container>

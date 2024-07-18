@@ -1,7 +1,6 @@
 import { getOrdersByDateTime } from "entities/orders";
-import { getTimeslotByHours, getTimeslotByMinutesRange, openSlots, scrollToSlot, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
+import { getTimeslotByHours, getTimeslotByMinutesRange, isCurrentDateSlotDate, openSlots, scrollToSlot, selectLastTimeUse, selectTimeslots, selectTimeslotsMap } from "entities/toolbar/timeslots";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { formatTime, FormatTimeObject, getDiffBetweenDates, useTime } from "shared/lib/time";
 import { TSwitchTimeFunction } from "./types";
@@ -19,17 +18,18 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         switchTime(currentTime);
     }, [switchTime]);
 
+
+    const checkCurrentDateSlotDate = useCallback(() => {
+        return isCurrentDateSlotDate(timeslots[0]);
+    }, [timeslots]);
+
     const setCurrentTime = async () => {
         if (timeslots.length) {
-            const dateFromSlots = new Date(timeslots[0].dt_start);
-            const date = new Date();
-
             if (formattedTime) {
                 const hours = formattedTime.hours;
-                const formatStr = 'yyyy-MM-dd';
                 
-                if (formatWithLocale(dateFromSlots, formatStr) !== formatWithLocale(date, formatStr)) {
-                    await switchTime(date);
+                if (!checkCurrentDateSlotDate()) {
+                    await switchTime(new Date());
                 } else {
                     await dispatch(openSlots({ hours }));
                     scrollByHours(hours);
@@ -73,7 +73,6 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
         }
     }, [setCurrentTimeText, currentTimeText, timeslotsMap]);
 
-    //TO DO разобраться с memo & dependency
     useEffect(() => {
         if (formattedTime) {
             if (formattedTime.timeWithSec === '00:00:00') {
@@ -106,13 +105,14 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
             const hours = formattedTime.hours;
             const diffTimes = getDiffBetweenDates(time, lastTimeUsed);
             const diffMinutes = diffTimes && (diffTimes.minutes >= 10 || prevTimeText.current === '');
-            if (prevTimeText.current !== currentTimeText && diffMinutes) {
+            
+            if (prevTimeText.current !== currentTimeText && diffMinutes && checkCurrentDateSlotDate()) {
                 openSlotsAndScrollTimeline(hours);
             }
         }
 
         prevTimeText.current = currentTimeText;
-    }, [currentTimeText, time, formattedTime, lastTimeUsed, openSlotsAndScrollTimeline]); 
+    }, [currentTimeText, time, formattedTime, lastTimeUsed, openSlotsAndScrollTimeline, checkCurrentDateSlotDate]); 
 
     return {
         setCurrentTime,

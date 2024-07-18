@@ -6,3 +6,4 @@ export { timeslotsReducer, openSlots, closeSlots, selectTimeslot, setTimeslotsSt
 export { getTimeslotByField, getTimeslotByHours, getTimeslotByMinutesRange, findTimeslotIndexByMinutesRange, getTimeslotIndexByHours } from "./lib/helpers/findTimeslots";
 export type {UpdateTimeslotParams, TimeslotsMap, TimeslotMapItem} from './model/types';
 export { scrollToSlot } from "./lib/helpers/scroll";
+export { isCurrentDateSlotDate } from "./lib/helpers/timeslotDate";

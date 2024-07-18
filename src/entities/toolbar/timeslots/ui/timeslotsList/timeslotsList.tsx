@@ -3,7 +3,7 @@ import { SlotButton } from "shared/ui/buttons/slotButton/slotButton";
 import { TimeslotMapItem, TimeslotsMap } from "../../model/types";
 import { Container, Timeslot } from "./styles";
 import { formatTime } from "shared/lib/time";
-import { scrollToSlot } from "../..";
+import { isCurrentDateSlotDate, scrollToSlot } from "../..";
 
 interface TimeslotsListProps {
     time: string
@@ -20,8 +20,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({time = '', slots = [], op
             const formattedTime = formatTime({byUtc: false});
             if (formattedTime) {
                 if (time === formattedTime.hours) {
-                    const dateBySlot = new Date(slots[0].dt_start);
-                    if (dateBySlot.getUTCDate() === new Date().getDate()) {
+                    if (isCurrentDateSlotDate(slots[0])) {
                         scrollToSlot(formattedTime.hours);
                     }
                 }
