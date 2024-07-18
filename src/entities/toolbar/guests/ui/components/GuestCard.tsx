@@ -50,7 +50,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
                     </div>
                     <TablesList>
                         {tables.map(table => {
-                            return <BasicCircleButton>{table}</BasicCircleButton>;
+                            return <BasicCircleButton key={table}>{table}</BasicCircleButton>;
                         })}
                     </TablesList>
                 </CardInfo>

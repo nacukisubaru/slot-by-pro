@@ -9,6 +9,7 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({ orders, select }) =>
             {orders && orders.map(order => {
                 return <GuestsCard
                     id={order.id}
+                    key={order.id}
                     guestName={order.person.name}
                     guestVisit={{ visitStart: order.appointment?.dt_start, visitEnd: order.appointment?.dt_end }}
                     guestQuantity={order.participants_count}

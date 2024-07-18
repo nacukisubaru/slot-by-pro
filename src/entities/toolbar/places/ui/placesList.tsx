@@ -33,7 +33,8 @@ export const PlacesList: FC<PlacesListProps> = ({ selectPlace }) => {
     return (
         <Container>
             {places.map((place: Place) => {
-                return <PlacesItem 
+                return <PlacesItem
+                    key={place.id}
                     selectPlace={selectPlaceHandler} 
                     placeId={place.id} 
                     name={place.name}
