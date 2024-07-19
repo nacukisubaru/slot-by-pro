@@ -1,6 +1,8 @@
 import { Table, TSize } from "shared/lib/core"
 import { TNext } from "shared/types"
 
+export type TMode = 'static' | 'select' | 'editor';
+
 export interface HallmapResources {
     resources: Resource[],
     resourceTypes: ResourceType[],

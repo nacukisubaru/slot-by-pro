@@ -2,15 +2,18 @@ import { Hallmap, PlacesList } from "entities/hallmap";
 import { FC, useEffect, useState } from "react";
 import { Game } from "shared/lib/core";
 import { HallmapWrapper } from "./styles";
+import { TMode } from "entities/hallmap";
 
 interface HallmapTablesProps {
     hallmapId?: string
     hallmapContainerId?: string
+    mode?: TMode
 }
 
 export const HallmapTables: FC<HallmapTablesProps> = ({
     hallmapId = 'hallmap',
-    hallmapContainerId = 'hallmap-container'
+    hallmapContainerId = 'hallmap-container',
+    mode = "static"
 }) => {
     const [hallmap, setHallmap] = useState<Game | undefined>();
     const selectTablesByPlace = (place: number) => {
@@ -28,7 +31,7 @@ export const HallmapTables: FC<HallmapTablesProps> = ({
     return (
         <HallmapWrapper id={hallmapContainerId}>
             <PlacesList selectPlace={selectTablesByPlace} />
-            <Hallmap setHallmap={setHallmap} id={hallmapId} />
+            <Hallmap setHallmap={setHallmap} id={hallmapId} mode={mode} />
         </HallmapWrapper>
     );
 }

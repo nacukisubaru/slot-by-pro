@@ -2,16 +2,22 @@ import { FC, useEffect, useState } from "react"
 import { Game, Table } from "shared/lib/core";
 import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectHallmapLoader, selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
+import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import * as Konva from 'konva';
 import { HallmapContainer } from "./styles";
+import { TMode } from "../model/types";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
-    id?: string
+    id?: string,
+    mode?: TMode
 }
 
-export const Hallmap: FC<HallmapProps> = ({ setHallmap, id = "hallmap" }) => {
+export const Hallmap: FC<HallmapProps> = ({ 
+    setHallmap, 
+    id = "hallmap", 
+    mode = "static" 
+}) => {
 
     const dispatch = useAppDispatch();
     const tables = useAppSelector(selectHallmapTables);
@@ -66,6 +72,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap, id = "hallmap" }) => {
         if (tables.length && stage && !isInitHallmap) {
             setHallmapInit(true);
             const game = new Game({ stage, tables });
+            game.setMode(mode);
             game.onSelectTable = (table: Table) => {
                 dispatch(selectTable({ table }));
             }
@@ -73,7 +80,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap, id = "hallmap" }) => {
             setGame(game);
         }
 
-    }, [tables, stage]);
+    }, [tables, stage, mode]);
 
     useEffect(() => {
         if (game) {

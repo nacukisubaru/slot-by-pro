@@ -28,8 +28,8 @@ export const HomePage = () => {
                             <HallmapTables
                                 hallmapId="hallmap-modal"
                                 hallmapContainerId="hallmap-modal-container"
+                                mode={"select"}
                             />
-                         
                             {/* <ReservationForm /> */}
                         </Container>
                     </BasicCard>
