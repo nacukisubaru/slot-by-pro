@@ -13,18 +13,20 @@ import { useGetOrderQuery } from "entities/orders/model/ordersApi";
 import { withPreloader } from "shared/ui/spinner";
 import { OrderInfo } from "./OrderInfo";
 import { PreloaderContainer } from "../styles/preloader";
+import { useModal } from "shared/ui/modal";
 
 export const OrderInfoPanel = () => {
 
     const { isOpen, selectedId, toggleOpen } = useOrderInfo();
     const [shouldFetch, setShouldFetch] = useState(false);
-    const { data, error, isLoading } = useGetOrderQuery(selectedId, {skip: !shouldFetch,  refetchOnMountOrArgChange: true,});
+    const { data, error, isLoading } = useGetOrderQuery(selectedId, { skip: !shouldFetch, refetchOnMountOrArgChange: true, });
     const dispatch = useAppDispatch();
-    
+    const { openModal } = useModal();
+
     const accomodateGuests = async () => {
         if (selectedId) {
             await dispatch(toStartVisitForOrder({ id: selectedId }));
-        } 
+        }
     }
     useEffect(() => {
         if (selectedId) {
@@ -37,12 +39,12 @@ export const OrderInfoPanel = () => {
     return (
         <Panel $isOpen={isOpen}>
             <TopButtonsContainer>
-                <PenIconButton onClick={()=>{}} />
-                <CloseIconButton onClick={toggleOpen}/>
+                <PenIconButton onClick={openModal} />
+                <CloseIconButton onClick={toggleOpen} />
             </TopButtonsContainer>
 
             <OrderInfoWithLoader order={data} isLoading={isLoading} error={error} />
-            
+
             <ButtonsContainer>
                 <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
                     Гости пришли
@@ -52,7 +54,7 @@ export const OrderInfoPanel = () => {
                     <ButtonOutlined color="main">В лист ожидания</ButtonOutlined>
                 </Flex>
             </ButtonsContainer>
-            
+
         </Panel>
     );
 }

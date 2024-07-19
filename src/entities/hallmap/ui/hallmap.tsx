@@ -8,9 +8,10 @@ import { HallmapContainer } from "./styles";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
+    id?: string
 }
 
-export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
+export const Hallmap: FC<HallmapProps> = ({ setHallmap, id = "hallmap" }) => {
 
     const dispatch = useAppDispatch();
     const tables = useAppSelector(selectHallmapTables);
@@ -24,7 +25,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
         if (mapInit) {
             const hallmapContainer = document.getElementById("hallmap-container");
             const stage = new Konva.Stage({
-                container: 'hallmap',
+                container: id,
                 width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
                 height: window.innerHeight - 150,
                 draggable: true,
@@ -78,14 +79,16 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
         if (game) {
             resourcesState.map(currentState => {
                 const table: Table = game.resourcesMapByName.get(currentState.name);
-                table.setBooked(currentState.booked);
-                table.setActive(currentState.is_active);
-                table.setStatus(currentState.state);
+                if (table) {
+                    table.setBooked(currentState.booked);
+                    table.setActive(currentState.is_active);
+                    table.setStatus(currentState.state);
+                }
             });
         }
     }, [resourcesState, game]);
 
     return (
-        <HallmapContainer id="hallmap" />
+        <HallmapContainer id={id} />
     );
 }

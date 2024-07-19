@@ -13,7 +13,7 @@ export const GlobalStyle = createGlobalStyle<GlobalStyleProps>`
   /* Применяем стили только для определенного маршрута */
   body {
     ${({ route }) => route === '/' && `
-      overflow: hidden; /* Отключаем скролл для конкретного маршрута */
+     
     `}
   }
 `;
