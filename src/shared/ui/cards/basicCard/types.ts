@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-export type TVariant = "main" | "disabled" | "default";
+export type TVariant = "main" | "secondary" | "disabled" | "default";
 
 export interface CardProps {
     $variant?: TVariant,

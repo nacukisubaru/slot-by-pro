@@ -1,4 +1,3 @@
-import { Panel } from "../styles/panel";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { ButtonsContainer, TopButtonsContainer } from "../styles/content";
 import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
@@ -14,6 +13,7 @@ import { withPreloader } from "shared/ui/spinner";
 import { OrderInfo } from "./OrderInfo";
 import { PreloaderContainer } from "../styles/preloader";
 import { useModal } from "shared/ui/modal";
+import { Panel } from "shared/ui/panel";
 
 export const OrderInfoPanel = () => {
 
@@ -37,7 +37,7 @@ export const OrderInfoPanel = () => {
     const OrderInfoWithLoader = withPreloader(OrderInfo, PreloaderContainer);
 
     return (
-        <Panel $isOpen={isOpen}>
+        <Panel isOpen={isOpen}>
             <TopButtonsContainer>
                 <PenIconButton onClick={openModal} />
                 <CloseIconButton onClick={toggleOpen} />
