@@ -23,7 +23,6 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
     return (
         <>
             <Header />
-            <Reservation></Reservation>
             <GlobalStyle route={location.pathname} />
             {children}
         </>

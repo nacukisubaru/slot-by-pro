@@ -5,7 +5,6 @@ import { HallmapWrapper } from "./styles";
 
 export const HallmapTables = () => {
     const [hallmap, setHallmap] = useState<Game | undefined>();
-
     const selectTablesByPlace = (place: number) => {
         if (hallmap) {
             hallmap.focusOnTablesByPlace(place);

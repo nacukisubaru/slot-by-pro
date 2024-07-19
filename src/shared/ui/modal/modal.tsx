@@ -1,15 +1,17 @@
 import { FC, ReactNode } from 'react';
 import ReactDOM from 'react-dom';
-// import './Modal.css';
+import { useModal } from './modalProvider';
+import { CloseButton, ModalContent, Overlay } from './styles';
+import { IconButton } from '../buttons/iconButtons/iconButton';
+import closeIcon from 'assets/icons/close-icon-white.svg';
 
-interface ModalProps { 
-    isOpen: boolean, 
-    onClose: () => void,
+interface ModalProps {
     children: ReactNode
+    showCloseButton?: boolean
 }
 
-const Modal: FC<ModalProps> = ({ isOpen, onClose, children }) => {
-    if (!isOpen) return null;
+export const Modal: FC<ModalProps> = ({ children, showCloseButton = false }) => {
+    const { isOpen, closeModal } = useModal();
 
     const modalRoot = document.getElementById('modal-root');
     if (!modalRoot) {
@@ -18,16 +20,22 @@ const Modal: FC<ModalProps> = ({ isOpen, onClose, children }) => {
     }
 
     return ReactDOM.createPortal(
-        <div className="modal-overlay">
-            <div className="modal-content">
-                <button className="close-button" onClick={onClose}>
-                    ×
-                </button>
+        <Overlay $isOpen={isOpen}>
+            {showCloseButton && (
+                <CloseButton>
+                    <IconButton
+                        role="close-button"
+                        iconSrc={closeIcon}
+                        styles={{ iconHeight: '16px' }}
+                        onClick={closeModal}
+                    />
+                </CloseButton>
+            )}
+            <ModalContent>
                 {children}
-            </div>
-        </div>,
+            </ModalContent>
+        </Overlay>
+        ,
         modalRoot
     );
 };
-
-export default Modal;

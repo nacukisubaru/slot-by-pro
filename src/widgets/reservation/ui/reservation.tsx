@@ -1,11 +1,17 @@
-import { withModal } from "shared/ui/modal";
-import { ReservationCard } from "./reservationCard";
-import Modal from "shared/ui/modal/modal";
 
-const ReservationWithModal = withModal(ReservationCard);
+import { Modal } from "shared/ui/modal";
+import { ReservationCard } from "./reservationCard";
+import { BasicCard } from "shared/ui/cards/basicCard";
+
+
 export const Reservation = () => {
     return (
-        <Modal isOpen={true}><div>dsf</div></Modal>
-        // <ReservationWithModal />
-    );    
+        <Modal>
+            <BasicCard>
+                модалка
+                модалка
+                модалка
+            </BasicCard>
+        </Modal>
+    );
 }
