@@ -1,3 +1,4 @@
+import { MAIN_COLOR } from "shared/consts";
 import { createGlobalStyle, css } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
@@ -80,4 +81,20 @@ export const GlobalStyle = createGlobalStyle`
             color: #5733bf;
         }
     }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        border-radius: 10px;
+    }
+    
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: ${MAIN_COLOR}; 
+        border-radius: 10px;
+    }
+   
 `;
