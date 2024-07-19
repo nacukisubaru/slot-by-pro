@@ -4,6 +4,7 @@ import { useAppDispatch } from "shared/lib/store";
 import { authorize } from "entities/user/auth";
 import { GlobalStyle } from "shared/ui/globalStyles";
 import { useLocation } from "react-router-dom";
+import { Reservation } from "widgets/reservation/ui/reservation";
 
 interface DashboardContainer {
     children: ReactNode
@@ -22,6 +23,7 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
     return (
         <>
             <Header />
+            <Reservation></Reservation>
             <GlobalStyle route={location.pathname} />
             {children}
         </>
