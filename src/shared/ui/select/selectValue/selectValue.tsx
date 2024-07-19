@@ -38,7 +38,6 @@ export const SelectValue = () => {
             defaultValue={selectedOption}
             onChange={setSelectedOption}
             options={options}
-            menuIsOpen={true}
         />
     );
 }
