@@ -21,21 +21,7 @@ export const HomePage = () => {
                         <Guests />
                     </OrderInfoProvider>
                 </Container>
-
-                <Modal>
-                    <BasicCard isRoundedCorners={false}>
-                        <Container>
-                            <HallmapTables
-                                hallmapId="hallmap-modal"
-                                hallmapContainerId="hallmap-modal-container"
-                                mode={"select"}
-                            />
-                            {/* <ReservationForm /> */}
-                        </Container>
-                    </BasicCard>
-                </Modal>
-
-                {/* <Reservation /> */}
+                <Reservation />
             </ModalProvider>
         </DashboardContainer>
     );
