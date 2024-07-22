@@ -1,17 +1,18 @@
 import { Flex } from "shared/ui/flex";
 import { SelectValue } from "shared/ui/select/selectValue";
-import { Container, Label } from "./styles";
+import { Container } from "../ui/styles";
 import { Typography } from "shared/ui/typography";
 import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } from "shared/ui/select/selectCalendar";
+import { LabelText } from "shared/ui/label";
 
 export const SelectDateTime = () => {
     return (
         <>
             <Flex $gap="6px" $justify="space-between">
                 <Container>
-                    <Label htmlFor="date-select">
+                    <LabelText htmlFor="date-select">
                         <Typography mode={"small"}>Дата</Typography>
-                    </Label>
+                    </LabelText>
                     <SelectCalendarProvider>
                         <SelectValue
                             customMenu={SelectMenu}
@@ -23,9 +24,9 @@ export const SelectDateTime = () => {
                 </Container>
 
                 <Container>
-                    <Label htmlFor="time-select">
+                    <LabelText htmlFor="time-select">
                         <Typography mode={"small"}>Время</Typography>
-                    </Label>
+                    </LabelText>
                     <SelectValue
                         options={[
                             { value: '13:00', label: '13:00' },

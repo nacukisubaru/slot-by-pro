@@ -1,3 +1,4 @@
+import { TColorSlot } from "shared/types/stylesTypes"
 
 
 export interface TimeslotsParams {
