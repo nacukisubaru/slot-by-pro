@@ -1,40 +1,31 @@
 import { FC, useState } from 'react';
-import Select, { Options } from 'react-select';
+import Select, { Options, components } from 'react-select';
 import { selectStyles } from './styles';
-
-// const options = [
-//     { value: 'chocolate', label: 'Chocolate' },
-//     { value: 'strawberry', label: 'Strawberry' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//     { value: 'vanilla', label: 'Vanilla' },
-//   ];
 
 interface Option {
     value: string;
     label: string;
 }
 
-
 interface SelectValueProps {
-    options: Options<Option>;
-    defaultValue: Option
+    options?: Options<Option>
+    defaultValue?: Option,
+    changeValue?: boolean,
+    customMenu?: any,
+    customValue?: any
+    customInput?: any
+    customControl?: any
 }
 
-export const SelectValue: FC<SelectValueProps> = ({options, defaultValue}) => {
+export const SelectValue: FC<SelectValueProps> = ({ options, changeValue = true, defaultValue, customMenu, customValue, customControl, customInput }) => {
     const [selectedOption, setSelectedOption] = useState(defaultValue);
+    const [isOpen, setOpen] = useState(!changeValue);
+
+    const toggle = () => {
+        if (changeValue) {
+            setOpen(!isOpen);
+        }
+    }
 
     return (
         <Select
@@ -42,6 +33,15 @@ export const SelectValue: FC<SelectValueProps> = ({options, defaultValue}) => {
             defaultValue={selectedOption}
             onChange={setSelectedOption}
             options={options}
+            components={{
+                Menu: customMenu ? customMenu : components.Menu,
+                ValueContainer: customValue ? customValue : components.ValueContainer,
+                Input: customInput ? customInput : components.Input,
+                Control: customControl ? customControl : components.Control
+            }}
+            onMenuOpen={toggle}
+            onMenuClose={toggle}
+            menuIsOpen={isOpen}
         />
     );
 }

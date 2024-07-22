@@ -9,7 +9,7 @@ interface CalendarDatePickerProps {
     isOpenCalendar?: boolean
     selectedRange?: TDaysRange
     selected?: TDay
-    mode: DaySelectionMode | any
+    mode?: DaySelectionMode
     onSelect?: (day: TDay) => void
     onSelectRange?: (days: TDaysRange) => void
     onMonthChange?: (day: TDay) => void
@@ -19,7 +19,7 @@ export const CalendarDatePicker: FC<CalendarDatePickerProps> = ({
     isOpenCalendar = false,
     selected,
     selectedRange,
-    mode,
+    mode = "single",
     onSelect,
     onSelectRange,
     onMonthChange

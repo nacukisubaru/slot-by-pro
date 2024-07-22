@@ -2,23 +2,24 @@ import { Flex } from "shared/ui/flex";
 import { SelectValue } from "shared/ui/select/selectValue";
 import { Container, Label } from "./styles";
 import { Typography } from "shared/ui/typography";
+import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } from "shared/ui/select/selectCalendar";
 
 export const SelectDateTime = () => {
-    return (      
+    return (
         <>
             <Flex $gap="6px" $justify="space-between">
                 <Container>
                     <Label htmlFor="date-select">
                         <Typography mode={"small"}>Дата</Typography>
                     </Label>
-                    <SelectValue
-                        options={[
-                            { value: '26.06.2024', label: '26.06.2024' },
-                            { value: '27.06.2024', label: '27.06.2024' },
-                            { value: '28.06.2024', label: '28.06.2024' },
-                        ]}
-                        defaultValue={{ value: '26.06.2024', label: '26.06.2024' }}
-                    />
+                    <SelectCalendarProvider>
+                        <SelectValue
+                            customMenu={SelectMenu}
+                            customValue={SelectDateValue}
+                            customControl={SelectControl}
+                            changeValue={false}
+                        />
+                   </SelectCalendarProvider>
                 </Container>
 
                 <Container>
