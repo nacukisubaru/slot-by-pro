@@ -1,6 +1,7 @@
 
 import Select, { StylesConfig } from 'react-select';
 import { FULL_SLOT } from 'shared/consts';
+import { selectStyles } from '../selectValue';
 
 export const SelectTag = () => {
 
@@ -10,7 +11,8 @@ export const SelectTag = () => {
     ];
 
 
-    const colourStyles: StylesConfig<ColourOption, true> = {
+    const colourStyles = {
+        ...selectStyles,
         multiValue: (styles, { data }) => {
             const style = {
                 ...styles,
