@@ -1,14 +1,23 @@
+import { ClientInfo } from "features/reservationPanel/clientInfo";
 import { SelectDateTime } from "features/reservationPanel/selectdateTime";
 import { Slots } from "features/reservationPanel/slots";
+import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
+import { Flex } from "shared/ui/flex";
+import { LabelText } from "shared/ui/label";
+import { useModal } from "shared/ui/modal";
 import { Panel } from "shared/ui/panel";
 import { SelectTag } from "shared/ui/select/selectTag";
 
 export const ReservationPanel = () => {
+    const {closeModal} = useModal();
     return (
         <Panel>
+            <Flex $justify="flex-end">
+                <CloseIconButton onClick={closeModal} />
+            </Flex>
             <SelectDateTime />
-            <SelectTag />
-            <Slots slots={[
+            <Slots 
+                slots={[
                 {
                     dt_start: '2024-06-14T12:00:00Z',
                     dt_end: "",
@@ -63,7 +72,11 @@ export const ReservationPanel = () => {
                     vacancies: 0,
                     is_overbooked: false
                 }
-            ]} />
+                ]} 
+            />
+            <ClientInfo />
+            <LabelText>Теги</LabelText>
+            <SelectTag />
         </Panel>
     );
 }

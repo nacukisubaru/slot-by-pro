@@ -23,7 +23,7 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
     return (
         <Container>
             <Container>
-                <Input width="165px" height="50px" borderRadius="50px" />
+                <Input width="165px" height="50px" $borderRadius="50px" />
                 <Flex 
                     $alignItems="center" 
                     $justify="space-between" 

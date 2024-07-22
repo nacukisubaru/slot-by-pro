@@ -1,1 +1,1 @@
-export {Input} from './styles';
+export { Input, Textarea } from './styles';
