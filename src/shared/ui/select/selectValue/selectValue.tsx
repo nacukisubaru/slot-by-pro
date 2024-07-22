@@ -1,30 +1,40 @@
-import { useState } from 'react';
-import Select from 'react-select';
-import { MAIN_COLOR, SECONDARY_BG_COLOR, TEXT_COLOR } from 'shared/consts';
+import { FC, useState } from 'react';
+import Select, { Options } from 'react-select';
 import { selectStyles } from './styles';
 
-const options = [
-    { value: 'chocolate', label: 'Chocolate' },
-    { value: 'strawberry', label: 'Strawberry' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-    { value: 'vanilla', label: 'Vanilla' },
-  ];
+// const options = [
+//     { value: 'chocolate', label: 'Chocolate' },
+//     { value: 'strawberry', label: 'Strawberry' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//     { value: 'vanilla', label: 'Vanilla' },
+//   ];
 
-export const SelectValue = () => {
-    const [selectedOption, setSelectedOption] = useState(null);
+interface Option {
+    value: string;
+    label: string;
+}
+
+
+interface SelectValueProps {
+    options: Options<Option>;
+    defaultValue: Option
+}
+
+export const SelectValue: FC<SelectValueProps> = ({options, defaultValue}) => {
+    const [selectedOption, setSelectedOption] = useState(defaultValue);
 
     return (
         <Select
