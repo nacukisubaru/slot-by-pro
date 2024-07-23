@@ -44,7 +44,7 @@ export const ReservationPanel = () => {
                         is_overbooked: false
                     },
                     {
-                        dt_start: '2024-06-14T12:00:00Z',
+                        dt_start: '2024-06-14T13:15:00Z',
                         dt_end: "",
                         max_capacity: 0,
                         max_excess: 0,
@@ -53,7 +53,7 @@ export const ReservationPanel = () => {
                         is_overbooked: false
                     },
                     {
-                        dt_start: '2024-06-14T12:15:00Z',
+                        dt_start: '2024-06-14T14:00:00Z',
                         dt_end: "",
                         max_capacity: 0,
                         max_excess: 0,
@@ -62,7 +62,7 @@ export const ReservationPanel = () => {
                         is_overbooked: false
                     },
                     {
-                        dt_start: '2024-06-14T13:00:00Z',
+                        dt_start: '2024-06-14T14:15:00Z',
                         dt_end: "",
                         max_capacity: 0,
                         max_excess: 0,

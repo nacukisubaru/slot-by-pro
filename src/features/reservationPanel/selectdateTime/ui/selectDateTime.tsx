@@ -60,8 +60,8 @@ export const SelectDateTime = () => {
                     <LabelText htmlFor="duration-select">
                         <Typography mode={"small"}>Длительность</Typography>
                     </LabelText>
-
-                    <SelectValue
+                    
+                    <SelectIncrement
                         options={[
                             { value: '02:00', label: '02:00' },
                             { value: '03:00', label: '03:00' },
@@ -69,6 +69,7 @@ export const SelectDateTime = () => {
                         ]}
                         defaultValue={{ value: '02:00', label: '02:00' }}
                     />
+                    
                 </Container>
             </Flex>
         </Wrapper>
