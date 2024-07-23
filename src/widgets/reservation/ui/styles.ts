@@ -18,3 +18,9 @@ export const Container = styled.div`
 
     column-gap: 19px;
 `;
+
+export const Content = styled.div`
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 77vh;
+`;

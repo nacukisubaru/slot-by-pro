@@ -6,8 +6,10 @@ import { selectStyles } from '../selectValue';
 export const SelectTag = () => {
 
     const options = [
-        { value: 'chocolate', label: 'chocolate' },
-        { value: 'strawberry', label: 'strawberry' },
+        { value: 'День рождения', label: 'День рождения' },
+        { value: 'Постное меню', label: 'Постное меню' },
+        { value: 'День благодарения', label: 'День благодарения' },
+        { value: 'Рождество', label: 'Рождество' }
     ];
 
 
@@ -27,17 +29,22 @@ export const SelectTag = () => {
             }
             return style;
         },
+
+        menuPortal: (base) => ({ ...base, zIndex: 1050 }),
+        menu: (base) => ({ ...base, zIndex: 1050, display: 'flex', justifyContent: 'center' }),
     };
 
     return (
         <Select
-            defaultValue={[{ value: 'chocolate', label: 'chocolate' }]}
+            defaultValue={[{ value: 'День рождения', label: 'День рождения' }]}
             isMulti
             name="colors"
             options={options}
             className="basic-multi-select"
             classNamePrefix="select"
             styles={colourStyles}
+            menuPortalTarget={document.body}
+            menuPosition="fixed"
         />
     );
 }

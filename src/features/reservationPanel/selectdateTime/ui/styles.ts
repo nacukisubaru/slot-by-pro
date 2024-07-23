@@ -8,3 +8,7 @@ export const Container = styled.div`
 export const DateValueContainer = styled.div`
     margin-left: 8px;
 `;
+
+export const Wrapper = styled.div`
+    margin-bottom: 16px;
+`

@@ -5,6 +5,7 @@ import { formatTime } from "shared/lib/time";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { Flex } from "shared/ui/flex";
 import { LabelText } from "shared/ui/label";
+import { Container } from "./styles";
 
 interface SlotsProps {
     slots: Timeslot[]
@@ -17,7 +18,7 @@ export const Slots: FC<SlotsProps> = ({ slots }) => {
     }
 
     return (
-        <>
+        <Container>
             <LabelText>Доступные слоты</LabelText>
             <Flex $gap="5px" $wrap="wrap">
                 {slots.map(slot => {
@@ -37,6 +38,6 @@ export const Slots: FC<SlotsProps> = ({ slots }) => {
                     }
                 })}
             </Flex>
-        </>
+        </Container>
     );
 }

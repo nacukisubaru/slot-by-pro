@@ -1,13 +1,13 @@
 import { Flex } from "shared/ui/flex";
 import { SelectValue } from "shared/ui/select/selectValue";
-import { Container } from "../ui/styles";
+import { Container, Wrapper } from "../ui/styles";
 import { Typography } from "shared/ui/typography";
 import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } from "shared/ui/select/selectCalendar";
 import { LabelText } from "shared/ui/label";
 
 export const SelectDateTime = () => {
     return (
-        <>
+        <Wrapper>
             <Flex $gap="6px" $justify="space-between">
                 <Container>
                     <LabelText htmlFor="date-select">
@@ -20,7 +20,7 @@ export const SelectDateTime = () => {
                             customControl={SelectControl}
                             changeValue={false}
                         />
-                   </SelectCalendarProvider>
+                    </SelectCalendarProvider>
                 </Container>
 
                 <Container>
@@ -37,6 +37,6 @@ export const SelectDateTime = () => {
                     />
                 </Container>
             </Flex>
-        </>
+        </Wrapper>
     );
 }

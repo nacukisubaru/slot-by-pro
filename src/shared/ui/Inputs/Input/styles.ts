@@ -26,10 +26,7 @@ const sharedStyles = css<InputProps>`
     font-family: Open Sans;
 
     padding-left: 12px;
-    
-    ${props => props.$isFullWidth && css`
-        width: 96%;
-    `};
+    width: 96%;
     
     ${props => props.$cursorPointer && css`
         cursor: pointer;
@@ -47,5 +44,6 @@ export const Input = styled.input<InputProps>`
 
 export const Textarea = styled.textarea<InputProps>`
    ${sharedStyles}
+   height: 73px;
 `;
 
