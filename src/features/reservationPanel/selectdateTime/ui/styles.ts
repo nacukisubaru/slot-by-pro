@@ -5,10 +5,10 @@ export const Container = styled.div`
     flex-grow: 1;
 `;
 
-export const DateValueContainer = styled.div`
-    margin-left: 8px;
+export const DateContainer = styled.div`
+    margin-bottom: 12px;
 `;
 
 export const Wrapper = styled.div`
     margin-bottom: 16px;
-`
+`;

@@ -1,39 +1,73 @@
 import { Flex } from "shared/ui/flex";
 import { SelectValue } from "shared/ui/select/selectValue";
-import { Container, Wrapper } from "../ui/styles";
+import { Container, DateContainer, Wrapper } from "../ui/styles";
 import { Typography } from "shared/ui/typography";
 import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } from "shared/ui/select/selectCalendar";
 import { LabelText } from "shared/ui/label";
+import { SelectIncrement } from "shared/ui/select/selectIncrement";
 
 export const SelectDateTime = () => {
     return (
         <Wrapper>
+            <DateContainer>
+                <Flex $gap="6px" $justify="space-between">
+                    <Container>
+                        <LabelText htmlFor="date-select">
+                            <Typography mode={"small"}>Дата</Typography>
+                        </LabelText>
+                        <SelectCalendarProvider>
+                            <SelectValue
+                                customMenu={SelectMenu}
+                                customValue={SelectDateValue}
+                                customControl={SelectControl}
+                                changeValue={false}
+                            />
+                        </SelectCalendarProvider>
+                    </Container>
+
+                    <Container>
+                        <LabelText htmlFor="time-select">
+                            <Typography mode={"small"}>Время</Typography>
+                        </LabelText>
+                        <SelectValue
+                            options={[
+                                { value: '13:00', label: '13:00' },
+                                { value: '13:15', label: '13:15' },
+                                { value: '14:00', label: '14:00' },
+                            ]}
+                            defaultValue={{ value: '13:00', label: '13:00' }}
+                        />
+                    </Container>
+                </Flex>
+            </DateContainer>
+
             <Flex $gap="6px" $justify="space-between">
                 <Container>
-                    <LabelText htmlFor="date-select">
-                        <Typography mode={"small"}>Дата</Typography>
+                    <LabelText htmlFor="guest-select">
+                        <Typography mode={"small"}>Количество гостей</Typography>
                     </LabelText>
-                    <SelectCalendarProvider>
-                        <SelectValue
-                            customMenu={SelectMenu}
-                            customValue={SelectDateValue}
-                            customControl={SelectControl}
-                            changeValue={false}
-                        />
-                    </SelectCalendarProvider>
+                    <SelectIncrement
+                         options={[
+                            { value: '1', label: '1' },
+                            { value: '2', label: '2' },
+                            { value: '3', label: '3' },
+                        ]}
+                        defaultValue={{ value: '2', label: '2' }} 
+                    />
                 </Container>
 
                 <Container>
-                    <LabelText htmlFor="time-select">
-                        <Typography mode={"small"}>Время</Typography>
+                    <LabelText htmlFor="duration-select">
+                        <Typography mode={"small"}>Длительность</Typography>
                     </LabelText>
+
                     <SelectValue
                         options={[
-                            { value: '13:00', label: '13:00' },
-                            { value: '13:15', label: '13:15' },
-                            { value: '14:00', label: '14:00' },
+                            { value: '02:00', label: '02:00' },
+                            { value: '03:00', label: '03:00' },
+                            { value: '04:00', label: '04:00' },
                         ]}
-                        defaultValue={{ value: '13:00', label: '13:00' }}
+                        defaultValue={{ value: '02:00', label: '02:00' }}
                     />
                 </Container>
             </Flex>

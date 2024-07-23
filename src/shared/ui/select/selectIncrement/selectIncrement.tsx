@@ -1,0 +1,89 @@
+import { FC, useCallback, useState } from 'react';
+import Select, { Options, components } from 'react-select';
+import { selectStyles } from '../selectValue/styles';
+import { PlusButton } from 'shared/ui/buttons/iconButtons/plusButton';
+import { MinusButton } from 'shared/ui/buttons/iconButtons/minusButton';
+
+interface Option {
+    value: string;
+    label: string;
+}
+
+interface SelectValueProps {
+    options?: Options<Option>;
+    defaultValue?: Option;
+}
+
+export const SelectIncrement: FC<SelectValueProps> = ({
+    options = [],
+    defaultValue
+}) => {
+    const [selectedOption, setSelectedOption] = useState<Option | null>(defaultValue || null);
+    const [isOpen, setOpen] = useState(false);
+
+    const values = options.map(option => parseInt(option.value, 10));
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+
+    const updateSelection = (newValue: number) => {
+        const newOption = options.find(option => parseInt(option.value, 10) === newValue);
+        setSelectedOption(newOption || null);
+        setOpen(false);
+    };
+
+    const handleIncrement = useCallback(() => {
+        if (!selectedOption) return;
+
+        const currentValue = parseInt(selectedOption.value, 10);
+        const nextValue = Math.min(currentValue + 1, max);
+        updateSelection(nextValue);
+    }, [selectedOption, options, max]);
+
+    const handleDecrement = useCallback(() => {
+        if (!selectedOption) return;
+
+        const currentValue = parseInt(selectedOption.value, 10);
+        const prevValue = Math.max(currentValue - 1, min);
+        updateSelection(prevValue);
+    }, [selectedOption, options, min]);
+
+    const openMenu = useCallback(() => {
+        setOpen(true);
+    }, []);
+
+    const closeMenu = useCallback(() => {
+        setOpen(false);
+    }, []);
+
+    const CustomControl = (props: any) => {
+        const { children } = props;
+        
+        return (
+            <components.Control {...props} innerProps={{ ...props.innerProps }}>
+                    <MinusButton onClick={handleDecrement} />
+                    <div 
+                        onClick={openMenu} 
+                        style={{ flex: 1, textAlign: 'center', cursor: 'pointer' }} // Центрируем текст и делаем его кликабельным
+                    >
+                        {children}
+                    </div>
+                    <PlusButton onClick={handleIncrement} />
+            </components.Control>
+        );
+    };
+
+    return (
+        <Select
+            styles={selectStyles}
+            value={selectedOption}
+            onChange={setSelectedOption}
+            options={options}
+            components={{
+                Control: CustomControl,
+                DropdownIndicator: null
+            }}
+            onMenuClose={closeMenu}
+            menuIsOpen={isOpen}
+        />
+    );
+};
