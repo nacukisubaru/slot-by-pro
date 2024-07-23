@@ -2,19 +2,16 @@ import { BookingInfo } from "features/reservationPanel/bookingInfo";
 import { ClientInfo } from "features/reservationPanel/clientInfo";
 import { SelectDateTime } from "features/reservationPanel/selectdateTime";
 import { Slots } from "features/reservationPanel/slots";
-import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
-import { Flex } from "shared/ui/flex";
-import { useModal } from "shared/ui/modal";
 import { Panel } from "shared/ui/panel";
 import { Content } from "./styles";
 
+import { Footer } from "./footer/footer";
+import { Header } from "./header/header";
+
 export const ReservationPanel = () => {
-    const {closeModal} = useModal();
     return (
         <Panel>
-            <Flex $justify="flex-end">
-                <CloseIconButton onClick={closeModal} />
-            </Flex>
+            <Header />
             <Content>
                 <SelectDateTime />
                 <Slots 
@@ -78,6 +75,7 @@ export const ReservationPanel = () => {
                 <BookingInfo />
                 <ClientInfo />
             </Content>
+            <Footer />
         </Panel>
     );
 }

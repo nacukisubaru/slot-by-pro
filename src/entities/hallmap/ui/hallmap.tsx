@@ -33,7 +33,7 @@ export const Hallmap: FC<HallmapProps> = ({
             const stage = new Konva.Stage({
                 container: id,
                 width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
-                height: window.innerHeight - 150,
+                height: window.innerHeight,
                 draggable: true,
             });
 
@@ -44,7 +44,7 @@ export const Hallmap: FC<HallmapProps> = ({
                 }
 
                 stage.width(width);
-                stage.height(window.innerHeight - 150);
+                stage.height(window.innerHeight);
                 stage.layer.batchDraw();
             }
 

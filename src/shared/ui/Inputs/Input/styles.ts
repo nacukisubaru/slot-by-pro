@@ -45,5 +45,6 @@ export const Input = styled.input<InputProps>`
 export const Textarea = styled.textarea<InputProps>`
    ${sharedStyles}
    height: 73px;
+   resize: none;
 `;
 

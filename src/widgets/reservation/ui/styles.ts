@@ -22,5 +22,5 @@ export const Container = styled.div`
 export const Content = styled.div`
     overflow-y: auto;
     overflow-x: hidden;
-    height: 77vh;
+    height: 75vh;
 `;
