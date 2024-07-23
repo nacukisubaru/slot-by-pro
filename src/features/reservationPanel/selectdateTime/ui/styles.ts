@@ -6,6 +6,15 @@ export const Container = styled.div`
     margin-left: 1px;
 `;
 
+export const InputDateContainer = styled.div`
+    flex-grow: 1;
+    margin-left: 1px;
+`;
+
+export const InputTimeContainer = styled.div`
+    flex-grow: 10;
+`;
+
 export const DateContainer = styled.div`
     margin-bottom: 12px;
 `;
