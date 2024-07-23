@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const Container = styled.div`
     flex-basis: 50%;
     flex-grow: 1;
+    margin-left: 1px;
 `;
 
 export const DateContainer = styled.div`

@@ -1,7 +1,7 @@
 import { TEXT_COLOR } from "shared/consts";
 import { styled, css } from "styled-components";
 
-interface InputProps {
+export interface InputProps {
     height?: string
     width?: string
     padding?: string
@@ -11,7 +11,7 @@ interface InputProps {
     $isFullWidth?: boolean
 }
 
-const sharedStyles = css<InputProps>`
+export const sharedStyles = css<InputProps>`
     border-width: 1px;
     border-radius: ${props => props.$borderRadius || '24px'};
     border: 1px solid white;
@@ -25,7 +25,6 @@ const sharedStyles = css<InputProps>`
     font-size: 16px;
     font-family: Open Sans;
 
-    padding-left: 12px;
     width: 96%;
     
     ${props => props.$cursorPointer && css`
@@ -39,12 +38,14 @@ const sharedStyles = css<InputProps>`
 
 export const Input = styled.input<InputProps>`
    ${sharedStyles}
+   padding-left: 12px;
 `;
-
 
 export const Textarea = styled.textarea<InputProps>`
    ${sharedStyles}
+   padding-left: 12px;
    height: 73px;
    resize: none;
+   padding-top: 8px;
 `;
 

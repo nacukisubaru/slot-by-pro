@@ -1,8 +1,7 @@
-import { Container, DateText } from "./styles";
+import { Container, DateText, Input } from "./styles";
 import { Flex } from "shared/ui/flex";
 import { FC } from "react";
 import { DatePickerInputProps  } from "shared/types";
-import { Input } from 'shared/ui/Inputs/Input';
 import { CalendarDatePicker } from "../calendarDatePicker";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
 import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIconButton";
@@ -19,7 +18,6 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
     rightControlClick,
     dateTextClick,
 }) => {
-
     return (
         <Container>
             <Container>

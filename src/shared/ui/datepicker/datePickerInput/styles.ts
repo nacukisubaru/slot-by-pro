@@ -1,3 +1,4 @@
+import { InputProps, sharedStyles } from "shared/ui/Inputs/Input";
 import styled from "styled-components";
 
 interface Container {
@@ -16,4 +17,8 @@ export const DayOfWeek = styled.div`
 
 export const DateText = styled.div`
     color: black;
+`;
+
+export const Input = styled.input<InputProps>`
+   ${sharedStyles}
 `;

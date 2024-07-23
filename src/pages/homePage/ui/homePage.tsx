@@ -4,10 +4,8 @@ import { HallmapTables } from "widgets/hallmapTables";
 import { TimeLine } from "widgets/hallmapToolbar";
 import { Container } from "./styles";
 import { OrderInfoPanel, OrderInfoProvider } from "entities/orders";
-import { Modal, ModalProvider } from "shared/ui/modal";
+import { ModalProvider } from "shared/ui/modal";
 import { Reservation } from "widgets/reservation/ui/reservation";
-import { BasicCard } from "shared/ui/cards/basicCard";
-import { ReservationForm } from "features/reservationForm";
 
 export const HomePage = () => {
     return (
@@ -15,7 +13,10 @@ export const HomePage = () => {
             <TimeLine />
             <ModalProvider>
                 <Container>
-                    <HallmapTables />
+                    <HallmapTables 
+                        hallmapId="hallmap" 
+                        hallmapContainerId="hallmap-container"  
+                    />
                     <OrderInfoProvider>
                         <OrderInfoPanel />
                         <Guests />

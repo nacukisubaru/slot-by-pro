@@ -31,7 +31,7 @@ export const SelectTag = () => {
         },
 
         menuPortal: (base) => ({ ...base, zIndex: 1050 }),
-        menu: (base) => ({ ...base, zIndex: 1050, display: 'flex', justifyContent: 'center' }),
+        menu: (base) => ({ ...base, zIndex: 1050, display: 'flex', justifyContent: 'center',  borderRadius: '24px'}),
     };
 
     return (

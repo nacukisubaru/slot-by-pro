@@ -31,7 +31,7 @@ export const HallmapTables: FC<HallmapTablesProps> = ({
     return (
         <HallmapWrapper id={hallmapContainerId}>
             <PlacesList selectPlace={selectTablesByPlace} />
-            <Hallmap setHallmap={setHallmap} id={hallmapId} mode={mode} />
+            <Hallmap setHallmap={setHallmap} id={hallmapId} containerId={hallmapContainerId} mode={mode} />
         </HallmapWrapper>
     );
 }

@@ -10,12 +10,14 @@ import { TMode } from "../model/types";
 interface HallmapProps {
     setHallmap: (game: Game) => void
     id?: string,
+    containerId?: string,
     mode?: TMode
 }
 
 export const Hallmap: FC<HallmapProps> = ({ 
     setHallmap, 
-    id = "hallmap", 
+    id = "hallmap",
+    containerId = "hallmap-container",
     mode = "static" 
 }) => {
 
@@ -29,7 +31,7 @@ export const Hallmap: FC<HallmapProps> = ({
 
     useEffect(() => {
         if (mapInit) {
-            const hallmapContainer = document.getElementById("hallmap-container");
+            const hallmapContainer = document.getElementById(containerId);
             const stage = new Konva.Stage({
                 container: id,
                 width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
