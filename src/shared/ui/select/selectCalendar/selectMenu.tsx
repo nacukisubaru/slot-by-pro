@@ -21,6 +21,7 @@ export const SelectMenu = () => {
                 selected={selectedDate}
                 isOpenCalendar={isOpenCalendar}
                 onSelect={handleDateChange}
+                onMonthChange={handleDateChange}
             />
         </>
     );
