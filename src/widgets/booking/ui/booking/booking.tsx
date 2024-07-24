@@ -3,10 +3,10 @@ import { Modal } from "shared/ui/modal";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { HallmapTables } from "widgets/hallmapTables";
 import { Container } from "./styles";
-import { ReservationPanel } from "./reservationPanel";
+import { BookingPanel } from "./bookingPanel";
 
 
-export const Reservation = () => {
+export const Booking = () => {
     return (
         <Modal>
             <BasicCard isRoundedCorners={false} variant={"secondary"}>
@@ -16,7 +16,7 @@ export const Reservation = () => {
                         hallmapContainerId="hallmap-modal-container" 
                         mode="select"
                     />
-                    <ReservationPanel />
+                    <BookingPanel />
                 </Container>
             </BasicCard>
         </Modal>

@@ -5,7 +5,7 @@ import { TimeLine } from "widgets/hallmapToolbar";
 import { Container } from "./styles";
 import { OrderInfoPanel, OrderInfoProvider } from "entities/orders";
 import { ModalProvider } from "shared/ui/modal";
-import { Reservation } from "widgets/reservation/ui/reservation";
+import { Booking } from "widgets/booking";
 
 export const HomePage = () => {
     return (
@@ -22,7 +22,7 @@ export const HomePage = () => {
                         <Guests />
                     </OrderInfoProvider>
                 </Container>
-                <Reservation />
+                <Booking />
             </ModalProvider>
         </DashboardContainer>
     );

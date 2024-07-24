@@ -1,6 +1,6 @@
 import { Flex } from "shared/ui/flex";
 import { SelectValue } from "shared/ui/select/selectValue";
-import { Container, DateContainer, InputDateContainer, InputTimeContainer, Wrapper } from "../ui/styles";
+import { Container, DateContainer, InputDateContainer, InputTimeContainer, Wrapper } from "./styles";
 import { Typography } from "shared/ui/typography";
 import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } from "shared/ui/select/selectCalendar";
 import { LabelText } from "shared/ui/label";
