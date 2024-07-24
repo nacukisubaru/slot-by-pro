@@ -35,7 +35,6 @@ export const GlobalStyle = createGlobalStyle`
         background: white;
         box-shadow: 0px 4px 12px -3px #8f8f8f;
         border-radius: 24px;
-        z-index: 2;
     }
 
     .rdp-day_selected {
