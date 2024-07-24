@@ -4,6 +4,7 @@ import { useAppDispatch } from "shared/lib/store";
 import { authorize } from "entities/user/auth";
 import { GlobalStyle } from "shared/ui/globalStyles";
 import { useLocation } from "react-router-dom";
+import { ModalProvider } from "shared/ui/modal";
 
 interface DashboardContainer {
     children: ReactNode
@@ -20,10 +21,10 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
     }, []);
 
     return (
-        <>
+        <ModalProvider>
             <Header />
             <GlobalStyle route={location.pathname} />
             {children}
-        </>
+        </ModalProvider>
     );
 }
