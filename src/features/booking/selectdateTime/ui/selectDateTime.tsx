@@ -17,6 +17,7 @@ export const SelectDateTime = () => {
                         </LabelText>
                         <SelectCalendarProvider>
                             <SelectValue
+                                name="date-select-input"
                                 customMenu={SelectMenu}
                                 customValue={SelectDateValue}
                                 customControl={SelectControl}

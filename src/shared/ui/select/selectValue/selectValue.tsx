@@ -8,16 +8,17 @@ interface Option {
 }
 
 interface SelectValueProps {
-    options?: Options<Option>
+    name?: string,
+    options?: Options<Option>,
     defaultValue?: Option,
     changeValue?: boolean,
     customMenu?: any,
-    customValue?: any
-    customInput?: any
+    customValue?: any,
+    customInput?: any,
     customControl?: any
 }
 
-export const SelectValue: FC<SelectValueProps> = ({ options, changeValue = true, defaultValue, customMenu, customValue, customControl, customInput }) => {
+export const SelectValue: FC<SelectValueProps> = ({ options, changeValue = true, name='select-value', defaultValue, customMenu, customValue, customControl, customInput }) => {
     const [selectedOption, setSelectedOption] = useState(defaultValue);
     const [isOpen, setOpen] = useState(!changeValue);
 
@@ -29,6 +30,7 @@ export const SelectValue: FC<SelectValueProps> = ({ options, changeValue = true,
 
     return (
         <Select
+            className={name}
             styles={selectStyles}
             defaultValue={selectedOption}
             onChange={setSelectedOption}
