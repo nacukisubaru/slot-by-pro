@@ -5,6 +5,7 @@ import { Typography } from "shared/ui/typography";
 import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } from "shared/ui/select/selectCalendar";
 import { LabelText } from "shared/ui/label";
 import { SelectIncrement } from "shared/ui/select/selectIncrement";
+import { SelectDate } from "shared/ui/select/selectCalendar/selectDate";
 
 export const SelectDateTime = () => {
     return (
@@ -16,8 +17,7 @@ export const SelectDateTime = () => {
                             <Typography mode={"small"}>Дата</Typography>
                         </LabelText>
                         <SelectCalendarProvider>
-                            <SelectValue
-                                name="date-select-input"
+                            <SelectDate
                                 customMenu={SelectMenu}
                                 customValue={SelectDateValue}
                                 customControl={SelectControl}

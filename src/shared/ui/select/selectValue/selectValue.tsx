@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from './styles';
 
@@ -18,32 +18,20 @@ interface SelectValueProps {
     customControl?: any
 }
 
-export const SelectValue: FC<SelectValueProps> = ({ options, changeValue = true, name='select-value', defaultValue, customMenu, customValue, customControl, customInput }) => {
-    const [selectedOption, setSelectedOption] = useState(defaultValue);
-    const [isOpen, setOpen] = useState(!changeValue);
-
-    const toggle = () => {
-        if (changeValue) {
-            setOpen(!isOpen);
-        }
-    }
+export const SelectValue: FC<SelectValueProps> = ({ options, defaultValue, customMenu, customValue, customControl, customInput }) => {
 
     return (
         <Select
-            className={name}
             styles={selectStyles}
-            defaultValue={selectedOption}
-            onChange={setSelectedOption}
+            defaultValue={defaultValue}
             options={options}
             components={{
                 Menu: customMenu ? customMenu : components.Menu,
                 ValueContainer: customValue ? customValue : components.ValueContainer,
                 Input: customInput ? customInput : components.Input,
-                Control: customControl ? customControl : components.Control
+                Control: customControl ? customControl : components.Control,
             }}
-            onMenuOpen={toggle}
-            onMenuClose={toggle}
-            menuIsOpen={isOpen}
+            
         />
     );
 }
