@@ -1,4 +1,4 @@
-import { TEXT_COLOR } from "shared/consts";
+import { MAIN_COLOR, SHADOW_COLOR, TEXT_COLOR } from "shared/consts";
 import { styled, css } from "styled-components";
 
 interface InputProps {
@@ -25,13 +25,15 @@ export const sharedStyles = css<InputProps>`
     font-family: Open Sans;
 
     width: 96%;
+    outline: none;
     
     ${props => props.$cursorPointer && css`
         cursor: pointer;
     `}
 
     &:focus {
-        outline: none;
+        border-color: ${MAIN_COLOR};
+        box-shadow: 0 0 5px ${SHADOW_COLOR};
     }
 `;
 

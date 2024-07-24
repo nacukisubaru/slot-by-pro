@@ -1,7 +1,12 @@
-import { MAIN_COLOR, SECONDARY_BG_COLOR, TEXT_COLOR } from "shared/consts";
+import { MAIN_COLOR, SECONDARY_BG_COLOR, SHADOW_COLOR, TEXT_COLOR } from "shared/consts";
 
 export const selectStyles = { 
-    control: (provided: any) => ({ ...provided, border: 'none', borderRadius: '24px', background: '#FFFFFF' }), 
+    control: (provided: any, state: any) => ({ ...provided, 
+        borderRadius: '24px', 
+        background: '#FFFFFF',
+        border: state.isFocused ? `1px solid ${MAIN_COLOR}`: 'none',
+        boxShadow: state.isFocused ? `0 0 5px ${SHADOW_COLOR}` : 'none',
+     }), 
     dropdownIndicator: (provided: any) => ({ ...provided, color: MAIN_COLOR }), 
     option: (provided: any, state: any) => ({ ...provided, 
         backgroundColor: state.isSelected ? MAIN_COLOR : 'white', 
@@ -19,7 +24,8 @@ export const selectStyles = {
         borderRadius: '24px', 
         display: 'flex', 
         justifyContent: 'center', 
-        height: '15vh', boxShadow: '0 4px 12px #2D53C84D'
+        height: '15vh', 
+        boxShadow: `0 4px 12px ${SHADOW_COLOR}`
     }),
     menuList: (provided: any, state: any) => ({...provided,  borderRadius: '24px', textAlign: 'center', width: '70%', paddingTop: '12px' })
 };
