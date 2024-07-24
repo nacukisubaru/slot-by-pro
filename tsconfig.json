@@ -32,14 +32,8 @@
       "app": ["app/*"],
       "assets/*": ["shared/assets/*"]
     },
-
-
     "types": ["vitest/globals"]
-    
   },
-  "exclude": [
-    "src/core"
-  ],
   "include": ["src"],
   "types": ["jest"],
   "references": [{ "path": "./tsconfig.node.json" }]

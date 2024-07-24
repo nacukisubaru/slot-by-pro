@@ -2,22 +2,22 @@ import Konva from "konva";
 import { assets } from "../game";
 
 class ImageStatus {
-	options = {
+	options: any = {
 		booked: 0,
 		name: '',
 		soon: false,
 	}
 	
 	element = new Konva.Group();
-	nameNode;
-	bookedTextNode;
-	bookedBGNode;
-	bookedGroupNode;
-	soonNode;
+	nameNode: any;
+	bookedTextNode: any;
+	bookedBGNode: any;
+	bookedGroupNode: any;
+	soonNode: any;
 
 
 
-	private nameWidth; 
+	private nameWidth: any; 
 
 	constructor(options = {}){
 		this.options = options;

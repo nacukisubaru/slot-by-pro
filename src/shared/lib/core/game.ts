@@ -1,21 +1,23 @@
-import * as PIXI from 'pixi.js';
-import { FONT, GRID_QUAD, MAX_SCALE, MIN_SCALE, MODES, SQUARE_ROTATION, STATUSES, TABLE } from './constants';
-import { gsap } from 'gsap';
-import * as Konva from 'konva';
-import Table from './table/table';
-import Zone from './zone';
+import { MODES, TABLE } from './constants';
 import { GameConstructorParams, TSize } from './types';
 import { HallmapTable } from 'entities/hallmap';
+import { Layer } from 'konva/lib/Layer';
+import Table from './table/table';
+import Zone from './zone';
+import { Stage } from 'konva/lib/Stage';
+import { KonvaEventObject } from 'konva/lib/Node';
+import Konva from 'konva';
+import { ImageConfig } from 'konva/lib/shapes/Image';
 
 
 const loadImages = () => {
-	const urls = {
+	const urls: any = {
 		iconClock: 'bg/bg.jpg',
 		bgMob: 'bg/bg-mob.jpg',
 		car: 'cars/black.png',
 	}
 
-	let assets = {};
+	let assets: any = {};
 
 	for (const key in urls) {
 		let imageObj = new Image();
@@ -34,13 +36,13 @@ export class Game {
 	resourcesMap = new Map();
 	resourcesMapByName = new Map();
 	zones: Zone[] = [];
-	onReady: (this: Game) => void = () => {};
-	onSelectTable: (table: Table) => void = () => {};
+	onReady: ((game: Game) => void) | undefined;
+	onSelectTable: ((table: Table) => void) | undefined;
 	private mode = '';
-	private backgroundImage: Konva.Image;
+	private backgroundImage: any;
 
-	private layer: Konva.default.Layer;
-	private stage: Konva.default.Stage;
+	private layer: Layer | undefined;
+	private stage: Stage;
 	private tables: HallmapTable[] = [];
 
 	constructor({ onReady, onSelectTable, stage, tables }: GameConstructorParams) {
@@ -57,8 +59,6 @@ export class Game {
 		this.init();
 		this.stage.on('wheel', this.scaling);
 		this.setMode(MODES.EDITOR);
-		console.log(this);
-		// this.setBg(assets.car);
 	}
 
 	getStageContent() {
@@ -71,7 +71,6 @@ export class Game {
 
 	focusOnTablesByPlace(place: number) {
 		const places = this.findTablesByPlace(place);
-		console.log({places})
 		if (places) {
 			this.focusOnTables(places);
 		}
@@ -92,13 +91,11 @@ export class Game {
 		return { minX, minY, maxX, maxY };
 	}
 
-	// Функция для фокусировки камеры на столах
 	focusOnTables(resources: Table[]) {
 		const bounds = this.getTablesBounds(resources);
 		const width = bounds.maxX - bounds.minX;
 		const height = bounds.maxY - bounds.minY;
 
-		// Масштабирование и центрирование
 		const scaleX = this.stage.width() / width;
 		const scaleY = this.stage.height() / height;
 
@@ -111,12 +108,13 @@ export class Game {
 			y: this.stage.height() / 2 - (bounds.minY + height / 2) * scale
 		});
 
-		this.layer.batchDraw();
+		if (this.layer) {
+			this.layer.batchDraw();
+		}
 	}
 
 
 	private init() {
-		//this.onAssetsLoad();
 		this.createTables();
 
 		if (this.onReady) {
@@ -125,9 +123,7 @@ export class Game {
 	}
 
 	private initStage() {
-		//this.stage = stage;
-
-		const layer = new Konva.Layer();
+		const layer = new Layer();
 		this.layer = layer;
 		this.stage.add(layer);
 
@@ -135,16 +131,20 @@ export class Game {
 	}
 
 	private initBg() {
-		const bg = new Konva.Image({
+		const config: ImageConfig = {
 			x: 0,
 			y: 0,
-		});
+			image: undefined
+		};
+		const bg = new Konva.Image(config);
 		this.backgroundImage = bg;
-		this.layer.add(bg)
+		if (this.layer) {
+			this.layer.add(bg);
+		}
 	}
 
 
-	private scaling(event: Konva.default.KonvaEventObject<WheelEvent>) {
+	private scaling(event: KonvaEventObject<WheelEvent>) {
 		event.evt.preventDefault();
 		const oldScale = event.currentTarget.scaleX();
 		const wheel = event.evt.deltaY > 0 ? 1.1 : 0.9;
@@ -191,7 +191,9 @@ export class Game {
 				});
 
 				newTable.onSelect = (table: Table) => {
-					this.onSelectTable(table)
+					if (this.onSelectTable) {
+						this.onSelectTable(table);
+					}
 				}
 				
 				newTable.element.x(coord.x);
@@ -210,379 +212,10 @@ export class Game {
 		})	
 	}
 
-	private onAssetsLoad() {
-
-		this.initStage();
-		this.initBg();
-
-		const t1 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 2,
-			name: 's2',
-			booked: 4,
-			size: TABLE.SIZES.S,
-		});
-		t1.setStatus(STATUSES.FREE);
-		t1.isActive = false;
-		t1.element.y(-500);
-		t1.setInactiveAppearence();
-
-		t1.onClick = () => {
-			console.log('click handler');
+	setBg(image: typeof Image) {
+		if (this.backgroundImage) {
+			this.backgroundImage.image(image);
 		}
-		t1.onUpdate = () => {
-			console.log('position update');
-		}
-
-		const t2 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 4,
-			name: 's4',
-			booked: 2,
-			size: TABLE.SIZES.S,
-		});
-		t2.setStatus(STATUSES.WAITING);
-		t2.element.x(100);
-		t2.element.y(-500);
-		t2.setSelectable(false);
-
-		const t3 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 4,
-			name: 'm4',
-			booked: 2,
-			size: TABLE.SIZES.M,
-		});
-
-		t3.setStatus(STATUSES.DELAY);
-		t3.element.x(0);
-		t3.element.y(-400);
-		t3.isActive = false;
-
-		const t4 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 6,
-			name: 'm6',
-			booked: 2,
-			size: TABLE.SIZES.M
-		});
-		t4.setStatus(STATUSES.BUSY);
-		t4.element.x(100);
-		t4.element.y(-400);
-
-		const t5 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 6,
-			name: 'l6',
-			booked: 2,
-			size: TABLE.SIZES.L,
-		});
-		t5.setStatus(STATUSES.ENDING);
-		t5.element.y(-300);
-
-		const t6 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 8,
-			name: 'l8',
-			booked: 5,
-			size: TABLE.SIZES.L,
-		});
-		t6.isSelectable = false;
-		t6.setStatus(STATUSES.WAITING);
-		t6.element.y(-300);
-		t6.element.x(150);
-
-		const t71 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 10,
-			name: 'l10',
-			booked: 5,
-			size: TABLE.SIZES.L,
-			rotation: SQUARE_ROTATION.VERTICAL
-		});
-		t71.element.y(-300);
-		t71.element.x(350);
-
-		const t72 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 8,
-			name: 'xl8',
-			booked: 5,
-			size: TABLE.SIZES.XL,
-		});
-		t72.element.y(-200);
-		window.tXl8 = t72;
-
-		const t73 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 10,
-			name: 'xl10',
-			booked: 5,
-			size: TABLE.SIZES.XL,
-		});
-		t73.element.y(-200);
-		t73.element.x(200);
-
-		const t74 = this.addTable({
-			form: TABLE.FORMS.SQUARE,
-			capacity: 12,
-			name: 'xl12',
-			booked: 5,
-			size: TABLE.SIZES.XL,
-			isSelectable: false,
-			isActive: false,
-		});
-		t74.element.y(-200);
-		t74.element.x(450);
-
-		this.stage.y(500)
-
-		const t7 = this.addTable({
-			form: TABLE.FORMS.QUAD,
-			capacity: 4,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.L,
-		});
-		t7.setStatus(STATUSES.WAITING);
-		t7.setName('1010');
-		t7.setBooked(3);
-		t7.element.x(50)
-		t7.element.y(200)
-
-		const t8 = this.addTable({
-			form: TABLE.FORMS.QUAD,
-			capacity: 8,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.L,
-		});
-		t8.setStatus(STATUSES.WAITING);
-		t8.setName('1011');
-		t8.element.x(200);
-		t8.element.y(200)
-
-		const t9 = this.addTable({
-			form: TABLE.FORMS.QUAD,
-			capacity: 12,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.L,
-		});
-		t9.setStatus(STATUSES.WAITING);
-		t9.setName('1012');
-		t9.element.x(350);
-		t9.element.y(200)
-
-		// circle
-		const t10 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 2,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.S
-		});
-		t10.setName('s2');
-		t10.element.x(100);
-		t10.element.y(400);
-		t10.setStatus(STATUSES.WAITING);
-
-
-		const t11 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 3,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.S
-		});
-		t11.setName('s3');
-		t11.element.x(200);
-		t11.element.y(400);
-		t11.setStatus(STATUSES.WAITING);
-
-		const t12 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 4,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.S
-		});
-		t12.setName('s4');
-		t12.element.x(300);
-		t12.element.y(400);
-		t12.setStatus(STATUSES.WAITING);
-		//
-		const t13 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 3,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.M
-		});
-		t13.setName('m3');
-		t13.element.x(100);
-		t13.element.y(500);
-		t13.setStatus(STATUSES.WAITING);
-
-		const t14 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 4,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.M
-		});
-		t14.setName('m4');
-		t14.element.x(250);
-		t14.element.y(500);
-		t14.setStatus(STATUSES.WAITING);
-
-		const t15 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 5,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.M
-		});
-		t15.setName('m5');
-		t15.element.x(400);
-		t15.element.y(500);
-		t15.setStatus(STATUSES.WAITING);
-
-		const t16 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 6,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.M
-		});
-		t16.setName('m6');
-		t16.element.x(550);
-		t16.element.y(500);
-		t16.setStatus(STATUSES.WAITING);
-		//
-		const t17 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 4,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.L
-		});
-		t17.setName('l4');
-		t17.element.x(100);
-		t17.element.y(600);
-		t17.setStatus(STATUSES.WAITING);
-
-		const t18 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 5,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.L
-		});
-		t18.setName('l6');
-		t18.element.x(250);
-		t18.element.y(600);
-		t18.setStatus(STATUSES.WAITING);
-
-		const t19 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 6,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.L
-		});
-		t19.setName('l6');
-		t19.element.x(400);
-		t19.element.y(600);
-		t19.setStatus(STATUSES.WAITING);
-
-		const t20 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 8,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.L
-		});
-		t20.setName('l8');
-		t20.element.x(550);
-		t20.element.y(600);
-		t20.setStatus(STATUSES.WAITING);
-		//
-		const t21 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 6,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.XL
-		});
-		t21.setName('xl6');
-		t21.element.x(100);
-		t21.element.y(750);
-		t21.setStatus(STATUSES.WAITING);
-
-		const t22 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 8,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.XL
-		});
-		t22.setName('xl8');
-		t22.element.x(250);
-		t22.element.y(750);
-		t22.setStatus(STATUSES.WAITING);
-
-		const t23 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 10,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.XL
-		});
-		t23.setName('xl10');
-		t23.element.x(400);
-		t23.element.y(750);
-		t23.setStatus(STATUSES.WAITING);
-
-		const t24 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 12,
-			name: 1,
-			booked: 4,
-			size: TABLE.SIZES.XL
-		});
-		t24.setName('xl12');
-		t24.element.x(550);
-		t24.element.y(750);
-		t24.setStatus(STATUSES.WAITING);
-
-
-		const t25 = this.addTable({
-			form: TABLE.FORMS.CIRCLE,
-			capacity: 2,
-			name: 'm7!!!',
-			booked: 0,
-			size: TABLE.SIZES.M,
-			status: 'ending',
-		});
-		t25.element.x(700);
-		t25.element.y(750);
-
-
-
-		const z1 = this.addZone([t1, t2, t4, t6,], '#E9F6DB');
-		const z2 = this.addZone([t3], 'pink');
-
-		this.removeZones([z1.id, z2.id]);
-
-		const z3 = this.addZone([t1, t2, t4, t14, t9, t21, t17, t18, t7, t12, t11], 'limegreen');
-
-
-		window.game = this;
-	}
-
-	setBg(image: Image) {
-		this.backgroundImage.image(image);
 	}
 
 	setScale(factor: number) {
@@ -680,7 +313,9 @@ export class Game {
 	addTable(options = {}) {
 		const table = new Table(options);
 		this.resources.push(table);
-		this.layer.add(table.element);
+		if (this.layer) {
+			this.layer.add(table.element);
+		}
 		this.attachEvents(table);
 		this.setMode(this.mode);
 		return table;

@@ -17,10 +17,11 @@ export interface OrdersResponce {
 export interface OrdersState {
     orders: Order[],
     ordersDelayed: Order[],
+    ordersByVisit: Order[],
     quantityOrdersByStatus: number,
     quantityDelayedOrders: number,
     loading: boolean,
-    error: object | null
+    error: unknown | null
 }
 
 export type Appointment = {

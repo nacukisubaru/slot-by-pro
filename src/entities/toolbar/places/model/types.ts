@@ -3,7 +3,7 @@ import { TNext } from "shared/types"
 export interface PlacesState {
     places: Place[],
     loading: boolean,
-    error: any,
+    error: unknown | null,
 }
 
 export interface Place {

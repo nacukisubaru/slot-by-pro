@@ -1,4 +1,4 @@
-import { TimeslotsMap } from "entities/toolbar/timeslots";
+import { TimeslotMapItem, TimeslotsMap } from "entities/toolbar/timeslots";
 import { WithPreloaderHOC } from "shared/ui/spinner";
 
 export type TChangeDayFunc = (day: Date) => void
@@ -8,5 +8,5 @@ export interface TimeslotsListScrollProps extends WithPreloaderHOC {
     openSlotsList: (timeslot: TimeslotsMap) => void;
     closeSlotsList: (hours: string) => void;
     enableSlotUpdatesHandler: (view: { first?: boolean; last?: boolean }) => void;
-    selectSlot: (slot: any) => void;
+    selectSlot: (slot: TimeslotMapItem) => void;
 }

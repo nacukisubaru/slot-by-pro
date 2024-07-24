@@ -1,0 +1,5 @@
+# .eslintignore
+src/shared/lib/core/**
+src/shared/lib/core/table
+src/shared/lib/core/lib
+src/shared/lib/core/table/table.ts

@@ -31,7 +31,9 @@ describe('useCurrentTime', () => {
 
     const switchTimeMock = vi.fn();
     const dispatchMock = vi.fn(() => Promise.resolve());
-    reduxHooks.useAppDispatch.mockReturnValue(dispatchMock);
+    //TO DO разобраться как типизировать эти моки или как их правильнее писать
+    const useAppDispatch: any = reduxHooks.useAppDispatch;
+    useAppDispatch.mockReturnValue(dispatchMock);
 
     const mockarray = [
         {
@@ -103,11 +105,19 @@ describe('useCurrentTime', () => {
         dateMock.setHours(hours);
         dateMock.setMinutes(minutes)
 
-        reduxHooks.useAppDispatch.mockReturnValue(dispatchMock);
-        timeUtils.formatTime.mockReturnValue({
+        //TO DO разобраться как типизировать эти моки или как их правильнее писать
+        const useAppDispatch: any = reduxHooks.useAppDispatch;
+        useAppDispatch.mockReturnValue(dispatchMock);
+        
+        //TO DO разобраться как типизировать эти моки или как их правильнее писать
+        const formatTime: any = timeUtils.formatTime;
+        formatTime.mockReturnValue({
             hours: '00'
-         });
-        return timeUtils.useTime.mockReturnValue({
+        });
+
+        //TO DO разобраться как типизировать эти моки или как их правильнее писать
+        const useTime: any = timeUtils.useTime;
+        return useTime.mockReturnValue({
             formattedTime: formattedTimeMock,
             time: dateMock
         });
@@ -115,7 +125,9 @@ describe('useCurrentTime', () => {
     }
 
     const mockSelectors = () => {
-        return reduxHooks.useAppSelector.mockImplementation((selector) => {
+        //TO DO разобраться как типизировать эти моки или как их правильнее писать
+        const useAppSelector: any = reduxHooks.useAppSelector;
+        return useAppSelector.mockImplementation((selector: any) => {
             if (selector === timeslotSelectors.selectTimeslots) {
                 return mockarray;
 

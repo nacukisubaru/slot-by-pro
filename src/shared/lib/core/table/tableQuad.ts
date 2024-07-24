@@ -1,15 +1,17 @@
-import * as Konva from 'konva';
 import { COLORS } from '../constants';
+import { Group } from 'konva/lib/Group';
+import { Circle } from 'konva/lib/shapes/Circle';
+import { Rect } from 'konva/lib/shapes/Rect';
 
 class TableQuad{
-	options = {};
+	options: any = {};
 	draggable = true;
-	element = new Konva.Group({
+	element = new Group({
 		draggable: true,
 	});
-	shape;
-	seats;
-	private step = 30;
+	shape: any;
+	seats: any;
+
 	constructor(options = {}){
 		this.options = options;
 
@@ -19,7 +21,7 @@ class TableQuad{
 	}
 
 	private initShape(){
-		this.shape = new Konva.Rect({
+		this.shape = new Rect({
 			x: 0,
 			y: 0,
 			width: 100,
@@ -33,12 +35,11 @@ class TableQuad{
 	}
 
 	private initSeats(){
-		let seats = new Konva.Group();
+		let seats = new Group();
 		this.seats = seats;
-		const step = this.step;
-		const initialX = this.shape.x();
+
 		for (let i = 0; i < this.options.capacity; i++) {
-			const seat = new Konva.Circle({
+			const seat = new Circle({
 				x: 0,
 				y: 0,
 				radius: 10,

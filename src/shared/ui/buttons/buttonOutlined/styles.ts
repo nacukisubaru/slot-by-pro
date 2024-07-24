@@ -1,4 +1,4 @@
-import { DANGER_COLOR, MAIN_COLOR, MAIN_HOVER_COLOR, TEXT_COLOR } from "shared/consts/styleValues";
+import { DANGER_COLOR, MAIN_COLOR, TEXT_COLOR } from "shared/consts/styleValues";
 import { TColorText } from "shared/types";
 import styled, { css } from "styled-components";
 

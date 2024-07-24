@@ -19,7 +19,6 @@ export const CardInfo = styled.div`
     display: flex;
     justify-content: space-between;
     padding-bottom: 10px;
-    gap: 70px;
 `;
 
 export const Title = styled.div`
@@ -30,6 +29,19 @@ export const Title = styled.div`
     line-height: 21.6px;
     padding-bottom: 10px;
     cursor: pointer;
+    max-width: 275px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
+        max-width: 180px;
+    }
+
+    @media only screen and (min-device-width : 820px) and (max-device-width : 820px) {
+        max-width: 180px;
+    }
+
 `;
 
 export const TimeContent = styled.div`
@@ -57,6 +69,6 @@ export const Icon = styled.div`
 export const TablesList = styled.div`
     display: flex;
     gap: 5px;
-    flex-basis: 70px;
     flex-wrap: wrap;
+    flex-direction: row-reverse;
 `;

@@ -1,17 +1,20 @@
-import * as Konva from 'konva';
+
+import { Group } from 'konva/lib/Group';
 import { COLORS, SQUARE_ROTATION } from '../constants';
+import { Rect } from 'konva/lib/shapes/Rect';
+import { Circle } from 'konva/lib/shapes/Circle';
 
 class TableSquare{
-	options = {};
+	options: any = {};
 	draggable = true;
-	element = new Konva.Group({
+	element = new Group({
 		draggable: true,
 	});
-	shape;
-	seats;
+	shape: any;
+	seats: any;
 	rotation = SQUARE_ROTATION.HORIZONTAL; 
 	private step = 30;
-	constructor(options = {}){
+	constructor(options: any = {}){
 		this.options = options;
 		this.rotation = this.options.rotation || this.rotation;
 
@@ -23,7 +26,7 @@ class TableSquare{
 	}
 
 	private initShape(){
-		this.shape = new Konva.Rect({
+		this.shape = new Rect({
 			x: 20,
 			y: 20,
 			width: 60,
@@ -37,12 +40,12 @@ class TableSquare{
 	}
 
 	private initSeats(){
-		let seats = new Konva.Group();
+		let seats = new Group();
 		this.seats = seats;
 		const step = this.step;
 		const initialX = this.shape.x();
 		for (let i = 0; i < this.options.capacity; i++) {
-			const seat = new Konva.Circle({
+			const seat = new Circle({
 				x: 20,
 				y: 20,
 				radius: 10,
@@ -75,7 +78,6 @@ class TableSquare{
 		const step = this.step;
 		const innerStep = 50;
 		const capacity = this.options.capacity - 3;
-		const initialX = this.shape.x();
 
 		if (capacity > 0){
 			this.shape.width(step + (capacity / 2 * innerStep) + 5);

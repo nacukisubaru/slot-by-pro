@@ -1,1 +1,1 @@
-type TSwitchTimeFunction = (currentTime: Date) => Promise<any> | void;
+export type TSwitchTimeFunction = (currentTime: Date) => Promise<any> | void;
