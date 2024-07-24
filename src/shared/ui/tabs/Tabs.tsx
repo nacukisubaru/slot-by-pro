@@ -16,7 +16,7 @@ export const Tab: FC<TabProps> = ({children, currentTab, value, onClick}) => {
 
     return (
         <TabElement 
-            $isHighlighted={currentTab === value ?? true} 
+            $isHighlighted={currentTab === value} 
             onClick={clickByTab}
         >
             {children}

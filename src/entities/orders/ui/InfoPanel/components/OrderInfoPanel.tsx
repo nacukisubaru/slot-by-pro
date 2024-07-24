@@ -2,7 +2,6 @@ import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { ButtonsContainer, TopButtonsContainer } from "../styles/content";
 import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { Flex } from "shared/ui/flex";
-import { useOrderInfo } from "./OrderProvider";
 import { useEffect, useState } from "react";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { PenIconButton } from "shared/ui/buttons/iconButtons/penButton";
@@ -14,6 +13,7 @@ import { OrderInfo } from "./OrderInfo";
 import { PreloaderContainer } from "../styles/preloader";
 import { useModal } from "shared/ui/modal";
 import { Panel } from "shared/ui/panel";
+import { useOrderInfo } from "./provider/useOrderInfo";
 
 export const OrderInfoPanel = () => {
 

@@ -20,10 +20,10 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({selectRange}) => {
                 <Input
                     role="date-input"
                     value={formatDateToDaysRangeStr(daysRange)}
-                    width="285px"
-                    padding="0 0 0 10px"
-                    fontSize="15px"
-                    $cursorPointer
+                    $width="285px"
+                    $padding="0 0 0 10px"
+                    $fontSize="15px"
+                    $cursorPointer={true}
                     readOnly
                 />
             </InputWrapper>

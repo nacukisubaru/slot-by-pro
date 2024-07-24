@@ -12,7 +12,6 @@ export const placesSlice = createSlice({
     name: 'places',
     initialState,
     reducers: {
-
     },
     extraReducers: (builder) => {
         builder
@@ -32,4 +31,3 @@ export const placesSlice = createSlice({
 });
 
 export const placesReducer = placesSlice.reducer;
-export const {} = placesSlice.actions;

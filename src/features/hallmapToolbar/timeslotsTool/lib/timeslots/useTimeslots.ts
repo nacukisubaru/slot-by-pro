@@ -1,13 +1,11 @@
 import { closeSlots, openSlots, selectErrorTimeslots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap, TimeslotMapItem, TimeslotsMap, UpdateTimeslotParams } from "entities/toolbar/timeslots";
-import { LegacyRef, useEffect, useRef, useState } from "react";
+import { LegacyRef, useCallback, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { addDays, subDays } from "date-fns";
 
 import { getResourcesState } from "entities/hallmap/model/hallmapThunk";
 import { getOrdersByDateTime } from "entities/orders/model/ordersThunk";
-import { selectGuestsTab } from "entities/toolbar/guests";
 import { TChangeDayFunc } from "./types";
-
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
     const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
@@ -16,7 +14,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     const timeslotsList = useAppSelector(selectTimeslots);
     const error = useAppSelector(selectErrorTimeslots);
     const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
-    const guestsTab = useAppSelector(selectGuestsTab);
     const [scrollCoord, setScrollCoord] = useState(0);
     const [isComponentInit, setComponentInit] = useState(false);
     const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] = useState<UpdateTimeslotParams>({
@@ -24,21 +21,23 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
         last: false
     });
 
+    const changeDayCallback = useCallback((day: Date) => {
+        changeDay(day);
+    }, [changeDay]);
+
     useEffect(() => {
         if (isComponentInit) {
-            changeDay(new Date());
+            changeDayCallback(new Date());
         }
         setComponentInit(true);
-    }, [isComponentInit]);
+    }, [isComponentInit, changeDayCallback]);
 
     const openSlotsList = (timeslot: TimeslotsMap) => {
         const hours = timeslot[0];
         const timeslotItem: TimeslotMapItem[] = timeslot[1];
         if (!timeslotItem[0].is_open) {
             dispatch(openSlots({ hours }));
-            if (guestsTab === 'Ожидание') {
-                dispatch(getOrdersByDateTime({dt_start: timeslotItem[0].dt_start}));
-            }
+            dispatch(getOrdersByDateTime({dt_start: timeslotItem[0].dt_start}));
         }
     }
 
@@ -92,15 +91,11 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     const selectSlot = (slot: TimeslotMapItem) => {
         dispatch(selectTimeslot({ slot }));
         dispatch(getResourcesState({dt_requested: slot.dt_start}));
-        if (guestsTab === 'Ожидание') {
-            dispatch(getOrdersByDateTime({dt_start: slot.dt_start}));
-        }
     }
 
     useEffect(() => {
         if (!isLoadingTimeslots && ref.current) {
             const scrollContainer = ref.current;
-
             const handleScroll = () => {
                 const scrollLeft = scrollContainer.scrollLeft;
                 setScrollCoord(scrollLeft);

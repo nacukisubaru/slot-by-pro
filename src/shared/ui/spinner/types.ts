@@ -1,4 +1,4 @@
-export interface WithLoaderHOC {
+export interface WithPreloaderHOC {
     isLoading: boolean
-    error: any
+    error: unknown | null
 }

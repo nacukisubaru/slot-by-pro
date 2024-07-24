@@ -10,7 +10,11 @@ export const useTime = () => {
         const interval = setInterval(() => {
             const day = new Date();
             setTime(day);
-            setFormattedTime(formatTime({day, byUtc: false}));
+            const formattedTime = formatTime({day, byUtc: false});
+            
+            if (formattedTime) {
+                setFormattedTime(formattedTime);
+            }
         }, 1000);
        
         return () => {

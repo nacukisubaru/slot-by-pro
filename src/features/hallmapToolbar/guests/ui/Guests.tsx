@@ -1,4 +1,4 @@
-import { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, PreloaderContainer, selectOrders, selectOrdersDelayed, selectOrdersError, selectOrdersLoader, selectQuanOrdersByStatus, selectQuanOrdersDelayed, useOrderInfo } from "entities/orders";
+import { getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed, PreloaderContainer, selectOrders, selectOrdersByVisit, selectOrdersDelayed, selectOrdersError, selectOrdersLoader, selectQuanOrdersByStatus, selectQuanOrdersDelayed, useOrderInfo } from "entities/orders";
 import { GuestsPanel, GuestsCardsList, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
 import { selectOpenedTimeslots, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { Timebar } from "features/hallmapToolbar/timebar";
@@ -15,9 +15,10 @@ const GuestsCardsListWithPreloader = withPreloader(GuestsCardsList, PreloaderCon
 
 export const Guests = () => {
     const orders = useAppSelector(selectOrders);
+    const ordersDelayed = useAppSelector(selectOrdersDelayed);
+    const ordersByVisit = useAppSelector(selectOrdersByVisit);
     const currentTab = useAppSelector(selectGuestsTab);
     const openedTimeslots = useAppSelector(selectOpenedTimeslots);
-    const ordersDelayed = useAppSelector(selectOrdersDelayed);
     const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
     const quanOrders = useAppSelector(selectQuanOrdersDelayed);
     const error = useAppSelector(selectOrdersError);
@@ -46,7 +47,7 @@ export const Guests = () => {
                 getWaitingGuests(openedTimeslots[0]);
                 break;
             case 'Зал':
-                dispatch(getOrdersByStatus({ status: 'visit_started' }))
+                dispatch(getOrdersByVisit());
                 break;
             default:
                 dispatch(getOrdersDelayed());
@@ -64,8 +65,7 @@ export const Guests = () => {
             dispatch(getOrdersDelayed());
         }
         setGuestsInit(true);
-    }, [isGuestsInit]);
-
+    }, [isGuestsInit, dispatch]);
 
     return (
         
@@ -107,11 +107,12 @@ export const Guests = () => {
             </TabPanel>
 
             <TabPanel value='Ожидание' state={currentTab}>
-                <Timebar callback={getWaitingGuests} />
+                <Timebar />
                 <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
+            
             <TabPanel value='Зал' state={currentTab}>
-                <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
+                <GuestsCardsListWithPreloader orders={ordersByVisit} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
         </GuestsPanel>
     );

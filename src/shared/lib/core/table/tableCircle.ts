@@ -1,25 +1,25 @@
-import * as Konva from 'konva';
 import { COLORS } from '../constants';
+import { Group } from 'konva/lib/Group';
+import { Circle } from 'konva/lib/shapes/Circle';
 
 class TableCircle{
-	options = {};
+	options: any = {};
 	draggable = true;
-	element = new Konva.Group({
+	element = new Group({
 		draggable: true,
 	});
-	shape;
-	seats;
+	shape: any;
+	seats: any;
 
-	sizes = {
+	sizes: any = {
 		s: 30,
 		m: 35,
 		l: 40,
 		xl: 50,
 	}
 
-	radius = this.sizes.s;
+	radius: any = this.sizes.s;
 
-	private step = 30;
 	constructor(options = {}){
 		this.options = options;
 
@@ -31,7 +31,7 @@ class TableCircle{
 	private initShape(){
 		this.radius = this.sizes[`${this.options.size}`]
 		
-		this.shape = new Konva.Circle({
+		this.shape = new Circle({
 			x: 0,
 			y: 0,
 			radius: this.radius,
@@ -45,12 +45,11 @@ class TableCircle{
 
 	private initSeats(){
 		const TAU = Math.PI * 2;
-		let seats = new Konva.Group();
+		let seats = new Group();
 		this.seats = seats;
-		const step = this.step;
-		const initialX = this.shape.x();
+
 		for (let i = 0; i < this.options.capacity; i++) {
-			const seat = new Konva.Circle({
+			const seat = new Circle({
 				x: 0,
 				y: 0,
 				radius: 10,

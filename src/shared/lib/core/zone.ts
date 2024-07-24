@@ -1,14 +1,14 @@
-import * as Konva from 'konva';
 import Table from './table/table';
 import { TABLE } from './constants';
+import { Rect } from 'konva/lib/shapes/Rect';
 
 class Zone {
 	resources: Table[] = [];
 	color: string = 'lime';
-	id = 0;
-	rects: Konva.Rect[] = [];
+	id: any = 0;
+	rects: Rect[] = [];
 
-	constructor(tables: Table[], color: string, id?: number, ){
+	constructor(tables: Table[], color: string, id?: number | any, ){
 		this.resources = tables;
 		this.id = id;
 		this.color = color;
@@ -18,7 +18,7 @@ class Zone {
 	init(){
 		const offset = 20;
 
-		const rect = new Konva.Rect({
+		const rect = new Rect({
 			x: 0,
 			y: 0,
 			opacity: .8,
@@ -69,10 +69,10 @@ class Zone {
 	}
 	
 	hide(){
-		this.resources.forEach(t => t.zoneHighlight.hide());
+		this.resources.forEach((t: any) => t.zoneHighlight.hide());
 	}
 	show(){
-		this.resources.forEach(t => t.zoneHighlight.show());
+		this.resources.forEach((t: any) => t.zoneHighlight.show());
 	}
 }
 

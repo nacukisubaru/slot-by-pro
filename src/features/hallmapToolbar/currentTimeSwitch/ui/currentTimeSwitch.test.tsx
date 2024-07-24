@@ -4,7 +4,6 @@ import * as utilsSwitchTime from '../lib/useCurrentTime';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { CurrentTimeSwitch } from './currentTimeSwitch';
-import { useCurrentTime } from '../lib/useCurrentTime';
 import { configureStore } from '@reduxjs/toolkit';
 import { timeslotsReducer } from 'entities/toolbar/timeslots';
 
@@ -27,7 +26,9 @@ describe('currentTimeSwitch', () => {
 
     it('should call setCurrentTime function after click', () => {
         const switchTime = vi.fn();
-        utilsSwitchTime.useCurrentTime.mockReturnValue({
+        //TO DO разобраться как типизировать эти моки или как их правильнее писать
+        const useCurrentTime: any = utilsSwitchTime.useCurrentTime;
+        useCurrentTime.mockReturnValue({
             setCurrentTime: vi.fn(switchTime),
             currentTimeText: '12:00'
         });
@@ -47,7 +48,9 @@ describe('currentTimeSwitch', () => {
     })
 
     it('should show time by mock data', () => {
-        utilsSwitchTime.useCurrentTime.mockReturnValue({
+        //TO DO разобраться как типизировать эти моки или как их правильнее писать
+        const useCurrentTime: any = utilsSwitchTime.useCurrentTime;
+        useCurrentTime.mockReturnValue({
             setCurrentTime: vi.fn(),
             currentTimeText: '12:00'
         });

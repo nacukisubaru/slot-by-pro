@@ -1,9 +1,13 @@
-export { useOrderInfo } from "./ui/InfoPanel/components/OrderProvider";
-export { OrderInfoProvider } from "./ui/InfoPanel/components/OrderProvider";
+export { useOrderInfo } from "./ui/InfoPanel/components/provider/useOrderInfo";
+export { OrderInfoProvider } from "./ui/InfoPanel/components/provider/OrderProvider";
 export { OrderInfoPanel } from "./ui/InfoPanel/components/OrderInfoPanel";
 export type { Order } from "./model/types";
-export { getOrdersByDateTime, getOrdersByStatus, getOrdersDelayed, toStartVisitForOrder } from "./model/ordersThunk";
-export { selectOrders, selectOrdersDelayed, selectQuanOrdersDelayed, selectQuanOrdersByStatus, selectOrdersError, selectOrdersLoader } from "./model/selectors";
+export { getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed, toStartVisitForOrder } from "./model/ordersThunk";
+export {
+    selectOrders, selectOrdersDelayed, selectQuanOrdersDelayed,
+    selectQuanOrdersByStatus, selectOrdersError,
+    selectOrdersLoader, selectOrdersByVisit
+} from "./model/selectors";
 export { ordersReducer } from "./model/ordersSlice";
 export { ordersApi } from "./model/ordersApi";
 export { PreloaderContainer } from "./ui/InfoPanel/styles/preloader";

@@ -1,5 +1,5 @@
 import { Hallmap, PlacesList } from "entities/hallmap";
-import { FC, useEffect, useState } from "react";
+import { FC, useCallback, useEffect, useState } from "react";
 import { Game } from "shared/lib/core";
 import { HallmapWrapper } from "./styles";
 import { TMode } from "entities/hallmap";
@@ -16,17 +16,18 @@ export const HallmapTables: FC<HallmapTablesProps> = ({
     mode = "static"
 }) => {
     const [hallmap, setHallmap] = useState<Game | undefined>();
-    const selectTablesByPlace = (place: number) => {
+
+    const selectTablesByPlace = useCallback((place: number) => {
         if (hallmap) {
             hallmap.focusOnTablesByPlace(place);
         }
-    }
+    }, [hallmap]);
 
     useEffect(() => {
         if (hallmap) {
             selectTablesByPlace(1);
         }
-    }, [hallmap])
+    }, [hallmap, selectTablesByPlace])
 
     return (
         <HallmapWrapper id={hallmapContainerId}>

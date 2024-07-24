@@ -29,7 +29,7 @@ export const DatePicker: FC<DatePickerProps> = ({
         if (selectDateRef && selectDateRef.current) {
             selectDateRef.current = selectDay;
         }
-    }, [selectDateRef]);
+    }, [selectDateRef, selectDay]);
 
     return (
         <div data-testid="date-picker-input">

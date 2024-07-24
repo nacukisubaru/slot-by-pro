@@ -7,9 +7,9 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
     '/api/v1/resources',
     async (_, { rejectWithValue }) => {
         let next: TNext = '';
-        let resources: Resource[] = [];
-        let resourceTypes: ResourceType[] = [];
-        let layoutItems: LayoutItem[] = [];
+        const resources: Resource[] = [];
+        const resourceTypes: ResourceType[] = [];
+        const layoutItems: LayoutItem[] = [];
 
         do {
             const resourcesResponse: ResourceResponce = await thunkAxiosGet({ path: `/api/v1/resources?next=${next}`, rejectWithValue });

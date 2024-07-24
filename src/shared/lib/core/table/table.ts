@@ -1,13 +1,11 @@
-import { toCapitalize } from './../lib/utils';
-import * as Konva from 'konva';
 import { COLORS, GRID_QUAD, SIZE_MATRIX, SQUARE_ROTATION, STATUSES, TABLE } from '../constants';
 import TableSquare from './tableSquare';
-import { stage } from '../game';
 import ImageStatus from './imageStatus';
 import TableQuad from './tableQuad';
 import TableCircle from './tableCircle';
+import { Rect } from 'konva/lib/shapes/Rect';
 export class Table{
-	options = {
+	options: any = {
 		id: 0,
 		form: '',
 		size: '',
@@ -25,15 +23,15 @@ export class Table{
 	canSelect = true;
 	id = 0;
 
-	zoneHighlight: Konva.Rect;
-	element;
-	shape;
-	imageStatus: ImageStatus;
-	table;
+	zoneHighlight: Rect | undefined;
+	element: any;
+	shape: any;
+	imageStatus: ImageStatus | undefined;
+	table: any;
 	draggable = true;
-	onClick: () => void;
-	onUpdate: () => void;
-	onSelect: (table: Table) => void;
+	onClick: ((arg: any) => void) | undefined;
+	onUpdate: ((arg: any) => undefined) | undefined;
+	onSelect: ((table: Table) => void) | undefined;
 
 	constructor(options = {}){
 		this.options = options;
@@ -89,7 +87,7 @@ export class Table{
 			console.warn(`table has invalid capacity number, replaced on ${capacity}`);
 		}
 
-		let checkCapacity = SIZE_MATRIX[`${form}`][size.toUpperCase()].some(v => v == this.options.capacity);
+		let checkCapacity = SIZE_MATRIX[`${form}`][size.toUpperCase()].some((v: any) => v == this.options.capacity);
 		if(!checkCapacity){
 			capacity = SIZE_MATRIX[`${form}`][size.toUpperCase()][0];
 			this.options.capacity = capacity;
@@ -103,7 +101,7 @@ export class Table{
 	
 	private init(){
 		const {options} = this;
-		let table;
+		let table: any;
 
 		if(options.form == TABLE.FORMS.SQUARE){
 			table = new TableSquare(options);
@@ -136,19 +134,19 @@ export class Table{
 	private dragsControl() {
 		const self = this;
 
-		this.element.on('dragstart', (e) => {
+		this.element.on('dragstart', (_: any) => {
 			if (this.draggable == false) {
 				this.element.stopDrag();
 			}
 		});
 
-		this.element.on('dragend', (e) => {
+		this.element.on('dragend', (_: any) => {
 			if(self.onUpdate){
 				self.onUpdate(self);
 			}
 		});
 
-		this.element.on('click',  (e) => {
+		this.element.on('click',  (_: any) => {
 			// if(self.isActive == false){
 			// 	return;
 			// }
@@ -176,11 +174,10 @@ export class Table{
 	}
 
 	private updatePositionImageStatus(type: string){
-		const imageStatus = this.imageStatus;
+		const imageStatus: any = this.imageStatus;
 		const imageStatusRect = imageStatus.element.getClientRect();
 
 		if(type == TABLE.FORMS.SQUARE){
-			const tableRect = this.shape.getClientRect();
 			imageStatus.element.x((this.shape.width() + 30) / 2 - imageStatus.element.width() / 2 - 5)
 			imageStatus.element.y(this.shape.height() / 2 - imageStatus.element.height() / 2)
 			imageStatus.element.rotate(-imageStatus.element.getAbsoluteRotation())
@@ -202,7 +199,7 @@ export class Table{
 	}
 
 	private snapToGrid(){
-		this.element.on('dragend', (e) => {
+		this.element.on('dragend', (_: any) => {
 			this.element.position({
 				x: Math.round(this.element.x() / GRID_QUAD) * GRID_QUAD,
 				y: Math.round(this.element.y() / GRID_QUAD) * GRID_QUAD
@@ -211,7 +208,9 @@ export class Table{
 	}
 
 	private setSoonIcon(state: boolean){
-		this.imageStatus.setSoon(state);
+		if (this.imageStatus) {
+			this.imageStatus.setSoon(state);
+		}
 	}
 
 	rotate(rType: string){
@@ -226,7 +225,7 @@ export class Table{
 	changeAppearence(bgColor: string | false, borderColor: string, seatsColor: string | false, opacity? : number){
 		const resetToDefaults = () => {
 			this.shape.opacity(1);
-			this.table.seats.children.forEach(seat => {
+			this.table.seats.children.forEach((seat: any) => {
 				seat.opacity(1);
 			});
 		}
@@ -240,13 +239,13 @@ export class Table{
 			this.shape.stroke(borderColor);
 		}
 		if(seatsColor){
-			this.table.seats.children.forEach(seat => {
+			this.table.seats.children.forEach((seat: any) => {
 				seat.fill(seatsColor);
 			});
 		}
 		if(opacity){
 			this.shape.opacity(opacity);
-			this.table.seats.children.forEach(seat => {
+			this.table.seats.children.forEach((seat: any) => {
 				seat.opacity(opacity);
 			});
 		}
@@ -276,12 +275,16 @@ export class Table{
 		this.changeAppearence(false, COLORS.BORDER, false);
 	}
 
-	setBooked(number: number){
-		this.imageStatus.setBooked(number);
+	setBooked(number: number) {
+		if (this.imageStatus) {
+			this.imageStatus.setBooked(number);
+		}
 	}
 
-	setName(name: string){
-		this.imageStatus.setName(name)
+	setName(name: string) {
+		if (this.imageStatus) {
+			this.imageStatus.setName(name);
+		}
 	}
 
 	setInactiveAppearence(){
@@ -321,7 +324,7 @@ export class Table{
 		}
 		if(status == STATUSES.WAITING){
 			this.changeAppearence(COLORS.TABLE.WAITING.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
-			this.setSoonIcon(true);
+			// this.setSoonIcon(true);
 		}
 		if(status == STATUSES.DELAY){
 			this.changeAppearence(COLORS.TABLE.DELAY.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);

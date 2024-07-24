@@ -1,5 +1,5 @@
 import { Appointment, Order, Person } from "entities/orders/model/types"
-import { FC, useEffect, useState } from "react"
+import { FC, ReactNode, useEffect, useState } from "react"
 import { OrderReservationInfo } from "./ReservarionInfo/OrderReservationInfo";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
 import { OrderPersonInfo } from "./PersonInfo/OrderPersonInfo";
@@ -7,7 +7,6 @@ import { WithPreloaderHOC } from "shared/ui/spinner";
 import { OrderTags } from "./OrderTags";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { CardContent } from "../styles/content";
-import { CardProps } from "shared/ui/cards/basicCard/types";
 
 interface OrderInfoProps extends WithPreloaderHOC {
     order: Order | undefined
@@ -15,6 +14,12 @@ interface OrderInfoProps extends WithPreloaderHOC {
 
 const EnhancedTypography = withTypographyContainer(Typography);
 const Title = withTypographyContainer(Typography, '16px');
+
+//TO DO refactor возможно card выделить в shared
+interface CardProps {
+    children: ReactNode,
+    fitContent?: boolean
+}
 
 const Card: FC<CardProps> = ({ children, fitContent = true }) => {
     return (

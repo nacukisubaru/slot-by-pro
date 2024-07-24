@@ -3,8 +3,8 @@ import { Game, Table } from "shared/lib/core";
 import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
-import * as Konva from 'konva';
 import { HallmapContainer } from "./styles";
+import { Stage } from "konva/lib/Stage";
 import { TMode } from "../model/types";
 
 interface HallmapProps {
@@ -23,7 +23,7 @@ export const Hallmap: FC<HallmapProps> = ({
 
     const dispatch = useAppDispatch();
     const tables = useAppSelector(selectHallmapTables);
-    const [stage, setStage] = useState(null);
+    const [stage, setStage] = useState<Stage | null>(null);
     const [isInitHallmap, setHallmapInit] = useState(false);
     const resourcesState = useAppSelector(selectResourcesState);
     const [game, setGame] = useState<Game | undefined>();
@@ -32,7 +32,7 @@ export const Hallmap: FC<HallmapProps> = ({
     useEffect(() => {
         if (mapInit) {
             const hallmapContainer = document.getElementById(containerId);
-            const stage = new Konva.Stage({
+            const stage = new Stage({
                 container: id,
                 width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
                 height: window.innerHeight,
@@ -47,7 +47,7 @@ export const Hallmap: FC<HallmapProps> = ({
 
                 stage.width(width);
                 stage.height(window.innerHeight);
-                stage.layer.batchDraw();
+                stage.batchDraw();
             }
 
             window.addEventListener('orientationchange', () => {
@@ -67,7 +67,7 @@ export const Hallmap: FC<HallmapProps> = ({
         }
 
         setMapInit(true);
-    }, [mapInit]);
+    }, [mapInit, dispatch]);
 
 
     useEffect(() => {
@@ -78,18 +78,21 @@ export const Hallmap: FC<HallmapProps> = ({
             game.onSelectTable = (table: Table) => {
                 dispatch(selectTable({ table }));
             }
+
             setHallmap(game);
             setGame(game);
         }
 
-    }, [tables, stage, mode]);
+    }, [tables, stage, mode, isInitHallmap, setHallmap, dispatch]);
 
     useEffect(() => {
         if (game) {
-            resourcesState.map(currentState => {
+            resourcesState.map((currentState) => {
                 const table: Table = game.resourcesMapByName.get(currentState.name);
                 if (table) {
-                    table.setBooked(currentState.booked);
+                    if (currentState.booked) {
+                        table.setBooked(currentState.booked);
+                    }
                     table.setActive(currentState.is_active);
                     table.setStatus(currentState.state);
                 }

@@ -20,7 +20,7 @@ export interface HallmapState extends HallmapResources {
     resourcesState: ResourcesState[],
     selectedTables: Table[],
     loading: boolean,
-    error: object | null
+    error: unknown | null
 }
 
 export interface Resource {

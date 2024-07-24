@@ -1,24 +1,23 @@
 import { TEXT_COLOR } from "shared/consts";
 import { styled, css } from "styled-components";
 
-export interface InputProps {
-    height?: string
-    width?: string
-    padding?: string
-    fontSize?: string
+interface InputProps {
+    $height?: string
+    $width?: string
+    $padding?: string
+    $fontSize?: string
     $cursorPointer?: boolean
     $borderRadius?: string
-    $isFullWidth?: boolean
 }
 
 export const sharedStyles = css<InputProps>`
     border-width: 1px;
     border-radius: ${props => props.$borderRadius || '24px'};
     border: 1px solid white;
-    font-size: ${props => props.fontSize || '14px'};
-    height: ${props => props.height || '40px'};
-    width: ${props => props.width || 'initial'};
-    padding: ${props => props.padding || 'initial'};
+    font-size: ${props => props.$fontSize || '14px'};
+    height: ${props => props.$height || '40px'};
+    width: ${props => props.$width || 'initial'};
+    padding: ${props => props.$padding || 'initial'};
     background: white;
     color: ${TEXT_COLOR};
 

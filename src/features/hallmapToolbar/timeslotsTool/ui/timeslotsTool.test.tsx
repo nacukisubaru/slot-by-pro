@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { setTimeslotsMapState, setTimeslotsState, TimeslotMapItem, timeslotsReducer } from 'entities/toolbar/timeslots';
+import { setTimeslotsMapState, setTimeslotsState, timeslotsReducer } from 'entities/toolbar/timeslots';
 import { Provider } from 'react-redux';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TimeslotsTool } from './timeslotsTool';
@@ -85,136 +85,140 @@ const mockarray = [
     },
 ];
 
+const mockMapItemsAt12 = [
+    {
+        "dt_start": "2024-06-14T12:00:00Z",
+        "dt_end": "2024-06-14T12:15:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false,
+        "time": "12:00",
+        "is_open": false,
+        "selected": false,
+        "minuteBeginSlot": 0,
+        "minuteEndSlot": 15,
+        "color": "#80ED76"
+    },
+    {
+        "dt_start": "2024-06-14T12:15:00Z",
+        "dt_end": "2024-06-14T12:30:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false,
+        "time": "12:15",
+        "is_open": false,
+        "selected": false,
+        "minuteBeginSlot": 15,
+        "minuteEndSlot": 30,
+        "color": "#80ED76"
+    },
+    {
+        "dt_start": "2024-06-14T12:30:00Z",
+        "dt_end": "2024-06-14T12:45:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false,
+        "time": "12:30",
+        "is_open": false,
+        "selected": false,
+        "minuteBeginSlot": 30,
+        "minuteEndSlot": 45,
+        "color": "#80ED76"
+    },
+    {
+        "dt_start": "2024-06-14T12:45:00Z",
+        "dt_end": "2024-06-14T13:00:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false,
+        "time": "12:45",
+        "is_open": false,
+        "selected": false,
+        "minuteBeginSlot": 45,
+        "minuteEndSlot": 59,
+        "color": "#80ED76"
+    }
+];
+
+const mockMapItemsAt13 = [
+    {
+        "dt_start": "2024-06-14T13:00:00Z",
+        "dt_end": "2024-06-14T13:15:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false,
+        "time": "13:00",
+        "is_open": false,
+        "selected": false,
+        "minuteBeginSlot": 0,
+        "minuteEndSlot": 15,
+        "color": "#80ED76"
+    },
+    {
+        "dt_start": "2024-06-14T13:15:00Z",
+        "dt_end": "2024-06-14T13:30:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false,
+        "time": "13:15",
+        "is_open": false,
+        "selected": false,
+        "minuteBeginSlot": 15,
+        "minuteEndSlot": 30,
+        "color": "#80ED76"
+    },
+    {
+        "dt_start": "2024-06-14T13:30:00Z",
+        "dt_end": "2024-06-14T13:45:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false,
+        "time": "13:30",
+        "is_open": false,
+        "selected": false,
+        "minuteBeginSlot": 30,
+        "minuteEndSlot": 45,
+        "color": "#80ED76"
+    },
+    {
+        "dt_start": "2024-06-14T13:45:00Z",
+        "dt_end": "2024-06-14T14:00:00Z",
+        "max_capacity": 12,
+        "max_excess": 2,
+        "booked": 0,
+        "vacancies": 12,
+        "is_overbooked": false,
+        "time": "13:45",
+        "is_open": false,
+        "selected": false,
+        "minuteBeginSlot": 45,
+        "minuteEndSlot": 59,
+        "color": "#80ED76"
+    }
+];
+
 const mockMap = [
     [
         "12",
-        [
-            {
-                "dt_start": "2024-06-14T12:00:00Z",
-                "dt_end": "2024-06-14T12:15:00Z",
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false,
-                "time": "12:00",
-                "is_open": false,
-                "selected": false,
-                "minuteBeginSlot": 0,
-                "minuteEndSlot": 15,
-                "color": "#80ED76"
-            },
-            {
-                "dt_start": "2024-06-14T12:15:00Z",
-                "dt_end": "2024-06-14T12:30:00Z",
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false,
-                "time": "12:15",
-                "is_open": false,
-                "selected": false,
-                "minuteBeginSlot": 15,
-                "minuteEndSlot": 30,
-                "color": "#80ED76"
-            },
-            {
-                "dt_start": "2024-06-14T12:30:00Z",
-                "dt_end": "2024-06-14T12:45:00Z",
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false,
-                "time": "12:30",
-                "is_open": false,
-                "selected": false,
-                "minuteBeginSlot": 30,
-                "minuteEndSlot": 45,
-                "color": "#80ED76"
-            },
-            {
-                "dt_start": "2024-06-14T12:45:00Z",
-                "dt_end": "2024-06-14T13:00:00Z",
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false,
-                "time": "12:45",
-                "is_open": false,
-                "selected": false,
-                "minuteBeginSlot": 45,
-                "minuteEndSlot": 59,
-                "color": "#80ED76"
-            }
-        ]
+        mockMapItemsAt12
     ],
     [
         "13",
-        [
-            {
-                "dt_start": "2024-06-14T13:00:00Z",
-                "dt_end": "2024-06-14T13:15:00Z",
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false,
-                "time": "13:00",
-                "is_open": false,
-                "selected": false,
-                "minuteBeginSlot": 0,
-                "minuteEndSlot": 15,
-                "color": "#80ED76"
-            },
-            {
-                "dt_start": "2024-06-14T13:15:00Z",
-                "dt_end": "2024-06-14T13:30:00Z",
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false,
-                "time": "13:15",
-                "is_open": false,
-                "selected": false,
-                "minuteBeginSlot": 15,
-                "minuteEndSlot": 30,
-                "color": "#80ED76"
-            },
-            {
-                "dt_start": "2024-06-14T13:30:00Z",
-                "dt_end": "2024-06-14T13:45:00Z",
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false,
-                "time": "13:30",
-                "is_open": false,
-                "selected": false,
-                "minuteBeginSlot": 30,
-                "minuteEndSlot": 45,
-                "color": "#80ED76"
-            },
-            {
-                "dt_start": "2024-06-14T13:45:00Z",
-                "dt_end": "2024-06-14T14:00:00Z",
-                "max_capacity": 12,
-                "max_excess": 2,
-                "booked": 0,
-                "vacancies": 12,
-                "is_overbooked": false,
-                "time": "13:45",
-                "is_open": false,
-                "selected": false,
-                "minuteBeginSlot": 45,
-                "minuteEndSlot": 59,
-                "color": "#80ED76"
-            }
-        ]
+        mockMapItemsAt13
     ]
 ];
 
@@ -249,8 +253,7 @@ describe('timeslotsTool', () => {
 
         const slots = within(slotsBox[0]).getAllByRole('slot-button');
         slots.map((slot, index) => {
-            const slotsList: TimeslotMapItem[] = mockMap[0][1];
-            expect(slot).toHaveTextContent(slotsList[index].time);
+            expect(slot).toHaveTextContent(mockMapItemsAt12[index].time);
         })
        
         const slotTime = within(slotsBox[0]).getByText('12');
@@ -279,8 +282,7 @@ describe('timeslotsTool', () => {
 
         const slotsByFirst = within(slotsBox[0]).getAllByRole('slot-button');
         slotsByFirst.map((slot, index) => {
-            const slotsList: TimeslotMapItem[] = mockMap[0][1];
-            expect(slot).toHaveTextContent(slotsList[index].time);
+            expect(slot).toHaveTextContent(mockMapItemsAt12[index].time);
         })
 
         fireEvent.click(slotsBox[1]);
@@ -291,8 +293,7 @@ describe('timeslotsTool', () => {
 
         const slotsBySecound = within(slotsBox[1]).getAllByRole('slot-button');
         slotsBySecound.map((slot, index) => {
-            const slotsList: TimeslotMapItem[] = mockMap[1][1];
-            expect(slot).toHaveTextContent(slotsList[index].time);
+            expect(slot).toHaveTextContent(mockMapItemsAt13[index].time);
         })
     })
 

@@ -1,4 +1,5 @@
 import { FREE_SLOT, MAIN_COLOR } from "shared/consts/styleValues";
+import { TColorSlot } from "shared/types/stylesTypes";
 import { styled, css } from "styled-components";
 
 interface Button {
