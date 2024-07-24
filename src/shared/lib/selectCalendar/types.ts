@@ -10,7 +10,7 @@ export interface MenuCalendarContextType {
 
 export interface SelectCalendarProviderProps {
     children: ReactNode
-};
+}
 
 interface Option {
     value: string;

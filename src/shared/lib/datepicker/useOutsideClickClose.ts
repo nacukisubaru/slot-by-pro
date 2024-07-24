@@ -26,7 +26,7 @@ export const useOutsideClickClose = (close: () => void, className: string) => {
                 close();
             }
         }
-    }, [close]);
+    }, [close, className]);
 
     useEffect(() => {
         document.addEventListener('click', closeCalendar);

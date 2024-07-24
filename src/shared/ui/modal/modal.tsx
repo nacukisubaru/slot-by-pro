@@ -31,9 +31,11 @@ export const Modal: FC<ModalProps> = ({ children, showCloseButton = false }) => 
                     />
                 </CloseButton>
             )}
-            <ModalContent>
-                {children}
-            </ModalContent>
+            {isOpen ? (
+                <ModalContent>
+                    {children}
+                </ModalContent>
+            ) : <></>}
         </Overlay>
         ,
         modalRoot

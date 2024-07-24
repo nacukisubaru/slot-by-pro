@@ -15,12 +15,12 @@ export const ClientInfo = () => {
                     alwaysShowMask={false}
                     onChange={() => {}}
                 >
-                    {(_: any) => <Input $isFullWidth={true} />}
+                    {(_: any) => <Input />}
                 </InputMask>
             </Container>
             <Container>
                 <LabelText>Имя и фамилия</LabelText>
-                <Input $isFullWidth={true}  />
+                <Input />
             </Container>
             <Container>
                 <LabelText>Комментарий к карточке гостя</LabelText>

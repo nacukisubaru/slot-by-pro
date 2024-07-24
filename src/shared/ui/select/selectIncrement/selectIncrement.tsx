@@ -25,11 +25,11 @@ export const SelectIncrement: FC<SelectValueProps> = ({
     const min = Math.min(...values);
     const max = Math.max(...values);
 
-    const updateSelection = (newValue: number) => {
+    const updateSelection = useCallback((newValue: number) => {
         const newOption = options.find(option => parseInt(option.value, 10) === newValue);
         setSelectedOption(newOption || null);
         setOpen(false);
-    };
+    }, [options]);
 
     const handleIncrement = useCallback(() => {
         if (!selectedOption) return;
@@ -37,7 +37,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
         const currentValue = parseInt(selectedOption.value, 10);
         const nextValue = Math.min(currentValue + 1, max);
         updateSelection(nextValue);
-    }, [selectedOption, options, max]);
+    }, [selectedOption, max, updateSelection]);
 
     const handleDecrement = useCallback(() => {
         if (!selectedOption) return;
@@ -45,7 +45,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
         const currentValue = parseInt(selectedOption.value, 10);
         const prevValue = Math.max(currentValue - 1, min);
         updateSelection(prevValue);
-    }, [selectedOption, options, min]);
+    }, [selectedOption, min, updateSelection]);
 
     const openMenu = useCallback(() => {
         setOpen(true);

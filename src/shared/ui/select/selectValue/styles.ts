@@ -19,7 +19,7 @@ export const selectStyles = {
         },
         marginBottom: '12px'
     }),
-    menu: (provided: any, state: any) => ({
+    menu: (provided: any, _: any) => ({
         ...provided,  
         borderRadius: '24px', 
         display: 'flex', 
@@ -27,5 +27,5 @@ export const selectStyles = {
         height: '15vh', 
         boxShadow: `0 4px 12px ${SHADOW_COLOR}`
     }),
-    menuList: (provided: any, state: any) => ({...provided,  borderRadius: '24px', textAlign: 'center', width: '70%', paddingTop: '12px' })
+    menuList: (provided: any, _: any) => ({...provided,  borderRadius: '24px', textAlign: 'center', width: '70%', paddingTop: '12px' })
 };
