@@ -7,6 +7,7 @@ import { Content } from "./styles";
 
 import { Footer } from "./footer/footer";
 import { Header } from "./header/header";
+import { Checkbox } from "shared/ui/checkbox";
 
 export const ReservationPanel = () => {
     return (
@@ -74,6 +75,7 @@ export const ReservationPanel = () => {
                 />
                 <BookingInfo />
                 <ClientInfo />
+                <Checkbox>Ручное бронирование</Checkbox>
             </Content>
             <Footer />
         </Panel>
