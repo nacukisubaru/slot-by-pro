@@ -89,3 +89,8 @@ export const selectDisableBookingTime = createSelector(
         return bookingTime.time;
     }
 );
+
+export const selectTimesOptions = createSelector(
+    selectBase,
+    (state: TimeslotState) => state.timesOptions
+);

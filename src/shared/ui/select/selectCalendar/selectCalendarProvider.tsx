@@ -4,7 +4,7 @@ import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
 import { MenuCalendarContext, SelectCalendarProviderProps } from "shared/lib/selectCalendar";
 import { TDay } from "shared/types";
 
-export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({ children, setDate }) => {
+export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({ children, setDate, date }) => {
     const [dateString, setDateString] = useState<string>(formatWithLocale(new Date(), 'dd MMMM yyyy'));
     const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
     const [isOpenCalendar, setOpenCalendar] = useState(false);
@@ -24,6 +24,14 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({ childr
     useEffect(() => {
         setDate && setDate(selectedDate);
     }, [selectedDate]);
+
+    useEffect(() => {
+        if (date) {
+            const day = new Date(date);
+            setDateString(formatWithLocale(day, 'dd MMMM yyyy'));
+            setSelectedDate(day);
+        }
+    }, [date]);
 
     return (
         <MenuCalendarContext.Provider value={{ setDateString, toggleCalendarMenu, setSelectedDate, isOpenCalendar, dateString, selectedDate }} >

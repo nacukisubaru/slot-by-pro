@@ -1,3 +1,4 @@
+import { Option } from "shared/types";
 import { TColorSlot } from "shared/types/stylesTypes"
 
 
@@ -55,6 +56,7 @@ export interface TimeslotState {
     timeslots: Timeslot[],
     timeslotsMap: TimeslotsMap[],
     bookingTimes: BookingTime[],
+    timesOptions: Option[],
     selectedTimeslot: TimeslotMapItem,
     openedTimeslots: TimeslotMapItem[]
     lastTimeUsed: Date,

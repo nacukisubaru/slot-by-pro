@@ -3,12 +3,13 @@ import { getTimeslots, getBookingTimeslots } from './timeslotsThunk'
 import { mappingTimeslots } from '../lib/helpers/mappingTimeslots';
 import { changeOpenFieldByHour, changeSelectedFieldBySlotTime } from '../lib/helpers/changeFields';
 import { BookingSlot, Timeslot, TimeslotMapItem, TimeslotState } from './types';
-import { extractBookingTimes } from '../lib/helpers/timeslotDate';
+import { createTimesOptions, extractBookingTimes } from '../lib/helpers/timeslotDate';
 
 const initialState: TimeslotState = {
     timeslots: [],
     timeslotsMap: [],
     bookingTimes: [],
+    timesOptions: [],
     selectedTimeslot: {
         time: '',
         is_open: false,
@@ -80,7 +81,9 @@ const timeslotsSlice = createSlice({
             .addCase(getTimeslots.fulfilled, (state, action: PayloadAction<Timeslot[]>) => {
                 const timeslots = action.payload;
                 const timeslotsMap = mappingTimeslots(timeslots);
-
+                
+                state.timesOptions = createTimesOptions(timeslots);
+                
                 state.timeslotsMap = timeslotsMap;
                 state.timeslots = action.payload;
                 

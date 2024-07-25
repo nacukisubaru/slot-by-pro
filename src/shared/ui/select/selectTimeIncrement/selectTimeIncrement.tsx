@@ -4,7 +4,6 @@ import { selectStyles } from '../selectValue/styles';
 import { PlusButton } from 'shared/ui/buttons/iconButtons/plusButton';
 import { MinusButton } from 'shared/ui/buttons/iconButtons/minusButton';
 import { TNewValue } from 'shared/types';
-import { format, parse } from 'date-fns';
 
 interface Option {
     value: string;

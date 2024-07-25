@@ -11,7 +11,7 @@ export const formatWithLocale = (day: TDay, formatString: string) => {
 }
 
 export const formatISODate = (date: TDay) => {
-    return formatWithLocale(date, "yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
+    return formatWithLocale(date, "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
 }
 
 export const formatDateToDayMonthAndWeek = (day: TDay) => {

@@ -11,7 +11,10 @@ import { durationObjects } from "shared/lib/time";
 import { SelectTimeIncrement } from "shared/ui/select/selectTimeIncrement";
 
 export const SelectDateTime = () => {
-    const { setGuests, setTime, setDurationTime, setSlotDate } = useSelectDateTime();
+    const { 
+        setGuests, setTime, setDurationTime, 
+        setSlotDate, timesOptions, timeslotDate
+    } = useSelectDateTime();
 
     return (
         <Wrapper>
@@ -21,7 +24,7 @@ export const SelectDateTime = () => {
                         <LabelText htmlFor="date-select">
                             <Typography mode={"small"}>Дата</Typography>
                         </LabelText>
-                        <SelectCalendarProvider setDate={setSlotDate}>
+                        <SelectCalendarProvider setDate={setSlotDate} date={timeslotDate}>
                             <SelectDate
                                 customMenu={SelectMenu}
                                 customValue={SelectDateValue}
@@ -35,13 +38,9 @@ export const SelectDateTime = () => {
                             <Typography mode={"small"}>Время</Typography>
                         </LabelText>
                         <SelectValue
-                            options={[
-                                { value: '13:00', label: '13:00' },
-                                { value: '13:15', label: '13:15' },
-                                { value: '14:00', label: '14:00' },
-                            ]}
+                            options={timesOptions}
                             onChange={setTime}
-                            defaultValue={{ value: '13:00', label: '13:00' }}
+                            defaultValue={timesOptions[0]}
                         />
                    </InputTimeContainer>
                 </Flex>
