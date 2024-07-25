@@ -3,6 +3,7 @@ import Select, { Options, components } from 'react-select';
 import { selectStyles } from '../selectValue/styles';
 import { PlusButton } from 'shared/ui/buttons/iconButtons/plusButton';
 import { MinusButton } from 'shared/ui/buttons/iconButtons/minusButton';
+import { TNewValue } from 'shared/types';
 
 interface Option {
     value: string;
@@ -12,14 +13,23 @@ interface Option {
 interface SelectValueProps {
     options?: Options<Option>;
     defaultValue?: Option;
+    onChangeOption?: (newValue: TNewValue) => void;
 }
 
 export const SelectIncrement: FC<SelectValueProps> = ({
     options = [],
-    defaultValue
+    defaultValue,
+    onChangeOption
 }) => {
     const [selectedOption, setSelectedOption] = useState<Option | null>(defaultValue || null);
     const [isOpen, setOpen] = useState(false);
+
+    const selectOption = (option: Option | null) => {
+        if (onChangeOption) {
+            setSelectedOption(option);
+            onChangeOption(option);
+        }
+    }
 
     const values = options.map(option => parseInt(option.value, 10));
     const min = Math.min(...values);
@@ -27,7 +37,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 
     const updateSelection = useCallback((newValue: number) => {
         const newOption = options.find(option => parseInt(option.value, 10) === newValue);
-        setSelectedOption(newOption || null);
+        selectOption(newOption || null);
         setOpen(false);
     }, [options]);
 
@@ -70,7 +80,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
                     <PlusButton onClick={handleIncrement} />
             </components.Control>
         );
-    };
+    }
 
     return (
         <Select

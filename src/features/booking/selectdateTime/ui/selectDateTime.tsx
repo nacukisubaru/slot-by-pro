@@ -6,8 +6,12 @@ import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } fr
 import { LabelText } from "shared/ui/label";
 import { SelectIncrement } from "shared/ui/select/selectIncrement";
 import { SelectDate } from "shared/ui/select/selectCalendar/selectDate";
+import { useSelectDateTime } from "../lib/useSelectDateTime";
+
 
 export const SelectDateTime = () => {
+    const { setGuests, setTime, setDurationTime } = useSelectDateTime();
+
     return (
         <Wrapper>
             <DateContainer>
@@ -21,7 +25,6 @@ export const SelectDateTime = () => {
                                 customMenu={SelectMenu}
                                 customValue={SelectDateValue}
                                 customControl={SelectControl}
-                                changeValue={false}
                             />
                         </SelectCalendarProvider>
                     </InputDateContainer>
@@ -36,6 +39,7 @@ export const SelectDateTime = () => {
                                 { value: '13:15', label: '13:15' },
                                 { value: '14:00', label: '14:00' },
                             ]}
+                            onChange={setTime}
                             defaultValue={{ value: '13:00', label: '13:00' }}
                         />
                    </InputTimeContainer>
@@ -53,6 +57,7 @@ export const SelectDateTime = () => {
                             { value: '2', label: '2' },
                             { value: '3', label: '3' },
                         ]}
+                        onChangeOption={setGuests}
                         defaultValue={{ value: '2', label: '2' }} 
                     />
                 </Container>
@@ -68,6 +73,7 @@ export const SelectDateTime = () => {
                             { value: '03:00', label: '03:00' },
                             { value: '04:00', label: '04:00' },
                         ]}
+                        onChangeOption={setDurationTime}
                         defaultValue={{ value: '02:00', label: '02:00' }}
                     />
                     

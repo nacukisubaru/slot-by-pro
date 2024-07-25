@@ -1,5 +1,6 @@
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
-import { Timeslot } from "../../model/types";
+import { BookingTime, BookingSlot, Timeslot } from "../../model/types";
+import { formatTime } from "shared/lib/time";
 
 export const isCurrentDateSlotDate = (timeslot: Timeslot) => {
     const dateFromSlots = new Date(timeslot.dt_start);
@@ -11,3 +12,22 @@ export const isCurrentDateSlotDate = (timeslot: Timeslot) => {
 
     return true;
 };
+
+export const extractBookingTimes = (bookingSlots: BookingSlot[]): BookingTime[] => {
+    const bookingTimes: BookingTime[] = [];
+    bookingSlots.map(bookingSlot => {
+        const hasSeats = bookingSlot.has_seats;
+        const isExact = bookingSlot.is_exact;
+        
+        if (!bookingSlot.slot || !bookingSlot.slot.dt_start) {
+            return false;
+        }
+
+        const formattedTime = formatTime({ time: bookingSlot.slot.dt_start });
+        if (formattedTime) {
+            bookingTimes.push({time: formattedTime.time, hasSeats, isExact}); 
+        }
+    });
+
+    return bookingTimes;
+}
