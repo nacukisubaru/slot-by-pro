@@ -1,18 +1,29 @@
-import { selectTimeslotDate } from "entities/toolbar/timeslots";
+import { selectTime, selectTimeslotDate } from "entities/toolbar/timeslots";
 import { getBookingTimeslots } from "entities/toolbar/timeslots";
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { formatISODate } from "shared/lib/datepicker";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { replaceTimeInISODate, timeToMinutes} from "shared/lib/time";
-import { TNewValue } from "shared/types";
+import { TDay, TNewValue } from "shared/types";
 
 export const useSelectDateTime = () => {
     const timeslotDate = useAppSelector(selectTimeslotDate);
-
+    const timeslotTime = useAppSelector(selectTime);
     const [date, setDate] = useState(timeslotDate);
-    const [guestCount, setGuest] = useState(0);
-    const [duration, setDuration] = useState(0);
+    const [guestCount, setGuest] = useState(1);
+    const [duration, setDuration] = useState(15);
+    const [time, setTimeString] = useState(timeslotTime);
 
     const dispatch = useAppDispatch();
+
+    const setSlotDate = useCallback((date: TDay) => {
+        if (date && time) {
+            let isoDate = formatISODate(date);
+            isoDate = replaceTimeInISODate(isoDate, time);
+            setDate(isoDate);
+            dispatch(getBookingTimeslots({dt_slot: isoDate, count: guestCount, duration}));
+        }
+    }, []);
 
     const setGuests = useCallback((option: TNewValue) => {
         if (option) {
@@ -23,9 +34,9 @@ export const useSelectDateTime = () => {
 
     const setTime = useCallback((option: TNewValue) => {
         if (option) {
-            const dt_slot = replaceTimeInISODate(date, option.value);
-            console.log({dt_slot})
-
+            const timeValue = option.value;
+            const dt_slot = replaceTimeInISODate(date, timeValue);
+            setTimeString(timeValue);
             setDate(dt_slot);
             dispatch(getBookingTimeslots({count: guestCount, dt_slot, duration }));
         }
@@ -40,5 +51,5 @@ export const useSelectDateTime = () => {
     }, [date, guestCount]);
 
 
-    return { setGuests, setTime, setDurationTime };
+    return { setGuests, setTime, setDurationTime, setSlotDate };
 }

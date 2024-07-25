@@ -1,6 +1,9 @@
 
 import { pluralize } from "numeralize-ru";
 import { FormatTimeObject, FormatTimeParams } from "./types";
+import { addMinutes, differenceInMinutes, format, parse } from "date-fns";
+import { Option } from "shared/types";
+import { formatISODate } from "../datepicker";
 
 export const formatTime = ({ time, day, byUtc = true }: FormatTimeParams): FormatTimeObject | false => {
     let date = new Date();
@@ -109,9 +112,8 @@ export const replaceTimeInISODate = (isoDate: string, newTime: string): string =
     }
 
     const date = new Date(isoDate);
-    date.setUTCHours(newHours, newMinutes, 0, 0);
-
-    return date.toISOString();
+    date.setHours(newHours, newMinutes, 0, 0);
+    return formatISODate(date);
 };
 
 export const timeToMinutes = (time: string): number => {
@@ -128,3 +130,28 @@ export const timeToMinutes = (time: string): number => {
 
     return hours * 60 + minutes;
 };
+
+export const generateDurations = (startDuration: string, endDuration: string, interval: number): string[] => {
+    const startDate = parse(startDuration, 'HH:mm', new Date(0));
+    const endDate = parse(endDuration, 'HH:mm', new Date(0));
+
+    const totalMinutes = differenceInMinutes(endDate, startDate);
+
+    const durations: string[] = [];
+    for (let minutes = 0; minutes <= totalMinutes; minutes += interval) {
+        const currentDuration = addMinutes(startDate, minutes);
+        durations.push(format(currentDuration, 'HH:mm'));
+    }
+
+    return durations;
+};
+
+export const generateDurationObjects = (startDuration: string, endDuration: string, interval: number): Option[] => {
+    const durations = generateDurations(startDuration, endDuration, interval);
+    return durations.map(duration => ({
+        value: duration,
+        label: duration
+    }));
+};
+
+export const durationObjects = generateDurationObjects('00:15', '05:00', 15);

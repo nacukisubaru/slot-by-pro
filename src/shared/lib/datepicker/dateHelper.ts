@@ -10,6 +10,10 @@ export const formatWithLocale = (day: TDay, formatString: string) => {
     return '';
 }
 
+export const formatISODate = (date: TDay) => {
+    return formatWithLocale(date, "yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
+}
+
 export const formatDateToDayMonthAndWeek = (day: TDay) => {
     const dayMonth = formatWithLocale(day, `dd MMMM`);
     const dayOfWeek = formatWithLocale(day, `eeeeee`);

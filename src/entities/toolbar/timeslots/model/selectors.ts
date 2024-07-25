@@ -1,5 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit'
 import { BookingTime, TimeslotState } from './types';
+import { formatTime } from 'shared/lib/time';
 
 const selectBase = createSelector(
     (state: RootState) => state,
@@ -23,6 +24,19 @@ export const selectTimeslotDate = createSelector(
             return state.timeslots[0].dt_start;
         }
         return '';
+    }
+);
+
+export const selectTime = createSelector(
+    selectBase,
+    (state: TimeslotState) => {
+        if (state.timeslots.length) {
+            const formattedTime = formatTime({time: state.timeslots[0].dt_start});
+            if (formattedTime) {
+               return formattedTime.time;
+            }
+            return '';
+        }
     }
 );
 

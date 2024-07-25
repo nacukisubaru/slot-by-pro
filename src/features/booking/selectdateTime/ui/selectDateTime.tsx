@@ -7,10 +7,11 @@ import { LabelText } from "shared/ui/label";
 import { SelectIncrement } from "shared/ui/select/selectIncrement";
 import { SelectDate } from "shared/ui/select/selectCalendar/selectDate";
 import { useSelectDateTime } from "../lib/useSelectDateTime";
-
+import { durationObjects } from "shared/lib/time";
+import { SelectTimeIncrement } from "shared/ui/select/selectTimeIncrement";
 
 export const SelectDateTime = () => {
-    const { setGuests, setTime, setDurationTime } = useSelectDateTime();
+    const { setGuests, setTime, setDurationTime, setSlotDate } = useSelectDateTime();
 
     return (
         <Wrapper>
@@ -20,7 +21,7 @@ export const SelectDateTime = () => {
                         <LabelText htmlFor="date-select">
                             <Typography mode={"small"}>Дата</Typography>
                         </LabelText>
-                        <SelectCalendarProvider>
+                        <SelectCalendarProvider setDate={setSlotDate}>
                             <SelectDate
                                 customMenu={SelectMenu}
                                 customValue={SelectDateValue}
@@ -56,9 +57,14 @@ export const SelectDateTime = () => {
                             { value: '1', label: '1' },
                             { value: '2', label: '2' },
                             { value: '3', label: '3' },
+                            { value: '4', label: '4' },
+                            { value: '5', label: '5' },
+                            { value: '6', label: '6' },
+                            { value: '7', label: '7' },
+                            { value: '8', label: '8' },
                         ]}
                         onChangeOption={setGuests}
-                        defaultValue={{ value: '2', label: '2' }} 
+                        defaultValue={{ value: '1', label: '1' }} 
                     />
                 </Container>
 
@@ -66,17 +72,12 @@ export const SelectDateTime = () => {
                     <LabelText htmlFor="duration-select">
                         <Typography mode={"small"}>Длительность</Typography>
                     </LabelText>
-                    
-                    <SelectIncrement
-                        options={[
-                            { value: '02:00', label: '02:00' },
-                            { value: '03:00', label: '03:00' },
-                            { value: '04:00', label: '04:00' },
-                        ]}
-                        onChangeOption={setDurationTime}
-                        defaultValue={{ value: '02:00', label: '02:00' }}
-                    />
-                    
+                    <SelectTimeIncrement
+                          options={durationObjects}
+                          onChangeOption={setDurationTime}
+                          defaultValue={{ value: '00:15', label: '00:15' }}
+                          interval={15}
+                    />                    
                 </Container>
             </Flex>
         </Wrapper>
