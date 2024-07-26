@@ -4,7 +4,8 @@ export { mockData } from './model/mock';
 export { 
     selectTimeslotsMap, selectTimeslots, selectTimeslotsLoader, 
     selectLastTimeUse, selectOpenedTimeslots, selectSelectedTimeslot, 
-    selectErrorTimeslots, selectBookingTimes, selectTimeslotDate, selectActiveBookingTime, selectDisableBookingTime, selectTime, selectTimesOptions
+    selectErrorTimeslots, selectBookingTimes, selectTimeslotDate, selectActiveBookingTime, selectDisableBookingTime, selectTime, selectTimesOptions,
+    selectBookingSlotsLoader, selectBookingSlotsError
 } from "./model/selectors";
 export { timeslotsReducer, openSlots, closeSlots, toSelectTimeslot, setTimeslotsState, setTimeslotsMapState } from "./model/timeslotsSlice";
 export { getTimeslotByField, getTimeslotByHours, getTimeslotByMinutesRange, findTimeslotIndexByMinutesRange, getTimeslotIndexByHours } from "./lib/helpers/findTimeslots";

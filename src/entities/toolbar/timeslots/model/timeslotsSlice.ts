@@ -29,6 +29,8 @@ const initialState: TimeslotState = {
     lastTimeUsed: new Date(),
     loading: true,
     error: null,
+    loadingBookingSlots: true,
+    errorBookingSlots: null
 }
 
 const timeslotsSlice = createSlice({
@@ -97,19 +99,19 @@ const timeslotsSlice = createSlice({
 
 
             .addCase(getBookingTimeslots.pending, (state) => {
-                state.loading = true;
-                state.error = null;
+                state.loadingBookingSlots = true;
+                state.errorBookingSlots = null;
             })
             .addCase(getBookingTimeslots.fulfilled, (state, action: PayloadAction<BookingSlot[]>) => {
                 const timeslots = action.payload;
                 state.bookingTimes = extractBookingTimes(timeslots);
              
-                state.loading = false;
-                state.error = null;
+                state.loadingBookingSlots = false;
+                state.errorBookingSlots = null;
             })
             .addCase(getBookingTimeslots.rejected, (state, action) => {
-                state.loading = false;
-                state.error = action.payload ?? null;
+                state.loadingBookingSlots = false;
+                state.errorBookingSlots = action.payload ?? null;
             }),
 })
 

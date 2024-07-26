@@ -10,7 +10,6 @@ import { toStartVisitForOrder } from "../../../model/ordersThunk";
 import { useGetOrderQuery } from "entities/orders/model/ordersApi";
 import { withPreloader } from "shared/ui/spinner";
 import { OrderInfo } from "./OrderInfo";
-import { PreloaderContainer } from "../styles/preloader";
 import { useModal } from "shared/ui/modal";
 import { Panel } from "shared/ui/panel";
 import { useOrderInfo } from "./provider/useOrderInfo";
@@ -34,7 +33,7 @@ export const OrderInfoPanel = () => {
         }
     }, [selectedId])
 
-    const OrderInfoWithLoader = withPreloader(OrderInfo, PreloaderContainer);
+    const OrderInfoWithLoader = withPreloader(OrderInfo);
 
     return (
         <Panel isOpen={isOpen}>

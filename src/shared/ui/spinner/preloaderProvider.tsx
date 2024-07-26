@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { Preloader } from "./styles";
-import styled from "styled-components";
+import { Preloader, PreloaderContainer } from "./styles";
 import { WithPreloaderHOC } from ".";
 
 export function withPreloader<P extends WithPreloaderHOC>(
     Component: React.ComponentType<P>,
-    PreloaderSpinnerContainer = styled.div``,
+    PreloaderSpinnerContainer = PreloaderContainer,
     PreloaderSpinner: React.ComponentType = Preloader,
 ) {
     return (props: Omit<P, keyof WithPreloaderHOC> & WithPreloaderHOC) => {

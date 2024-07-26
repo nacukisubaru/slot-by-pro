@@ -61,7 +61,9 @@ export interface TimeslotState {
     openedTimeslots: TimeslotMapItem[]
     lastTimeUsed: Date,
     loading: boolean,
-    error: any
+    error: any,
+    loadingBookingSlots: boolean,
+    errorBookingSlots: any
 }
 
 export interface UpdateTimeslotParams {

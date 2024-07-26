@@ -1,4 +1,9 @@
-import { getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed, PreloaderContainer, selectOrders, selectOrdersByVisit, selectOrdersDelayed, selectOrdersError, selectOrdersLoader, selectQuanOrdersByStatus, selectQuanOrdersDelayed, useOrderInfo } from "entities/orders";
+import {
+    getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed,
+    selectOrders, selectOrdersByVisit, selectOrdersDelayed,
+    selectOrdersError, selectOrdersLoader, selectQuanOrdersByStatus,
+    selectQuanOrdersDelayed, useOrderInfo
+} from "entities/orders";
 import { GuestsPanel, GuestsCardsList, selectGuestsTab, setSelectedGuestsTab, TGuestsTab } from "entities/toolbar/guests";
 import { selectOpenedTimeslots, TimeslotMapItem } from "entities/toolbar/timeslots";
 import { Timebar } from "features/hallmapToolbar/timebar";
@@ -11,7 +16,7 @@ import { Tab, TabPanel, Tabs } from "shared/ui/tabs";
 import { TabContainer, TabCounter } from "./styles";
 import { withPreloader } from "shared/ui/spinner";
 
-const GuestsCardsListWithPreloader = withPreloader(GuestsCardsList, PreloaderContainer);
+const GuestsCardsListWithPreloader = withPreloader(GuestsCardsList);
 
 export const Guests = () => {
     const orders = useAppSelector(selectOrders);
@@ -68,7 +73,7 @@ export const Guests = () => {
     }, [isGuestsInit, dispatch]);
 
     return (
-        
+
         <GuestsPanel>
             <Tabs>
                 <TabContainer>
@@ -110,7 +115,7 @@ export const Guests = () => {
                 <Timebar />
                 <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
             </TabPanel>
-            
+
             <TabPanel value='Зал' state={currentTab}>
                 <GuestsCardsListWithPreloader orders={ordersByVisit} select={select} isLoading={isLoading} error={error} />
             </TabPanel>

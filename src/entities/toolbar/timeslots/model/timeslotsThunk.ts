@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { thunkAxiosGet, thunkAxiosPost } from 'shared/api/thunkQuery'
-import { Timeslot, TimeslotsParams, TimeslotsBookingParams } from './types';
+import { Timeslot, TimeslotsParams, TimeslotsBookingParams, BookingSlot } from './types';
 import { mockData } from './mock';
 
 export const getTimeslots = createAsyncThunk<Timeslot[], TimeslotsParams>(
@@ -14,7 +14,7 @@ export const getTimeslots = createAsyncThunk<Timeslot[], TimeslotsParams>(
     }
 );
 
-export const getBookingTimeslots = createAsyncThunk<Timeslot[], TimeslotsBookingParams>(
+export const getBookingTimeslots = createAsyncThunk<BookingSlot[], TimeslotsBookingParams>(
     'getBookingTimeslots',
     async(params: TimeslotsBookingParams, {rejectWithValue}) => {
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {

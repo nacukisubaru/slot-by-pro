@@ -94,3 +94,13 @@ export const selectTimesOptions = createSelector(
     selectBase,
     (state: TimeslotState) => state.timesOptions
 );
+
+export const selectBookingSlotsLoader = createSelector(
+    selectBase,
+    (state: TimeslotState) => state.loadingBookingSlots
+);
+
+export const selectBookingSlotsError = createSelector(
+    selectBase,
+    (state: TimeslotState) => state.errorBookingSlots
+);
