@@ -4,3 +4,4 @@ export { selectHallmapTables, selectHallmapLoader, selectResourcesState } from "
 export type { HallmapTable } from "./model/types";
 export { Hallmap } from "./ui/hallmap";
 export type { TMode } from "./model/types";
+export { getResourcesFree, getPlaces, getResourcesState, getHallmapResources } from "./model/hallmapThunk";

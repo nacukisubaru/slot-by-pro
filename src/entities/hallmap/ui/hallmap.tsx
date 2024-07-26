@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from "react"
 import { Game, Table } from "shared/lib/core";
-import { getHallmapResources } from "entities/hallmap/model/hallmapThunk";
+import { getHallmapResources } from "entities/hallmap";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import { HallmapContainer } from "./styles";

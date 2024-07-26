@@ -6,7 +6,7 @@ import { LegacyRef, useCallback, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { addDays, subDays } from "date-fns";
 
-import { getResourcesState } from "entities/hallmap/model/hallmapThunk";
+import { getResourcesState } from "entities/hallmap";
 import { getOrdersByDateTime } from "entities/orders/model/ordersThunk";
 import { TChangeDayFunc } from "./types";
 
