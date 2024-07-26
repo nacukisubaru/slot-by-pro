@@ -1,11 +1,12 @@
 import { FC, useEffect, useState } from "react"
 import { Game, Table } from "shared/lib/core";
-import { getHallmapResources } from "entities/hallmap";
+import { getHallmapResources, selecResourcesFree } from "entities/hallmap";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import { HallmapContainer } from "./styles";
 import { Stage } from "konva/lib/Stage";
-import { TMode } from "../model/types";
+import { ResourcesFree, ResourcesState, TMode } from "../model/types";
+import { isResourceState } from "../lib/isResourceState";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
@@ -14,16 +15,18 @@ interface HallmapProps {
     mode?: TMode
 }
 
-export const Hallmap: FC<HallmapProps> = ({ 
-    setHallmap, 
+export const Hallmap: FC<HallmapProps> = ({
+    setHallmap,
     id = "hallmap",
     containerId = "hallmap-container",
-    mode = "static" 
+    mode = "static"
 }) => {
 
     const dispatch = useAppDispatch();
     const tables = useAppSelector(selectHallmapTables);
     const resourcesState = useAppSelector(selectResourcesState);
+    const resourcesFree = useAppSelector(selecResourcesFree);
+
     const [stage, setStage] = useState<Stage | null>(null);
     const [isInitHallmap, setHallmapInit] = useState(false);
     const [game, setGame] = useState<Game | undefined>();
@@ -78,26 +81,55 @@ export const Hallmap: FC<HallmapProps> = ({
                 dispatch(selectTable({ table }));
             }
 
+            if (mode === 'select') {
+                game.resources.map(resource => {
+                    resource.setStatus('busy');
+                });
+            }
+
             setHallmap(game);
             setGame(game);
         }
 
     }, [tables, stage, mode, isInitHallmap, setHallmap, dispatch]);
 
+    const updateTableStatus = (
+        game: Game,
+        resources: (ResourcesState | ResourcesFree)[],
+        status?: string,
+    ) => {
+        resources.forEach((resource) => {
+            const table = game.resourcesMapByName.get(resource.name);
+            if (table) {
+                if (isResourceState(resource)) {
+                    if (resource.booked !== undefined) {
+                        table.setBooked?.(resource.booked);
+                    }
+                    table.setActive(resource.is_active);
+                    table.setStatus(resource.state);
+                } else if (status) {
+                    table.setStatus(status);
+                }
+            }
+        });
+    };
+
     useEffect(() => {
         if (game) {
-            resourcesState.map((currentState) => {
-                const table: Table = game.resourcesMapByName.get(currentState.name);
-                if (table) {
-                    if (currentState.booked) {
-                        table.setBooked(currentState.booked);
-                    }
-                    table.setActive(currentState.is_active);
-                    table.setStatus(currentState.state);
-                }
-            });
+            updateTableStatus(game, resourcesState);
         }
     }, [resourcesState, game]);
+
+    useEffect(() => {
+        if (mode === 'select' && resourcesFree && game) {
+            game.resources.forEach((resource) => {
+                resource.setStatus('busy');
+            });
+
+            updateTableStatus(game, resourcesFree, 'free');
+        }
+    }, [resourcesFree, game, mode]);
+
 
     return (
         <HallmapContainer id={id} />

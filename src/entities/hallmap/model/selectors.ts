@@ -20,3 +20,8 @@ export const selectHallmapLoader = createSelector(
     selectBase,
     (state: HallmapState) => state.loading
 );
+
+export const selecResourcesFree = createSelector(
+    selectBase,
+    (state: HallmapState) => state.resourcesFree
+);
