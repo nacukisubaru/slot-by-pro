@@ -20,7 +20,9 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 
 
     const checkCurrentDateSlotDate = useCallback(() => {
-        return isCurrentDateSlotDate(timeslots[0]);
+        if (timeslots.length) {
+            return isCurrentDateSlotDate(timeslots[0]);
+        }
     }, [timeslots]);
 
     const setCurrentTime = async () => {

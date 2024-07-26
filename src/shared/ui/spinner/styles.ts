@@ -1,8 +1,8 @@
-import { MAIN_COLOR } from "shared/consts/styleValues";
+import { MAIN_COLOR, SHADOW_COLOR } from "shared/consts/styleValues";
 import styled from "styled-components";
 
 export const Preloader = styled.div`
-    border: 4px solid #d4c9f6;
+    border: 4px solid ${SHADOW_COLOR};
     border-top: 4px ${MAIN_COLOR} solid;
     border-radius: 50%;
     height: 24px;
@@ -18,4 +18,11 @@ export const Preloader = styled.div`
       transform: rotate(360deg);
     }
   }
+`;
+
+export const PreloaderContainer = styled.div`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
 `;

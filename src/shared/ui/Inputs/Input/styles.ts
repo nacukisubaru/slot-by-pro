@@ -1,7 +1,7 @@
 import { MAIN_COLOR, SHADOW_COLOR, TEXT_COLOR } from "shared/consts";
 import { styled, css } from "styled-components";
 
-interface InputProps {
+export interface InputProps {
     $height?: string
     $width?: string
     $padding?: string

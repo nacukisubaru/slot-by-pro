@@ -10,4 +10,3 @@ export {
 } from "./model/selectors";
 export { ordersReducer } from "./model/ordersSlice";
 export { ordersApi } from "./model/ordersApi";
-export { PreloaderContainer } from "./ui/InfoPanel/styles/preloader";

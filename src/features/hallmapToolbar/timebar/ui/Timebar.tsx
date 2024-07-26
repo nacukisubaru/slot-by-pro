@@ -17,19 +17,22 @@ export const Timebar: FC = () => {
 
     const previousSlot = () => {
         if (selectedSlotIndex - 1 < 0) {
-            let slotDate = new Date(slots[selectedSlotIndex].dt_start);
-            slotDate = subHours(slotDate, 1);
-            const formatedTime = formatTime({ day: slotDate });
-            if (formatedTime) {
-                const { hours } = formatedTime;
+            const currentSlot = slots[selectedSlotIndex];
+            if (currentSlot && currentSlot.dt_start) {
+                let slotDate = new Date(currentSlot.dt_start);
+                slotDate = subHours(slotDate, 1);
+                const formatedTime = formatTime({ day: slotDate });
+                if (formatedTime) {
+                    const { hours } = formatedTime;
 
-                const slotIndex = getTimeslotIndexByHours(timeslots, hours);
-                if (slotIndex > -1) {
-                    dispatch(openSlots({ hours }));
-                    setSelectedSlotIndex(slots.length - 1);
+                    const slotIndex = getTimeslotIndexByHours(timeslots, hours);
+                    if (slotIndex > -1) {
+                        dispatch(openSlots({ hours }));
+                        setSelectedSlotIndex(slots.length - 1);
+                    }
+
+                    return;
                 }
-
-                return;
             }
         }
 
@@ -38,17 +41,20 @@ export const Timebar: FC = () => {
 
     const nextSlot = () => {
         if (selectedSlotIndex + 1 === slots.length) {
-            const formatedTime = formatTime({ time: slots[selectedSlotIndex].dt_end });
+            const currentSlot = slots[selectedSlotIndex];
+            if (currentSlot && currentSlot.dt_end) {
+                const formatedTime = formatTime({ time: currentSlot.dt_end });
 
-            if (formatedTime) {
-                const { hours } = formatedTime;
-                const slotIndex = getTimeslotIndexByHours(timeslots, hours);
-                if (slotIndex !== timeslots.length - 1) {
-                    dispatch(openSlots({ hours }));
-                    setSelectedSlotIndex(0);
+                if (formatedTime) {
+                    const { hours } = formatedTime;
+                    const slotIndex = getTimeslotIndexByHours(timeslots, hours);
+                    if (slotIndex !== timeslots.length - 1) {
+                        dispatch(openSlots({ hours }));
+                        setSelectedSlotIndex(0);
+                    }
+
+                    return;
                 }
-
-                return;
             }
         }
 

@@ -1,12 +1,15 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit'
-import { getTimeslots } from './timeslotsThunk'
+import { getTimeslots, getBookingTimeslots } from './timeslotsThunk'
 import { mappingTimeslots } from '../lib/helpers/mappingTimeslots';
 import { changeOpenFieldByHour, changeSelectedFieldBySlotTime } from '../lib/helpers/changeFields';
-import { Timeslot, TimeslotMapItem, TimeslotState } from './types';
+import { BookingSlot, Timeslot, TimeslotMapItem, TimeslotState } from './types';
+import { createTimesOptions, extractBookingTimes } from '../lib/helpers/timeslotDate';
 
 const initialState: TimeslotState = {
     timeslots: [],
     timeslotsMap: [],
+    bookingTimes: [],
+    timesOptions: [],
     selectedTimeslot: {
         time: '',
         is_open: false,
@@ -26,6 +29,8 @@ const initialState: TimeslotState = {
     lastTimeUsed: new Date(),
     loading: true,
     error: null,
+    loadingBookingSlots: true,
+    errorBookingSlots: null
 }
 
 const timeslotsSlice = createSlice({
@@ -44,7 +49,7 @@ const timeslotsSlice = createSlice({
             const hours = action.payload.hours;
             changeOpenFieldByHour(state.timeslotsMap, hours, false);
         },
-        selectTimeslot: (state, action: PayloadAction<{ slot: TimeslotMapItem }>) => {
+        toSelectTimeslot: (state, action: PayloadAction<{ slot: TimeslotMapItem }>) => {
             const slot = action.payload.slot;
             let selected = true;
             if (slot.selected) {
@@ -78,7 +83,9 @@ const timeslotsSlice = createSlice({
             .addCase(getTimeslots.fulfilled, (state, action: PayloadAction<Timeslot[]>) => {
                 const timeslots = action.payload;
                 const timeslotsMap = mappingTimeslots(timeslots);
-
+                
+                state.timesOptions = createTimesOptions(timeslots);
+                
                 state.timeslotsMap = timeslotsMap;
                 state.timeslots = action.payload;
                 
@@ -88,8 +95,25 @@ const timeslotsSlice = createSlice({
             .addCase(getTimeslots.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload ?? null;
+            })
+
+
+            .addCase(getBookingTimeslots.pending, (state) => {
+                state.loadingBookingSlots = true;
+                state.errorBookingSlots = null;
+            })
+            .addCase(getBookingTimeslots.fulfilled, (state, action: PayloadAction<BookingSlot[]>) => {
+                const timeslots = action.payload;
+                state.bookingTimes = extractBookingTimes(timeslots);
+             
+                state.loadingBookingSlots = false;
+                state.errorBookingSlots = null;
+            })
+            .addCase(getBookingTimeslots.rejected, (state, action) => {
+                state.loadingBookingSlots = false;
+                state.errorBookingSlots = action.payload ?? null;
             }),
 })
 
 export const timeslotsReducer = timeslotsSlice.reducer;
-export const { openSlots, closeSlots, selectTimeslot, setTimeslotsState, setTimeslotsMapState } = timeslotsSlice.actions;
+export const { openSlots, closeSlots, toSelectTimeslot, setTimeslotsState, setTimeslotsMapState } = timeslotsSlice.actions;

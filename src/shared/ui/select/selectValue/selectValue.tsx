@@ -1,30 +1,45 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from './styles';
-
-interface Option {
-    value: string;
-    label: string;
-}
+import { Option, TNewValue } from 'shared/types';
 
 interface SelectValueProps {
     name?: string,
     options?: Options<Option>,
     defaultValue?: Option,
     changeValue?: boolean,
+    onChange?: (newValue: TNewValue) => void,
     customMenu?: any,
     customValue?: any,
     customInput?: any,
     customControl?: any
 }
 
-export const SelectValue: FC<SelectValueProps> = ({ options, defaultValue, customMenu, customValue, customControl, customInput }) => {
+export const SelectValue: FC<SelectValueProps> = ({ 
+    onChange, 
+    options, 
+    defaultValue, 
+    customMenu, 
+    customValue, customControl, customInput 
+}) => {
+    const [selectedOption, setSelectedOption] = useState(defaultValue);
+
+    const changeHandler = (newValue: TNewValue) => {
+        if (newValue) {
+            setSelectedOption(newValue);
+            if (onChange) {
+                onChange(newValue);
+            }
+        }
+    }
 
     return (
         <Select
             styles={selectStyles}
             defaultValue={defaultValue}
             options={options}
+            value={selectedOption}
+            onChange={changeHandler}
             components={{
                 Menu: customMenu ? customMenu : components.Menu,
                 ValueContainer: customValue ? customValue : components.ValueContainer,

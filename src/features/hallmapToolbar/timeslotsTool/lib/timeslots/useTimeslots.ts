@@ -1,4 +1,7 @@
-import { closeSlots, openSlots, selectErrorTimeslots, selectTimeslot, selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap, TimeslotMapItem, TimeslotsMap, UpdateTimeslotParams } from "entities/toolbar/timeslots";
+import { closeSlots, openSlots, selectErrorTimeslots, toSelectTimeslot, 
+    selectTimeslots, selectTimeslotsLoader, selectTimeslotsMap, 
+    TimeslotMapItem, TimeslotsMap, UpdateTimeslotParams 
+} from "entities/toolbar/timeslots";
 import { LegacyRef, useCallback, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { addDays, subDays } from "date-fns";
@@ -89,7 +92,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
     }
 
     const selectSlot = (slot: TimeslotMapItem) => {
-        dispatch(selectTimeslot({ slot }));
+        dispatch(toSelectTimeslot({ slot }));
         dispatch(getResourcesState({dt_requested: slot.dt_start}));
     }
 

@@ -1,6 +1,9 @@
 
 import { pluralize } from "numeralize-ru";
 import { FormatTimeObject, FormatTimeParams } from "./types";
+import { addMinutes, differenceInMinutes, format, parse } from "date-fns";
+import { Option } from "shared/types";
+import { formatISODate } from "../datepicker";
 
 export const formatTime = ({ time, day, byUtc = true }: FormatTimeParams): FormatTimeObject | false => {
     let date = new Date();
@@ -92,3 +95,63 @@ export const formatDuration = (dateString: string, durationMinutes: number) => {
 
     return `${hoursStr} ${minutesStr}`;
 }
+
+export const formatDateTimeToISO = (date: string, time: string): string => {
+    const [day, month, year] = date.split('.').map(Number);
+    const [hours, minutes] = time.split(':').map(Number);
+    const dateTime = new Date(Date.UTC(year, month - 1, day, hours, minutes));
+    return dateTime.toISOString();
+};
+
+export const replaceTimeInISODate = (isoDate: string, newTime: string): string => {
+    const [newHours, newMinutes] = newTime.split(':').map(Number);
+
+    if (isNaN(newHours) || newHours < 0 || newHours > 23 ||
+        isNaN(newMinutes) || newMinutes < 0 || newMinutes > 59) {
+        throw new Error('Invalid time format');
+    }
+
+    const date = new Date(isoDate);
+    date.setHours(newHours, newMinutes, 0, 0);
+    return formatISODate(date);
+};
+
+export const timeToMinutes = (time: string): number => {
+    const timeParts = time.split(':');
+    if (timeParts.length !== 2) {
+        throw new Error('Invalid time format. Expected "HH:MM"');
+    }
+
+    const [hours, minutes] = timeParts.map(part => parseInt(part, 10));
+
+    if (isNaN(hours) || isNaN(minutes) || hours < 0 || minutes < 0 || minutes >= 60) {
+        throw new Error('Invalid time value. Hours must be >= 0 and minutes must be >= 0 and < 60');
+    }
+
+    return hours * 60 + minutes;
+};
+
+export const generateDurations = (startDuration: string, endDuration: string, interval: number): string[] => {
+    const startDate = parse(startDuration, 'HH:mm', new Date(0));
+    const endDate = parse(endDuration, 'HH:mm', new Date(0));
+
+    const totalMinutes = differenceInMinutes(endDate, startDate);
+
+    const durations: string[] = [];
+    for (let minutes = 0; minutes <= totalMinutes; minutes += interval) {
+        const currentDuration = addMinutes(startDate, minutes);
+        durations.push(format(currentDuration, 'HH:mm'));
+    }
+
+    return durations;
+};
+
+export const generateDurationObjects = (startDuration: string, endDuration: string, interval: number): Option[] => {
+    const durations = generateDurations(startDuration, endDuration, interval);
+    return durations.map(duration => ({
+        value: duration,
+        label: duration
+    }));
+};
+
+export const durationObjects = generateDurationObjects('01:00', '05:00', 15);

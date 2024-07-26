@@ -13,7 +13,7 @@ export const SelectTag = () => {
     ];
 
 
-    const colourStyles = {
+    const colourStyles: StylesConfig = {
         ...selectStyles,
         multiValue: (styles, { data }) => {
             const style = {
