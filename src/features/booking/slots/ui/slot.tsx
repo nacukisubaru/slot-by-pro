@@ -1,5 +1,5 @@
 import { getResourcesFree } from "entities/hallmap";
-import { FC } from "react";
+import { FC, useEffect } from "react";
 import { TEXT_COLOR } from "shared/consts";
 import { useAppDispatch } from "shared/lib/store";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
@@ -25,11 +25,16 @@ export const Slot: FC<SlotProps> = ({
     
     const clickBySlotHandler = () => {
         activeSlot(time);
-        dispatch(getResourcesFree({
-            dt_requested_start: date,
-            duration
-        }));
     }
+
+    useEffect(() => {
+        if (currentSlot === time) {
+            dispatch(getResourcesFree({
+                dt_requested_start: date,
+                duration
+            }));
+        }
+    }, [currentSlot, time]);
     
     return (
         <ButtonContained
