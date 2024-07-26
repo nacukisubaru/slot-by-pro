@@ -5,28 +5,37 @@ import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import { HallmapContainer } from "./styles";
 import { Stage } from "konva/lib/Stage";
+import { TMode } from "../model/types";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
+    id?: string,
+    containerId?: string,
+    mode?: TMode
 }
 
-export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
+export const Hallmap: FC<HallmapProps> = ({ 
+    setHallmap, 
+    id = "hallmap",
+    containerId = "hallmap-container",
+    mode = "static" 
+}) => {
 
     const dispatch = useAppDispatch();
     const tables = useAppSelector(selectHallmapTables);
+    const resourcesState = useAppSelector(selectResourcesState);
     const [stage, setStage] = useState<Stage | null>(null);
     const [isInitHallmap, setHallmapInit] = useState(false);
-    const resourcesState = useAppSelector(selectResourcesState);
     const [game, setGame] = useState<Game | undefined>();
     const [mapInit, setMapInit] = useState(false);
 
     useEffect(() => {
         if (mapInit) {
-            const hallmapContainer = document.getElementById("hallmap-container");
+            const hallmapContainer = document.getElementById(containerId);
             const stage = new Stage({
-                container: 'hallmap',
+                container: id,
                 width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
-                height: window.innerHeight - 150,
+                height: window.innerHeight,
                 draggable: true,
             });
 
@@ -37,7 +46,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
                 }
 
                 stage.width(width);
-                stage.height(window.innerHeight - 150);
+                stage.height(window.innerHeight);
                 stage.batchDraw();
             }
 
@@ -58,13 +67,13 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
         }
 
         setMapInit(true);
-    }, [mapInit, dispatch]);
-
+    }, [mapInit, id, containerId, dispatch]);
 
     useEffect(() => {
         if (tables.length && stage && !isInitHallmap) {
             setHallmapInit(true);
             const game = new Game({ stage, tables });
+            game.setMode(mode);
             game.onSelectTable = (table: Table) => {
                 dispatch(selectTable({ table }));
             }
@@ -73,7 +82,7 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
             setGame(game);
         }
 
-    }, [tables, stage, isInitHallmap, setHallmap, dispatch]);
+    }, [tables, stage, mode, isInitHallmap, setHallmap, dispatch]);
 
     useEffect(() => {
         if (game) {
@@ -91,6 +100,6 @@ export const Hallmap: FC<HallmapProps> = ({ setHallmap }) => {
     }, [resourcesState, game]);
 
     return (
-        <HallmapContainer id="hallmap" />
+        <HallmapContainer id={id} />
     );
 }

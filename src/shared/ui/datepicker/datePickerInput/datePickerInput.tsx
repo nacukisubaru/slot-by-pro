@@ -1,14 +1,13 @@
-import { Container, DateText } from "./styles";
+import { Container, DateText, Input } from "./styles";
 import { Flex } from "shared/ui/flex";
 import { FC } from "react";
 import { DatePickerInputProps  } from "shared/types";
-import { Input } from 'shared/ui/Inputs/Input';
 import { CalendarDatePicker } from "../calendarDatePicker";
 import { ArrowLeftIconButton } from "shared/ui/buttons/iconButtons/arrowLeftIconButton";
 import { ArrowRightIconButton } from "shared/ui/buttons/iconButtons/arrowRightIconButton";
 import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
-import "react-day-picker/dist/style.css";
 import { capitalizeFirstLetter } from "shared/lib/string";
+import "react-day-picker/dist/style.css";
 
 export const DatePickerInput: FC<DatePickerInputProps> = ({
     selected,
@@ -19,7 +18,6 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
     rightControlClick,
     dateTextClick,
 }) => {
-
     return (
         <Container>
             <Container>
@@ -29,7 +27,8 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
                     $justify="space-between" 
                     $position="absolute" $top="1px" $width="165px" $height="50px">
                     <ArrowLeftIconButton onClick={leftControlClick}/>
-                    <Flex 
+                    <Flex
+                        className="date-picker"
                         $direction="column" 
                         role="date-text" 
                         $alignItems="center" 

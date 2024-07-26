@@ -10,3 +10,4 @@ export const TEXT_COLOR = '#060913';
 export const STAFF_COLOR = '#A1AAC6';
 export const DISABLED_COLOR = '#E1E2E6';
 export const DANGER_COLOR = '#F15D5D';
+export const SHADOW_COLOR = '#2D53C84D';

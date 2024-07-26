@@ -3,19 +3,26 @@ import styled, { css } from "styled-components";
 
 interface Button {
     $isFullWidth?: boolean
+    $padding?: string
+    $background?: string | false
+    $color?: string | false
+    $hover?: boolean
 }
 
 export const Button = styled.button<Button>`
-    background-color: ${MAIN_COLOR};
+    background-color: ${props => props.$background || MAIN_COLOR};
     color: white;
-    padding: 8px 30px;
+    padding: ${props => props.$padding || "8px 30px"};
+    color: ${props => props.$color || "white"};
     border-radius: 48px;
 
     ${props => props.$isFullWidth && css`
         width: 100%;
     `}
 
-    &:hover {
-        background-color: ${MAIN_HOVER_COLOR};
-    }
+    ${props => props.$hover && css`
+        &:hover {
+            background-color: ${MAIN_HOVER_COLOR};
+        }
+    `};
 `;

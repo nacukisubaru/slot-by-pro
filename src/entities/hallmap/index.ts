@@ -3,3 +3,4 @@ export { PlacesList } from "../toolbar/places/ui/placesList";
 export { selectHallmapTables, selectHallmapLoader, selectResourcesState } from "./model/selectors";
 export type { HallmapTable } from "./model/types";
 export { Hallmap } from "./ui/hallmap";
+export type { TMode } from "./model/types";

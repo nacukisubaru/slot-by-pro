@@ -1,3 +1,4 @@
+import { MAIN_COLOR, MAIN_HOVER_COLOR } from "shared/consts";
 import { createGlobalStyle, css } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
@@ -33,8 +34,16 @@ export const GlobalStyle = createGlobalStyle`
         position: absolute;
         background: white;
         box-shadow: 0px 4px 12px -3px #8f8f8f;
-        border-radius: 5px;
-        z-index: 2;
+        border-radius: 24px;
+    }
+
+    .rdp-day_selected {
+        background: ${MAIN_COLOR};
+        
+    }
+
+    .rdp-day_selected:hover {
+        background: ${MAIN_HOVER_COLOR}
     }
 
     input {
@@ -80,4 +89,20 @@ export const GlobalStyle = createGlobalStyle`
             color: #5733bf;
         }
     }
+
+    ::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        border-radius: 10px;
+    }
+    
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: ${MAIN_COLOR}; 
+        border-radius: 10px;
+    }
+   
 `;

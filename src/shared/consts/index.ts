@@ -8,5 +8,6 @@ export {
     FULL_SLOT,
     DISABLED_COLOR,
     DANGER_COLOR,
-    MAIN_COLOR
+    MAIN_COLOR,
+    SHADOW_COLOR
 } from "./styleValues";

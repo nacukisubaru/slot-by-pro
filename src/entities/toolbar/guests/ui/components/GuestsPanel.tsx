@@ -1,11 +1,11 @@
 
 import { FC } from "react";
 import { GuestsPanelProps } from "../types/components";
-import { Panel } from "../styles/panel";
+import { Panel } from "shared/ui/panel";
 
 export const GuestsPanel: FC<GuestsPanelProps> = ({ children }) => {
     return (
-        <Panel id="guests-panel">
+        <Panel>
             {children}
         </Panel>
     );

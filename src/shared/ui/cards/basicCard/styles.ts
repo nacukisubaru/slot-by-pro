@@ -1,14 +1,19 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { CardProps } from "./types";
-import { DISABLED_COLOR, SECONDARY_BG_COLOR } from "shared/consts";
+import { DISABLED_COLOR, MAIN_BG_COLOR, SECONDARY_BG_COLOR } from "shared/consts";
 
 export const Card = styled.div<CardProps>`
-    border-radius: 24px;
+    ${props => props.$isRoundedCorners && css`
+         border-radius: 24px;
+    `}
+    
     width: ${props => props.$fitContent ? 'fit-content' : 'initial'};
     background: ${(props) => {
         switch (props.$variant) {
             case "main":
-                return SECONDARY_BG_COLOR;
+                return SECONDARY_BG_COLOR;   
+            case "secondary":
+                return MAIN_BG_COLOR;
             case "disabled":
                 return DISABLED_COLOR;
             case "default":

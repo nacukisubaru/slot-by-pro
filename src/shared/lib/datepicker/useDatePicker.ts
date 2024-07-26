@@ -2,6 +2,8 @@ import { useState } from "react";
 import { DateRange } from "react-day-picker";
 import { TDay, TDaysRange } from "shared/types";
 import { formatWithLocale } from "./dateHelper";
+import { useOutsideClickClose } from "./useOutsideClickClose";
+
 interface useDatePickerParams {
     select?: (date: Date) => void | Promise<any>, 
     selectRange?: (date: TDaysRange) => void
@@ -11,6 +13,14 @@ export const useDatePicker = (params?: useDatePickerParams) => {
     const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
     const [daysRange, setDaysRange] = useState<DateRange | undefined>();
     const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
+    
+    const closeCalendar = () => {
+        if (isOpenCalendar) {
+            setOpenCalendar(false);
+        }
+    }
+
+    useOutsideClickClose(closeCalendar, 'date-picker');
 
     const openCalendar = () => {
         if (isOpenCalendar) {

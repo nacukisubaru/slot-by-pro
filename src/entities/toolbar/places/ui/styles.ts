@@ -15,6 +15,14 @@ export const Container = styled.div`
     background: ${SECONDARY_BG_COLOR};
     border-radius: 17px;
     left: 15px;
+
+    @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
+        left: 10px;
+    }
+
+    @media only screen and (min-device-width : 820px) and (max-device-width : 820px) {
+        left: 10px;
+    }
 `;
 
 export const Button = styled.button<Button>`
@@ -28,5 +36,14 @@ export const Button = styled.button<Button>`
     `}
     
     padding: 10px 35px 10px 35px;
+
     border-radius: 17px;
+
+    @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
+        padding: 10px 20px 10px 20px;
+    }
+
+    @media only screen and (min-device-width : 820px) and (max-device-width : 820px) {
+        padding: 10px 25px 10px 35px;
+    }
 `;

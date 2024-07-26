@@ -5,10 +5,30 @@ interface ButtonContained {
     children: ReactNode
     onClick?: () => void
     isFullWidth?: boolean
+    padding?: string
+    background?: string | false
+    color?: string | false,
+    hover?: boolean
 }
 
-export const ButtonContained: FC<ButtonContained> = ({children, isFullWidth = false, onClick}) => {
+export const ButtonContained: FC<ButtonContained> = ({
+    children, padding, onClick, 
+    isFullWidth = false, 
+    background = '',
+    color,
+    hover = true
+}) => {
     return (
-        <Button role="button-contained" $isFullWidth={isFullWidth} onClick={onClick}>{children}</Button>
+        <Button 
+            role="button-contained" 
+            $isFullWidth={isFullWidth} 
+            $padding={padding}
+            $background={background}
+            $color={color}
+            $hover={hover}
+            onClick={onClick}
+        >
+                {children}
+        </Button>
     );
 }

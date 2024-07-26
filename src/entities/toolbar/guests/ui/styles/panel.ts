@@ -6,4 +6,8 @@ export const Panel = styled.div`
     height: auto;
     padding: 12px;
     z-index: 0;
+
+    display: flex;
+    flex-direction: column;
+
 `;
