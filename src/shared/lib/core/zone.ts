@@ -46,14 +46,12 @@ class Zone {
 			if(table.options.form == TABLE.FORMS.CIRCLE){
 				clone.x(-table.shape.radius() - 20)
 				clone.y(-table.shape.radius() - 20)
-				// console.log(table.shape.rad);
 			}
 
 			this.rects.push(clone);
 		});
 
 		this.initId(rect._id);
-		console.log(this);
 	}
 	
 	private initId(rectID: number){

@@ -8,7 +8,8 @@ export const SlotsList = () => {
     return (
         <Flex $gap="5px" $wrap="wrap">
             {bookingTimes.map(bookingTime => {
-                return <Slot 
+                return <Slot
+                    key={bookingTime.time}
                     currentSlot={currentActive} 
                     disabledSlot={disabledBookingTime} 
                     time={bookingTime.time} 

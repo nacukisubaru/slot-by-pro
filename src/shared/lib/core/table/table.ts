@@ -124,7 +124,6 @@ export class Table{
 			this.isSelectable = this.options.isSelectable;
 		}
 		if(this.options.hasOwnProperty('isActive')){
-			console.log(this);
 			this.isActive = this.options.isActive;
 		}
 		

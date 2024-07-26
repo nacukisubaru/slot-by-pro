@@ -4,6 +4,10 @@ import { formatTime } from "shared/lib/time";
 import { Option } from "shared/types";
 
 export const isCurrentDateSlotDate = (timeslot: Timeslot) => {
+    if (!timeslot.dt_start) {
+        return false;
+    }
+    
     const dateFromSlots = new Date(timeslot.dt_start);
     const date = new Date();
     const formatStr = 'yyyy-MM-dd';
