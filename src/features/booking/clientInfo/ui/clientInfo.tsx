@@ -2,21 +2,21 @@ import { Input, Textarea } from "shared/ui/Inputs/Input";
 import { LabelText } from "shared/ui/label";
 import { Container } from "./styles";
 import { SelectTag } from "shared/ui/select/selectTag";
-import InputMask from 'react-input-mask';
+import { useHookFormMask } from 'use-mask-input';
+import { useForm } from 'react-hook-form';
 
 export const ClientInfo = () => {
+    const { register } = useForm();
+    const registerWithMask = useHookFormMask(register);
     return (
         <>
             <Container>
                 <LabelText>Телефон</LabelText>
                 
-                <InputMask
-                    mask="+7 (999) 999-99-99"
-                    alwaysShowMask={false}
-                    onChange={() => {}}
-                >
-                    {(_: any) => <Input />}
-                </InputMask>
+                    <Input   {...registerWithMask("phone", ['+7 (999) 999-99-99'], {
+                        required: true
+                      })} />
+     
             </Container>
             <Container>
                 <LabelText>Имя и фамилия</LabelText>
@@ -33,3 +33,4 @@ export const ClientInfo = () => {
         </>
     );
 }
+
