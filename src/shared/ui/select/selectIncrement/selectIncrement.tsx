@@ -24,12 +24,13 @@ export const SelectIncrement: FC<SelectValueProps> = ({
     const [selectedOption, setSelectedOption] = useState<Option | null>(defaultValue || null);
     const [isOpen, setOpen] = useState(false);
 
-    const selectOption = (option: Option | null) => {
+    const selectOption = useCallback((option: Option | null) => {
         if (onChangeOption) {
             setSelectedOption(option);
             onChangeOption(option);
         }
-    }
+    }, [setSelectedOption, onChangeOption]);
+
 
     const values = options.map(option => parseInt(option.value, 10));
     const min = Math.min(...values);
@@ -39,7 +40,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
         const newOption = options.find(option => parseInt(option.value, 10) === newValue);
         selectOption(newOption || null);
         setOpen(false);
-    }, [options]);
+    }, [options, selectOption]);
 
     const handleIncrement = useCallback(() => {
         if (!selectedOption) return;
@@ -86,7 +87,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
         <Select
             styles={selectStyles}
             value={selectedOption}
-            onChange={setSelectedOption}
+            onChange={selectOption}
             options={options}
             components={{
                 Control: CustomControl,

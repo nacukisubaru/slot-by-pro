@@ -4,11 +4,11 @@ import { Container, DateContainer, InputDateContainer, InputTimeContainer, Wrapp
 import { Typography } from "shared/ui/typography";
 import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } from "shared/ui/select/selectCalendar";
 import { LabelText } from "shared/ui/label";
-import { SelectIncrement } from "shared/ui/select/selectIncrement";
 import { SelectDate } from "shared/ui/select/selectCalendar/selectDate";
 import { useSelectDateTime } from "../lib/useSelectDateTime";
 import { durationObjects } from "shared/lib/time";
 import { SelectTimeIncrement } from "shared/ui/select/selectTimeIncrement";
+import { SelectIncrement } from "shared/ui/select/selectIncrement";
 
 export const SelectDateTime = () => {
     const { 
@@ -52,7 +52,7 @@ export const SelectDateTime = () => {
                         <Typography mode={"small"}>Количество гостей</Typography>
                     </LabelText>
                     <SelectIncrement
-                         options={[
+                        options={[
                             { value: '1', label: '1' },
                             { value: '2', label: '2' },
                             { value: '3', label: '3' },
@@ -63,8 +63,7 @@ export const SelectDateTime = () => {
                             { value: '8', label: '8' },
                         ]}
                         onChangeOption={setGuests}
-                        defaultValue={{ value: '1', label: '1' }} 
-                    />
+                        defaultValue={{ value: '1', label: '1' }} />
                 </Container>
 
                 <Container>

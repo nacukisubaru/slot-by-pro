@@ -26,12 +26,12 @@ export const SelectTimeIncrement: FC<SelectValueProps> = ({
     const [selectedOption, setSelectedOption] = useState<Option | null>(defaultValue || null);
     const [isOpen, setOpen] = useState(false);
 
-    const selectOption = (option: Option | null) => {
+    const selectOption = useCallback((option: Option | null) => {
         if (onChangeOption) {
             setSelectedOption(option);
             onChangeOption(option);
         }
-    }
+    }, [setSelectedOption, onChangeOption]);
 
     const timeToMinutes = (time: string) => {
         const [hours, minutes] = time.split(':').map(Number);
@@ -46,7 +46,7 @@ export const SelectTimeIncrement: FC<SelectValueProps> = ({
         const newOption = options.find(option => timeToMinutes(option.value) === newValue);
         selectOption(newOption || null);
         setOpen(false);
-    }, [options]);
+    }, [options,  selectOption]);
 
     const handleIncrement = useCallback(() => {
         if (!selectedOption) return;
@@ -93,7 +93,7 @@ export const SelectTimeIncrement: FC<SelectValueProps> = ({
         <Select
             styles={selectStyles}
             value={selectedOption}
-            onChange={setSelectedOption}
+            onChange={selectOption}
             options={options}
             components={{
                 Control: CustomControl,

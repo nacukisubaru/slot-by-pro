@@ -23,7 +23,7 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({ childr
 
     useEffect(() => {
         setDate && setDate(selectedDate);
-    }, [selectedDate]);
+    }, [selectedDate, setDate]);
 
     useEffect(() => {
         if (date) {
