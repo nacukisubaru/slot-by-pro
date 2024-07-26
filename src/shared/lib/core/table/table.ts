@@ -252,7 +252,7 @@ export class Table{
 
 	select(){
 		this.isSelected = !this.isSelected;
-		if(this.isSelected){
+		if(this.isSelected && this.status !== 'busy'){
 			this.changeAppearence(false, COLORS.SELECTED, false);
 			this.shape.strokeWidth(4);
 
