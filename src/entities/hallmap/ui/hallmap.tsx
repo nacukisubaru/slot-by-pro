@@ -83,7 +83,7 @@ export const Hallmap: FC<HallmapProps> = ({
 
             if (mode === 'select') {
                 game.resources.map(resource => {
-                    resource.setStatus('busy');
+                    resource.setInactiveAppearence();
                 });
             }
 
@@ -96,10 +96,9 @@ export const Hallmap: FC<HallmapProps> = ({
     const updateTableStatus = (
         game: Game,
         resources: (ResourcesState | ResourcesFree)[],
-        status?: string,
     ) => {
         resources.forEach((resource) => {
-            const table = game.resourcesMapByName.get(resource.name);
+            const table: Table = game.resourcesMapByName.get(resource.name);
             if (table) {
                 if (isResourceState(resource)) {
                     if (resource.booked !== undefined) {
@@ -107,8 +106,8 @@ export const Hallmap: FC<HallmapProps> = ({
                     }
                     table.setActive(resource.is_active);
                     table.setStatus(resource.state);
-                } else if (status) {
-                    table.setStatus(status);
+                } else {
+                    table.setActiveAppearence();
                 }
             }
         });
@@ -121,12 +120,8 @@ export const Hallmap: FC<HallmapProps> = ({
     }, [resourcesState, game]);
 
     useEffect(() => {
-        if (mode === 'select' && resourcesFree && game) {
-            game.resources.forEach((resource) => {
-                resource.setStatus('busy');
-            });
-
-            updateTableStatus(game, resourcesFree, 'free');
+        if (mode === 'select' && resourcesFree.length && game) {
+            updateTableStatus(game, resourcesFree);
         }
     }, [resourcesFree, game, mode]);
 
