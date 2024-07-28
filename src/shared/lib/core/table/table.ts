@@ -32,7 +32,8 @@ export class Table{
 	onClick: ((arg: any) => void) | undefined;
 	onUpdate: ((arg: any) => undefined) | undefined;
 	onSelect: ((table: Table) => void) | undefined;
-
+	onDeselectTable: ((table: Table) => void) | undefined;
+	
 	constructor(options = {}){
 		this.options = options;
 		this.validate();
@@ -266,6 +267,11 @@ export class Table{
 	deselect(){
 		this.isSelected = false;
 		this.shape.strokeWidth(1);
+		
+		if (this.onDeselectTable) {
+			this.onDeselectTable(this);
+		}
+		
 		if(!this.isActive){
 			this.setInactiveAppearence();
 			return;

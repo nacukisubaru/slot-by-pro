@@ -22,6 +22,9 @@ const hallmapSlice = createSlice({
     reducers: {
         selectTable: (state, action: PayloadAction<{table: Table}>) => {
             state.selectedTables.push(action.payload.table);
+        },
+        deselectTable: (state, action: PayloadAction<{table: Table}>) => {
+            state.selectedTables = state.selectedTables.filter(table => table.options.name !== action.payload.table.options.name);
         }
     },
     extraReducers: (builder) => {
@@ -81,4 +84,4 @@ const hallmapSlice = createSlice({
 
 export const { actions, reducer } = hallmapSlice;
 export const hallmapReducer = reducer;
-export const { selectTable } = actions;
+export const { selectTable, deselectTable } = actions;

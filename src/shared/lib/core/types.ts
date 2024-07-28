@@ -7,6 +7,7 @@ export type TSize = 'S' | 'M' | 'L' | 'XL';
 export interface GameConstructorParams {
 	onReady?: () => void
 	onSelectTable?: (table: Table) => void
+	onDeselectTable?: (table: Table) => void
 	stage: Konva.default.Stage
 	tables: HallmapTable[]
 }

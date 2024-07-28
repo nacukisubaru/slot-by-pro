@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from "react"
 import { Game, Table } from "shared/lib/core";
-import { getHallmapResources, selecResourcesFree } from "entities/hallmap";
+import { deselectTable, getHallmapResources, selecResourcesFree } from "entities/hallmap";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import { HallmapContainer } from "./styles";
@@ -12,14 +12,14 @@ interface HallmapProps {
     setHallmap: (game: Game) => void
     id?: string,
     containerId?: string,
-    mode?: TMode
+    mode?: TMode,
 }
 
 export const Hallmap: FC<HallmapProps> = ({
     setHallmap,
     id = "hallmap",
     containerId = "hallmap-container",
-    mode = "static"
+    mode = "static",
 }) => {
 
     const dispatch = useAppDispatch();
@@ -38,7 +38,7 @@ export const Hallmap: FC<HallmapProps> = ({
             const stage = new Stage({
                 container: id,
                 width: hallmapContainer ? hallmapContainer.offsetWidth : window.innerWidth,
-                height: window.innerHeight,
+                height: hallmapContainer ? hallmapContainer.offsetHeight : window.innerHeight,
                 draggable: true,
             });
 
@@ -49,7 +49,7 @@ export const Hallmap: FC<HallmapProps> = ({
                 }
 
                 stage.width(width);
-                stage.height(window.innerHeight);
+                stage.height(hallmapContainer ? hallmapContainer.offsetHeight : window.innerHeight);
                 stage.batchDraw();
             }
 
@@ -79,6 +79,10 @@ export const Hallmap: FC<HallmapProps> = ({
             game.setMode(mode);
             game.onSelectTable = (table: Table) => {
                 dispatch(selectTable({ table }));
+            }
+
+            game.onDeselectTable = (table: Table) => {
+                dispatch(deselectTable({ table }));
             }
 
             if (mode === 'select') {

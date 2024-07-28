@@ -25,3 +25,8 @@ export const selecResourcesFree = createSelector(
     selectBase,
     (state: HallmapState) => state.resourcesFree
 );
+
+export const selectHallmapSelectedTables = createSelector(
+    selectBase,
+    (state: HallmapState) => state.selectedTables
+);

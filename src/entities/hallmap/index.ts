@@ -1,6 +1,6 @@
-export { selectTable } from "./model/hallmapSlice";
+export { selectTable, deselectTable } from "./model/hallmapSlice";
 export { PlacesList } from "../toolbar/places/ui/placesList";
-export { selectHallmapTables, selectHallmapLoader, selectResourcesState, selecResourcesFree } from "./model/selectors";
+export { selectHallmapTables, selectHallmapLoader, selectResourcesState, selecResourcesFree, selectHallmapSelectedTables } from "./model/selectors";
 export type { HallmapTable } from "./model/types";
 export { Hallmap } from "./ui/hallmap";
 export type { TMode } from "./model/types";
