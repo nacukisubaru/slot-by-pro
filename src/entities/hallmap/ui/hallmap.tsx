@@ -83,7 +83,7 @@ export const Hallmap: FC<HallmapProps> = ({
 
             if (mode === 'select') {
                 game.resources.map(resource => {
-                    resource.setInactiveAppearence();
+                    resource.setActive(false);
                 });
             }
 
@@ -107,7 +107,7 @@ export const Hallmap: FC<HallmapProps> = ({
                     table.setActive(resource.is_active);
                     table.setStatus(resource.state);
                 } else {
-                    table.setActiveAppearence();
+                    table.setActive(true);
                 }
             }
         });
@@ -121,6 +121,10 @@ export const Hallmap: FC<HallmapProps> = ({
 
     useEffect(() => {
         if (mode === 'select' && resourcesFree.length && game) {
+            game.resources.forEach((resource) => {
+                resource.setActive(false)
+            });
+            
             updateTableStatus(game, resourcesFree);
         }
     }, [resourcesFree, game, mode]);

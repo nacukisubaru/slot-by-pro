@@ -17,7 +17,7 @@ export class Table{
 		config: {},
 	}
 	status = '';
-	isActive = true;
+	isActive = false;
 	isSelectable = true;
 	isSelected = false;
 	canSelect = true;
@@ -43,7 +43,6 @@ export class Table{
 		this.setStatus(this.options.status);
 		this.setBooked(this.options.booked);
 		this.setSelectable(this.isSelectable);
-		this.setActive(this.isActive);
 		this.snapToGrid();
 	}
 
@@ -216,7 +215,7 @@ export class Table{
 		if(!this.table.rotate){
 			return;
 		}
-		//
+
 		this.table.rotate(rType);
 		this.updatePositionImageStatus(TABLE.FORMS.SQUARE);
 	}
@@ -252,7 +251,7 @@ export class Table{
 
 	select(){
 		this.isSelected = !this.isSelected;
-		if(this.isSelected && this.status !== 'busy'){
+		if(this.isSelected && this.isActive){
 			this.changeAppearence(false, COLORS.SELECTED, false);
 			this.shape.strokeWidth(4);
 
@@ -287,13 +286,23 @@ export class Table{
 	}
 
 	setInactiveAppearence(){
-		this.changeAppearence(COLORS.SEATS.INACTIVE, COLORS.SEATS.INACTIVE, COLORS.SEATS.INACTIVE, .5);
+		let colorBorder = COLORS.SEATS.INACTIVE;
+		if (this.isSelected) {
+			colorBorder = COLORS.SELECTED_CONFLICT;
+		}
+
+		this.changeAppearence(COLORS.SEATS.INACTIVE, colorBorder, COLORS.SEATS.INACTIVE, .5);
 		this.setSoonIcon(false);
 		this.setBooked(0);
 	}
 
-	setActiveAppearence(){
-		this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+	setActiveAppearence() {
+		let colorBorder = COLORS.BORDER;
+		if (this.isSelected) {
+			colorBorder = COLORS.SELECTED;
+		}
+
+		this.changeAppearence(COLORS.TABLE.FREE.BG, colorBorder, COLORS.SEATS.ACTIVE);
 		this.setSoonIcon(false);
 		this.setBooked(0);
 	}
@@ -302,6 +311,8 @@ export class Table{
 		this.isActive = state;
 		if(state == false){
 			this.setInactiveAppearence();
+		} else {
+			this.setActiveAppearence();
 		}
 	}
 
