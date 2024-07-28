@@ -11,6 +11,8 @@ const initialState: HallmapState = {
     hallmapTables: [],
     resourcesState: [],
     selectedTables: [],
+    conflictedTables: [],
+    isConflict: false,
     resourcesFree: [],
     loading: false,
     error: null
@@ -25,6 +27,16 @@ const hallmapSlice = createSlice({
         },
         deselectTable: (state, action: PayloadAction<{table: Table}>) => {
             state.selectedTables = state.selectedTables.filter(table => table.options.name !== action.payload.table.options.name);
+            state.conflictedTables = state.conflictedTables.filter(table => table !== action.payload.table.options.name);
+            if (!state.conflictedTables.length) {
+                state.isConflict = false;
+            }
+        },
+        setConflitedTable: (state, action: PayloadAction<{table: Table}>) => {
+            if (!state.conflictedTables.includes(action.payload.table.options.name)) {
+                state.conflictedTables.push(action.payload.table.options.name);
+            }
+            state.isConflict = true;
         }
     },
     extraReducers: (builder) => {
@@ -84,4 +96,4 @@ const hallmapSlice = createSlice({
 
 export const { actions, reducer } = hallmapSlice;
 export const hallmapReducer = reducer;
-export const { selectTable, deselectTable } = actions;
+export const { selectTable, deselectTable, setConflitedTable } = actions;

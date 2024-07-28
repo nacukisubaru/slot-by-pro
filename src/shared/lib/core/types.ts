@@ -8,6 +8,7 @@ export interface GameConstructorParams {
 	onReady?: () => void
 	onSelectTable?: (table: Table) => void
 	onDeselectTable?: (table: Table) => void
+	onConflictTable?: (table: Table) => void
 	stage: Konva.default.Stage
 	tables: HallmapTable[]
 }

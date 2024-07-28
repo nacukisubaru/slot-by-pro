@@ -10,6 +10,7 @@ export const useSelectDateTime = () => {
     const timeslotDate = useAppSelector(selectTimeslotDate);
     const timeslotTime = useAppSelector(selectTime);
     const timesOptions = useAppSelector(selectTimesOptions);
+
     const [date, setDate] = useState(timeslotDate);
     const [guestCount, setGuest] = useState(1);
     const [duration, setDuration] = useState(15);

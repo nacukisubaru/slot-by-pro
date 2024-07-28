@@ -8,7 +8,8 @@ interface ButtonContained {
     padding?: string
     background?: string | false
     color?: string | false,
-    hover?: boolean
+    hover?: boolean,
+    disabled?: boolean
 }
 
 export const ButtonContained: FC<ButtonContained> = ({
@@ -16,7 +17,8 @@ export const ButtonContained: FC<ButtonContained> = ({
     isFullWidth = false, 
     background = '',
     color,
-    hover = true
+    hover = true,
+    disabled = false
 }) => {
     return (
         <Button 
@@ -26,6 +28,7 @@ export const ButtonContained: FC<ButtonContained> = ({
             $background={background}
             $color={color}
             $hover={hover}
+            $disabled={disabled}
             onClick={onClick}
         >
                 {children}

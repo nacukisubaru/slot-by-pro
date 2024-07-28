@@ -33,7 +33,8 @@ export class Table{
 	onUpdate: ((arg: any) => undefined) | undefined;
 	onSelect: ((table: Table) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
-	
+	onConflictTable: ((table: Table) => void) | undefined;
+
 	constructor(options = {}){
 		this.options = options;
 		this.validate();
@@ -295,6 +296,9 @@ export class Table{
 		let colorBorder = COLORS.SEATS.INACTIVE;
 		if (this.isSelected) {
 			colorBorder = COLORS.SELECTED_CONFLICT;
+			if (this.onConflictTable) {
+				this.onConflictTable(this);
+			}
 		}
 
 		this.changeAppearence(COLORS.SEATS.INACTIVE, colorBorder, COLORS.SEATS.INACTIVE, .5);

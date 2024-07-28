@@ -1,25 +1,42 @@
-import { selectHallmapSelectedTables } from "entities/hallmap";
+import { selectHallmapSelectedTables, selectisConflict } from "entities/hallmap";
 import { useAppSelector } from "shared/lib/store"
 import { TagCard } from "shared/ui/cards/tagCard";
 import { Container, Content } from "./styles";
 import { Flex } from "shared/ui/flex";
 import { LabelText } from "shared/ui/label";
 import { Table } from "shared/lib/core";
+import { useEffect, useState } from "react";
 
 export const ResourcesPanel = () => {
     const selectedResources = useAppSelector(selectHallmapSelectedTables);
-    
+    const isConflict = useAppSelector(selectisConflict);
+    const [resources, setSelectedResources] = useState<Table[]>([]);
+
     const deleteResource = (table: Table) => {
         table.deselect();
     }
+
+    useEffect(() => {
+       setSelectedResources(selectedResources);
+    }, [isConflict, selectedResources]);
+
+    useEffect(() => {
+        if (selectedResources) {
+            setSelectedResources(selectedResources);
+        }
+    }, [selectedResources]);
 
     return (
         <Container>
             <Content>
                 <LabelText>Выбранные столы</LabelText>
                 <Flex $wrap="wrap" $gap="5px">
-                    {selectedResources.map(resource => {
-                        return <TagCard name={resource.options.name} onClick={() => {deleteResource(resource)}} />;
+                    {resources && resources.length && resources.map(resource => {
+                        return <TagCard
+                            name={resource.options.name}
+                            onClick={() => { deleteResource(resource) }}
+                            border={resource.isSelected && !resource.isActive ? 'red' : ''}
+                        />;
                     })}
                 </Flex>
             </Content>

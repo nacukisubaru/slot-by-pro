@@ -39,6 +39,7 @@ export class Game {
 	onReady: ((game: Game) => void) | undefined;
 	onSelectTable: ((table: Table) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
+	onConflictTable: ((table: Table) => void) | undefined;
 	private mode = '';
 	private backgroundImage: any;
 
@@ -46,7 +47,7 @@ export class Game {
 	private stage: Stage;
 	private tables: HallmapTable[] = [];
 
-	constructor({ onReady, onSelectTable, onDeselectTable, stage, tables }: GameConstructorParams) {
+	constructor({ onReady, onSelectTable, onDeselectTable, onConflictTable, stage, tables }: GameConstructorParams) {
 		if (onReady) {
 			this.onReady = onReady;
 		}
@@ -57,6 +58,10 @@ export class Game {
 
 		if (onDeselectTable) {
 			this.onDeselectTable = onDeselectTable;
+		}
+
+		if (onConflictTable) {
+			this.onConflictTable = onConflictTable;
 		}
 
 		this.stage = stage;
@@ -204,6 +209,12 @@ export class Game {
 				newTable.onDeselectTable = (table: Table) => {
 					if (this.onDeselectTable) {
 						this.onDeselectTable(table);
+					}
+				}
+
+				newTable.onConflictTable = (table: Table) => {
+					if (this.onConflictTable) {
+						this.onConflictTable(table);
 					}
 				}
 				
