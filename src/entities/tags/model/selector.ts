@@ -1,5 +1,5 @@
 import { createSelector } from "@reduxjs/toolkit";
-import { TagsState } from "./types";
+import { Tag, TagsState } from "./types";
 
 const selectBase = createSelector(
     (state: RootState) => state,
@@ -14,4 +14,26 @@ export const selectTagsForPerson = createSelector(
 export const selectTagsForOrder = createSelector(
     selectBase,
     (state: TagsState) => state.tagsForOrder
+);
+
+export const selectTagsForPersonMap = createSelector(
+    selectTagsForPerson,
+    (tags: Tag[]) => {
+        const map = new Map<string, string>();
+        tags.forEach(tag => {
+            map.set(tag.name, tag.color);
+        });
+        return map;
+    }
+);
+
+export const selectTagsForOrderMap = createSelector(
+    selectTagsForOrder,
+    (tags: Tag[]) => {
+        const map = new Map<string, string>();
+        tags.forEach(tag => {
+            map.set(tag.name, tag.color);
+        });
+        return map;
+    }
 );

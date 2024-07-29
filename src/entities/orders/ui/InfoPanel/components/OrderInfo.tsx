@@ -7,6 +7,8 @@ import { WithPreloaderHOC } from "shared/ui/spinner";
 import { OrderTags } from "./OrderTags";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { CardContent } from "../styles/content";
+import { useAppDispatch } from "shared/lib/store";
+import { getTagsForOrder, getTagsForPerson } from "entities/tags";
 
 interface OrderInfoProps extends WithPreloaderHOC {
     order: Order | undefined
@@ -33,12 +35,12 @@ const Card: FC<CardProps> = ({ children, fitContent = true }) => {
     );
 };
 
-export const OrderInfo: FC<OrderInfoProps> = ({order}) => {
+export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
 
     const [appointment, setAppointment] = useState<Appointment | null>(null);
     const [notes, setNotes] = useState<string>('');
-
     const [person, setPerson] = useState<Person | null>(null);
+    const dispatch = useAppDispatch();
 
     useEffect(() => {
         if (order) {
@@ -56,23 +58,34 @@ export const OrderInfo: FC<OrderInfoProps> = ({order}) => {
         }
     }, [order]);
 
+    useEffect(() => {
+        dispatch(getTagsForOrder());
+        dispatch(getTagsForPerson());
+    }, [dispatch]);
+
     return (
         <>
             {appointment && (
-                <div>
-                    <Title mode="large" isMainColor={true}>Детали бронирования</Title>
-                    <OrderReservationInfo appointment={appointment} notes={notes} />
-                </div>
-            )}
-        
-            {person && (
-                <div>
-                    <Title mode="large" isMainColor={true}>Контактная информация</ Title>
-                    <OrderPersonInfo person={person} />
-                </div>
+                <>
+                    <div>
+                        <Title mode="large" isMainColor={true}>Детали бронирования</Title>
+                        <OrderReservationInfo appointment={appointment} notes={notes} />
+                    </div>
+                    <OrderTags tags={order?.tags} />
+                </>
             )}
 
-            <OrderTags />
+            {person && (
+                <>
+                    <div>
+                        <Title mode="large" isMainColor={true}>Контактная информация</ Title>
+                        <OrderPersonInfo person={person} />
+                    </div>
+                    <OrderTags tags={person.tags} />
+                </>
+            )}
+
+
 
             <EnhancedTypography mode="small">Кол-во визитов</EnhancedTypography >
             <BasicCard variant="main">
@@ -80,6 +93,6 @@ export const OrderInfo: FC<OrderInfoProps> = ({order}) => {
             </BasicCard>
         </>
 
-        
+
     );
 }
