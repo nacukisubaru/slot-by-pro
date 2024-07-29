@@ -42,7 +42,7 @@ export const OrderInfoPanel = () => {
                 <CloseIconButton onClick={toggleOpen} />
             </TopButtonsContainer>
 
-            <OrderInfoWithLoader order={{...data, tags: ['День рождения']}} isLoading={isLoading} error={error} />
+            <OrderInfoWithLoader order={data} isLoading={isLoading} error={error} />
 
             <ButtonsContainer>
                 <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
