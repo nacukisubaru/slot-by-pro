@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const Container = styled.div`
+export const GridContainer = styled.div`
     display: grid;
     grid-template-columns: minmax(50px, auto) minmax(50px, auto);
     width: 100vw;
@@ -25,4 +25,11 @@ export const Content = styled.div`
     overflow-x: hidden;
     height: 75vh;
     padding-right: 15px;
+`;
+
+export const FlexContainer = styled.div`
+    display: flex;
+    flex-direction: column;
+    height: 950px;
+    gap: 8px;
 `;

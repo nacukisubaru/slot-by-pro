@@ -18,7 +18,10 @@ export interface HallmapTable {
 export interface HallmapState extends HallmapResources {
     hallmapTables: HallmapTable[],
     resourcesState: ResourcesState[],
+    resourcesFree: ResourcesFree[],
     selectedTables: Table[],
+    conflictedTables: string[],
+    isConflict: boolean,
     loading: boolean,
     error: unknown | null
 }
@@ -81,4 +84,19 @@ export interface ResourcesState {
 
 export interface ResourcesStateParams {
     dt_requested: string
+}
+
+export interface ResourcesFree {
+    id: number;
+    name: string;
+    gap_start: string; 
+    gap_end: string;
+    gap_min_duration: number;
+    nearest: string;
+    incomplete: string;
+}
+
+export interface ResourcesFreeParams {
+    dt_requested_start: string;
+    duration: number;
 }

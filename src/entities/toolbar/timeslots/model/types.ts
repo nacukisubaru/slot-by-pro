@@ -21,7 +21,9 @@ export interface Timeslot {
     max_excess: number,
     booked: number,
     vacancies: number,
-    is_overbooked: boolean
+    is_overbooked: boolean,
+    base_duration: number,
+    min_duration: number
 }
 
 export interface BookingSlot {
@@ -32,6 +34,8 @@ export interface BookingSlot {
 
 export interface BookingTime {
     time: string,
+    date: string,
+    duration: number,
     isExact: boolean,
     hasSeats: boolean
 }

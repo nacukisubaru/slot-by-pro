@@ -2,7 +2,7 @@
 import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { Place } from "../model/types";
-import { getPlaces } from "entities/hallmap/model/hallmapThunk";
+import { getPlaces } from "entities/hallmap";
 import { selectPlaces } from "../model/selectors";
 import { Container } from "./styles";
 import { PlacesItem } from "./placesItem";

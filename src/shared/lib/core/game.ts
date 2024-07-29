@@ -38,6 +38,8 @@ export class Game {
 	zones: Zone[] = [];
 	onReady: ((game: Game) => void) | undefined;
 	onSelectTable: ((table: Table) => void) | undefined;
+	onDeselectTable: ((table: Table) => void) | undefined;
+	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 	private mode = '';
 	private backgroundImage: any;
 
@@ -45,13 +47,21 @@ export class Game {
 	private stage: Stage;
 	private tables: HallmapTable[] = [];
 
-	constructor({ onReady, onSelectTable, stage, tables }: GameConstructorParams) {
+	constructor({ onReady, onSelectTable, onDeselectTable, onConflictTable, stage, tables }: GameConstructorParams) {
 		if (onReady) {
 			this.onReady = onReady;
 		}
 		
 		if (onSelectTable) {
 			this.onSelectTable = onSelectTable;
+		}
+
+		if (onDeselectTable) {
+			this.onDeselectTable = onDeselectTable;
+		}
+
+		if (onConflictTable) {
+			this.onConflictTable = onConflictTable;
 		}
 
 		this.stage = stage;
@@ -182,6 +192,7 @@ export class Game {
 
 			if (coord.x || coord.y) {
 				const newTable = this.addTable({
+					id: Number(name),
 					form,
 					capacity,
 					name,
@@ -193,6 +204,18 @@ export class Game {
 				newTable.onSelect = (table: Table) => {
 					if (this.onSelectTable) {
 						this.onSelectTable(table);
+					}
+				}
+
+				newTable.onDeselectTable = (table: Table) => {
+					if (this.onDeselectTable) {
+						this.onDeselectTable(table);
+					}
+				}
+
+				newTable.onConflictTable = (table: Table, resolved: boolean) => {
+					if (this.onConflictTable) {
+						this.onConflictTable(table, resolved);
 					}
 				}
 				

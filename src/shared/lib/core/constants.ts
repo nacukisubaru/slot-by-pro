@@ -1,3 +1,5 @@
+import { FULL_SLOT } from "shared/consts"
+
 const FONT = {
 	REGULAR: 'Cervo Regular',
 	MEDIUM: 'Cervo Medium',
@@ -62,6 +64,7 @@ const COLORS = {
 	},
 	BORDER: '#222222',
 	SELECTED: '#2E9BEF',
+	SELECTED_CONFLICT: FULL_SLOT,
 	TABLE: {
 		FREE: {
 			BG: '#FFFFFF',

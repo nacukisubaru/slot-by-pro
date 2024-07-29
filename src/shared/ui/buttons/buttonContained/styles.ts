@@ -1,4 +1,4 @@
-import { MAIN_COLOR, MAIN_HOVER_COLOR } from "shared/consts/styleValues";
+import { DISABLED_COLOR, MAIN_COLOR, MAIN_HOVER_COLOR } from "shared/consts/styleValues";
 import styled, { css } from "styled-components";
 
 interface Button {
@@ -7,6 +7,7 @@ interface Button {
     $background?: string | false
     $color?: string | false
     $hover?: boolean
+    $disabled?: boolean
 }
 
 export const Button = styled.button<Button>`
@@ -20,9 +21,13 @@ export const Button = styled.button<Button>`
         width: 100%;
     `}
 
-    ${props => props.$hover && css`
+    ${props => props.$hover && !props.$disabled && css`
         &:hover {
             background-color: ${MAIN_HOVER_COLOR};
         }
+    `};
+
+    ${props => props.$disabled && css`
+        background-color: ${DISABLED_COLOR};
     `};
 `;

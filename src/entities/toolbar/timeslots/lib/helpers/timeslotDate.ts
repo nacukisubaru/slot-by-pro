@@ -27,10 +27,16 @@ export const extractBookingTimes = (bookingSlots: BookingSlot[]): BookingTime[] 
         if (!bookingSlot.slot || !bookingSlot.slot.dt_start) {
             return false;
         }
-
-        const formattedTime = formatTime({ time: bookingSlot.slot.dt_start });
+        
+        const slot = bookingSlot.slot;
+        const formattedTime = formatTime({ time: slot.dt_start });
         if (formattedTime) {
-            bookingTimes.push({time: formattedTime.time, hasSeats, isExact}); 
+            bookingTimes.push({
+                time: formattedTime.time, 
+                date: slot.dt_start,
+                duration: slot.base_duration,
+                hasSeats, isExact
+            }); 
         }
     });
 
