@@ -6,7 +6,12 @@ const selectBase = createSelector(
     (state: RootState) => state.tagsReducer
 );
 
-export const selectTags = createSelector(
+export const selectTagsForPerson = createSelector(
     selectBase,
-    (state: TagsState) => state.tags
+    (state: TagsState) => state.tagsForPerson
+);
+
+export const selectTagsForOrder = createSelector(
+    selectBase,
+    (state: TagsState) => state.tagsForOrder
 );

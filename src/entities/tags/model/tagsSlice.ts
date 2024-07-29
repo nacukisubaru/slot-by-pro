@@ -1,9 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { getTagsList } from './tagsThunk';
+import { getTagsForPerson, getTagsForOrder } from './tagsThunk';
 import { TagsState, Tag } from './types';
 
 const initialState: TagsState = {
-    tags: [],
+    tagsForPerson: [],
+    tagsForOrder: [],
     loading: false,
     error: null
 };
@@ -11,18 +12,29 @@ const initialState: TagsState = {
 const tagsSlice = createSlice({
     name: 'tags',
     initialState,
-    reducers: {
-    },
+    reducers: {},
     extraReducers: (builder) => {
-        builder.addCase(getTagsList.pending, (state) => {
+        builder.addCase(getTagsForPerson.pending, (state) => {
             state.loading = true;
             state.error = null;
         })
-        .addCase(getTagsList.fulfilled, (state, action: PayloadAction<Tag[]>) => {
-            state.tags = action.payload;
+        .addCase(getTagsForPerson.fulfilled, (state, action: PayloadAction<Tag[]>) => {
+            state.tagsForPerson = action.payload;
             state.loading = false;
         })
-        .addCase(getTagsList.rejected, (state, action) => {
+        .addCase(getTagsForPerson.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload ?? null;
+        })
+        .addCase(getTagsForOrder.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        })
+        .addCase(getTagsForOrder.fulfilled, (state, action: PayloadAction<Tag[]>) => {
+            state.tagsForOrder = action.payload;
+            state.loading = false;
+        })
+        .addCase(getTagsForOrder.rejected, (state, action) => {
             state.loading = false;
             state.error = action.payload ?? null;
         });

@@ -11,7 +11,8 @@ export interface Tag {
 }
 
 export interface TagsState {
-    tags: Tag[];
+    tagsForPerson: Tag[];
+    tagsForOrder: Tag[];
     loading: boolean;
     error: string | null;
 }
