@@ -8,5 +8,5 @@ export const Container = styled.div`
 `;
 
 export const Content = styled.div`
-    padding: 12px 6px;
+    padding: 20px 10px;
 `;

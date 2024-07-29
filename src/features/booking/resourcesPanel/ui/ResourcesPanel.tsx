@@ -11,6 +11,7 @@ export const ResourcesPanel = () => {
     const confictedTables = useAppSelector(selectHallmapConflictedTables);
     const selectedResources = useAppSelector(selectHallmapSelectedTables);
     const [resources, setSelectedResources] = useState<Table[]>([]);
+    const [labelText, setLabelText] = useState('Выбранные столы');
     const dispatch = useAppDispatch();
 
     const deleteResource = (table: Table) => {
@@ -22,8 +23,11 @@ export const ResourcesPanel = () => {
     }, [selectedResources, confictedTables]);
 
     useEffect(() => {
-        if (selectedResources) {
+        if (selectedResources.length) {
             setSelectedResources(selectedResources);
+            setLabelText('Выбранные столы');
+        } else {
+            setLabelText('Выберете столы');
         }
     }, [selectedResources]);
 
@@ -35,7 +39,7 @@ export const ResourcesPanel = () => {
     return (
         <Container>
             <Content>
-                <LabelText>Выбранные столы</LabelText>
+                <LabelText>{labelText}</LabelText>
                 <Flex $wrap="wrap" $gap="5px">
                     {resources.map(resource => {
                         return <TagCard

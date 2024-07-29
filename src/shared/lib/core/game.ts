@@ -192,6 +192,7 @@ export class Game {
 
 			if (coord.x || coord.y) {
 				const newTable = this.addTable({
+					id: Number(name),
 					form,
 					capacity,
 					name,
