@@ -2,15 +2,23 @@
 import Select, { StylesConfig } from 'react-select';
 import { FULL_SLOT } from 'shared/consts';
 import { selectStyles } from '../selectValue';
+import { FC, useEffect, useState } from 'react';
+import { Tag } from 'entities/tags';
+import { Option } from 'shared/types';
 
-export const SelectTag = () => {
+interface SelectTagProps {
+    options: Option[]
+}
 
-    const options = [
-        { value: 'День рождения', label: 'День рождения' },
-        { value: 'Постное меню', label: 'Постное меню' },
-        { value: 'День благодарения', label: 'День благодарения' },
-        { value: 'Рождество', label: 'Рождество' }
-    ];
+export const SelectTag: FC<SelectTagProps> = ({options}) => {
+   
+    // const options = [
+    //     { value: 'День рождения', label: 'День рождения' },
+    //     { value: 'Постное меню', label: 'Постное меню' },
+    //     { value: 'День благодарения', label: 'День благодарения' },
+    //     { value: 'Рождество', label: 'Рождество' }
+    // ];
+
 
 
     const colourStyles: StylesConfig = {
