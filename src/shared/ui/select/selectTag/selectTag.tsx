@@ -3,7 +3,6 @@ import Select, { StylesConfig } from 'react-select';
 import { FULL_SLOT } from 'shared/consts';
 import { selectStyles } from '../selectValue';
 import { FC, useEffect, useState } from 'react';
-import { Tag } from 'entities/tags';
 import { Option } from 'shared/types';
 
 interface SelectTagProps {
@@ -11,16 +10,8 @@ interface SelectTagProps {
 }
 
 export const SelectTag: FC<SelectTagProps> = ({options}) => {
-   
-    // const options = [
-    //     { value: 'День рождения', label: 'День рождения' },
-    //     { value: 'Постное меню', label: 'Постное меню' },
-    //     { value: 'День благодарения', label: 'День благодарения' },
-    //     { value: 'Рождество', label: 'Рождество' }
-    // ];
-
-
-
+    const [selectedOption, setSelectedOption] = useState<Option[]>([]);
+    
     const colourStyles: StylesConfig = {
         ...selectStyles,
         multiValue: (styles, { data }) => {
@@ -29,12 +20,8 @@ export const SelectTag: FC<SelectTagProps> = ({options}) => {
                 backgroundColor: '#FFFF',
                 borderRadius: '24px'
             };
-
-            //TO DO передавать пропсами массив в котором ключ имя а значение цвет
-            //по ключу через data.value находить цвет и использовать
-            if (data.value === "chocolate") {
-                style.border = `2px solid ${FULL_SLOT}`;
-            }
+            
+            style.border = `2px solid ${data.value}`;
             return style;
         },
 
@@ -42,12 +29,17 @@ export const SelectTag: FC<SelectTagProps> = ({options}) => {
         menu: (base) => ({ ...base, zIndex: 1050, display: 'flex', justifyContent: 'center',  borderRadius: '24px'}),
     };
 
+    useEffect(() => {
+        console.log({selectedOption})
+    }, [selectedOption]);
+
     return (
         <Select
-            defaultValue={[{ value: 'День рождения', label: 'День рождения' }]}
             isMulti
             name="colors"
             options={options}
+            value={selectedOption}
+            onChange={setSelectedOption}
             className="basic-multi-select"
             classNamePrefix="select"
             styles={colourStyles}

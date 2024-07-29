@@ -18,7 +18,7 @@ export const BookingInfo = () => {
 
     useEffect(() => {
         setOptions(tags.map(tag => {
-            return {value: tag.name, label: tag.name};
+            return {value: tag.color, label: tag.name};
         }));
     }, [tags]);
 
