@@ -16,12 +16,14 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
     const tags = useAppSelector(isForOrder ? selectTagsForOrder : selectTagsForPerson);
 
     useEffect(() => {
-        if (isForOrder) {
-            dispatch(getTagsForOrder());
-        } else {
-            dispatch(getTagsForPerson());
+        if (!tags.length) {
+            if (isForOrder) {
+                dispatch(getTagsForOrder());
+            } else {
+                dispatch(getTagsForPerson());
+            }
         }
-    }, [dispatch]);
+    }, [dispatch, tags]);
 
     useEffect(() => {
         setOptions(tags.map(tag => {
