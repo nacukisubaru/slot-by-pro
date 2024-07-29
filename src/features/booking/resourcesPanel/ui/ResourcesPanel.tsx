@@ -33,6 +33,7 @@ export const ResourcesPanel = () => {
                 <Flex $wrap="wrap" $gap="5px">
                     {resources && resources.length && resources.map(resource => {
                         return <TagCard
+                            key={resource.options.name}
                             name={resource.options.name}
                             onClick={() => { deleteResource(resource) }}
                             border={resource.isSelected && !resource.isActive ? 'red' : ''}
