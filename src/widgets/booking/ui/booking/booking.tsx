@@ -2,22 +2,24 @@
 import { Modal } from "shared/ui/modal";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { HallmapTables } from "widgets/hallmapTables";
-import { Container } from "./styles";
+import { FlexContainer, GridContainer } from "./styles";
 import { BookingPanel } from "./bookingPanel";
-
-
+import { ResourcesPanel } from "features/booking/resourcesPanel";
 export const Booking = () => {
     return (
         <Modal>
             <BasicCard isRoundedCorners={false} variant={"secondary"}>
-                <Container>
-                    <HallmapTables 
-                        hallmapId="hallmap-modal" 
-                        hallmapContainerId="hallmap-modal-container" 
-                        mode="select"
-                    />
+                <GridContainer>
+                    <FlexContainer>
+                        <ResourcesPanel />
+                        <HallmapTables 
+                            hallmapId="hallmap-modal" 
+                            hallmapContainerId="hallmap-modal-container" 
+                            mode="select"
+                        />
+                    </FlexContainer>
                     <BookingPanel />
-                </Container>
+                </GridContainer>
             </BasicCard>
         </Modal>
     );

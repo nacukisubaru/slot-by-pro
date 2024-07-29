@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { getHallmapResources, getResourcesState } from './hallmapThunk';
+import { getHallmapResources, getResourcesFree, getResourcesState } from './hallmapThunk';
 import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
-import { HallmapResources, HallmapState, ResourcesState } from './types';
+import { HallmapResources, HallmapState, ResourcesFree, ResourcesState } from './types';
 import { Table } from 'shared/lib/core';
 
 const initialState: HallmapState = {
@@ -11,6 +11,9 @@ const initialState: HallmapState = {
     hallmapTables: [],
     resourcesState: [],
     selectedTables: [],
+    conflictedTables: [],
+    isConflict: false,
+    resourcesFree: [],
     loading: false,
     error: null
 };
@@ -21,6 +24,31 @@ const hallmapSlice = createSlice({
     reducers: {
         selectTable: (state, action: PayloadAction<{table: Table}>) => {
             state.selectedTables.push(action.payload.table);
+            state.selectedTables = state.selectedTables.sort((a, b) => a.id - b.id);
+        },
+        deselectTable: (state, action: PayloadAction<{table: Table}>) => {
+            state.selectedTables = state.selectedTables.filter(table => table.options.name !== action.payload.table.options.name);
+            state.conflictedTables = state.conflictedTables.filter(table => table !== action.payload.table.options.name);
+            if (!state.conflictedTables.length) {
+                state.isConflict = false;
+            }
+        },
+        setConflitedTable: (state, action: PayloadAction<{table: Table}>) => {
+            if (!state.conflictedTables.includes(action.payload.table.options.name)) {
+                state.conflictedTables.push(action.payload.table.options.name);
+                state.isConflict = true;
+            }
+        },
+        setConflitResolvedTable: (state, action: PayloadAction<{table: Table}>) => {
+            state.conflictedTables = state.conflictedTables.filter(table => table !== action.payload.table.options.name);
+            if (!state.conflictedTables.length) {
+                state.isConflict = false;
+            }
+        },
+        resetTables: (state) => {
+            state.conflictedTables = [];
+            state.selectedTables = [];
+            state.isConflict = false;
         }
     },
     extraReducers: (builder) => {
@@ -62,9 +90,22 @@ const hallmapSlice = createSlice({
             state.loading = false;
             state.error = action.payload ?? null;
         })
+
+        .addCase(getResourcesFree.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        })
+        .addCase(getResourcesFree.fulfilled, (state, action: PayloadAction<ResourcesFree[]>) => {
+            state.resourcesFree = action.payload;
+        })
+        .addCase(getResourcesFree.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload ?? null;
+        })
+
     }
 });
 
 export const { actions, reducer } = hallmapSlice;
 export const hallmapReducer = reducer;
-export const { selectTable } = actions;
+export const { selectTable, deselectTable, setConflitedTable, setConflitResolvedTable, resetTables } = actions;

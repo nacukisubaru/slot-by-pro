@@ -6,6 +6,11 @@ export const Card = styled.div<CardProps>`
     ${props => props.$isRoundedCorners && css`
          border-radius: 24px;
     `}
+
+    ${props => props.$border && css`
+        border: 1px solid ${props.$border};
+        border-radius: 24px;
+    `}
     
     width: ${props => props.$fitContent ? 'fit-content' : 'initial'};
     background: ${(props) => {

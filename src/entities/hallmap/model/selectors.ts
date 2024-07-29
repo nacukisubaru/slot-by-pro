@@ -20,3 +20,23 @@ export const selectHallmapLoader = createSelector(
     selectBase,
     (state: HallmapState) => state.loading
 );
+
+export const selecResourcesFree = createSelector(
+    selectBase,
+    (state: HallmapState) => state.resourcesFree
+);
+
+export const selectHallmapSelectedTables = createSelector(
+    selectBase,
+    (state: HallmapState) => state.selectedTables
+);
+
+export const selectHallmapConflictedTables = createSelector(
+    selectBase,
+    (state: HallmapState) => state.conflictedTables
+);
+
+export const selectisConflict = createSelector(
+    selectBase,
+    (state: HallmapState) => state.isConflict
+);

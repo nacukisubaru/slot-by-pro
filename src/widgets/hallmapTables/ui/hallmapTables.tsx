@@ -7,13 +7,14 @@ import { TMode } from "entities/hallmap";
 interface HallmapTablesProps {
     hallmapId?: string
     hallmapContainerId?: string
-    mode?: TMode
+    mode?: TMode,
+    height?: number
 }
 
 export const HallmapTables: FC<HallmapTablesProps> = ({
     hallmapId = 'hallmap',
     hallmapContainerId = 'hallmap-container',
-    mode = "static"
+    mode = "static",
 }) => {
     const [hallmap, setHallmap] = useState<Game | undefined>();
 
