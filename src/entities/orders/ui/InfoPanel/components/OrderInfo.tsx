@@ -6,7 +6,7 @@ import { OrderPersonInfo } from "./PersonInfo/OrderPersonInfo";
 import { WithPreloaderHOC } from "shared/ui/spinner";
 import { OrderTags } from "./OrderTags";
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { CardContent } from "../styles/content";
+import { CardContent, OrderInfoContent } from "../styles/content";
 import { useAppDispatch } from "shared/lib/store";
 import { getTagsForOrder, getTagsForPerson } from "entities/tags";
 
@@ -64,14 +64,14 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
     }, [dispatch]);
 
     return (
-        <>
-            {appointment && (
+        <OrderInfoContent>
+            {appointment && order && (
                 <>
                     <div>
                         <Title mode="large" isMainColor={true}>Детали бронирования</Title>
                         <OrderReservationInfo appointment={appointment} notes={notes} />
                     </div>
-                    <OrderTags tags={order?.tags} />
+                    <OrderTags tags={order.tags} forOrder={true} />
                 </>
             )}
 
@@ -81,7 +81,7 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
                         <Title mode="large" isMainColor={true}>Контактная информация</ Title>
                         <OrderPersonInfo person={person} />
                     </div>
-                    <OrderTags tags={person.tags} />
+                    <OrderTags tags={person.tags} forOrder={false} />
                 </>
             )}
 
@@ -91,8 +91,6 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
             <BasicCard variant="main">
                 <Card>14</Card>
             </BasicCard>
-        </>
-
-
+        </OrderInfoContent>
     );
 }
