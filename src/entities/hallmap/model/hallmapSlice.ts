@@ -44,6 +44,10 @@ const hallmapSlice = createSlice({
                 state.isConflict = false;
             }
         },
+        resetTables: (state) => {
+            state.conflictedTables = [];
+            state.selectedTables = [];
+        }
     },
     extraReducers: (builder) => {
         builder.addCase(getHallmapResources.pending, (state) => {
@@ -102,4 +106,4 @@ const hallmapSlice = createSlice({
 
 export const { actions, reducer } = hallmapSlice;
 export const hallmapReducer = reducer;
-export const { selectTable, deselectTable, setConflitedTable, setConflitResolvedTable } = actions;
+export const { selectTable, deselectTable, setConflitedTable, setConflitResolvedTable, resetTables } = actions;

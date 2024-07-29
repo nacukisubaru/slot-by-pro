@@ -1,6 +1,6 @@
 import { selectTime, selectTimesOptions, selectTimeslotDate } from "entities/toolbar/timeslots";
 import { getBookingTimeslots } from "entities/toolbar/timeslots";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { formatISODate } from "shared/lib/datepicker";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { replaceTimeInISODate, timeToMinutes} from "shared/lib/time";
@@ -18,14 +18,14 @@ export const useSelectDateTime = () => {
 
     const dispatch = useAppDispatch();
 
-    const setSlotDate = useCallback((date: TDay) => {
+    const setSlotDate = (date: TDay) => {
         if (date && time) {
             let isoDate = formatISODate(date);
             isoDate = replaceTimeInISODate(isoDate, time);
             setDate(isoDate);
             dispatch(getBookingTimeslots({dt_slot: isoDate, count: guestCount, duration}));
         }
-    }, [dispatch, getBookingTimeslots, setDate, time, duration, guestCount]);
+    }
 
     const setGuests = (option: TNewValue) => {
         if (option) {

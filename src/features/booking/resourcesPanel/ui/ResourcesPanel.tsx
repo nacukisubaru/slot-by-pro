@@ -1,5 +1,5 @@
-import { selectHallmapConflictedTables, selectHallmapSelectedTables } from "entities/hallmap";
-import { useAppSelector } from "shared/lib/store"
+import { resetTables, selectHallmapConflictedTables, selectHallmapSelectedTables } from "entities/hallmap";
+import { useAppDispatch, useAppSelector } from "shared/lib/store"
 import { TagCard } from "shared/ui/cards/tagCard";
 import { Container, Content } from "./styles";
 import { Flex } from "shared/ui/flex";
@@ -11,6 +11,7 @@ export const ResourcesPanel = () => {
     const confictedTables = useAppSelector(selectHallmapConflictedTables);
     const selectedResources = useAppSelector(selectHallmapSelectedTables);
     const [resources, setSelectedResources] = useState<Table[]>([]);
+    const dispatch = useAppDispatch();
 
     const deleteResource = (table: Table) => {
         table.deselect();
@@ -26,12 +27,17 @@ export const ResourcesPanel = () => {
         }
     }, [selectedResources]);
 
+    
+    useEffect(() => {
+        dispatch(resetTables());
+    }, [dispatch]);
+
     return (
         <Container>
             <Content>
                 <LabelText>Выбранные столы</LabelText>
                 <Flex $wrap="wrap" $gap="5px">
-                    {resources && resources.length && resources.map(resource => {
+                    {resources.map(resource => {
                         return <TagCard
                             key={resource.options.name}
                             name={resource.options.name}

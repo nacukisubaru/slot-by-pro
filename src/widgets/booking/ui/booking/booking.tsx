@@ -5,7 +5,6 @@ import { HallmapTables } from "widgets/hallmapTables";
 import { FlexContainer, GridContainer } from "./styles";
 import { BookingPanel } from "./bookingPanel";
 import { ResourcesPanel } from "features/booking/resourcesPanel";
-
 export const Booking = () => {
     return (
         <Modal>

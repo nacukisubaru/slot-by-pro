@@ -34,7 +34,7 @@ export const Slot: FC<SlotProps> = ({
                 duration
             }));
         }
-    }, [currentSlot, time]);
+    }, [currentSlot, time, date, duration, dispatch]);
     
     return (
         <ButtonContained
