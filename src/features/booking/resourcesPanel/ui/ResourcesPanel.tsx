@@ -1,4 +1,4 @@
-import { selectHallmapSelectedTables, selectisConflict } from "entities/hallmap";
+import { selectHallmapConflictedTables, selectHallmapSelectedTables } from "entities/hallmap";
 import { useAppSelector } from "shared/lib/store"
 import { TagCard } from "shared/ui/cards/tagCard";
 import { Container, Content } from "./styles";
@@ -8,8 +8,8 @@ import { Table } from "shared/lib/core";
 import { useEffect, useState } from "react";
 
 export const ResourcesPanel = () => {
+    const confictedTables = useAppSelector(selectHallmapConflictedTables);
     const selectedResources = useAppSelector(selectHallmapSelectedTables);
-    const isConflict = useAppSelector(selectisConflict);
     const [resources, setSelectedResources] = useState<Table[]>([]);
 
     const deleteResource = (table: Table) => {
@@ -18,7 +18,7 @@ export const ResourcesPanel = () => {
 
     useEffect(() => {
        setSelectedResources(selectedResources);
-    }, [isConflict, selectedResources]);
+    }, [selectedResources, confictedTables]);
 
     useEffect(() => {
         if (selectedResources) {

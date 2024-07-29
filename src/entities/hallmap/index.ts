@@ -1,4 +1,4 @@
-export { selectTable, deselectTable, setConflitedTable } from "./model/hallmapSlice";
+export { selectTable, deselectTable, setConflitedTable, setConflitResolvedTable } from "./model/hallmapSlice";
 export { PlacesList } from "../toolbar/places/ui/placesList";
 export { 
     selectHallmapTables, selectHallmapLoader, selectResourcesState,

@@ -39,7 +39,7 @@ export class Game {
 	onReady: ((game: Game) => void) | undefined;
 	onSelectTable: ((table: Table) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
-	onConflictTable: ((table: Table) => void) | undefined;
+	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 	private mode = '';
 	private backgroundImage: any;
 
@@ -212,9 +212,9 @@ export class Game {
 					}
 				}
 
-				newTable.onConflictTable = (table: Table) => {
+				newTable.onConflictTable = (table: Table, resolved: boolean) => {
 					if (this.onConflictTable) {
-						this.onConflictTable(table);
+						this.onConflictTable(table, resolved);
 					}
 				}
 				

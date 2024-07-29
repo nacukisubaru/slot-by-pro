@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from "react"
 import { Game, Table } from "shared/lib/core";
-import { deselectTable, getHallmapResources, selecResourcesFree, setConflitedTable } from "entities/hallmap";
+import { deselectTable, getHallmapResources, selecResourcesFree, setConflitedTable, setConflitResolvedTable } from "entities/hallmap";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectHallmapTables, selectResourcesState, selectTable } from "entities/hallmap";
 import { HallmapContainer } from "./styles";
@@ -85,8 +85,12 @@ export const Hallmap: FC<HallmapProps> = ({
                 dispatch(deselectTable({ table }));
             }
 
-            game.onConflictTable = (table: Table) => {
-                dispatch(setConflitedTable({table}));
+            game.onConflictTable = (table: Table, resolved: boolean) => {
+                if (resolved) {
+                    dispatch(setConflitResolvedTable({table}))
+                } else {
+                    dispatch(setConflitedTable({table}));
+                }
             }
 
             if (mode === 'select') {

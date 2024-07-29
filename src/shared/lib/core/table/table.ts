@@ -33,7 +33,7 @@ export class Table{
 	onUpdate: ((arg: any) => undefined) | undefined;
 	onSelect: ((table: Table) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
-	onConflictTable: ((table: Table) => void) | undefined;
+	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 
 	constructor(options = {}){
 		this.options = options;
@@ -297,7 +297,7 @@ export class Table{
 		if (this.isSelected) {
 			colorBorder = COLORS.SELECTED_CONFLICT;
 			if (this.onConflictTable) {
-				this.onConflictTable(this);
+				this.onConflictTable(this, false);
 			}
 		}
 
@@ -310,6 +310,9 @@ export class Table{
 		let colorBorder = COLORS.BORDER;
 		if (this.isSelected) {
 			colorBorder = COLORS.SELECTED;
+			if (this.onConflictTable) {
+				this.onConflictTable(this, true);
+			}
 		}
 
 		this.changeAppearence(COLORS.TABLE.FREE.BG, colorBorder, COLORS.SEATS.ACTIVE);
