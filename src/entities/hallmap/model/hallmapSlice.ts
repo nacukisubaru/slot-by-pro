@@ -47,6 +47,7 @@ const hallmapSlice = createSlice({
         resetTables: (state) => {
             state.conflictedTables = [];
             state.selectedTables = [];
+            state.isConflict = false;
         }
     },
     extraReducers: (builder) => {
