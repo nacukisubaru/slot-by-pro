@@ -22,7 +22,7 @@ export const ClientInfo = () => {
             </Container>
             <Container>
                 <LabelText>Комментарий к карточке гостя</LabelText>
-                <Textarea>dsfsd</Textarea>
+                <Textarea defaultValue={'dsfsd'} />
             </Container>
             <Container>
                 <LabelText>Теги</LabelText>
