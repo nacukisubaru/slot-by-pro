@@ -26,9 +26,9 @@ export const Card = styled.div<CardProps>`
             case "disabled":
                 return DISABLED_COLOR;
             case "default":
-                return "#f5f5f5";
+                return "#FFFFFF";
             default:
-                return "#f5f5f5";
+                return "#FFFFFF";
         }
     }};
 `;

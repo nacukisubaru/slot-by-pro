@@ -4,15 +4,29 @@ import { Container } from "./styles";
 import { useHookFormMask } from 'use-mask-input';
 import { useForm } from 'react-hook-form';
 import { TagsOptions } from "entities/tags";
+import { useEffect } from "react";
+import { useAppDispatch } from "shared/lib/store";
+import { getPersons } from "entities/person";
+import { unmaskPhone } from "shared/lib/string";
 
 export const ClientInfo = () => {
-    const { register } = useForm();
+    const { register, watch } = useForm();
     const registerWithMask = useHookFormMask(register);
+    const phoneValue = watch('phone');
+    const dispatch = useAppDispatch();
+
+    useEffect(() => {
+        const search = unmaskPhone(phoneValue);
+        if (search) {
+            dispatch(getPersons({search}));
+        }
+    }, [phoneValue]);
+
     return (
         <>
             <Container>
                 <LabelText>Телефон</LabelText>
-                <Input   {...registerWithMask("phone", ['+7 (999) 999-99-99'], {
+                <Input {...registerWithMask("phone", ['+7 (999) 999-99-99'], {
                     required: true
                 })} />
             </Container>
