@@ -1,8 +1,8 @@
 
-import Select, { MultiValue, StylesConfig } from 'react-select';
-import { selectStyles } from '../selectValue';
+import Select, { MultiValue } from 'react-select';
 import { FC, useState } from 'react';
 import { Option } from 'shared/types';
+import { colourStyles } from './styles';
 
 interface SelectTagProps {
     options: Option[]
@@ -10,28 +10,6 @@ interface SelectTagProps {
 
 export const SelectTag: FC<SelectTagProps> = ({options}) => {
     const [selectedOption, setSelectedOption] = useState<MultiValue<unknown>>([]);
-    
-    const isOption = (value: unknown): value is Option  => {
-        return typeof value === 'object' && value !== null && 'value' in value && typeof (value as Option).value === 'string';
-    }
-    
-    const colourStyles: StylesConfig = {
-        ...selectStyles,
-        multiValue: (styles, { data }) => {
-            const style = {
-                ...styles,
-                backgroundColor: '#FFFF',
-                borderRadius: '24px'
-            };
-            if (isOption(data)) {
-                style.border = `2px solid ${data.value}`;
-            }
-            return style;
-        },
-
-        menuPortal: (base) => ({ ...base, zIndex: 1050 }),
-        menu: (base) => ({ ...base, zIndex: 1050, display: 'flex', justifyContent: 'center',  borderRadius: '24px'}),
-    };
 
     return (
         <Select
