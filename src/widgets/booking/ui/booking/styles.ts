@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const GridContainer = styled.div`
     display: grid;
@@ -27,9 +27,13 @@ export const Content = styled.div`
     padding-right: 15px;
 `;
 
-export const FlexContainer = styled.div`
+export const FlexContainer = styled.div<{$show: boolean}>`
     display: flex;
     flex-direction: column;
     height: 950px;
     gap: 8px;
+
+    ${props => !props.$show && css`
+        display: none;
+    `}
 `;
