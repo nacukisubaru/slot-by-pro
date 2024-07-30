@@ -1,9 +1,9 @@
 import { FC, ReactNode } from 'react';
 import ReactDOM from 'react-dom';
-import { useModal } from './modalProvider';
 import { CloseButton, ModalContent, Overlay } from './styles';
 import { IconButton } from '../buttons/iconButtons/iconButton';
 import closeIcon from 'assets/icons/close-icon-white.svg';
+import { useModal } from 'shared/lib/modal';
 
 interface ModalProps {
     children: ReactNode

@@ -23,7 +23,7 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
                 dispatch(getTagsForPerson());
             }
         }
-    }, [dispatch, tags]);
+    }, [dispatch, tags, isForOrder]);
 
     useEffect(() => {
         setOptions(tags.map(tag => {
