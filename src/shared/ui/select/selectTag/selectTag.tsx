@@ -1,8 +1,7 @@
 
-import Select, { StylesConfig } from 'react-select';
-import { FULL_SLOT } from 'shared/consts';
+import Select, { MultiValue, StylesConfig } from 'react-select';
 import { selectStyles } from '../selectValue';
-import { FC, useEffect, useState } from 'react';
+import { FC, useState } from 'react';
 import { Option } from 'shared/types';
 
 interface SelectTagProps {
@@ -10,7 +9,11 @@ interface SelectTagProps {
 }
 
 export const SelectTag: FC<SelectTagProps> = ({options}) => {
-    const [selectedOption, setSelectedOption] = useState<Option[]>([]);
+    const [selectedOption, setSelectedOption] = useState<MultiValue<unknown>>([]);
+    
+    const isOption = (value: unknown): value is Option  => {
+        return typeof value === 'object' && value !== null && 'value' in value && typeof (value as Option).value === 'string';
+    }
     
     const colourStyles: StylesConfig = {
         ...selectStyles,
@@ -20,18 +23,15 @@ export const SelectTag: FC<SelectTagProps> = ({options}) => {
                 backgroundColor: '#FFFF',
                 borderRadius: '24px'
             };
-            
-            style.border = `2px solid ${data.value}`;
+            if (isOption(data)) {
+                style.border = `2px solid ${data.value}`;
+            }
             return style;
         },
 
         menuPortal: (base) => ({ ...base, zIndex: 1050 }),
         menu: (base) => ({ ...base, zIndex: 1050, display: 'flex', justifyContent: 'center',  borderRadius: '24px'}),
     };
-
-    useEffect(() => {
-        console.log({selectedOption})
-    }, [selectedOption]);
 
     return (
         <Select

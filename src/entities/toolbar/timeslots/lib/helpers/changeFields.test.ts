@@ -20,7 +20,9 @@ const mockTimeslotsMap: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
         ],
     ]
@@ -43,7 +45,9 @@ const mockTimeslotsMapWithSeveralSlots: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 time: '10:15',
@@ -58,7 +62,9 @@ const mockTimeslotsMapWithSeveralSlots: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
         ],
     ],
@@ -78,7 +84,9 @@ const mockTimeslotsMapWithSeveralSlots: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 time: '11:15',
@@ -93,7 +101,9 @@ const mockTimeslotsMapWithSeveralSlots: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
         ],
     ]
@@ -199,7 +209,9 @@ describe('changeField function', () => {
             color: '#80ED76',
             selected: false,
             minuteBeginSlot: 0,
-            minuteEndSlot: 0
+            minuteEndSlot: 0,
+            base_duration: 0,
+            min_duration: 0
         };
 
         const prevSlot: TimeslotMapItem = {
@@ -213,7 +225,9 @@ describe('changeField function', () => {
             max_excess: 0,
             booked: 0,
             vacancies: 0,
-            is_overbooked: false
+            is_overbooked: false,
+            base_duration: 0,
+            min_duration: 0
         };
         const selected = true;
 
@@ -234,7 +248,9 @@ describe('changeField function', () => {
             max_excess: 0,
             booked: 0,
             vacancies: 0,
-            is_overbooked: false
+            is_overbooked: false,
+            base_duration: 0,
+            min_duration: 0
         };
         const prevSlot: TimeslotMapItem = {
             dt_start: '2024-07-07T10:15:00Z', time: '10:15', selected: true,
@@ -247,7 +263,9 @@ describe('changeField function', () => {
             max_excess: 0,
             booked: 0,
             vacancies: 0,
-            is_overbooked: false
+            is_overbooked: false,
+            base_duration: 0,
+            min_duration: 0
         };
         const selected = true;
 

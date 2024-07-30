@@ -23,7 +23,9 @@ const initialState: TimeslotState = {
         vacancies: 0,
         is_overbooked: false,
         minuteBeginSlot: 0,
-        minuteEndSlot: 0
+        minuteEndSlot: 0,
+        base_duration: 0,
+        min_duration: 0
     },
     openedTimeslots: [],
     lastTimeUsed: new Date(),
