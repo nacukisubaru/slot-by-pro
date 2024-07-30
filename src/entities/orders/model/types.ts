@@ -47,6 +47,7 @@ export type Person = {
     phone: string;
     email: string;
     notes: string;
+    tags: string[];
 };
 
 export type Order = {
@@ -64,4 +65,5 @@ export type Order = {
     has_preorder: boolean;
     notes: string;
     status: 'new' | 'confirmed' | 'cancelled';
+    tags: string[];
 };

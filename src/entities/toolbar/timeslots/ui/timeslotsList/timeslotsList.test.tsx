@@ -18,7 +18,9 @@ const mockSlots: TimeslotMapItem[] = [
         "selected": false,
         "minuteBeginSlot": 0,
         "minuteEndSlot": 15,
-        "color": "#80ED76"
+        "color": "#80ED76",
+        base_duration: 0,
+        min_duration: 0
     },
     {
         "dt_start": "2024-06-14T12:15:00Z",
@@ -33,7 +35,9 @@ const mockSlots: TimeslotMapItem[] = [
         "selected": false,
         "minuteBeginSlot": 15,
         "minuteEndSlot": 30,
-        "color": "#80ED76"
+        "color": "#80ED76",
+        base_duration: 0,
+        min_duration: 0
     },
 ];
 
@@ -52,7 +56,9 @@ const mockSlotsOpenFalse: TimeslotMapItem[] = [
         "selected": true,
         "minuteBeginSlot": 0,
         "minuteEndSlot": 15,
-        "color": "#80ED76"
+        "color": "#80ED76",
+        base_duration: 0,
+        min_duration: 0
     },
     {
         "dt_start": "2024-06-14T12:15:00Z",
@@ -67,7 +73,9 @@ const mockSlotsOpenFalse: TimeslotMapItem[] = [
         "selected": false,
         "minuteBeginSlot": 15,
         "minuteEndSlot": 30,
-        "color": "#80ED76"
+        "color": "#80ED76",
+        base_duration: 0,
+        min_duration: 0
     },
 ];
 

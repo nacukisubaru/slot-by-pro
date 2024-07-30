@@ -15,7 +15,9 @@ const expectedSlotFor10 = {
     max_excess: 0,
     booked: 0,
     vacancies: 0,
-    is_overbooked: false
+    is_overbooked: false,
+    base_duration: 0,
+    min_duration: 0
 };
 
 const expectedSlotFor1015 = {
@@ -31,7 +33,9 @@ const expectedSlotFor1015 = {
     max_excess: 0,
     booked: 0,
     vacancies: 0,
-    is_overbooked: false
+    is_overbooked: false,
+    base_duration: 0,
+    min_duration: 0
 };
 const timeslotsMapItems: TimeslotMapItem[] = [
     {
@@ -47,7 +51,9 @@ const timeslotsMapItems: TimeslotMapItem[] = [
         max_excess: 0,
         booked: 0,
         vacancies: 0,
-        is_overbooked: false
+        is_overbooked: false,
+        base_duration: 0,
+        min_duration: 0
     },
     {
         time: '10:15',
@@ -62,7 +68,9 @@ const timeslotsMapItems: TimeslotMapItem[] = [
         max_excess: 0,
         booked: 0,
         vacancies: 0,
-        is_overbooked: false
+        is_overbooked: false,
+        base_duration: 0,
+        min_duration: 0
     },
 ];
 
@@ -83,7 +91,9 @@ const timeslotsMap: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 time: '10:15',
@@ -98,7 +108,9 @@ const timeslotsMap: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
         ],
     ],
@@ -118,7 +130,9 @@ const timeslotsMap: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 time: '11:15',
@@ -133,7 +147,9 @@ const timeslotsMap: TimeslotsMap[] = [
                 max_excess: 0,
                 booked: 0,
                 vacancies: 0,
-                is_overbooked: false
+                is_overbooked: false,
+                base_duration: 0,
+                min_duration: 0
             },
         ],
     ]

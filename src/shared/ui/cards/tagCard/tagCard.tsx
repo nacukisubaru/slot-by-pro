@@ -7,15 +7,18 @@ import { SmallCloseIconButton } from "shared/ui/buttons/iconButtons/smallCloseBu
 interface TagCardProps {
     name: string,
     border?: string,
-    onClick?: () => void
+    onClick?: () => void,
+    outputCloseButton?: boolean
 }
 
-export const TagCard: FC<TagCardProps> = ({ name, border, onClick }) => {
+export const TagCard: FC<TagCardProps> = ({ name, border, outputCloseButton = true, onClick }) => {
     return (
         <BasicCard fitContent={true} border={border} >
             <TagContainer>
                 <Typography>{name}</Typography>
-                <SmallCloseIconButton onClick={onClick} />
+                {outputCloseButton && (
+                     <SmallCloseIconButton onClick={onClick} />
+                )}
             </TagContainer>
         </BasicCard>
     );

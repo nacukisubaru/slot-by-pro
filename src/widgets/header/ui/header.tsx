@@ -12,7 +12,7 @@ import menuLayersIcon from "shared/assets/icons/menu-layers-icon-no-active.svg";
 import menuTableIconActive from "shared/assets/icons/menu-table-icon.svg";
 import menuListIconActive from "shared/assets/icons/menu-list-icon.svg";
 import menuLayersIconActive from "shared/assets/icons/menu-layers-icon.svg";
-import { useModal } from "shared/ui/modal";
+import { useModal } from "shared/lib/modal";
 
 export const Header = () => {
     const {openModal} = useModal();

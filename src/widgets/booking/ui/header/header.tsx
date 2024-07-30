@@ -2,9 +2,9 @@ import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { Flex } from "shared/ui/flex";
 import { BookIcon } from "shared/ui/icons/book";
-import { useModal } from "shared/ui/modal";
 import { Typography } from "shared/ui/typography";
 import { CardContent, Container } from "./styles";
+import { useModal } from "shared/lib/modal";
 
 export const Header = () => {
     const {closeModal} = useModal();

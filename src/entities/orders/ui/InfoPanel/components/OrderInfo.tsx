@@ -6,7 +6,9 @@ import { OrderPersonInfo } from "./PersonInfo/OrderPersonInfo";
 import { WithPreloaderHOC } from "shared/ui/spinner";
 import { OrderTags } from "./OrderTags";
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { CardContent } from "../styles/content";
+import { CardContent, OrderInfoContent } from "../styles/content";
+import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForPerson } from "entities/tags";
 
 interface OrderInfoProps extends WithPreloaderHOC {
     order: Order | undefined
@@ -33,13 +35,16 @@ const Card: FC<CardProps> = ({ children, fitContent = true }) => {
     );
 };
 
-export const OrderInfo: FC<OrderInfoProps> = ({order}) => {
+export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
 
     const [appointment, setAppointment] = useState<Appointment | null>(null);
     const [notes, setNotes] = useState<string>('');
-
     const [person, setPerson] = useState<Person | null>(null);
+    const dispatch = useAppDispatch();
 
+    const tagsForOrder = useAppSelector(selectTagsForOrder);
+    const tagsForPerson = useAppSelector(selectTagsForPerson);
+    
     useEffect(() => {
         if (order) {
             const { appointment, person, notes } = order;
@@ -56,30 +61,48 @@ export const OrderInfo: FC<OrderInfoProps> = ({order}) => {
         }
     }, [order]);
 
+    useEffect(() => {
+        if (order) {
+            if (!tagsForPerson.length) {
+                dispatch(getTagsForPerson());
+            }
+
+            if (!tagsForOrder.length) {
+                dispatch(getTagsForOrder());
+            }
+        }
+    }, [dispatch, tagsForOrder, tagsForPerson, order]);
+
     return (
-        <>
-            {appointment && (
-                <div>
-                    <Title mode="large" isMainColor={true}>Детали бронирования</Title>
-                    <OrderReservationInfo appointment={appointment} notes={notes} />
-                </div>
-            )}
-        
-            {person && (
-                <div>
-                    <Title mode="large" isMainColor={true}>Контактная информация</ Title>
-                    <OrderPersonInfo person={person} />
-                </div>
+        <OrderInfoContent>
+            {appointment && order && (
+                <>
+                    <div>
+                        <Title mode="large" isMainColor={true}>Детали бронирования</Title>
+                        <OrderReservationInfo appointment={appointment} notes={notes} />
+                    </div>
+                    {order.tags && order.tags.length > 0 && (
+                        <OrderTags tags={order.tags} forOrder={true} />
+                    )}
+                </>
             )}
 
-            <OrderTags />
+            {person && (
+                <>
+                    <div>
+                        <Title mode="large" isMainColor={true}>Контактная информация</ Title>
+                        <OrderPersonInfo person={person} />
+                    </div>
+                    {person.tags && person.tags.length > 0 && (
+                        <OrderTags tags={person.tags} forOrder={false} />
+                    )}
+                </>
+            )}
 
             <EnhancedTypography mode="small">Кол-во визитов</EnhancedTypography >
             <BasicCard variant="main">
                 <Card>14</Card>
             </BasicCard>
-        </>
-
-        
+        </OrderInfoContent>
     );
 }

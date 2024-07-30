@@ -37,3 +37,8 @@ export const TablesList = styled.div`
     flex-basis: 70px;
     flex-wrap: wrap;
 `;
+
+export const OrderInfoContent = styled.div`
+    overflow-y: auto;
+    height: 69vh;
+`;

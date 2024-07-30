@@ -1,6 +1,7 @@
 import { configureStore, Middleware, MiddlewareAPI } from "@reduxjs/toolkit";
 import { hallmapReducer } from "entities/hallmap/model/hallmapSlice";
 import { ordersApi, ordersReducer } from "entities/orders";
+import { tagsReducer } from "entities/tags";
 import { guestsReducer } from "entities/toolbar/guests/model/guestsSlice";
 import { placesReducer } from "entities/toolbar/places/model/placesSlice";
 import { timeslotsReducer } from "entities/toolbar/timeslots";
@@ -32,6 +33,7 @@ export const makeStore = () => configureStore({
         placesReducer,
         ordersReducer,
         guestsReducer,
+        tagsReducer,
         [ordersApi.reducerPath]: ordersApi.reducer,
     },
     middleware: getDefaultMiddleware => getDefaultMiddleware({ serializableCheck: false }).concat(arrayMiddlewares),

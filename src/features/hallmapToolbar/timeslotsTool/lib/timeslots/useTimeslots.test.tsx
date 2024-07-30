@@ -44,7 +44,9 @@ const mockMap: TimeslotsMap[] = [
                 "selected": false,
                 "minuteBeginSlot": 0,
                 "minuteEndSlot": 15,
-                "color": "#80ED76"
+                "color": "#80ED76",
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 "dt_start": "2024-06-14T12:15:00Z",
@@ -59,7 +61,9 @@ const mockMap: TimeslotsMap[] = [
                 "selected": false,
                 "minuteBeginSlot": 15,
                 "minuteEndSlot": 30,
-                "color": "#80ED76"
+                "color": "#80ED76",
+                base_duration: 0,
+                min_duration: 0
             },
         ]
     ]
@@ -105,7 +109,9 @@ describe('useCurrentTime', () => {
                             "selected": false,
                             "minuteBeginSlot": 0,
                             "minuteEndSlot": 15,
-                            "color": "#80ED76"
+                            "color": "#80ED76",
+                            base_duration: 0,
+                            min_duration: 0
                         },
                         {
                             "dt_start": "2024-06-14T12:15:00Z",
@@ -120,7 +126,9 @@ describe('useCurrentTime', () => {
                             "selected": false,
                             "minuteBeginSlot": 15,
                             "minuteEndSlot": 30,
-                            "color": "#80ED76"
+                            "color": "#80ED76",
+                            base_duration: 0,
+                            min_duration: 0
                         },
                     ]
                 ]
@@ -146,7 +154,9 @@ describe('useCurrentTime', () => {
                         "selected": false,
                         "minuteBeginSlot": 0,
                         "minuteEndSlot": 15,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     },
                     {
                         "dt_start": "2024-06-14T12:15:00Z",
@@ -161,7 +171,9 @@ describe('useCurrentTime', () => {
                         "selected": false,
                         "minuteBeginSlot": 15,
                         "minuteEndSlot": 30,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     },
                 ]
             ]
@@ -187,7 +199,9 @@ describe('useCurrentTime', () => {
             "selected": false,
             "minuteBeginSlot": 0,
             "minuteEndSlot": 15,
-            "color": "#80ED76"
+            "color": "#80ED76",
+            base_duration: 0,
+            min_duration: 0
         }));
 
         const slots = result.current.timeslots[0];
@@ -215,7 +229,9 @@ describe('useCurrentTime', () => {
             "selected": true,
             "minuteBeginSlot": 0,
             "minuteEndSlot": 15,
-            "color": "#80ED76"
+            "color": "#80ED76",
+            base_duration: 0,
+            min_duration: 0
         }));
 
         const slots = result.current.timeslots[0];
@@ -243,7 +259,9 @@ describe('useCurrentTime', () => {
             "selected": true,
             "minuteBeginSlot": 0,
             "minuteEndSlot": 15,
-            "color": "#80ED76"
+            "color": "#80ED76",
+            base_duration: 0,
+            min_duration: 0
         }));
 
         const slots = result.current.timeslots[0];

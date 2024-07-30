@@ -34,7 +34,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 "dt_start": "2024-06-14T00:15:00Z",
@@ -43,7 +45,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 "dt_start": "2024-06-14T00:30:00Z",
@@ -52,7 +56,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 "dt_start": "2024-06-14T00:45:00Z",
@@ -61,7 +67,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 "dt_start": "2024-06-14T01:00:00Z",
@@ -70,7 +78,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 "dt_start": "2024-06-14T01:15:00Z",
@@ -79,7 +89,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 "dt_start": "2024-06-14T01:30:00Z",
@@ -88,7 +100,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
             {
                 "dt_start": "2024-06-14T01:45:00Z",
@@ -97,7 +111,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
         ];
 
@@ -118,7 +134,9 @@ describe('mappingTimeslots', () => {
                         "selected": false,
                         "minuteBeginSlot": 0,
                         "minuteEndSlot": 15,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     },
                     {
                         "dt_start": "2024-06-14T00:15:00Z",
@@ -133,7 +151,9 @@ describe('mappingTimeslots', () => {
                         "selected": false,
                         "minuteBeginSlot": 15,
                         "minuteEndSlot": 30,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     },
                     {
                         "dt_start": "2024-06-14T00:30:00Z",
@@ -148,7 +168,9 @@ describe('mappingTimeslots', () => {
                         "selected": false,
                         "minuteBeginSlot": 30,
                         "minuteEndSlot": 45,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     },
                     {
                         "dt_start": "2024-06-14T00:45:00Z",
@@ -163,7 +185,9 @@ describe('mappingTimeslots', () => {
                         "selected": false,
                         "minuteBeginSlot": 45,
                         "minuteEndSlot": 59,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     }
                 ]
             ],
@@ -183,7 +207,9 @@ describe('mappingTimeslots', () => {
                         "selected": false,
                         "minuteBeginSlot": 0,
                         "minuteEndSlot": 15,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     },
                     {
                         "dt_start": "2024-06-14T01:15:00Z",
@@ -198,7 +224,9 @@ describe('mappingTimeslots', () => {
                         "selected": false,
                         "minuteBeginSlot": 15,
                         "minuteEndSlot": 30,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     },
                     {
                         "dt_start": "2024-06-14T01:30:00Z",
@@ -213,7 +241,9 @@ describe('mappingTimeslots', () => {
                         "selected": false,
                         "minuteBeginSlot": 30,
                         "minuteEndSlot": 45,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     },
                     {
                         "dt_start": "2024-06-14T01:45:00Z",
@@ -228,7 +258,9 @@ describe('mappingTimeslots', () => {
                         "selected": false,
                         "minuteBeginSlot": 45,
                         "minuteEndSlot": 59,
-                        "color": "#80ED76"
+                        "color": "#80ED76",
+                        base_duration: 0,
+                        min_duration: 0
                     }
                 ]
             ]
@@ -245,7 +277,9 @@ describe('mappingTimeslots', () => {
                 dt_start: 'incorrect data', booked: 0, is_overbooked: false, vacancies: 3,
                 dt_end: '',
                 max_capacity: 0,
-                max_excess: 0
+                max_excess: 0,
+                base_duration: 0,
+                min_duration: 0
             },
         ];
 
@@ -258,7 +292,9 @@ describe('mappingTimeslots', () => {
                 dt_start: '2024-07-07T09:00:00', booked: 0, is_overbooked: false, vacancies: 3,
                 dt_end: '',
                 max_capacity: 0,
-                max_excess: 0
+                max_excess: 0,
+                base_duration: 0,
+                min_duration: 0
             },
         ];
 
@@ -271,7 +307,9 @@ describe('mappingTimeslots', () => {
                 dt_start: '', booked: 0, is_overbooked: false, vacancies: 3,
                 dt_end: '2024-07-07T09:00:00',
                 max_capacity: 0,
-                max_excess: 0
+                max_excess: 0,
+                base_duration: 0,
+                min_duration: 0
             },
         ];
 
@@ -293,7 +331,9 @@ describe('mappingTimeslots', () => {
                 "max_excess": 2,
                 "booked": 0,
                 "vacancies": 12,
-                "is_overbooked": false
+                "is_overbooked": false,
+                base_duration: 0,
+                min_duration: 0
             },
         ];
 

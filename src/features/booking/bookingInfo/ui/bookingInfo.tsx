@@ -1,9 +1,10 @@
 import { Textarea } from "shared/ui/Inputs/Input";
 import { LabelText } from "shared/ui/label";
-import { SelectTag } from "shared/ui/select/selectTag";
 import { Container } from "./styles";
+import { TagsOptions } from "entities/tags";
 
 export const BookingInfo = () => {
+
     return (
         <>
             <Container>
@@ -13,7 +14,7 @@ export const BookingInfo = () => {
 
             <Container>
                 <LabelText>Теги</LabelText>
-                <SelectTag />
+                <TagsOptions isForOrder={true} />
             </Container>
         </>
     );

@@ -1,7 +1,6 @@
 import { Flex } from "shared/ui/flex";
 import { SelectValue } from "shared/ui/select/selectValue";
 import { Container, DateContainer, InputDateContainer, InputTimeContainer, Wrapper } from "./styles";
-import { Typography } from "shared/ui/typography";
 import { SelectCalendarProvider, SelectControl, SelectDateValue, SelectMenu } from "shared/ui/select/selectCalendar";
 import { LabelText } from "shared/ui/label";
 import { SelectDate } from "shared/ui/select/selectCalendar/selectDate";
@@ -21,9 +20,7 @@ export const SelectDateTime = () => {
             <DateContainer>
                 <Flex $gap="6px" $justify="space-between">
                     <InputDateContainer>
-                        <LabelText htmlFor="date-select">
-                            <Typography mode={"small"}>Дата</Typography>
-                        </LabelText>
+                        <LabelText htmlFor="date-select">Дата</LabelText>
                         <SelectCalendarProvider setDate={setSlotDate} date={timeslotDate}>
                             <SelectDate
                                 customMenu={SelectMenu}
@@ -34,9 +31,7 @@ export const SelectDateTime = () => {
                     </InputDateContainer>
 
                     <InputTimeContainer>
-                        <LabelText htmlFor="time-select">
-                            <Typography mode={"small"}>Время</Typography>
-                        </LabelText>
+                        <LabelText htmlFor="time-select">Время</LabelText>
                         <SelectValue
                             options={timesOptions}
                             onChange={setTime}
@@ -48,9 +43,7 @@ export const SelectDateTime = () => {
 
             <Flex $gap="6px" $justify="space-between">
                 <Container>
-                    <LabelText htmlFor="guest-select">
-                        <Typography mode={"small"}>Количество гостей</Typography>
-                    </LabelText>
+                    <LabelText htmlFor="guest-select">Количество гостей</LabelText>
                     <SelectIncrement
                         options={[
                             { value: '1', label: '1' },
@@ -74,9 +67,7 @@ export const SelectDateTime = () => {
                 </Container>
 
                 <Container>
-                    <LabelText htmlFor="duration-select">
-                        <Typography mode={"small"}>Длительность</Typography>
-                    </LabelText>
+                    <LabelText htmlFor="duration-select">Длительность</LabelText>
                     <SelectTimeIncrement
                           options={durationObjects}
                           onChangeOption={setDurationTime}
