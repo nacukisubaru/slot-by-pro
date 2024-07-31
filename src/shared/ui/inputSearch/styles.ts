@@ -1,6 +1,7 @@
 import { styled } from "styled-components";
 import icon from "../../assets/icons/magnifying-glass.png";
 import { HOST } from "shared/consts/https";
+import { MAIN_COLOR, SHADOW_COLOR } from "shared/consts";
 
 export const Input = styled.input`
     border-width: 1px;
@@ -15,9 +16,10 @@ export const Input = styled.input`
     color: black;
 
     &:focus {
+        border-color: ${MAIN_COLOR};
+        box-shadow: 0 0 5px ${SHADOW_COLOR};
         outline: none;
     }
-
 `;
 
 export const InputWrapper = styled.div`
@@ -33,4 +35,10 @@ export const InputWrapper = styled.div`
         bottom: 4px;
         left: -3px;
     }
+`;
+
+export const Close = styled.div`
+    position: absolute;
+    right: 6px;
+    top: -2%;
 `;
