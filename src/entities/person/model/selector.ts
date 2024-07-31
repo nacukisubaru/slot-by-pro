@@ -16,12 +16,12 @@ export const selectPersonListLoader = createSelector(
     (state: PersonState) => state.loading
 );
 
-export const selectNext = createSelector(
-    selectPersonBase,
-    (state: PersonState) => state.next
-);
-
 export const selectPersonError = createSelector(
     selectPersonBase,
     (state: PersonState) => state.error
+);
+
+export const selectFilter = createSelector(
+    selectPersonBase,
+    (state: PersonState) => state.filter
 );

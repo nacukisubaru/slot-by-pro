@@ -10,5 +10,8 @@ export const getPersons = createAsyncThunk<PersonResponse, PersonParams>(
             return data;
         }
         return await thunkAxiosGet({ path: `/api/v1/persons`, params, rejectWithValue });
+    },
+    {
+        getPendingMeta: (params) => params
     }
 );

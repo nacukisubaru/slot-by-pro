@@ -1,12 +1,16 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { PersonState, PersonResponse } from './types';
 import { getPersons } from './personThunk';
+import { getPageFromPayload } from 'shared/helpers';
 
 const initialState: PersonState = {
     persons: [],
-    page: '',
+    filter: {
+        page: 1,
+        search: ''
+    },
     loading: false,
-    error: null
+    error: null,
 };
 
 const personSlice = createSlice({
@@ -16,26 +20,25 @@ const personSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            .addCase(getPersons.pending, (state) => {
+            .addCase(getPersons.pending, (state, action) => {
                 state.loading = true;
                 state.error = null;
+                state.filter = action.meta.arg;
             })
             .addCase(getPersons.fulfilled, (state, action: PayloadAction<PersonResponse>) => {
                 state.persons = action.payload.results;
-                const urlNext = action.payload.next;
-                if (urlNext) {
-                    const url = new URL(urlNext);
-                    const page = url.searchParams.get('page');
-                    if (page) { 
-                        state.page = page;
-                    }
+                const page = getPageFromPayload(action as PayloadAction<{ next: string }>);
+                if (page) {
+                    state.filter.page = page;
+                } else {
+                    delete state.filter.page;
                 }
                 state.loading = false;
             })
             .addCase(getPersons.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
-            });
+            })
     }
 });
 

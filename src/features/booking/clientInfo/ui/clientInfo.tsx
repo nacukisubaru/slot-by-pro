@@ -1,12 +1,12 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Input, Textarea } from "shared/ui/Inputs/Input";
 import { LabelText } from "shared/ui/label";
 import { Container } from "./styles";
 import { useHookFormMask } from 'use-mask-input';
 import { useForm, Controller } from 'react-hook-form';
 import { TagsOptions } from "entities/tags";
-import { useAppDispatch } from "shared/lib/store";
-import { getPersons, usePerson } from "entities/person";
+import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { getPersons, selectFilter, usePerson } from "entities/person";
 import { unmaskPhone } from "shared/lib/string";
 
 type FormValues = {
@@ -23,10 +23,11 @@ export const ClientInfo = () => {
             notes: ''
         }
     });
-    
+
     const registerWithMask = useHookFormMask(register);
     const phoneValue = watch('phone');
     const dispatch = useAppDispatch();
+    const filter = useAppSelector(selectFilter)
     const { person } = usePerson();
 
     useEffect(() => {
@@ -38,7 +39,7 @@ export const ClientInfo = () => {
     useEffect(() => {
         const search = unmaskPhone(phoneValue);
         if (search) {
-            dispatch(getPersons({ search }));
+            dispatch(getPersons({...filter, search }));
         }
     }, [phoneValue, dispatch]);
 
