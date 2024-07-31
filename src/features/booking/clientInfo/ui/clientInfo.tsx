@@ -59,6 +59,7 @@ export const ClientInfo = () => {
                             {...registerWithMask("phone", ['+7 (999) 999-99-99'], { required: true })}
                             value={field.value}
                             onChange={(e) => field.onChange(e)}
+                            disabled={!!person?.phone}
                         />
                     )}
                 />
@@ -71,6 +72,7 @@ export const ClientInfo = () => {
                     render={({ field }) => (
                         <Input 
                             {...field}
+                            disabled={!!person?.name}
                         />
                     )}
                 />
@@ -84,13 +86,14 @@ export const ClientInfo = () => {
                         <Textarea 
                             defaultValue={'dsfsd'}
                             {...field}
+                            disabled={!!person?.notes}
                         />
                     )}
                 />
             </Container>
             <Container>
                 <LabelText>Теги</LabelText>
-                <TagsOptions isForOrder={false} />
+                <TagsOptions isForOrder={false} tagsOptions={person?.tags} />
             </Container>
         </form>
     );

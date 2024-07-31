@@ -26,12 +26,12 @@ export const PersonList = () => {
         ]));
     }, [persons]);
 
-    const selectPerson = (person: unknown[]) => {
+    const selectPerson = (personIndex: number) => {
+        const person = persons[personIndex];
         if (person) {
+
             setPerson({
-                name: person[0] as string,
-                phone: person[1] as string,
-                notes: person[2] as string
+                ...person
             });
         }
     }

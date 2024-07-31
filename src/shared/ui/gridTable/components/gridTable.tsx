@@ -8,7 +8,7 @@ import { InView } from 'react-intersection-observer';
 interface GridTableProps {
     headers?: string[];
     rows: React.ReactNode[][];
-    onClickOnCard?: (row: unknown[]) => void;
+    onClickOnCard?: (rowIndex: number) => void;
     onScrollEnd?: () => void;
 }
 
@@ -20,7 +20,7 @@ export const GridTable: React.FC<GridTableProps> = ({ headers, rows, onClickOnCa
             {headers && <TableHeader headers={headers} />}
             <Rows>
                 {rows.map((row, rowIndex) => (
-                    <BasicCard onClick={() => { onClickOnCard && onClickOnCard(row) }} key={rowIndex}>
+                    <BasicCard onClick={() => { onClickOnCard && onClickOnCard(rowIndex) }} key={rowIndex}>
                         <RowContainer columns={columnCount}>
                             {row.map((cell, cellIndex) => (
                                 <Cell key={cellIndex}>

@@ -1,19 +1,25 @@
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { FC, useEffect, useState } from "react";
-import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForPerson } from "entities/tags";
+import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForPerson, selectTagsForPersonMap } from "entities/tags";
 import { Option } from "shared/types"
 import { SelectTag } from "shared/ui/select/selectTag";
 
 interface TagsOptionsProps {
-    isForOrder?: boolean
+    isForOrder?: boolean,
+    tagsOptions?: string[],
 }
 
 export const TagsOptions: FC<TagsOptionsProps> = ({
-    isForOrder = false
+    isForOrder = false,
+    tagsOptions,
 }) => {
     const dispatch = useAppDispatch();
     const [options, setOptions] = useState<Option[]>([]);
+    const [values, setValues] = useState<Option[]>([]);
+    const [isReadonly, setReadonly] = useState<boolean>(false);
+
     const tags = useAppSelector(isForOrder ? selectTagsForOrder : selectTagsForPerson);
+    const tagsForPerson = useAppSelector(selectTagsForPersonMap);
 
     useEffect(() => {
         if (!tags.length) {
@@ -27,9 +33,37 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
 
     useEffect(() => {
         setOptions(tags.map(tag => {
-            return {value: tag.color, label: tag.name};
+            return { value: tag.color, label: tag.name };
         }));
+        setReadonly(false);
     }, [tags]);
 
-    return <SelectTag options={options} />;
+    useEffect(() => {
+        setValues([]);
+        setReadonly(false);
+        if (tagsOptions) {
+            const options: Option[] = [];
+            tagsOptions.forEach((tag) => {
+                const option: Option = {
+                    value: "",
+                    label: ""
+                };
+
+                if (!isForOrder) {
+                    const value = tagsForPerson.get(tag);
+                    if (value) {
+                        option.value = value;
+                    }
+                }
+
+                option.label = tag;
+                options.push(option);
+                setReadonly(true);
+            });
+
+            setValues(options);
+        }
+    }, [tagsOptions]);
+
+    return <SelectTag options={options} value={values} readonly={isReadonly} />;
 }

@@ -13,6 +13,7 @@ export interface PersonData {
     name: string;
     phone: string;
     notes: string;
+    tags: string[];
 }
 
 export interface PersonState {
