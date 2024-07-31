@@ -2,10 +2,10 @@
 import { FC, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { Place } from "../model/types";
-import { getPlaces } from "entities/hallmap";
-import { selectPlaces } from "../model/selectors";
 import { Container } from "./styles";
 import { PlacesItem } from "./placesItem";
+import { getPlaces } from "../model/placesThunk";
+import { selectPlaces } from "../model/selectors";
 
 interface PlacesListProps {
     selectPlace: (placeId: number) => void

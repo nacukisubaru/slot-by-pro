@@ -1,11 +1,22 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { thunkAxiosGet, thunkAxiosPost } from 'shared/api/thunkQuery'
-import { HallmapResources, LayoutItem, LayoutItemResponce, Resource, ResourceResponce, ResourcesFree, ResourcesFreeParams, ResourcesState, ResourcesStateParams, ResourceType, ResourceTypeResponce } from './types';
+import {
+    HallmapResources, LayoutItem, LayoutItemResponce,
+    Resource, ResourceResponce,
+    ResourcesFree, ResourcesFreeParams,
+    ResourcesState, ResourcesStateParams,
+    ResourceType, ResourceTypeResponce
+} from './types';
 import { TNext } from 'shared/types';
+import { mockHallmapResources } from './mock';
 
 export const getHallmapResources = createAsyncThunk<HallmapResources>(
     '/api/v1/resources',
     async (_, { rejectWithValue }) => {
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            return mockHallmapResources;
+        }
+
         let next: TNext = '';
         const resources: Resource[] = [];
         const resourceTypes: ResourceType[] = [];
@@ -29,7 +40,7 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
             }
 
             next = resourcesResponse.next || resourceTypesResponse.next || layoutItemsResponse.next;
-            
+
             if (next) {
                 const url = new URL(next);
                 next = url.searchParams.get('page');
@@ -44,23 +55,16 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
     }
 );
 
-export const getPlaces = createAsyncThunk(
-    'getPlaces',
-    async (_, { rejectWithValue }) => {
-       return await thunkAxiosGet({ path: `/api/v1/places`, rejectWithValue });
-    }
-);
-
 export const getResourcesState = createAsyncThunk<ResourcesState[], ResourcesStateParams>(
     'getResourcesState',
     async (params, { rejectWithValue }) => {
-       return await thunkAxiosPost({ path: `/api/v1/resources/state`, params, rejectWithValue });
+        return await thunkAxiosPost({ path: `/api/v1/resources/state`, params, rejectWithValue });
     }
 );
 
 export const getResourcesFree = createAsyncThunk<ResourcesFree[], ResourcesFreeParams>(
     'getResourcesFree',
     async (params, { rejectWithValue }) => {
-       return await thunkAxiosPost({ path: `/api/v1/resources/free`, params, rejectWithValue });
+        return await thunkAxiosPost({ path: `/api/v1/resources/free`, params, rejectWithValue });
     }
 );
