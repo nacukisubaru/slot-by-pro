@@ -17,4 +17,5 @@ export interface BasicCardProps {
     isRoundedCorners?: boolean,
     border?: string,
     show?: boolean
+    onClick?: () => void
 }

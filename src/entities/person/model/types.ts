@@ -9,6 +9,12 @@ export interface Person {
     notes: string;
 }
 
+export interface PersonData {
+    name: string;
+    phone: string;
+    notes: string;
+}
+
 export interface PersonState {
     persons: Person[];
     page: string;

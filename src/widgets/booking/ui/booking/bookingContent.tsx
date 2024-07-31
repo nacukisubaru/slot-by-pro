@@ -4,15 +4,16 @@ import { FlexContainer } from "./styles";
 import { BookingPanel } from "./bookingPanel";
 import { ResourcesPanel } from "features/booking/resourcesPanel";
 import { useCard } from "shared/lib/basicCard";
-import { PersonList } from "entities/person";
+import { PersonList, PersonProvider } from "entities/person";
 
 export const BookingContent = () => {
     const { isCardVisible } = useCard();
     return (
-        <>
+        <PersonProvider>
             <BasicCard show={isCardVisible} variant={"secondary"} >
                 <PersonList />
             </BasicCard>
+
             <FlexContainer $show={!isCardVisible}>
                 <ResourcesPanel />
                 <HallmapTables
@@ -22,6 +23,6 @@ export const BookingContent = () => {
                 />
             </FlexContainer>
             <BookingPanel />
-        </>
+        </PersonProvider>
     );
 }

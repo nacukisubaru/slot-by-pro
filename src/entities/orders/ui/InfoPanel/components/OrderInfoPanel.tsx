@@ -27,6 +27,7 @@ export const OrderInfoPanel = () => {
             await dispatch(toStartVisitForOrder({ id: selectedId }));
         }
     }
+    
     useEffect(() => {
         if (selectedId) {
             setShouldFetch(true);
