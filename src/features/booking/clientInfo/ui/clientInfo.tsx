@@ -23,19 +23,18 @@ export const ClientInfo = () => {
             notes: ''
         }
     });
+    
     const registerWithMask = useHookFormMask(register);
     const phoneValue = watch('phone');
     const dispatch = useAppDispatch();
     const { person } = usePerson();
 
-    // Initial setup of form values based on context data
     useEffect(() => {
         setValue('phone', person?.phone || '');
         setValue('name', person?.name || '');
         setValue('notes', person?.notes || '');
     }, [person, setValue]);
 
-    // Fetch persons when phone value changes
     useEffect(() => {
         const search = unmaskPhone(phoneValue);
         if (search) {
@@ -45,7 +44,6 @@ export const ClientInfo = () => {
 
     const onSubmit = (data: FormValues) => {
         console.log(data);
-        // Handle form submission here
     };
 
     return (
@@ -93,7 +91,6 @@ export const ClientInfo = () => {
                 <LabelText>Теги</LabelText>
                 <TagsOptions isForOrder={false} />
             </Container>
-            <button type="submit">Сохранить</button>
         </form>
     );
 };

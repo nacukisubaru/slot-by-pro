@@ -2,7 +2,7 @@ import { FC } from "react";
 import { Input, InputWrapper } from "./styles";
 
 interface InputSearch {
-    onChange: () => void;
+    onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export const InputSearch: FC<InputSearch> = ({onChange}) => {

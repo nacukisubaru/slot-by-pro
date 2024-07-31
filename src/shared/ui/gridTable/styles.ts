@@ -11,7 +11,11 @@ export const RowContainer = styled.div<{ columns: number }>`
 `;
 
 export const Container = styled.div`
-    overflow-x: auto;
 `;
 
 export const Cell = styled.div``;
+
+export const Rows = styled.div`
+    overflow-x: auto;
+    height: 89vh;
+`;

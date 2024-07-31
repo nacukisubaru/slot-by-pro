@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Typography } from "shared/ui/typography";
-import { Cell, Container, RowContainer } from "../styles";
+import { Cell, Container, RowContainer, Rows } from "../styles";
 import { TableHeader } from "./tableHeader";
 import { BasicCard } from "shared/ui/cards/basicCard";
 
@@ -16,17 +16,19 @@ export const GridTable: React.FC<GridTableProps> = ({ headers, rows, onClickOnCa
     return (
         <Container>
             {headers && <TableHeader headers={headers} />}
-            {rows.map((row, rowIndex) => (
-                <BasicCard onClick={() => {onClickOnCard && onClickOnCard(row)}}>
-                    <RowContainer key={rowIndex} columns={columnCount}>
-                        {row.map((cell, cellIndex) => (
-                            <Cell key={cellIndex}>
-                                <Typography>{cell}</Typography>
-                            </Cell>
-                        ))}
-                    </RowContainer>
-                </BasicCard>
-            ))}
+            <Rows>
+                {rows.map((row, rowIndex) => (
+                    <BasicCard onClick={() => { onClickOnCard && onClickOnCard(row) }}>
+                        <RowContainer key={rowIndex} columns={columnCount}>
+                            {row.map((cell, cellIndex) => (
+                                <Cell key={cellIndex}>
+                                    <Typography>{cell}</Typography>
+                                </Cell>
+                            ))}
+                        </RowContainer>
+                    </BasicCard>
+                ))}
+            </Rows>
         </Container>
     );
 };
