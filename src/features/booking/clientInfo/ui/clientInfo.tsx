@@ -31,7 +31,6 @@ export const ClientInfo = () => {
     const filter = useAppSelector(selectFilter)
     const { person } = usePerson();
     const { showCard } = useCard();
-    const [searchTerm, setSearchTerm] = useState<string>('');
     
     useEffect(() => {
         setValue('phone', person?.phone || '');
@@ -40,8 +39,8 @@ export const ClientInfo = () => {
     }, [person, setValue]);
 
     const debouncedDispatch = useDebounceCallback(
-        () => {
-            dispatch(getPersons({ ...filter, search: searchTerm }));
+        (search: string) => {
+            dispatch(getPersons({ ...filter, search }));
         },
         500
     );
@@ -53,9 +52,11 @@ export const ClientInfo = () => {
         field.onChange(event);
         const phone = event.target.value;
         const search = unmaskPhone(phone);
-        setSearchTerm(search);
-        debouncedDispatch();
-        showCard();
+        const lengthSearchStr = search.length;
+        if (lengthSearchStr > 5 || !lengthSearchStr) {
+            debouncedDispatch(search);
+            showCard();
+        }
     }
 
     const onSubmit = (data: FormValues) => {
