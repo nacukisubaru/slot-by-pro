@@ -19,9 +19,9 @@ export const Cell = styled.div`
         width: 100%;
     }
 
-    white-space: nowrap; /* Запрещает перенос текста на новую строку */
-            overflow: hidden; /* Скрывает переполненный текст */
-            text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 `;
 
 export const Rows = styled.div`
