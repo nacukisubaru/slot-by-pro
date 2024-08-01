@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { Typography } from "shared/ui/typography";
-import { Cell, Container, RowContainer, Rows } from "../styles";
+import { Card, Cell, Container, RowContainer, Rows } from "../styles";
 import { TableHeader } from "./tableHeader";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { InView } from 'react-intersection-observer';
+import { Truncate } from "shared/ui/truncate";
 
 interface GridTableProps {
     headers?: string[];
@@ -17,18 +18,21 @@ export const GridTable: React.FC<GridTableProps> = ({ headers, rows, onClickOnCa
 
     return (
         <Container>
-            {headers && <TableHeader headers={headers} />}
             <Rows>
+                {headers && <TableHeader headers={headers} />}
                 {rows.map((row, rowIndex) => (
-                    <BasicCard onClick={() => { onClickOnCard && onClickOnCard(rowIndex) }} key={rowIndex}>
+                    <Card
+                        onClick={() => { onClickOnCard && onClickOnCard(rowIndex) }}
+                        key={rowIndex}
+                    >
                         <RowContainer columns={columnCount}>
                             {row.map((cell, cellIndex) => (
                                 <Cell key={cellIndex}>
-                                    <Typography>{cell}</Typography>
+                                    <Typography truncate={true}>{cell}</Typography>
                                 </Cell>
                             ))}
                         </RowContainer>
-                    </BasicCard>
+                    </Card>
                 ))}
                 <InView
                     as="div"

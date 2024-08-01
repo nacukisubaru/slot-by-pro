@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import { ChangeEvent, useEffect } from "react";
 import { Input, Textarea } from "shared/ui/Inputs/Input";
 import { LabelText } from "shared/ui/label";
 import { Container } from "./styles";
 import { useHookFormMask } from 'use-mask-input';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, ControllerRenderProps } from 'react-hook-form';
 import { TagsOptions } from "entities/tags";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { getPersons, selectFilter, usePerson } from "entities/person";
@@ -16,7 +16,7 @@ type FormValues = {
 };
 
 export const ClientInfo = () => {
-    const { register, control, watch, setValue, handleSubmit } = useForm<FormValues>({
+    const { register, control, setValue, handleSubmit } = useForm<FormValues>({
         defaultValues: {
             phone: '',
             name: '',
@@ -25,7 +25,6 @@ export const ClientInfo = () => {
     });
 
     const registerWithMask = useHookFormMask(register);
-    const phoneValue = watch('phone');
     const dispatch = useAppDispatch();
     const filter = useAppSelector(selectFilter)
     const { person } = usePerson();
@@ -36,12 +35,16 @@ export const ClientInfo = () => {
         setValue('notes', person?.notes || '');
     }, [person, setValue]);
 
-    useEffect(() => {
-        const search = unmaskPhone(phoneValue);
+    const getPersonsByPhone = (
+        event: ChangeEvent<HTMLInputElement>, 
+        field: ControllerRenderProps<FormValues, "phone">
+    ) => {
+        field.onChange(event);
+        const search = unmaskPhone(field.value);
         if (search) {
             dispatch(getPersons({...filter, search }));
         }
-    }, [phoneValue, dispatch]);
+    }
 
     const onSubmit = (data: FormValues) => {
         console.log(data);
@@ -58,7 +61,7 @@ export const ClientInfo = () => {
                         <Input 
                             {...registerWithMask("phone", ['+7 (999) 999-99-99'], { required: true })}
                             value={field.value}
-                            onChange={(e) => field.onChange(e)}
+                            onChange={(e) => getPersonsByPhone(e, field)}
                             disabled={!!person?.phone}
                         />
                     )}

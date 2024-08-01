@@ -4,6 +4,7 @@ export const GridContainer = styled.div`
     display: grid;
     grid-template-columns: minmax(50px, auto) minmax(50px, auto);
     width: 100vw;
+    height: 100vh;
 
     @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
         grid-template-columns: minmax(50px, auto) minmax(50px, 360px);

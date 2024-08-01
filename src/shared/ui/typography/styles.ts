@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { TypographyTextProps } from "./types";
 import { MAIN_TEXT_COLOR, TEXT_COLOR } from "shared/consts";
 
@@ -26,8 +26,14 @@ export const TypographyText = styled.p<TypographyTextProps>`
     font-weight: ${props => props.$isBold ? '600' : '400'};
     color: ${props => props.$isMainColor ? MAIN_TEXT_COLOR : TEXT_COLOR};
     margin: 0;
+
+    ${props => props.$truncate && css`
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    `}
 `;
 
-export const TypographyContainer = styled.div<{$marginBottom?: string}>`
+export const TypographyContainer = styled.div<{ $marginBottom?: string }>`
     margin-bottom: ${props => props.$marginBottom || '6px'};
 `;
