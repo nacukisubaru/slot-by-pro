@@ -1,4 +1,4 @@
-import { ChangeEvent, useEffect } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import { Input, Textarea } from "shared/ui/Inputs/Input";
 import { LabelText } from "shared/ui/label";
 import { Container } from "./styles";
@@ -9,6 +9,7 @@ import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { getPersons, selectFilter, usePerson } from "entities/person";
 import { unmaskPhone } from "shared/lib/string";
 import { useCard } from "shared/lib/basicCard";
+import { useDebounceCallback } from "shared/lib/debounce";
 
 type FormValues = {
     phone: string;
@@ -30,12 +31,20 @@ export const ClientInfo = () => {
     const filter = useAppSelector(selectFilter)
     const { person } = usePerson();
     const { showCard } = useCard();
-
+    const [searchTerm, setSearchTerm] = useState<string>('');
+    
     useEffect(() => {
         setValue('phone', person?.phone || '');
         setValue('name', person?.name || '');
         setValue('notes', person?.notes || '');
     }, [person, setValue]);
+
+    const debouncedDispatch = useDebounceCallback(
+        () => {
+            dispatch(getPersons({ ...filter, search: searchTerm }));
+        },
+        500
+    );
 
     const getPersonsByPhone = (
         event: ChangeEvent<HTMLInputElement>, 
@@ -44,7 +53,8 @@ export const ClientInfo = () => {
         field.onChange(event);
         const phone = event.target.value;
         const search = unmaskPhone(phone);
-        dispatch(getPersons({...filter, search }));
+        setSearchTerm(search);
+        debouncedDispatch();
         showCard();
     }
 

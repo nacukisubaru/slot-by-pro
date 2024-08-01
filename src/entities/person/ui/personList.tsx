@@ -10,6 +10,7 @@ import { getPersons } from "../model/personThunk";
 import { Flex } from "shared/ui/flex";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { useCard } from "shared/lib/basicCard";
+import { useDebounceCallback } from "shared/lib/debounce";
 
 type Row = React.ReactNode[];
 
@@ -21,6 +22,7 @@ export const PersonList = () => {
     const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
     const { setPerson } = usePerson();
     const { hideCard } = useCard();
+    const [searchTerm, setSearchTerm] = useState<string>('');
 
     useEffect(() => {
         setRows(persons.map(person => [
@@ -39,9 +41,17 @@ export const PersonList = () => {
         }
     }
 
-    const search = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const debouncedDispatch = useDebounceCallback(
+        () => {
+            dispatch(getPersons({ ...filter, search: searchTerm }));
+        },
+        500
+    );
+
+    const search = async (event: React.ChangeEvent<HTMLInputElement>) => {
         const search = event.target.value;
-        dispatch(getPersons({ ...filter, search }));
+        await setSearchTerm(search);
+        debouncedDispatch();
     };
 
     const getByNextPage = () => {
@@ -58,7 +68,7 @@ export const PersonList = () => {
                         <SearchContainer>
                             <InputSearch onChange={search} />
                         </SearchContainer>
-                        <CloseIconButton onClick={hideCard}/>
+                        <CloseIconButton onClick={hideCard} />
                     </Flex>
                 </Header>
                 <GridTable
