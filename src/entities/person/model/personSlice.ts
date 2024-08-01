@@ -26,12 +26,15 @@ const personSlice = createSlice({
                 state.filter = action.meta.arg;
             })
             .addCase(getPersons.fulfilled, (state, action: PayloadAction<PersonResponse>) => {
-                state.persons = action.payload.results;
+                const persons = action.payload.results;
                 const page = getPageFromPayload(action as PayloadAction<{ next: string }>);
+                // state.persons = state.persons.concat(persons);
+                state.persons =persons;
+                
                 if (page) {
                     state.filter.page = page;
                 } else {
-                    delete state.filter.page;
+                   delete state.filter.page;
                 }
                 state.loading = false;
             })

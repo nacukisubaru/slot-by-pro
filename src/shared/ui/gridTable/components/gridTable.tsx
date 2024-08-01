@@ -2,9 +2,7 @@ import React, { useState } from "react";
 import { Typography } from "shared/ui/typography";
 import { Card, Cell, Container, RowContainer, Rows } from "../styles";
 import { TableHeader } from "./tableHeader";
-import { BasicCard } from "shared/ui/cards/basicCard";
 import { InView } from 'react-intersection-observer';
-import { Truncate } from "shared/ui/truncate";
 
 interface GridTableProps {
     headers?: string[];

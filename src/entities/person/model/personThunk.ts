@@ -7,7 +7,12 @@ export const getPersons = createAsyncThunk<PersonResponse, PersonParams>(
     'getPersons',
     async (params, { rejectWithValue }) => {
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-            return data;
+            let page: number = 1;
+            if (params.page) {
+                page = params.page;
+            }
+            const data2: any = data;
+            return data2[page];
         }
         return await thunkAxiosGet({ path: `/api/v1/persons`, params, rejectWithValue });
     },

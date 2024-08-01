@@ -22,7 +22,6 @@ export const PersonList = () => {
     const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
     const { setPerson } = usePerson();
     const { hideCard } = useCard();
-    const [searchTerm, setSearchTerm] = useState<string>('');
 
     useEffect(() => {
         setRows(persons.map(person => [
@@ -42,16 +41,15 @@ export const PersonList = () => {
     }
 
     const debouncedDispatch = useDebounceCallback(
-        () => {
-            dispatch(getPersons({ ...filter, search: searchTerm }));
+        (search: string) => {
+            dispatch(getPersons({ ...filter, search }));
         },
         500
     );
 
     const search = async (event: React.ChangeEvent<HTMLInputElement>) => {
         const search = event.target.value;
-        await setSearchTerm(search);
-        debouncedDispatch();
+        debouncedDispatch(search);
     };
 
     const getByNextPage = () => {

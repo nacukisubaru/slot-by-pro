@@ -25,8 +25,8 @@ export const Cell = styled.div`
 `;
 
 export const Rows = styled.div`
-    overflow-x: auto;
-    height: 91vh;
+    overflow: auto;
+    height: 85vh;
 `;
 
 export const Card = styled.div`
