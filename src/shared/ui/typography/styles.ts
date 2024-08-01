@@ -32,6 +32,10 @@ export const TypographyText = styled.p<TypographyTextProps>`
         overflow: hidden;
         text-overflow: ellipsis;
     `}
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
 `;
 
 export const TypographyContainer = styled.div<{ $marginBottom?: string }>`

@@ -32,7 +32,8 @@ export const Rows = styled.div`
 export const Card = styled.div`
     border-radius: 24px;
     background: #FFFFFF;
-
+    cursor: pointer;
+    
     @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
         width: fit-content;
     }

@@ -8,6 +8,7 @@ import { TagsOptions } from "entities/tags";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { getPersons, selectFilter, usePerson } from "entities/person";
 import { unmaskPhone } from "shared/lib/string";
+import { useCard } from "shared/lib/basicCard";
 
 type FormValues = {
     phone: string;
@@ -28,6 +29,7 @@ export const ClientInfo = () => {
     const dispatch = useAppDispatch();
     const filter = useAppSelector(selectFilter)
     const { person } = usePerson();
+    const { showCard } = useCard();
 
     useEffect(() => {
         setValue('phone', person?.phone || '');
@@ -40,10 +42,10 @@ export const ClientInfo = () => {
         field: ControllerRenderProps<FormValues, "phone">
     ) => {
         field.onChange(event);
-        const search = unmaskPhone(field.value);
-        if (search) {
-            dispatch(getPersons({...filter, search }));
-        }
+        const phone = event.target.value;
+        const search = unmaskPhone(phone);
+        dispatch(getPersons({...filter, search }));
+        showCard();
     }
 
     const onSubmit = (data: FormValues) => {
