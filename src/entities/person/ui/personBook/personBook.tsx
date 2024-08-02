@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectFilter, selectPersons } from "../model/selector";
+import { selectFilter, selectPersons } from "../../model/selector";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { GridTable } from "shared/ui/gridTable";
-import { usePerson } from "../lib/hooks/usePerson";
+import { usePerson } from "../../lib/hooks/usePerson";
 import { InputSearch } from "shared/ui/inputSearch";
 import { Content, Header, SearchContainer } from "./styles";
-import { getPersons } from "../model/personThunk";
+import { getPersons } from "../../model/personThunk";
 import { Flex } from "shared/ui/flex";
-import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
-import { useCard } from "shared/lib/basicCard";
 import { useDebounceCallback } from "shared/lib/debounce";
+import { Typography } from "shared/ui/typography";
+import { PersonBookHeader } from "./personBookHeader";
 
 type Row = React.ReactNode[];
 
@@ -20,8 +20,7 @@ export const PersonList = () => {
     const dispatch = useAppDispatch();
     const [rows, setRows] = useState<Row[]>([]);
     const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
-    const { setPerson } = usePerson();
-    const { hideCard } = useCard();
+    const { setPerson, searchMode, isOpenPersonBook } = usePerson();
 
     useEffect(() => {
         setRows(persons.map(person => [
@@ -57,18 +56,19 @@ export const PersonList = () => {
             dispatch(getPersons(filter));
         }
     }
-
     return (
-        <BasicCard variant={"secondary"}>
+        <BasicCard show={isOpenPersonBook} variant={"secondary"}>
             <Content>
-                <Header>
-                    <Flex $justify="space-between">
+                <PersonBookHeader>
+                    {searchMode === "searchByName" ? (
                         <SearchContainer>
                             <InputSearch onChange={search} />
                         </SearchContainer>
-                        <CloseIconButton onClick={hideCard} />
-                    </Flex>
-                </Header>
+                    ) : (
+                        <Typography mode={"large"}>Поиск по номеру телефона: {filter.search}</Typography>
+                    )}
+                </PersonBookHeader>
+                
                 <GridTable
                     headers={headers}
                     rows={rows}

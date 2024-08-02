@@ -1,20 +1,15 @@
-import { BasicCard } from "shared/ui/cards/basicCard";
 import { HallmapTables } from "widgets/hallmapTables";
 import { FlexContainer } from "./styles";
 import { BookingPanel } from "./bookingPanel";
 import { ResourcesPanel } from "features/booking/resourcesPanel";
-import { useCard } from "shared/lib/basicCard";
-import { PersonList, PersonProvider } from "entities/person";
+import { PersonList, usePerson } from "entities/person";
 
 export const BookingContent = () => {
-    const { isCardVisible } = useCard();
+    const { isOpenPersonBook } = usePerson();
     return (
-        <PersonProvider>
-            <BasicCard show={isCardVisible} variant={"secondary"} >
-                <PersonList />
-            </BasicCard>
-
-            <FlexContainer $show={!isCardVisible}>
+        <>
+            <PersonList />
+            <FlexContainer $show={!isOpenPersonBook}>
                 <ResourcesPanel />
                 <HallmapTables
                     hallmapId="hallmap-modal"
@@ -23,6 +18,6 @@ export const BookingContent = () => {
                 />
             </FlexContainer>
             <BookingPanel />
-        </PersonProvider>
+        </>
     );
 }

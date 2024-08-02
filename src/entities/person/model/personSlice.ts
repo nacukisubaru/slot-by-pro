@@ -17,6 +17,9 @@ const personSlice = createSlice({
     name: 'person',
     initialState,
     reducers: {
+        resetSearch: (state) => {
+            state.filter.search = '';
+        }
     },
     extraReducers: (builder) => {
         builder
@@ -29,8 +32,8 @@ const personSlice = createSlice({
                 const persons = action.payload.results;
                 const page = getPageFromPayload(action as PayloadAction<{ next: string }>);
                 // state.persons = state.persons.concat(persons);
-                state.persons =persons;
-                
+                state.persons = persons;
+
                 if (page) {
                     state.filter.page = page;
                 } else {
@@ -46,3 +49,4 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
+export const { resetSearch } = personSlice.actions;

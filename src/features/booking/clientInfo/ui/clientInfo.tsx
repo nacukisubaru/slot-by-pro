@@ -1,4 +1,4 @@
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useRef } from "react";
 import { Input, Textarea } from "shared/ui/Inputs/Input";
 import { LabelText } from "shared/ui/label";
 import { Container } from "./styles";
@@ -8,8 +8,8 @@ import { TagsOptions } from "entities/tags";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { getPersons, selectFilter, usePerson } from "entities/person";
 import { unmaskPhone } from "shared/lib/string";
-import { useCard } from "shared/lib/basicCard";
 import { useDebounceCallback } from "shared/lib/debounce";
+import { selectPersons } from "entities/person/model/selector";
 
 type FormValues = {
     phone: string;
@@ -29,9 +29,10 @@ export const ClientInfo = () => {
     const registerWithMask = useHookFormMask(register);
     const dispatch = useAppDispatch();
     const filter = useAppSelector(selectFilter)
-    const { person } = usePerson();
-    const { showCard } = useCard();
-    
+    const { person, searchMode, setOpenPersonBook, setSearchMode } = usePerson();
+    const phoneMask = useRef('+7 (999) 999-99-99');
+    const persons = useAppSelector(selectPersons);
+
     useEffect(() => {
         setValue('phone', person?.phone || '');
         setValue('name', person?.name || '');
@@ -53,15 +54,33 @@ export const ClientInfo = () => {
         const phone = event.target.value;
         const search = unmaskPhone(phone);
         const lengthSearchStr = search.length;
-        if (lengthSearchStr > 5 || !lengthSearchStr) {
+        setSearchMode("searchByPhone");
+        
+        if (lengthSearchStr > 5) {
             debouncedDispatch(search);
-            showCard();
+            setOpenPersonBook(true);
+        } else if (lengthSearchStr < 5) {
+            setOpenPersonBook(false);
+            setSearchMode("searchByName");
         }
     }
 
     const onSubmit = (data: FormValues) => {
         console.log(data);
     };
+
+    useEffect(() => {
+        if (searchMode === "searchByName") {
+            setValue('phone', '');
+        }
+    }, [searchMode]);
+
+    useEffect(() => {
+        if (unmaskPhone(phoneMask.current).length === filter.search.length && !persons.length) {
+            setOpenPersonBook(false);
+            setSearchMode("searchByName");
+        }
+    }, [persons, filter]);
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -72,10 +91,9 @@ export const ClientInfo = () => {
                     control={control}
                     render={({ field }) => (
                         <Input 
-                            {...registerWithMask("phone", ['+7 (999) 999-99-99'], { required: true })}
+                            {...registerWithMask("phone", [phoneMask.current], { required: true })}
                             value={field.value}
                             onChange={(e) => getPersonsByPhone(e, field)}
-                            disabled={!!person?.phone}
                         />
                     )}
                 />

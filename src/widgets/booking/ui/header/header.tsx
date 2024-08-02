@@ -6,25 +6,30 @@ import { Typography } from "shared/ui/typography";
 import { CardContent, Container } from "./styles";
 import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { useModal } from "shared/lib/modal";
-import { useCard } from "shared/lib/basicCard";
+import { usePerson } from "entities/person";
 
 export const Header = () => {
-    const {closeModal} = useModal();
-    const {isCardVisible, showCard, hideCard} = useCard();
+    const { closeModal } = useModal();
+    const { setOpenPersonBook, setSearchMode, isOpenPersonBook, searchMode } = usePerson();
 
-    const showHideCardHandler = () => {
-        if (isCardVisible) {
-            hideCard();
-        } else {
-            showCard();
+    const showHidePersonBookHandler = () => {
+        if (searchMode === "searchByName") {
+            if (isOpenPersonBook) {
+                setOpenPersonBook(false);
+            } else {
+                setOpenPersonBook(true);
+            }    
+         } else {
+            setOpenPersonBook(true);
+            setSearchMode("searchByName");
         }
-    }
+    };
 
     return (
         <Container>
             <Container>
                 <Flex $justify="space-between">
-                    <ButtonOutlined color={"main"} onClick={showHideCardHandler}>
+                    <ButtonOutlined color={"main"} onClick={showHidePersonBookHandler}>
                         <Flex $gap="8px" $alignItems="center" $cursor="pointer">
                             <BookIcon />
                             <Typography mode={"h2"} isMainColor={true} isBold={true}>Гости</Typography>
