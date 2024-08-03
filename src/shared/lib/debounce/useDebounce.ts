@@ -8,19 +8,19 @@ import { useState, useEffect, useRef, useCallback } from 'react';
  */
 
 export function useDebounce(value: unknown, delay: number) {
-    const [debouncedValue, setDebouncedValue] = useState(value);
+	const [debouncedValue, setDebouncedValue] = useState(value);
 
-    useEffect(() => {
-        const handler = setTimeout(() => {
-            setDebouncedValue(value);
-        }, delay);
+	useEffect(() => {
+		const handler = setTimeout(() => {
+			setDebouncedValue(value);
+		}, delay);
 
-        return () => {
-            clearTimeout(handler);
-        };
-    }, [value, delay]);
+		return () => {
+			clearTimeout(handler);
+		};
+	}, [value, delay]);
 
-    return debouncedValue;
+	return debouncedValue;
 }
 
 
@@ -31,15 +31,15 @@ export function useDebounce(value: unknown, delay: number) {
  * @returns Дебаунсенная функция
  */
 export function useDebounceCallback(callback: (...args: any[]) => void, delay: number) {
-    const timerRef = useRef<NodeJS.Timeout | null>(null);
-  
-    return useCallback((...args: any[]) => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
-  
-      timerRef.current = setTimeout(() => {
-        callback(...args);
-      }, delay);
-    }, [callback, delay]);
-  }
+	const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+	return useCallback((...args: any[]) => {
+		if (timerRef.current) {
+			clearTimeout(timerRef.current);
+		}
+
+		timerRef.current = setTimeout(() => {
+			callback(...args);
+		}, delay);
+	}, [callback, delay]);
+}

@@ -32,15 +32,18 @@ export const GridTable: React.FC<GridTableProps> = ({ headers, rows, onClickOnCa
                         </RowContainer>
                     </Card>
                 ))}
-                <InView
-                    as="div"
-                    style={{ padding: '2px', marginTop: '-19px' }}
-                    onChange={(inView, _) => {
-                        if (inView && onScrollEnd) {
-                            onScrollEnd();
-                        }
-                    }}
-                />
+
+                {rows.length > 0 && (
+                    <InView
+                        as="div"
+                        style={{ padding: '2px', marginTop: '-19px' }}
+                        onChange={(inView, _) => {
+                            if (inView && onScrollEnd) {
+                                onScrollEnd();
+                            }
+                        }}
+                    />
+                )}
             </Rows>
         </Container>
     );
