@@ -63,7 +63,7 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
 
             setValues(options);
         }
-    }, [tagsOptions]);
+    }, [tagsOptions, isForOrder, tagsForPerson]);
 
     return <SelectTag options={options} value={values} readonly={isReadonly} />;
 }

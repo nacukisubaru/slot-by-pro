@@ -74,14 +74,14 @@ export const ClientInfo = () => {
         if (searchMode === "searchByName") {
             setValue('phone', '');
         }
-    }, [searchMode]);
+    }, [searchMode, setValue]);
 
     useEffect(() => {
-        if (unmaskPhone(phoneMask.current).length === filter.search.length && !persons.length) {
+        if (filter.search && unmaskPhone(phoneMask.current).length === filter.search.length && !persons.length) {
             setOpenPersonBook(false);
             setSearchMode("searchByName");
         }
-    }, [persons, filter]);
+    }, [persons, filter, setOpenPersonBook, setSearchMode]);
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>

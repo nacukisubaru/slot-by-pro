@@ -25,7 +25,7 @@ export const useSelectDateTime = () => {
             setDate(isoDate);
             dispatch(getBookingTimeslots({dt_slot: isoDate, count: guestCount, duration}));
         }
-    }, [guestCount, duration, time]);
+    }, [guestCount, duration, time, dispatch]);
 
     const setGuests = (option: TNewValue) => {
         if (option) {

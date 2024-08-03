@@ -9,10 +9,11 @@ interface PersonBookHeaderProps {
 }
 
 export const PersonBookHeader: FC<PersonBookHeaderProps> = ({ children }) => {
-    const { setOpenPersonBook } = usePerson();
+    const { setOpenPersonBook, setSearchMode } = usePerson();
 
     const closePersonBook = () => {
         setOpenPersonBook(false);
+        setSearchMode("searchByName");
     };
 
     return (

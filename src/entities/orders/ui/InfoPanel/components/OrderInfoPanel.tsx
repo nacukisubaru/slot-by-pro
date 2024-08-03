@@ -1,6 +1,5 @@
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { ButtonContainer, ButtonsContainer, TopButtonsContainer } from "../styles/content";
-import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { Flex } from "shared/ui/flex";
 import { useEffect, useState } from "react";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
@@ -53,7 +52,8 @@ export const OrderInfoPanel = () => {
                     </ButtonContained>
                 </ButtonContainer>
                 <Flex $justify="space-between">
-                    <ButtonText color="danger">Отменить бронь</ButtonText>
+                    <ButtonText color="danger">
+                        Отменить бронь</ButtonText>
                     <ButtonText color="main">В лист ожидания</ButtonText>
                 </Flex>
             </ButtonsContainer>

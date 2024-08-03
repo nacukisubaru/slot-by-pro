@@ -1,5 +1,5 @@
 
-import Select, { MenuProps, MultiValue, MultiValueRemoveProps, components } from 'react-select';
+import Select, { MultiValue, components } from 'react-select';
 import { FC, useEffect, useState } from 'react';
 import { Option } from 'shared/types';
 import { colourStyles } from './styles';
