@@ -24,7 +24,19 @@ export const TypographyText = styled.p<TypographyTextProps>`
     }};
 
     font-weight: ${props => props.$isBold ? '600' : '400'};
-    color: ${props => props.$isMainColor ? MAIN_TEXT_COLOR : TEXT_COLOR};
+    color: ${(props) => {
+        switch (props.$colorVariant) {
+            case "main":
+                return MAIN_TEXT_COLOR;
+            case "white":
+                return "white";
+            case "default":
+                return TEXT_COLOR;
+            default:
+                return TEXT_COLOR;
+        }
+    }};
+
     margin: 0;
 
     ${props => props.$truncate && css`

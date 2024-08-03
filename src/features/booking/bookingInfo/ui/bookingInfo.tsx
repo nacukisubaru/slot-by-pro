@@ -1,7 +1,7 @@
-import { Textarea } from "shared/ui/Inputs/Input";
 import { LabelText } from "shared/ui/label";
 import { Container } from "./styles";
 import { TagsOptions } from "entities/tags";
+import { Textarea } from "shared/ui/Inputs/textarea";
 
 export const BookingInfo = () => {
 

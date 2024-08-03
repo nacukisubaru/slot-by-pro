@@ -37,16 +37,13 @@ export const sharedStyles = css<InputProps>`
     }
 `;
 
-export const Input = styled.input<InputProps>`
+export const InputText = styled.input<InputProps>`
    ${sharedStyles}
    padding-left: 12px;
-`;
 
-export const Textarea = styled.textarea<InputProps>`
-   ${sharedStyles}
-   padding-left: 12px;
-   height: 73px;
-   resize: none;
-   padding-top: 8px;
+    &:disabled {
+        background-color: #8F9FF7;
+        color: white;
+        border-color: #8F9FF7;
+    }
 `;
-

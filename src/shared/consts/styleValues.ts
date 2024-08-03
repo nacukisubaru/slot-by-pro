@@ -11,3 +11,5 @@ export const STAFF_COLOR = '#A1AAC6';
 export const DISABLED_COLOR = '#E1E2E6';
 export const DANGER_COLOR = '#F15D5D';
 export const SHADOW_COLOR = '#2D53C84D';
+export const DANGER_LIGHT_HOVER_COLOR = 'rgba(241, 93, 93, 0.1)';
+export const MAIN_LIGHT_HOVER_COLOR = 'rgba(87, 124, 240, 0.1)';

@@ -13,7 +13,7 @@ interface Button {
 export const Button = styled.button<Button>`
     background-color: ${props => props.$background || MAIN_COLOR};
     color: white;
-    padding: ${props => props.$padding || "8px 30px"};
+    padding: ${props => props.$padding || "8px"};
     color: ${props => props.$color || "white"};
     border-radius: 48px;
 

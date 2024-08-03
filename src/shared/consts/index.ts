@@ -9,5 +9,7 @@ export {
     DISABLED_COLOR,
     DANGER_COLOR,
     MAIN_COLOR,
-    SHADOW_COLOR
+    SHADOW_COLOR,
+    MAIN_LIGHT_HOVER_COLOR,
+    DANGER_LIGHT_HOVER_COLOR
 } from "./styleValues";

@@ -1,4 +1,4 @@
-import { DANGER_COLOR, MAIN_COLOR, SHADOW_COLOR, TEXT_COLOR } from "shared/consts/styleValues";
+import { MAIN_COLOR } from "shared/consts/styleValues";
 import { TColorText } from "shared/types";
 import styled, { css } from "styled-components";
 
@@ -7,21 +7,8 @@ interface Button {
     $color?: TColorText
 }
 
-const getColor = (type: TColorText = 'default') => {
-    switch (type) {
-        case "main":
-            return MAIN_COLOR;
-        case "danger":
-            return DANGER_COLOR;
-        case "default":
-            return TEXT_COLOR;
-        default:
-            return TEXT_COLOR;
-    }
-};
-
 export const Button = styled.button<Button>`
-    color: ${props => getColor(props.$color)};
+    color: ${MAIN_COLOR};
     padding: 8px 0;
     border-radius: 48px;
     background-color: transparent;
@@ -30,7 +17,7 @@ export const Button = styled.button<Button>`
         width: 100%;
     `}
 
-    border: 1px solid ${props => getColor(props.$color)};
+    border: 1px solid ${MAIN_COLOR};
     border-radius: 24px;
     padding: 8px;
 
@@ -38,7 +25,6 @@ export const Button = styled.button<Button>`
 
     &:hover {
         background-color: rgba(87, 124, 240, 0.1);
-        border-color: ${props => getColor(props.$color)};
-        box-shadow:  0 0 5px ${SHADOW_COLOR};
+        border-color: ${MAIN_COLOR};
     }
 `;

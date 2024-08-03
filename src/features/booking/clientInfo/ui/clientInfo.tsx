@@ -1,5 +1,4 @@
 import { ChangeEvent, useEffect, useRef } from "react";
-import { Input, Textarea } from "shared/ui/Inputs/Input";
 import { LabelText } from "shared/ui/label";
 import { Container } from "./styles";
 import { useHookFormMask } from 'use-mask-input';
@@ -10,6 +9,8 @@ import { getPersons, selectFilter, usePerson } from "entities/person";
 import { unmaskPhone } from "shared/lib/string";
 import { useDebounceCallback } from "shared/lib/debounce";
 import { selectPersons } from "entities/person/model/selector";
+import { Input, InputText } from "shared/ui/Inputs/Input";
+import { Textarea } from "shared/ui/Inputs/textarea";
 
 type FormValues = {
     phone: string;
@@ -90,10 +91,11 @@ export const ClientInfo = () => {
                     name="phone"
                     control={control}
                     render={({ field }) => (
-                        <Input 
+                        <InputText
                             {...registerWithMask("phone", [phoneMask.current], { required: true })}
                             value={field.value}
                             onChange={(e) => getPersonsByPhone(e, field)}
+                            autoComplete="off"
                         />
                     )}
                 />

@@ -25,6 +25,7 @@ export const InputSearch: FC<InputSearchProps> = ({ onChange }) => {
                 role="input-search"
                 value={inputValue}
                 onChange={handleChange}
+                autoComplete="off"
             />
             {inputValue && (
                 <Close>

@@ -7,13 +7,13 @@ export const Typography: FC<TypographyProps> = ({
     mode, 
     isBold = false,
     truncate = false,
-    isMainColor
+    colorVariant = 'default'    
 }) => {
     return (
         <TypographyText 
             $mode={mode} 
             $isBold={isBold} 
-            $isMainColor={isMainColor}
+            $colorVariant={colorVariant}
             $truncate={truncate}
         >
             {children}
