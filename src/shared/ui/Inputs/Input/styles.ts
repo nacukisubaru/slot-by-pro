@@ -42,8 +42,8 @@ export const InputText = styled.input<InputProps>`
    padding-left: 12px;
 
     &:disabled {
-        background-color: #8F9FF7;
+        background-color: #a3b2c1;
         color: white;
-        border-color: #8F9FF7;
+        border-color: #a3b2c1;
     }
 `;
