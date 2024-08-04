@@ -4,8 +4,9 @@ import { HallmapTables } from "widgets/hallmapTables";
 import { TimeLine } from "widgets/hallmapToolbar";
 import { Container } from "./styles";
 import { OrderInfoPanel, OrderInfoProvider } from "entities/orders";
-import { Booking } from "widgets/booking";
+import { lazy } from "react";
 
+const Booking = lazy(() => import('widgets/booking').then(module => ({ default: module.Booking })));
 export const HomePage = () => {
     return (
         <DashboardContainer>
