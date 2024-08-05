@@ -101,6 +101,7 @@ export const ClientInfo = () => {
                             value={field.value}
                             onChange={(e) => getPersonsByPhone(e, field)}
                             autoComplete="off"
+                            disabled={!!person?.phone}
                         />
                     )}
                 />

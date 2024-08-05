@@ -2,7 +2,7 @@
 import Select, { MultiValue, components } from 'react-select';
 import { FC, useEffect, useState } from 'react';
 import { Option } from 'shared/types';
-import { colourStyles } from './styles';
+import { getColourStyles } from './styles';
 
 interface SelectTagProps {
     options: Option[],
@@ -37,7 +37,7 @@ export const SelectTag: FC<SelectTagProps> = ({ options, value = [], readonly = 
             onChange={setSelectedOption}
             className="basic-multi-select"
             classNamePrefix="select"
-            styles={colourStyles}
+            styles={{...getColourStyles(readonly)}}
             menuPortalTarget={document.body}
             menuPosition="fixed"
             components={{

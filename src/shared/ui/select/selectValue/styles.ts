@@ -14,13 +14,19 @@ export const selectStylesOption = (state: any) => {
     }
 }
 
-export const selectStyles = {
-    control: (provided: any, state: any) => ({
-        ...provided,
+export const selectStylesControl = (state: any) => {
+    return {
         borderRadius: '24px',
         background: '#FFFFFF',
         border: state.isFocused ? `1px solid ${MAIN_COLOR}` : 'none',
         boxShadow: state.isFocused ? `0 0 5px ${SHADOW_COLOR}` : 'none',
+    }
+}
+
+export const selectStyles = {
+    control: (provided: any, state: any) => ({
+        ...provided,
+       ...selectStylesControl(state)
     }),
     dropdownIndicator: (provided: any) => ({ ...provided, color: MAIN_COLOR }),
     option: (provided: any, state: any) => ({
