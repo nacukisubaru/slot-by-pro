@@ -94,7 +94,13 @@ export const ClientInfo = () => {
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <Flex $justify="flex-end">
-                <CloseIconButton onClick={resetClientData} />
+                <CloseIconButton 
+                    onClick={resetClientData} 
+                    styles={{
+                        iconHeight: '12px', 
+                        width: '25px', height: '25px'
+                    }}
+                />
             </Flex>
             <Container>
                 <LabelText>Телефон</LabelText>
