@@ -24,7 +24,7 @@ export const getColourStyles = (isDisable: boolean = false): StylesConfig => {
         option: (provided: any, state: any) => ({
             ...provided,
             ...selectStylesOption(state),
-            border: `1px solid ${state.value}`
+            border: `2px solid ${state.value}`
         }),
         menuPortal: (base) => ({ ...base, zIndex: 1050 }),
         menu: (base) => ({ ...base, zIndex: 1050, display: 'flex', justifyContent: 'center', borderRadius: '24px' }),
