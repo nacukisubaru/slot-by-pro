@@ -30,7 +30,7 @@ export const ClientInfo = () => {
     const registerWithMask = useHookFormMask(register);
     const dispatch = useAppDispatch();
     const filter = useAppSelector(selectFilter)
-    const { person, searchMode, setOpenPersonBook, setSearchMode } = usePerson();
+    const { person, searchMode, isOpenPersonBook, setOpenPersonBook, setSearchMode } = usePerson();
     const phoneMask = useRef('+7 (999) 999-99-99');
     const persons = useAppSelector(selectPersons);
 
@@ -48,7 +48,7 @@ export const ClientInfo = () => {
     );
 
     const getPersonsByPhone = (
-        event: ChangeEvent<HTMLInputElement>, 
+        event: ChangeEvent<HTMLInputElement>,
         field: ControllerRenderProps<FormValues, "phone">
     ) => {
         field.onChange(event);
@@ -56,13 +56,11 @@ export const ClientInfo = () => {
         const search = unmaskPhone(phone);
         const lengthSearchStr = search.length;
         setSearchMode("searchByPhone");
-        
+
         if (lengthSearchStr > 5) {
             debouncedDispatch(search);
-            setOpenPersonBook(true);
-        } else if (lengthSearchStr < 5) {
+        } else if (lengthSearchStr <= 5) {
             setOpenPersonBook(false);
-            setSearchMode("searchByName");
         }
     }
 
@@ -77,11 +75,18 @@ export const ClientInfo = () => {
     }, [searchMode, setValue]);
 
     useEffect(() => {
-        if (filter.search && unmaskPhone(phoneMask.current).length === filter.search.length && !persons.length) {
-            setOpenPersonBook(false);
-            setSearchMode("searchByName");
+        if (searchMode === "searchByPhone") {
+            if (persons.length &&
+                filter.search && filter.search?.length > 5
+            ) {
+                if (!isOpenPersonBook) {
+                    setOpenPersonBook(true);
+                }
+            } else {
+                setOpenPersonBook(false);
+            }
         }
-    }, [persons, filter, setOpenPersonBook, setSearchMode]);
+    }, [persons, filter, searchMode]);
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -106,7 +111,7 @@ export const ClientInfo = () => {
                     name="name"
                     control={control}
                     render={({ field }) => (
-                        <Input 
+                        <Input
                             {...field}
                             disabled={!!person?.name}
                         />
@@ -119,7 +124,7 @@ export const ClientInfo = () => {
                     name="notes"
                     control={control}
                     render={({ field }) => (
-                        <Textarea 
+                        <Textarea
                             defaultValue={'dsfsd'}
                             {...field}
                             disabled={!!person?.notes}

@@ -27,6 +27,12 @@ const personSlice = createSlice({
                 state.loading = true;
                 state.error = null;
                 state.filter = action.meta.arg;
+                //сбрасывать только если в фильтре есть поиск
+                //так как если будем делать concat данных при скролинге нельзя сбрасывать результаты
+                //но нужно обнулять результаты если ищем заново
+                if (state.filter.search) {
+                    state.persons = [];
+                }
             })
             .addCase(getPersons.fulfilled, (state, action: PayloadAction<PersonResponse>) => {
                 const persons = action.payload.results;

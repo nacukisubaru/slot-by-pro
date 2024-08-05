@@ -55,6 +55,7 @@ export const PersonList = () => {
             dispatch(getPersons(filter));
         }
     }
+
     return (
         <BasicCard show={isOpenPersonBook} variant={"secondary"}>
             <Content>
