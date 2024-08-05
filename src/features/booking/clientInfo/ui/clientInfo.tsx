@@ -11,6 +11,8 @@ import { useDebounceCallback } from "shared/lib/debounce";
 import { selectPersons } from "entities/person/model/selector";
 import { Input, InputText } from "shared/ui/Inputs/Input";
 import { Textarea } from "shared/ui/Inputs/textarea";
+import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
+import { Flex } from "shared/ui/flex";
 
 type FormValues = {
     phone: string;
@@ -30,7 +32,7 @@ export const ClientInfo = () => {
     const registerWithMask = useHookFormMask(register);
     const dispatch = useAppDispatch();
     const filter = useAppSelector(selectFilter)
-    const { person, searchMode, isOpenPersonBook, setOpenPersonBook, setSearchMode } = usePerson();
+    const { person, searchMode, setOpenPersonBook, setSearchMode, setPerson } = usePerson();
     const phoneMask = useRef('+7 (999) 999-99-99');
     const persons = useAppSelector(selectPersons);
 
@@ -54,14 +56,8 @@ export const ClientInfo = () => {
         field.onChange(event);
         const phone = event.target.value;
         const search = unmaskPhone(phone);
-        const lengthSearchStr = search.length;
         setSearchMode("searchByPhone");
-
-        if (lengthSearchStr > 5) {
-            debouncedDispatch(search);
-        } else if (lengthSearchStr <= 5) {
-            setOpenPersonBook(false);
-        }
+        debouncedDispatch(search);
     }
 
     const onSubmit = (data: FormValues) => {
@@ -79,17 +75,27 @@ export const ClientInfo = () => {
             if (persons.length &&
                 filter.search && filter.search?.length > 5
             ) {
-                if (!isOpenPersonBook) {
-                    setOpenPersonBook(true);
-                }
+                setOpenPersonBook(true);
             } else {
                 setOpenPersonBook(false);
             }
         }
     }, [persons, filter, searchMode]);
 
+    const resetClientData = () => {
+        setPerson({
+            name: '',
+            notes: '',
+            phone: '',
+            tags: []
+        })
+    }
+
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
+            <Flex $justify="flex-end">
+                <CloseIconButton onClick={resetClientData} />
+            </Flex>
             <Container>
                 <LabelText>Телефон</LabelText>
                 <Controller
