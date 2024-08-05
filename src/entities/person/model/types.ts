@@ -1,8 +1,8 @@
 export interface Person {
     id: number;
     tags: string[];
-    uid: string;
-    dt_created: string;
+    uid?: string;
+    dt_created?: string;
     name: string;
     phone: string;
     email: string;

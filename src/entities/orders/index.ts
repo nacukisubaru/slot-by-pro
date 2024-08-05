@@ -10,4 +10,7 @@ export {
 } from "./model/selectors";
 export { ordersReducer } from "./model/ordersSlice";
 export { ordersApi } from "./model/ordersApi";
-export { updateBookingDate, updateBookingDuration, updateBookingParticipants } from "./model/ordersSlice";
+export { 
+    updateBookingDate, updateBookingDuration, updateBookingParticipants,
+    updateBookingPersonName, updateBookingPersonNotes, updateBookingPersonPhone, updateBookingPersonTags
+} from "./model/ordersSlice";
