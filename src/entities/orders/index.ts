@@ -6,7 +6,7 @@ export { getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed, toStartVisitFo
 export {
     selectOrders, selectOrdersDelayed, selectQuanOrdersDelayed,
     selectQuanOrdersByStatus, selectOrdersError,
-    selectOrdersLoader, selectOrdersByVisit
+    selectOrdersLoader, selectOrdersByVisit, selectOrderBookingData
 } from "./model/selectors";
 export { ordersReducer } from "./model/ordersSlice";
 export { ordersApi } from "./model/ordersApi";

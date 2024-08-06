@@ -27,7 +27,7 @@ export interface OrdersState {
     error: unknown | null
 }
 
-interface OrderBookingData {
+export interface OrderBookingData {
     dt_start: string;
     duration: number;
     participants_count: number;

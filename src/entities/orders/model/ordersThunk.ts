@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { thunkAxiosGet, thunkAxiosPost } from "shared/api/thunkQuery";
-import { Order, OrdersByDateTimeParams, OrdersResponce, } from "./types";
+import { Order, OrderBookingData, OrdersByDateTimeParams, OrdersResponce, } from "./types";
 import { orders, ordersByDate, ordersDelayed } from "./mock";
 
 export const getOrdersByDateTime = createAsyncThunk<OrdersResponce, OrdersByDateTimeParams>(
@@ -44,5 +44,16 @@ export const toStartVisitForOrder = createAsyncThunk<OrdersResponce, { id: numbe
             return true;
         }
         return await thunkAxiosPost({ path: `/api/v1/orders/${params.id}/status/start_visit`, rejectWithValue });
+    }
+);
+
+export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
+    'toStartVisitForOrder',
+    async (params, { rejectWithValue }) => {
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            return true;
+        }
+
+        return await thunkAxiosPost({ path: `/api/v1/orders/book`, params, rejectWithValue });
     }
 );
