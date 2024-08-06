@@ -19,9 +19,6 @@ const personSlice = createSlice({
     reducers: {
         resetSearch: (state) => {
             state.filter.search = '';
-        },
-        resetPersons: (state) => {
-            state.persons = [];
         }
     },
     extraReducers: (builder) => {
@@ -52,4 +49,4 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
-export const { resetSearch, resetPersons } = personSlice.actions;
+export const { resetSearch } = personSlice.actions;

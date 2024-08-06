@@ -5,7 +5,7 @@ import { useHookFormMask } from 'use-mask-input';
 import { useForm, Controller, ControllerRenderProps } from 'react-hook-form';
 import { TagsOptions } from "entities/tags";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { getPersons, selectFilter, usePerson } from "entities/person";
+import { getPersons, resetSearch, selectFilter, usePerson } from "entities/person";
 import { unmaskPhone } from "shared/lib/string";
 import { useDebounceCallback } from "shared/lib/debounce";
 import { selectPersons } from "entities/person/model/selector";
@@ -57,7 +57,9 @@ export const ClientInfo = () => {
         const phone = event.target.value;
         const search = unmaskPhone(phone);
         setSearchMode("searchByPhone");
-        debouncedDispatch(search);
+        if (search) {
+            debouncedDispatch(search);
+        }
     }
 
     const onSubmit = (data: FormValues) => {
@@ -88,7 +90,9 @@ export const ClientInfo = () => {
             notes: '',
             phone: '',
             tags: []
-        })
+        });
+        
+        dispatch(resetSearch());
     }
 
     return (

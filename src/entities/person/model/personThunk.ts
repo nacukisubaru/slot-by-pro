@@ -14,6 +14,12 @@ export const getPersons = createAsyncThunk<PersonResponse, PersonParams>(
             const data2: any = data;
             return data2[page];
         }
+
+        const search = params.search;
+        if (search && search.includes('+7') && search.length <= 5) {
+            return;
+        }
+
         return await thunkAxiosGet({ path: `/api/v1/persons`, params, rejectWithValue });
     },
     {
