@@ -7,7 +7,8 @@ import { colourStyles } from './styles';
 interface SelectTagProps {
     options: Option[],
     value?: Option[],
-    readonly?: boolean
+    readonly?: boolean,
+    onSelect?: (value: MultiValue<unknown>) => void
 }
 
 //TODO поменять типы на нормальные
@@ -19,7 +20,12 @@ const Menu: FC<any> = (props) => {
     return <components.Menu {...props} />;
 };
 
-export const SelectTag: FC<SelectTagProps> = ({ options, value = [], readonly = false }) => {
+export const SelectTag: FC<SelectTagProps> = ({ 
+    options, 
+    value = [], 
+    readonly = false,
+    onSelect
+}) => {
     const [selectedOption, setSelectedOption] = useState<MultiValue<unknown>>([]);
 
     useEffect(() => {
@@ -28,13 +34,18 @@ export const SelectTag: FC<SelectTagProps> = ({ options, value = [], readonly = 
         }
     }, [value]);
 
+    const selectOption = (value: MultiValue<unknown>) => {
+        setSelectedOption(value);
+        onSelect && onSelect(value);
+    }
+
     return (
         <Select
             isMulti
             name="colors"
             options={options}
             value={selectedOption}
-            onChange={setSelectedOption}
+            onChange={selectOption}
             className="basic-multi-select"
             classNamePrefix="select"
             styles={colourStyles}

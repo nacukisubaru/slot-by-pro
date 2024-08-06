@@ -3,15 +3,18 @@ import { FC, useEffect, useState } from "react";
 import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForPerson, selectTagsForPersonMap } from "entities/tags";
 import { Option } from "shared/types"
 import { SelectTag } from "shared/ui/select/selectTag";
+import { MultiValue } from "react-select";
 
 interface TagsOptionsProps {
     isForOrder?: boolean,
     tagsOptions?: string[],
+    onSelect?: (value: MultiValue<unknown>) => void
 }
 
 export const TagsOptions: FC<TagsOptionsProps> = ({
     isForOrder = false,
     tagsOptions,
+    onSelect
 }) => {
     const dispatch = useAppDispatch();
     const [options, setOptions] = useState<Option[]>([]);
@@ -41,6 +44,7 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
     useEffect(() => {
         setValues([]);
         setReadonly(false);
+
         if (tagsOptions) {
             const options: Option[] = [];
             tagsOptions.forEach((tag) => {
@@ -65,5 +69,10 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
         }
     }, [tagsOptions, isForOrder, tagsForPerson]);
 
-    return <SelectTag options={options} value={values} readonly={isReadonly} />;
+    return <SelectTag
+        options={options}
+        value={values}
+        readonly={isReadonly}
+        onSelect={onSelect}
+    />;
 }

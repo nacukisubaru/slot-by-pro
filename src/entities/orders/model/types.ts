@@ -34,7 +34,7 @@ interface OrderBookingData {
     notes: string;
     person: Person;
     resources: number[],
-    tags: Tag[]
+    tags: string[]
 }
 
 export type Appointment = {

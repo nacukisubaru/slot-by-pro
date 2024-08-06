@@ -41,6 +41,12 @@ export const ordersSlice = createSlice({
         updateBookingParticipants: (state, action: PayloadAction<{participants: number}>) => {
             state.orderBookingData.participants_count = action.payload.participants;
         },
+        updateBookingTags: (state, action: PayloadAction<{ tags: string[] }>) => {
+            state.orderBookingData.tags = action.payload.tags;
+        },
+        updateBookingNotes: (state, action: PayloadAction<{ notes: string }>) => {
+            state.orderBookingData.notes = action.payload.notes;
+        },
 
         updateBookingPersonName: (state, action: PayloadAction<{ name: string }>) => {
             state.orderBookingData.person.name = action.payload.name;
@@ -105,5 +111,6 @@ export const ordersReducer = ordersSlice.reducer;
 export const {
     updateBookingDate, updateBookingDuration, updateBookingParticipants,
     updateBookingPersonName, updateBookingPersonPhone, 
-    updateBookingPersonNotes, updateBookingPersonTags
+    updateBookingPersonNotes, updateBookingPersonTags,
+    updateBookingTags, updateBookingNotes
 } = ordersSlice.actions;

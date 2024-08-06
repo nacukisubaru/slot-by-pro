@@ -11,6 +11,9 @@ import { useDebounceCallback } from "shared/lib/debounce";
 import { selectPersons } from "entities/person/model/selector";
 import { Input, InputText } from "shared/ui/Inputs/Input";
 import { Textarea } from "shared/ui/Inputs/textarea";
+import { updateBookingPersonName, updateBookingPersonNotes, updateBookingPersonPhone, updateBookingPersonTags } from "entities/orders";
+import { MultiValue } from "react-select";
+import { Option } from "shared/types";
 
 type FormValues = {
     phone: string;
@@ -56,7 +59,8 @@ export const ClientInfo = () => {
         const search = unmaskPhone(phone);
         const lengthSearchStr = search.length;
         setSearchMode("searchByPhone");
-        
+        dispatch(updateBookingPersonPhone({phone: search}));
+
         if (lengthSearchStr > 5) {
             debouncedDispatch(search);
             setOpenPersonBook(true);
@@ -83,6 +87,29 @@ export const ClientInfo = () => {
         }
     }, [persons, filter, setOpenPersonBook, setSearchMode]);
 
+    const changeName = (
+        event: ChangeEvent<HTMLInputElement>,
+        field: ControllerRenderProps<FormValues, "name">
+    ) => {
+        const name = event.target.value;
+        field.onChange(event);
+        dispatch(updateBookingPersonName({name}));
+    }
+
+    const changeNotes = (
+        event: ChangeEvent<HTMLTextAreaElement>,
+        field: ControllerRenderProps<FormValues, "notes">
+    ) => {
+        const notes = event.target.value;
+        field.onChange(event);
+        dispatch(updateBookingPersonNotes({notes}));
+    }
+
+    const selectTags = (values: MultiValue<Option>) => {
+        const tags = values.map((val) => val.label);
+        dispatch(updateBookingPersonTags({tags}));
+    }
+
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <Container>
@@ -94,7 +121,7 @@ export const ClientInfo = () => {
                         <InputText
                             {...registerWithMask("phone", [phoneMask.current], { required: true })}
                             value={field.value}
-                            onChange={(e) => getPersonsByPhone(e, field)}
+                            onChange={(event) => getPersonsByPhone(event, field)}
                             autoComplete="off"
                         />
                     )}
@@ -108,7 +135,9 @@ export const ClientInfo = () => {
                     render={({ field }) => (
                         <Input 
                             {...field}
+                            value={field.value}
                             disabled={!!person?.name}
+                            onChange={(event) => changeName(event, field)}
                         />
                     )}
                 />
@@ -120,16 +149,20 @@ export const ClientInfo = () => {
                     control={control}
                     render={({ field }) => (
                         <Textarea 
-                            defaultValue={'dsfsd'}
                             {...field}
                             disabled={!!person?.notes}
+                            onChange={(event) => changeNotes(event, field)}
                         />
                     )}
                 />
             </Container>
             <Container>
                 <LabelText>Теги</LabelText>
-                <TagsOptions isForOrder={false} tagsOptions={person?.tags} />
+                <TagsOptions 
+                    isForOrder={false} 
+                    tagsOptions={person?.tags}
+                    onSelect={selectTags}
+                />
             </Container>
         </form>
     );

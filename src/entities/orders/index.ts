@@ -12,5 +12,6 @@ export { ordersReducer } from "./model/ordersSlice";
 export { ordersApi } from "./model/ordersApi";
 export { 
     updateBookingDate, updateBookingDuration, updateBookingParticipants,
-    updateBookingPersonName, updateBookingPersonNotes, updateBookingPersonPhone, updateBookingPersonTags
+    updateBookingPersonName, updateBookingPersonNotes, updateBookingPersonPhone, 
+    updateBookingPersonTags, updateBookingTags, updateBookingNotes
 } from "./model/ordersSlice";
