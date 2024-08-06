@@ -1,4 +1,4 @@
-import { MAIN_COLOR, SHADOW_COLOR, TEXT_COLOR } from "shared/consts";
+import { DISABLED_INPUT_COLOR, MAIN_COLOR, SHADOW_COLOR, TEXT_COLOR } from "shared/consts";
 import { styled, css } from "styled-components";
 
 export interface InputProps {
@@ -42,8 +42,8 @@ export const InputText = styled.input<InputProps>`
    padding-left: 12px;
 
     &:disabled {
-        background-color: #a3b2c1;
+        background-color: ${DISABLED_INPUT_COLOR};
         color: white;
-        border-color: #a3b2c1;
+        border-color: ${DISABLED_INPUT_COLOR};
     }
 `;

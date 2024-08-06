@@ -3,14 +3,22 @@ import { IconButton } from "../iconButton";
 import closeIcon from 'assets/icons/close-icon.svg';
 
 interface CloseIconButtonProps {
-    onClick: () => void
+    onClick: () => void,
+    styles?: {
+        iconHeight: string,
+        width?: string,
+        height?: string
+    }
 }
 
-export const CloseIconButton: FC<CloseIconButtonProps> = ({onClick}) => {
+export const CloseIconButton: FC<CloseIconButtonProps> = ({
+    onClick, 
+    styles = {iconHeight: '16px'}
+}) => {
     return <IconButton 
             role="close-button" 
             iconSrc={closeIcon} 
-            styles={{iconHeight: '16px'}} 
+            styles={styles}
             onClick={onClick} 
         />;
 }

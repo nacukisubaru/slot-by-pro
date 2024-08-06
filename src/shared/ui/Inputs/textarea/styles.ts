@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { InputProps, sharedStyles } from "../Input";
+import { DISABLED_INPUT_COLOR } from "shared/consts";
 
 export const TextareaField = styled.textarea<InputProps>`
    ${sharedStyles}
@@ -9,8 +10,8 @@ export const TextareaField = styled.textarea<InputProps>`
    padding-top: 8px;
 
     &:disabled {
-        background-color: #a3b2c1;
+        background-color: ${DISABLED_INPUT_COLOR};
         color: white;
-        border-color: #a3b2c1;
+        border-color: ${DISABLED_INPUT_COLOR};
     }
 `;

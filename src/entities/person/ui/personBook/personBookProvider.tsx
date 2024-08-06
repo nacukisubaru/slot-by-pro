@@ -3,7 +3,7 @@ import { PersonContext } from "../../lib/helpers/personContext";
 import { PersonData } from "../../model/types";
 import { TSearchMode } from "../../lib/types";
 
-export const PersonProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const PersonBookProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [person, setPerson] = useState<PersonData | null>(null);
     const [isOpenPersonBook, setOpenPersonBook] = useState(false);
     const [searchMode, setSearchMode] = useState<TSearchMode>("searchByName");

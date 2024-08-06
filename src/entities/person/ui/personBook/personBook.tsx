@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectFilter, selectPersons } from "../../model/selector";
+import { selectFilter, selectPersonError, selectPersonListLoader, selectPersons } from "../../model/selector";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { GridTable } from "shared/ui/gridTable";
 import { usePerson } from "../../lib/hooks/usePerson";
@@ -12,14 +12,15 @@ import { Typography } from "shared/ui/typography";
 import { PersonBookHeader } from "./personBookHeader";
 
 type Row = React.ReactNode[];
-
-export const PersonList = () => {
+export const PersonBook = () => {
     const persons = useAppSelector(selectPersons);
+    const isLoading = useAppSelector(selectPersonListLoader);
+    const error = useAppSelector(selectPersonError);
     const filter = useAppSelector(selectFilter);
     const dispatch = useAppDispatch();
     const [rows, setRows] = useState<Row[]>([]);
     const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
-    const { setPerson, searchMode, isOpenPersonBook } = usePerson();
+    const { setPerson, setOpenPersonBook, searchMode, isOpenPersonBook } = usePerson();
 
     useEffect(() => {
         setRows(persons.map(person => [
@@ -35,6 +36,7 @@ export const PersonList = () => {
             setPerson({
                 ...person
             });
+            setOpenPersonBook(false);
         }
     }
 
@@ -55,6 +57,7 @@ export const PersonList = () => {
             dispatch(getPersons(filter));
         }
     }
+   
     return (
         <BasicCard show={isOpenPersonBook} variant={"secondary"}>
             <Content>
@@ -67,12 +70,13 @@ export const PersonList = () => {
                         <Typography mode={"large"}>Поиск по номеру телефона: {filter.search}</Typography>
                     )}
                 </PersonBookHeader>
-                
                 <GridTable
                     headers={headers}
                     rows={rows}
                     onClickOnCard={selectPerson}
                     onScrollEnd={getByNextPage}
+                    isLoading={isLoading}
+                    error={error}
                 />
             </Content>
         </BasicCard>

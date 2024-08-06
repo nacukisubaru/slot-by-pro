@@ -2,13 +2,13 @@ import { HallmapTables } from "widgets/hallmapTables";
 import { FlexContainer } from "./styles";
 import { BookingPanel } from "./bookingPanel";
 import { ResourcesPanel } from "features/booking/resourcesPanel";
-import { PersonList, usePerson } from "entities/person";
+import { PersonBook, usePerson } from "entities/person";
 
 export const BookingContent = () => {
     const { isOpenPersonBook } = usePerson();
     return (
         <>
-            <PersonList />
+            <PersonBook />
             <FlexContainer $show={!isOpenPersonBook}>
                 <ResourcesPanel />
                 <HallmapTables

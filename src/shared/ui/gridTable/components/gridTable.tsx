@@ -1,37 +1,32 @@
-import React, { useState } from "react";
-import { Typography } from "shared/ui/typography";
-import { Card, Cell, Container, RowContainer, Rows } from "../styles";
+import { FC, useState } from "react";
+import { Container, Rows } from "../styles";
 import { TableHeader } from "./tableHeader";
 import { InView } from 'react-intersection-observer';
+import { GridTableProps } from "../types";
+import { GridRows } from "./gridRows";
+import { withPreloader } from "shared/ui/spinner";
 
-interface GridTableProps {
-    headers?: string[];
-    rows: React.ReactNode[][];
-    onClickOnCard?: (rowIndex: number) => void;
-    onScrollEnd?: () => void;
-}
-
-export const GridTable: React.FC<GridTableProps> = ({ headers, rows, onClickOnCard, onScrollEnd }) => {
+const GridRowsWithLoader = withPreloader(GridRows);
+export const GridTable: FC<GridTableProps> = ({ 
+    headers, rows,
+    isLoading = false,
+    error = null,
+    onClickOnCard,
+    onScrollEnd 
+}) => {
     const [columnCount] = useState(headers?.length || rows[0]?.length || 1);
 
     return (
         <Container>
             <Rows>
                 {headers && <TableHeader headers={headers} />}
-                {rows.map((row, rowIndex) => (
-                    <Card
-                        onClick={() => { onClickOnCard && onClickOnCard(rowIndex) }}
-                        key={rowIndex}
-                    >
-                        <RowContainer columns={columnCount}>
-                            {row.map((cell, cellIndex) => (
-                                <Cell key={cellIndex}>
-                                    <Typography truncate={true}>{cell}</Typography>
-                                </Cell>
-                            ))}
-                        </RowContainer>
-                    </Card>
-                ))}
+                <GridRowsWithLoader
+                    isLoading={isLoading}
+                    rows={rows}
+                    columnCount={columnCount}
+                    onClickOnCard={onClickOnCard} 
+                    error={error} 
+                />
 
                 {rows.length > 0 && (
                     <InView

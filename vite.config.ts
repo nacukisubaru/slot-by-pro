@@ -67,6 +67,10 @@ export default defineConfig({
 						return 'features';
 					}
 					if (id.includes('/src/widgets/')) {
+						if (id.includes('widgets/hallmapTables')) {
+							return 'hallmap-tables'; // Чанк обсервер
+						}
+
 						return 'widgets';
 					}
 					if (id.includes('/src/pages/')) {
