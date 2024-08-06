@@ -7,6 +7,7 @@ export interface CardProps {
     $fitContent?: boolean,
     $isRoundedCorners?: boolean,
     $border?: string
+    $show?: boolean
 }
 
 export interface BasicCardProps {
@@ -14,5 +15,7 @@ export interface BasicCardProps {
     variant?: TVariant,
     fitContent?: boolean,
     isRoundedCorners?: boolean,
-    border?: string
+    border?: string,
+    show?: boolean
+    onClick?: () => void
 }

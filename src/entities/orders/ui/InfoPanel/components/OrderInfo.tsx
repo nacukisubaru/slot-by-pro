@@ -78,7 +78,7 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
             {appointment && order && (
                 <>
                     <div>
-                        <Title mode="large" isMainColor={true}>Детали бронирования</Title>
+                        <Title mode="large" colorVariant={"main"}>Детали бронирования</Title>
                         <OrderReservationInfo appointment={appointment} notes={notes} />
                     </div>
                     {order.tags && order.tags.length > 0 && (
@@ -90,7 +90,7 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
             {person && (
                 <>
                     <div>
-                        <Title mode="large" isMainColor={true}>Контактная информация</ Title>
+                        <Title mode="large" colorVariant={"main"}>Контактная информация</ Title>
                         <OrderPersonInfo person={person} />
                     </div>
                     {person.tags && person.tags.length > 0 && (

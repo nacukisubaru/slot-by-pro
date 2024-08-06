@@ -3,6 +3,10 @@ import { CardProps } from "./types";
 import { DISABLED_COLOR, MAIN_BG_COLOR, SECONDARY_BG_COLOR } from "shared/consts";
 
 export const Card = styled.div<CardProps>`
+    ${props => !props.$show && css`
+        display: none;
+    `}
+
     ${props => props.$isRoundedCorners && css`
          border-radius: 24px;
     `}
@@ -22,9 +26,9 @@ export const Card = styled.div<CardProps>`
             case "disabled":
                 return DISABLED_COLOR;
             case "default":
-                return "#f5f5f5";
+                return "#FFFFFF";
             default:
-                return "#f5f5f5";
+                return "#FFFFFF";
         }
     }};
 `;

@@ -1,9 +1,10 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const GridContainer = styled.div`
     display: grid;
     grid-template-columns: minmax(50px, auto) minmax(50px, auto);
     width: 100vw;
+    height: 100vh;
 
     @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
         grid-template-columns: minmax(50px, auto) minmax(50px, 360px);
@@ -27,9 +28,13 @@ export const Content = styled.div`
     padding-right: 15px;
 `;
 
-export const FlexContainer = styled.div`
+export const FlexContainer = styled.div<{$show: boolean}>`
     display: flex;
     flex-direction: column;
     height: 950px;
     gap: 8px;
+
+    ${props => !props.$show && css`
+        display: none;
+    `}
 `;

@@ -1,0 +1,1 @@
+export { getPageFromPayload } from "./managePayloadData";

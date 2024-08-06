@@ -31,10 +31,8 @@ export const getOrdersDelayed = createAsyncThunk<Order[]>(
     'getOrdersDelayed',
     async (_, { rejectWithValue }) => {
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-            const response = { results: ordersDelayed };
-            return response;
+            return ordersDelayed;
         }
-
         return await thunkAxiosGet({ path: `/api/v1/orders/delayed`, rejectWithValue });
     }
 );
@@ -42,6 +40,9 @@ export const getOrdersDelayed = createAsyncThunk<Order[]>(
 export const toStartVisitForOrder = createAsyncThunk<OrdersResponce, { id: number }>(
     'toStartVisitForOrder',
     async (params, { rejectWithValue }) => {
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            return true;
+        }
         return await thunkAxiosPost({ path: `/api/v1/orders/${params.id}/status/start_visit`, rejectWithValue });
     }
 );

@@ -7,6 +7,7 @@ import { CardContent, CardInfo, Icon, TablesList, TimeContent, TimeText, Title }
 import { GuestsCardProps } from "../types/components";
 import { TimeIcon } from "shared/ui/icons/time";
 import { GuestsIcon } from "shared/ui/icons/guests";
+import { Truncate } from "shared/ui/truncate";
 
 export const GuestsCard: FC<GuestsCardProps> = ({
     id,
@@ -38,7 +39,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
             <CardContent>
                 <CardInfo>
                     <div>
-                        <Title onClick={selectCardId}>{guestName}</Title>
+                        <Title onClick={selectCardId}><Truncate>{guestName}</Truncate></Title>
                         <TimeContent>
                             <Icon><TimeIcon /></Icon>
                             <TimeText>{visitStart} - {visitEnd}</TimeText>

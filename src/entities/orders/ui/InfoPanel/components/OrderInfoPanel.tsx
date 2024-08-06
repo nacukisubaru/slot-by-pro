@@ -1,6 +1,5 @@
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
-import { ButtonsContainer, TopButtonsContainer } from "../styles/content";
-import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
+import { ButtonContainer, ButtonsContainer, TopButtonsContainer } from "../styles/content";
 import { Flex } from "shared/ui/flex";
 import { useEffect, useState } from "react";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
@@ -13,6 +12,7 @@ import { OrderInfo } from "./OrderInfo";
 import { Panel } from "shared/ui/panel";
 import { useOrderInfo } from "./provider/useOrderInfo";
 import { useModal } from "shared/lib/modal";
+import { ButtonText } from "shared/ui/buttons/buttonText";
 
 export const OrderInfoPanel = () => {
 
@@ -27,6 +27,7 @@ export const OrderInfoPanel = () => {
             await dispatch(toStartVisitForOrder({ id: selectedId }));
         }
     }
+    
     useEffect(() => {
         if (selectedId) {
             setShouldFetch(true);
@@ -45,12 +46,15 @@ export const OrderInfoPanel = () => {
             <OrderInfoWithLoader order={data} isLoading={isLoading} error={error} />
 
             <ButtonsContainer>
-                <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
-                    Гости пришли
-                </ButtonContained>
+                <ButtonContainer>
+                    <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
+                        Гости пришли
+                    </ButtonContained>
+                </ButtonContainer>
                 <Flex $justify="space-between">
-                    <ButtonOutlined color="danger">Отменить бронь</ButtonOutlined>
-                    <ButtonOutlined color="main">В лист ожидания</ButtonOutlined>
+                    <ButtonText color="danger">
+                        Отменить бронь</ButtonText>
+                    <ButtonText color="main">В лист ожидания</ButtonText>
                 </Flex>
             </ButtonsContainer>
 

@@ -1,8 +1,9 @@
-import { Hallmap, PlacesList } from "entities/hallmap";
+import { Hallmap } from "entities/hallmap";
 import { FC, useCallback, useEffect, useState } from "react";
 import { Game } from "shared/lib/core";
 import { HallmapWrapper } from "./styles";
 import { TMode } from "entities/hallmap";
+import { PlacesList } from "entities/toolbar/places";
 
 interface HallmapTablesProps {
     hallmapId?: string

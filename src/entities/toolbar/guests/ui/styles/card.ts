@@ -30,9 +30,6 @@ export const Title = styled.div`
     padding-bottom: 10px;
     cursor: pointer;
     max-width: 275px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
 
     @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
         max-width: 180px;

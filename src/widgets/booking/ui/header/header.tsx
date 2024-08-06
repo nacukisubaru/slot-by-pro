@@ -1,27 +1,61 @@
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { Flex } from "shared/ui/flex";
-import { BookIcon } from "shared/ui/icons/book";
+import { BookIcon, BookWhiteIcon } from "shared/ui/icons/book";
 import { Typography } from "shared/ui/typography";
 import { CardContent, Container } from "./styles";
+import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { useModal } from "shared/lib/modal";
+import { getPersons, selectFilter, usePerson } from "entities/person";
+import { ButtonContained } from "shared/ui/buttons/buttonContained";
+import { useAppDispatch, useAppSelector } from "shared/lib/store";
 
 export const Header = () => {
-    const {closeModal} = useModal();
+    const { closeModal } = useModal();
+    const { setOpenPersonBook, setSearchMode, isOpenPersonBook, searchMode } = usePerson();
+    const dispatch = useAppDispatch();
+    const filter = useAppSelector(selectFilter);
+
+    const showHidePersonBookHandler = () => {
+        if (searchMode === "searchByName") {
+            if (isOpenPersonBook) {
+                setOpenPersonBook(false);
+            } else {
+                setOpenPersonBook(true);
+            }
+        } else {
+            setOpenPersonBook(true);
+            setSearchMode("searchByName");
+        }
+
+        dispatch(getPersons({ ...filter, search: '' }));
+    };
+
     return (
         <Container>
             <Container>
                 <Flex $justify="space-between">
-                    <Flex $gap="8px" $alignItems="center">
-                        <BookIcon />
-                        <Typography mode={"h2"} isMainColor={true} isBold={true}>Гости</Typography>
-                    </Flex>
+                    {!isOpenPersonBook || searchMode === "searchByPhone" ? (
+                        <ButtonOutlined color={"main"} onClick={showHidePersonBookHandler}>
+                            <Flex $gap="8px" $alignItems="center" $cursor="pointer">
+                                <BookIcon />
+                                <Typography mode={"h2"} colorVariant={"main"} isBold={true}>Гости</Typography>
+                            </Flex>
+                        </ButtonOutlined>
+                    ) : isOpenPersonBook && searchMode === "searchByName" && (
+                        <ButtonContained color={"main"} onClick={showHidePersonBookHandler}>
+                            <Flex $gap="8px" $alignItems="center" $cursor="pointer">
+                                <BookWhiteIcon />
+                                <Typography mode={"h2"} colorVariant={"white"} isBold={true}>Гости</Typography>
+                            </Flex>
+                        </ButtonContained>
+                    )}
                     <CloseIconButton onClick={closeModal} />
                 </Flex>
             </Container>
             <BasicCard fitContent={true}>
                 <CardContent>
-                    <Typography mode={"large"} isMainColor={true}>Новый гость</Typography>
+                    <Typography mode={"large"} colorVariant={"main"}>Новый гость</Typography>
                 </CardContent>
             </BasicCard>
         </Container>

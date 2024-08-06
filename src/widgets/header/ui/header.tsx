@@ -30,7 +30,7 @@ export const Header = () => {
                 </Menu>
                 <Search />
 
-                <ButtonContained onClick={openModal}>Забронировать</ButtonContained>
+                <ButtonContained onClick={openModal} padding="8px 30px">Забронировать</ButtonContained>
                 <ProfileButton>A</ProfileButton>
         </Wrapper>
     );

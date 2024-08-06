@@ -1,4 +1,4 @@
-import { MAIN_COLOR, SHADOW_COLOR, TEXT_COLOR } from "shared/consts";
+import { DISABLED_INPUT_COLOR, MAIN_COLOR, SHADOW_COLOR, TEXT_COLOR } from "shared/consts";
 import { styled, css } from "styled-components";
 
 export interface InputProps {
@@ -37,16 +37,13 @@ export const sharedStyles = css<InputProps>`
     }
 `;
 
-export const Input = styled.input<InputProps>`
+export const InputText = styled.input<InputProps>`
    ${sharedStyles}
    padding-left: 12px;
-`;
 
-export const Textarea = styled.textarea<InputProps>`
-   ${sharedStyles}
-   padding-left: 12px;
-   height: 73px;
-   resize: none;
-   padding-top: 8px;
+    &:disabled {
+        background-color: ${DISABLED_INPUT_COLOR};
+        color: white;
+        border-color: ${DISABLED_INPUT_COLOR};
+    }
 `;
-
