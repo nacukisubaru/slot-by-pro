@@ -13,13 +13,13 @@ import { PersonBookHeader } from "./personBookHeader";
 
 type Row = React.ReactNode[];
 
-export const PersonList = () => {
+export const PersonBook = () => {
     const persons = useAppSelector(selectPersons);
     const filter = useAppSelector(selectFilter);
     const dispatch = useAppDispatch();
     const [rows, setRows] = useState<Row[]>([]);
     const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
-    const { setPerson, searchMode, isOpenPersonBook } = usePerson();
+    const { setPerson, setOpenPersonBook, searchMode, isOpenPersonBook } = usePerson();
 
     useEffect(() => {
         setRows(persons.map(person => [
@@ -35,6 +35,7 @@ export const PersonList = () => {
             setPerson({
                 ...person
             });
+            setOpenPersonBook(false);
         }
     }
 
@@ -55,7 +56,7 @@ export const PersonList = () => {
             dispatch(getPersons(filter));
         }
     }
-
+   
     return (
         <BasicCard show={isOpenPersonBook} variant={"secondary"}>
             <Content>

@@ -67,12 +67,6 @@ export const ClientInfo = () => {
     };
 
     useEffect(() => {
-        if (searchMode === "searchByName") {
-            setValue('phone', '');
-        }
-    }, [searchMode, setValue]);
-
-    useEffect(() => {
         if (searchMode === "searchByPhone") {
             if (persons.length &&
                 filter.search && filter.search?.length > 5
@@ -91,20 +85,22 @@ export const ClientInfo = () => {
             phone: '',
             tags: []
         });
-        
+
         dispatch(resetSearch());
     }
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <Flex $justify="flex-end">
-                <CloseIconButton 
-                    onClick={resetClientData} 
-                    styles={{
-                        iconHeight: '12px', 
-                        width: '25px', height: '25px'
-                    }} 
-                />
+                {person?.name && (
+                    <CloseIconButton
+                        onClick={resetClientData}
+                        styles={{
+                            iconHeight: '12px',
+                            width: '25px', height: '25px'
+                        }}
+                    />
+                )}
             </Flex>
             <Container>
                 <LabelText>Телефон</LabelText>

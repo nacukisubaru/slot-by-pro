@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { FC, useState } from "react";
 import { Typography } from "shared/ui/typography";
 import { Card, Cell, Container, RowContainer, Rows } from "../styles";
 import { TableHeader } from "./tableHeader";
@@ -11,7 +11,7 @@ interface GridTableProps {
     onScrollEnd?: () => void;
 }
 
-export const GridTable: React.FC<GridTableProps> = ({ headers, rows, onClickOnCard, onScrollEnd }) => {
+export const GridTable: FC<GridTableProps> = ({ headers, rows, onClickOnCard, onScrollEnd }) => {
     const [columnCount] = useState(headers?.length || rows[0]?.length || 1);
 
     return (
