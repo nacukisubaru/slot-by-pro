@@ -5,7 +5,7 @@ import { useHookFormMask } from 'use-mask-input';
 import { useForm, Controller, ControllerRenderProps } from 'react-hook-form';
 import { TagsOptions } from "entities/tags";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { getPersons, resetPersons, selectFilter, usePerson } from "entities/person";
+import { getPersons, selectFilter, usePerson } from "entities/person";
 import { unmaskPhone } from "shared/lib/string";
 import { useDebounceCallback } from "shared/lib/debounce";
 import { selectPersons } from "entities/person/model/selector";
@@ -56,13 +56,8 @@ export const ClientInfo = () => {
         field.onChange(event);
         const phone = event.target.value;
         const search = unmaskPhone(phone);
-        const lengthSearchStr = search.length;
         setSearchMode("searchByPhone");
-        if (lengthSearchStr > 5) {
-            debouncedDispatch(search);
-        } else if (lengthSearchStr <= 5) {
-            dispatch(resetPersons());
-        }
+        debouncedDispatch(search);
     }
 
     const onSubmit = (data: FormValues) => {
@@ -77,7 +72,9 @@ export const ClientInfo = () => {
 
     useEffect(() => {
         if (searchMode === "searchByPhone") {
-            if (persons.length) {
+            if (persons.length &&
+                filter.search && filter.search?.length > 5
+            ) {
                 setOpenPersonBook(true);
             } else {
                 setOpenPersonBook(false);
@@ -100,9 +97,9 @@ export const ClientInfo = () => {
                 <CloseIconButton 
                     onClick={resetClientData} 
                     styles={{
-                        iconHeight: '12px',
+                        iconHeight: '12px', 
                         width: '25px', height: '25px'
-                    }}
+                    }} 
                 />
             </Flex>
             <Container>
