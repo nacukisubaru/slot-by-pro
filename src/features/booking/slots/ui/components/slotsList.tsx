@@ -1,5 +1,5 @@
 import { Flex } from "shared/ui/flex";
-import { useSlots } from "../lib/useSlots";
+import { useSlots } from "../../lib/hooks/useSlots";
 import { Slot } from "./slot";
 
 export const SlotsList = () => {

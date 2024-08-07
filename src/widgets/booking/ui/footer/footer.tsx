@@ -5,19 +5,34 @@ import { selectisConflict } from "entities/hallmap";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { toBook } from "entities/orders/model/ordersThunk";
 import { selectOrderBookingData } from "entities/orders";
+import { useEffect, useState } from "react";
+import { selectActiveBookingTime } from "entities/toolbar/timeslots";
+import { useBookingSlots } from "features/booking/slots/lib/hooks/useBookingSlots";
 
 export const Footer = () => {
     const isConflict = useAppSelector(selectisConflict);
     const bookingData = useAppSelector(selectOrderBookingData);
+    const activeBookingTime = useAppSelector(selectActiveBookingTime);
+    const {currentActive} = useBookingSlots();
     const dispatch = useAppDispatch();
+    const [isDisabled, setDisable] = useState(false);
 
     const book = () => {
         dispatch(toBook(bookingData));
     }
 
+    useEffect(() => {
+        console.log({currentActive})
+        if (isConflict || !currentActive) {
+            setDisable(true);
+        } else {
+            setDisable(false);
+        }
+    }, [isConflict, currentActive]);
+
     return (
         <Container>
-            <ButtonContained disabled={isConflict} onClick={book}>Забронировать</ButtonContained>
+            <ButtonContained disabled={isDisabled} onClick={book}>Забронировать</ButtonContained>
             <ButtonOutlined color={"main"}>В лист ожидания</ButtonOutlined>
         </Container>
     );
