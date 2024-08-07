@@ -3,8 +3,7 @@ import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { Container } from "./styles";
 import { selectisConflict } from "entities/hallmap";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { toBook } from "entities/orders/model/ordersThunk";
-import { selectOrderBookingData } from "entities/orders";
+import { editBooking, selectOrderBookingData, selectOrderDetail, toBook } from "entities/orders";
 import { useEffect, useState } from "react";
 import { useBookingSlots } from "features/booking/slots/lib/hooks/useBookingSlots";
 import { useClientForm } from "features/booking/clientInfo";
@@ -16,11 +15,17 @@ export const Footer = () => {
     const dispatch = useAppDispatch();
     const [isDisabled, setDisable] = useState(false);
     const { formMethods } = useClientForm();
+    const [isNewBooking, setIsNewBooking] = useState(true);
+    const order = useAppSelector(selectOrderDetail);
 
     const book = async () => {
         const isValid = await formMethods.trigger(['phone', 'name']);
         if (isValid) {
-            dispatch(toBook(bookingData));
+            if (isNewBooking) {
+                dispatch(toBook(bookingData));
+            } else {
+                dispatch(editBooking(bookingData));
+            }
         }
     }
 
@@ -32,6 +37,12 @@ export const Footer = () => {
             setDisable(false);
         }
     }, [isConflict, currentActive]);
+
+    useEffect(() => {
+        if (order) {
+            setIsNewBooking(false);
+        }
+    }, [order]);
 
     return (
         <Container>

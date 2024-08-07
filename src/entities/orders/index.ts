@@ -2,7 +2,10 @@ export { useOrderInfo } from "./ui/InfoPanel/components/provider/useOrderInfo";
 export { OrderInfoProvider } from "./ui/InfoPanel/components/provider/OrderProvider";
 export { OrderInfoPanel } from "./ui/InfoPanel/components/OrderInfoPanel";
 export type { Order } from "./model/types";
-export { getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed, toStartVisitForOrder, getOrder } from "./model/ordersThunk";
+export { 
+    getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed, 
+    toStartVisitForOrder, getOrder, editBooking, toBook 
+} from "./model/ordersThunk";
 export {
     selectOrders, selectOrdersDelayed, selectQuanOrdersDelayed,
     selectQuanOrdersByStatus, selectOrdersError,

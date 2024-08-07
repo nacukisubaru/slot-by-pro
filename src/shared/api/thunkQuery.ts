@@ -13,6 +13,7 @@ interface ThunkAxiosParams<T extends Params = any> {
     params?: T, 
     isApi?: boolean,
     headers?: { [key: string]: string },
+    method?: 'get' | 'post' | 'put' | 'patch'
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     rejectWithValue: (value: any) => void;
 }
@@ -88,3 +89,38 @@ export const thunkAxiosGet = async ({
         return rejectWithValue(error.response.data);
     }
 }
+
+export const thunkAxiosRequest = async ({
+    path = "",
+    params = {},
+    isApi = true,
+    rejectWithValue,
+    headers = {},
+    method = 'get',
+}: ThunkAxiosParams) => {
+    if (method) {
+        const url = method === 'get' ? queryBuilder(path, params) : HTTP_HOST + path;
+
+        const axiosMethod = axios[method];
+        const apiMethod = $api[method];
+
+        const request = isApi ? apiMethod : axiosMethod;
+
+        try {
+            const response = await request(
+                url, 
+                method === 'get' ? { headers } : params, 
+                method === 'get' ? undefined : { headers }
+            );
+            
+            if (!response || !response.data) {
+                throw new Error('error');
+            }
+
+            return response.data;
+
+        } catch (error: any) {
+            return rejectWithValue(error);
+        }
+    }
+};

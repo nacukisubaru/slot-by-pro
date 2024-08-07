@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { thunkAxiosGet, thunkAxiosPost } from "shared/api/thunkQuery";
+import { thunkAxiosGet, thunkAxiosPost, thunkAxiosRequest } from "shared/api/thunkQuery";
 import { Order, OrderBookingData, OrdersByDateTimeParams, OrdersResponce, } from "./types";
 import { orders, ordersByDate, ordersDelayed } from "./mock";
 
@@ -61,13 +61,30 @@ export const toStartVisitForOrder = createAsyncThunk<OrdersResponce, { id: numbe
 export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
     'toBook',
     async (params, { rejectWithValue }) => {
-        // if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-        //     return true;
-        // }
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            return true;
+        }
 
         return await thunkAxiosPost({ 
             path: `/api/v1/orders/book`, 
             params, 
+            rejectWithValue,
+            headers: {'X-Idempotency-Key': crypto.randomUUID()}
+        });
+    }
+);
+
+export const editBooking = createAsyncThunk<OrdersResponce, OrderBookingData>(
+    'editBooking',
+    async (params, { rejectWithValue }) => {
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            return true;
+        }
+
+        return await thunkAxiosRequest({ 
+            path: `/api/v1/orders/book`, 
+            params,
+            method: 'put',
             rejectWithValue,
             headers: {'X-Idempotency-Key': crypto.randomUUID()}
         });
