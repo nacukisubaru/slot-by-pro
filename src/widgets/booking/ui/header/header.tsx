@@ -9,7 +9,7 @@ import { useModal } from "shared/lib/modal";
 import { getPersons, selectFilter, usePerson } from "entities/person";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectOrderDetail, useOrderInfo } from "entities/orders";
+import { resetBookingData, selectOrderDetail, useOrderInfo } from "entities/orders";
 import { useEffect, useState } from "react";
 
 export const Header = () => {
@@ -39,6 +39,7 @@ export const Header = () => {
     const closeBooking = () => {
         closeModal();
         close();
+        dispatch(resetBookingData());
     }
 
     useEffect(() => {

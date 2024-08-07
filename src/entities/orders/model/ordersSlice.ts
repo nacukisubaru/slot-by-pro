@@ -13,7 +13,6 @@ const initialState: OrdersState = {
         participants_count: 0,
         notes: "",
         person: {
-            id: 0,
             tags: [],
             name: "",
             phone: "",
@@ -51,6 +50,10 @@ export const ordersSlice = createSlice({
         updateBookingResources: (state, action: PayloadAction<{ resources: number[] }>) => {
             state.orderBookingData.resources = action.payload.resources;
         },
+        updateBookingId: (state, action: PayloadAction<{ id: number }>) => {
+            state.orderBookingData.id = action.payload.id;
+        },
+        
 
         updateBookingPersonName: (state, action: PayloadAction<{ name: string }>) => {
             state.orderBookingData.person.name = action.payload.name;
@@ -64,9 +67,29 @@ export const ordersSlice = createSlice({
         updateBookingPersonTags: (state, action: PayloadAction<{ tags: string[] }>) => {
             state.orderBookingData.person.tags = action.payload.tags;
         },
+        updateBookingPersonId: (state, action: PayloadAction<{ id: number }>) => {
+            state.orderBookingData.person.id = action.payload.id;
+        },
 
         resetOrderDetail: (state) => {
             state.orderDetail = null;
+        },
+        resetBookingData: (state) => {
+            state.orderBookingData = {
+                dt_start: "",
+                duration: 0,
+                participants_count: 0,
+                notes: "",
+                person: {
+                    tags: [],
+                    name: "",
+                    phone: "",
+                    email: "",
+                    notes: ""
+                },
+                resources: [],
+                tags: []
+            }
         }
     },
     extraReducers: (builder) => {
@@ -134,5 +157,5 @@ export const {
     updateBookingPersonName, updateBookingPersonPhone, 
     updateBookingPersonNotes, updateBookingPersonTags,
     updateBookingTags, updateBookingNotes, resetOrderDetail,
-    updateBookingResources
+    updateBookingResources, updateBookingPersonId, updateBookingId, resetBookingData
 } = ordersSlice.actions;

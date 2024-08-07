@@ -3,7 +3,7 @@ import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { Container } from "./styles";
 import { selectisConflict } from "entities/hallmap";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { editBooking, selectOrderBookingData, selectOrderDetail, toBook } from "entities/orders";
+import { editBooking, selectOrderBookingData, selectOrderDetail, toBook, updateBookingId, updateBookingPersonId } from "entities/orders";
 import { useEffect, useState } from "react";
 import { useBookingSlots } from "features/booking/slots/lib/hooks/useBookingSlots";
 import { useClientForm } from "features/booking/clientInfo";
@@ -30,7 +30,6 @@ export const Footer = () => {
     }
 
     useEffect(() => {
-        console.log({currentActive})
         if (isConflict || !currentActive) {
             setDisable(true);
         } else {
@@ -41,6 +40,7 @@ export const Footer = () => {
     useEffect(() => {
         if (order) {
             setIsNewBooking(false);
+            dispatch(updateBookingId({id: order.id}));
         }
     }, [order]);
 

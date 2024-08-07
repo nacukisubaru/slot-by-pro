@@ -28,6 +28,7 @@ export interface OrdersState {
 }
 
 export interface OrderBookingData {
+    id?: number;
     dt_start: string;
     duration: number;
     participants_count: number;

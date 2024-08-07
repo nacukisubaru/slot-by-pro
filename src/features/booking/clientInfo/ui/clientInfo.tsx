@@ -12,7 +12,7 @@ import { selectPersons } from "entities/person/model/selector";
 import { Input, InputText } from "shared/ui/Inputs/Input";
 import { Textarea } from "shared/ui/Inputs/textarea";
 import {
-    selectOrderDetail, updateBookingPersonName,
+    selectOrderDetail, updateBookingPersonId, updateBookingPersonName,
     updateBookingPersonNotes, updateBookingPersonPhone,
     updateBookingPersonTags
 } from "entities/orders";
@@ -116,6 +116,7 @@ export const ClientInfo = () => {
 
     useEffect(() => {
         if (orderDetail) {
+            const id = orderDetail.person.id;
             const name = orderDetail.person.name;
             const phone = orderDetail.person.phone;
             const notes = orderDetail.person.notes;
@@ -138,6 +139,10 @@ export const ClientInfo = () => {
 
             if (notes) {
                 dispatch(updateBookingPersonNotes({ notes }));
+            }
+
+            if (id) {
+                dispatch(updateBookingPersonId({id}));
             }
 
             if (tags.length) {
