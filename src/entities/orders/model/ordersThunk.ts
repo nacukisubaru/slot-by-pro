@@ -59,12 +59,17 @@ export const toStartVisitForOrder = createAsyncThunk<OrdersResponce, { id: numbe
 );
 
 export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
-    'toStartVisitForOrder',
+    'toBook',
     async (params, { rejectWithValue }) => {
-        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-            return true;
-        }
+        // if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+        //     return true;
+        // }
 
-        return await thunkAxiosPost({ path: `/api/v1/orders/book`, params, rejectWithValue });
+        return await thunkAxiosPost({ 
+            path: `/api/v1/orders/book`, 
+            params, 
+            rejectWithValue,
+            headers: {'X-Idempotency-Key': crypto.randomUUID()}
+        });
     }
 );
