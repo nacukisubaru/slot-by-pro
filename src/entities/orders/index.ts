@@ -9,7 +9,6 @@ export {
     selectOrdersLoader, selectOrdersByVisit, selectOrderBookingData, selectOrderDetail
 } from "./model/selectors";
 export { ordersReducer } from "./model/ordersSlice";
-export { ordersApi } from "./model/ordersApi";
 export { 
     updateBookingDate, updateBookingDuration, updateBookingParticipants,
     updateBookingPersonName, updateBookingPersonNotes, updateBookingPersonPhone, 
