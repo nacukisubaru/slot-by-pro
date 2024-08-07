@@ -9,7 +9,8 @@ import { useModal } from "shared/lib/modal";
 import { getPersons, selectFilter, usePerson } from "entities/person";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { useOrderInfo } from "entities/orders";
+import { selectOrderDetail, useOrderInfo } from "entities/orders";
+import { useEffect, useState } from "react";
 
 export const Header = () => {
     const { closeModal } = useModal();
@@ -17,6 +18,8 @@ export const Header = () => {
     const { close } = useOrderInfo();
     const dispatch = useAppDispatch();
     const filter = useAppSelector(selectFilter);
+    const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
+    const orderDetail = useAppSelector(selectOrderDetail);
 
     const showHidePersonBookHandler = () => {
         if (searchMode === "searchByName") {
@@ -37,6 +40,12 @@ export const Header = () => {
         closeModal();
         close();
     }
+
+    useEffect(() => {
+        if (orderDetail) {
+           setHeaderTitle(orderDetail.id.toString());
+        }
+    }, [orderDetail]);
 
     return (
         <Container>
@@ -62,7 +71,7 @@ export const Header = () => {
             </Container>
             <BasicCard fitContent={true}>
                 <CardContent>
-                    <Typography mode={"large"} colorVariant={"main"}>Новый гость</Typography>
+                    <Typography mode={"large"} colorVariant={"main"}>{headerTitle}</Typography>
                 </CardContent>
             </BasicCard>
         </Container>

@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { FC, useEffect, useState } from "react";
-import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForPerson, selectTagsForPersonMap } from "entities/tags";
+import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForOrderMap, selectTagsForPerson, selectTagsForPersonMap } from "entities/tags";
 import { Option } from "shared/types"
 import { SelectTag } from "shared/ui/select/selectTag";
 import { MultiValue } from "react-select";
@@ -8,21 +8,23 @@ import { MultiValue } from "react-select";
 interface TagsOptionsProps {
     isForOrder?: boolean,
     tagsOptions?: string[],
-    onSelect?: (value: MultiValue<unknown>) => void
+    onSelect?: (value: MultiValue<Option>) => void,
+    readonly?: boolean
 }
 
 export const TagsOptions: FC<TagsOptionsProps> = ({
     isForOrder = false,
     tagsOptions,
-    onSelect
+    onSelect,
+    readonly = false
 }) => {
     const dispatch = useAppDispatch();
     const [options, setOptions] = useState<Option[]>([]);
     const [values, setValues] = useState<Option[]>([]);
-    const [isReadonly, setReadonly] = useState<boolean>(false);
 
     const tags = useAppSelector(isForOrder ? selectTagsForOrder : selectTagsForPerson);
     const tagsForPerson = useAppSelector(selectTagsForPersonMap);
+    const tagsForOrder = useAppSelector(selectTagsForOrderMap);
 
     useEffect(() => {
         if (!tags.length) {
@@ -38,13 +40,10 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
         setOptions(tags.map(tag => {
             return { value: tag.color, label: tag.name };
         }));
-        setReadonly(false);
     }, [tags]);
 
     useEffect(() => {
         setValues([]);
-        setReadonly(false);
-
         if (tagsOptions) {
             const options: Option[] = [];
             tagsOptions.forEach((tag) => {
@@ -58,21 +57,29 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
                     if (value) {
                         option.value = value;
                     }
+                } else {
+                    const value = tagsForOrder.get(tag);
+                    if (value) {
+                        option.value = value;
+                    }
                 }
 
                 option.label = tag;
                 options.push(option);
-                setReadonly(true);
             });
 
             setValues(options);
         }
     }, [tagsOptions, isForOrder, tagsForPerson]);
 
+    const select = (value:  MultiValue<unknown>) => {
+        onSelect && onSelect(value as  MultiValue<Option>);
+    }
+
     return <SelectTag
         options={options}
         value={values}
-        readonly={isReadonly}
-        onSelect={onSelect}
+        readonly={readonly}
+        onSelect={select}
     />;
 }

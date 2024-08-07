@@ -11,11 +11,16 @@ import { useDebounceCallback } from "shared/lib/debounce";
 import { selectPersons } from "entities/person/model/selector";
 import { Input, InputText } from "shared/ui/Inputs/Input";
 import { Textarea } from "shared/ui/Inputs/textarea";
-import { updateBookingPersonName, updateBookingPersonNotes, updateBookingPersonPhone, updateBookingPersonTags } from "entities/orders";
+import { 
+    selectOrderDetail, updateBookingPersonName, 
+    updateBookingPersonNotes, updateBookingPersonPhone, 
+    updateBookingPersonTags 
+} from "entities/orders";
 import { MultiValue } from "react-select";
 import { Option } from "shared/types";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { Flex } from "shared/ui/flex";
+import { PersonData } from "entities/person";
 
 type FormValues = {
     phone: string;
@@ -38,6 +43,7 @@ export const ClientInfo = () => {
     const { person, searchMode, setOpenPersonBook, setSearchMode, setPerson } = usePerson();
     const phoneMask = useRef('+7 (999) 999-99-99');
     const persons = useAppSelector(selectPersons);
+    const orderDetail = useAppSelector(selectOrderDetail);
 
     useEffect(() => {
         setValue('phone', person?.phone || '');
@@ -116,10 +122,45 @@ export const ClientInfo = () => {
         dispatch(updateBookingPersonTags({tags}));
     }
 
+    useEffect(() => {
+        if (orderDetail) {
+            const name = orderDetail.person.name;
+            const phone = orderDetail.person.phone;
+            const notes = orderDetail.person.notes;
+            const tags = orderDetail.person.tags;
+
+            const personData: PersonData = {
+                name,
+                phone,
+                notes,
+                tags: []
+            };
+
+            if (name) {
+                dispatch(updateBookingPersonName({name}));
+            }
+           
+            if (phone) {
+                dispatch(updateBookingPersonPhone({phone}));
+            }
+
+            if (notes) {
+                dispatch(updateBookingPersonNotes({notes}));
+            }
+
+            if (tags.length) {
+                personData.tags = tags;
+            }
+
+            setPerson(personData);
+
+        }
+    }, [orderDetail]);
+
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <Flex $justify="flex-end">
-                {person?.name && (
+                {person?.name && !orderDetail && (
                     <CloseIconButton
                         onClick={resetClientData}
                         styles={{
@@ -180,6 +221,7 @@ export const ClientInfo = () => {
                     isForOrder={false} 
                     tagsOptions={person?.tags}
                     onSelect={selectTags}
+                    readonly={person?.tags ? true: false}
                 />
             </Container>
         </form>

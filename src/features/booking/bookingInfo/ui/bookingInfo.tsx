@@ -4,10 +4,10 @@ import { TagsOptions } from "entities/tags";
 import { Textarea } from "shared/ui/Inputs/textarea";
 import { MultiValue } from "react-select";
 import { Option } from "shared/types";
-import { useAppDispatch } from "shared/lib/store";
-import { updateBookingNotes, updateBookingTags } from "entities/orders";
+import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { selectOrderDetail, updateBookingNotes, updateBookingTags } from "entities/orders";
 import { Controller, ControllerRenderProps, useForm } from "react-hook-form";
-import { ChangeEvent } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 
 type FormValues = {
     notes: string;
@@ -15,11 +15,14 @@ type FormValues = {
 
 export const BookingInfo = () => {
 
-    const { control} = useForm<FormValues>({
+    const { control, setValue } = useForm<FormValues>({
         defaultValues: {
             notes: ''
         }
     });
+    const [tagsOption, setTagsOption] = useState<string[] | []>([]);
+
+    const orderDetail = useAppSelector(selectOrderDetail);
 
     const dispatch = useAppDispatch();
     const selectTag = (values: MultiValue<Option>) => {
@@ -35,6 +38,22 @@ export const BookingInfo = () => {
         field.onChange(event);
         dispatch(updateBookingNotes({notes}));
     }
+
+    useEffect(() => {
+        if (orderDetail) {
+            const notes = orderDetail.notes;
+            const tags = orderDetail.tags;
+
+            if (notes) {
+                setValue('notes', notes); 
+                dispatch(updateBookingNotes({notes}));
+            }
+
+            if (tags.length) {
+                setTagsOption(tags);
+            }
+        }
+    }, [orderDetail]);
 
     return (
         <>
@@ -58,6 +77,7 @@ export const BookingInfo = () => {
                 <TagsOptions 
                     isForOrder={true} 
                     onSelect={selectTag}
+                    tagsOptions={tagsOption}
                 />
             </Container>
         </>
