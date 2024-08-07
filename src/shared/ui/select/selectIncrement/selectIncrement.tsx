@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { FC, useCallback, useEffect, useState } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from '../selectValue/styles';
 import { PlusButton } from 'shared/ui/buttons/iconButtons/plusButton';
@@ -82,6 +82,15 @@ export const SelectIncrement: FC<SelectValueProps> = ({
             </components.Control>
         );
     }
+
+    useEffect(() => {
+        if (defaultValue) {
+            setSelectedOption(defaultValue);
+            if (onChangeOption) {
+                onChangeOption(defaultValue);
+            }
+        }
+    }, [defaultValue]);
 
     return (
         <Select

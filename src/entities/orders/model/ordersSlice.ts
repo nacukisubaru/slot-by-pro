@@ -1,9 +1,10 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed } from "./ordersThunk";
+import { getOrder, getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed } from "./ordersThunk";
 import { Order, OrdersResponce, OrdersState } from "./types";
 
 const initialState: OrdersState = {
     orders: [],
+    orderDetail: null,
     ordersDelayed: [],
     ordersByVisit: [],
     orderBookingData: {
@@ -60,6 +61,10 @@ export const ordersSlice = createSlice({
         updateBookingPersonTags: (state, action: PayloadAction<{ tags: string[] }>) => {
             state.orderBookingData.person.tags = action.payload.tags;
         },
+
+        resetOrderDetail: (state) => {
+            state.orderDetail = null;
+        }
     },
     extraReducers: (builder) => {
         builder
@@ -104,6 +109,19 @@ export const ordersSlice = createSlice({
                 state.loading = false;
                 state.error = action.payload;
             })
+
+            .addCase(getOrder.pending, (state) => {
+                state.loading = true;
+                state.orderDetail = null;
+            })
+            .addCase(getOrder.fulfilled, (state, action: PayloadAction<Order>) => {
+                state.loading = false;
+                state.orderDetail = action.payload;
+            })
+            .addCase(getOrder.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            })
     },
 });
 
@@ -112,5 +130,5 @@ export const {
     updateBookingDate, updateBookingDuration, updateBookingParticipants,
     updateBookingPersonName, updateBookingPersonPhone, 
     updateBookingPersonNotes, updateBookingPersonTags,
-    updateBookingTags, updateBookingNotes
+    updateBookingTags, updateBookingNotes, resetOrderDetail
 } = ordersSlice.actions;

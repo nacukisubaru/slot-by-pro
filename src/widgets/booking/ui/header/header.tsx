@@ -9,10 +9,12 @@ import { useModal } from "shared/lib/modal";
 import { getPersons, selectFilter, usePerson } from "entities/person";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { useOrderInfo } from "entities/orders";
 
 export const Header = () => {
     const { closeModal } = useModal();
     const { setOpenPersonBook, setSearchMode, isOpenPersonBook, searchMode } = usePerson();
+    const { close } = useOrderInfo();
     const dispatch = useAppDispatch();
     const filter = useAppSelector(selectFilter);
 
@@ -30,6 +32,11 @@ export const Header = () => {
 
         dispatch(getPersons({ ...filter, search: '' }));
     };
+
+    const closeBooking = () => {
+        closeModal();
+        close();
+    }
 
     return (
         <Container>
@@ -50,7 +57,7 @@ export const Header = () => {
                             </Flex>
                         </ButtonContained>
                     )}
-                    <CloseIconButton onClick={closeModal} />
+                    <CloseIconButton onClick={closeBooking} />
                 </Flex>
             </Container>
             <BasicCard fitContent={true}>

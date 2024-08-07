@@ -1,6 +1,5 @@
 import { Resource } from "entities/hallmap/model/types";
 import { Person } from "entities/person";
-import { Tag } from "entities/tags";
 
 type Status = 'new' | 'appointed' | 'visit_started' | 'visit_ended' | 'visit_missed' | 'waiting_list' | 'canceled' | 'in_progress';
 
@@ -18,6 +17,7 @@ export interface OrdersResponce {
 
 export interface OrdersState {
     orders: Order[],
+    orderDetail: Order | null,
     ordersDelayed: Order[],
     ordersByVisit: Order[],
     orderBookingData: OrderBookingData,

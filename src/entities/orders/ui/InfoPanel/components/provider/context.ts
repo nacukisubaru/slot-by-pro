@@ -5,6 +5,7 @@ interface OrderInfoContextType {
     toggleOpen: () => void;
     selectedId: number;
     setSelectedId: (id: number) => void;
+    close: () => void;
 }
 
 

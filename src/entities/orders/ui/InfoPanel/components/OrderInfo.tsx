@@ -11,7 +11,7 @@ import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForPerson } from "entities/tags";
 
 interface OrderInfoProps extends WithPreloaderHOC {
-    order: Order | undefined
+    order: Order | null
 }
 
 const EnhancedTypography = withTypographyContainer(Typography);

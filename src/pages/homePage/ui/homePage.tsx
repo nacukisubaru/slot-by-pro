@@ -6,15 +6,15 @@ import { OrderInfoProvider } from "entities/orders";
 import { lazy } from "react";
 
 const Booking = lazy(() => import('widgets/booking').then(module => ({ default: module.Booking })));
-const OrderInfoPanel = lazy(() => import('entities/orders').then(module => ({ 
+const OrderInfoPanel = lazy(() => import('entities/orders').then(module => ({
     default: module.OrderInfoPanel
 })));
 
-const HallmapTables = lazy(() => import('widgets/hallmapTables').then(module => ({ 
+const HallmapTables = lazy(() => import('widgets/hallmapTables').then(module => ({
     default: module.HallmapTables
 })));
 
-const Guests = lazy(() => import('features/hallmapToolbar/guests').then(module => ({ 
+const Guests = lazy(() => import('features/hallmapToolbar/guests').then(module => ({
     default: module.Guests
 })));
 
@@ -22,17 +22,18 @@ export const HomePage = () => {
     return (
         <DashboardContainer>
             <TimeLine />
-            <Container>
-                <HallmapTables 
-                    hallmapId="hallmap" 
-                    hallmapContainerId="hallmap-container"  
-                />
-                <OrderInfoProvider>
+            <OrderInfoProvider>
+                <Container>
+                    <HallmapTables
+                        hallmapId="hallmap"
+                        hallmapContainerId="hallmap-container"
+                    />
+
                     <OrderInfoPanel />
                     <Guests />
-                </OrderInfoProvider>
-            </Container>
-            <Booking />
+                </Container>
+                <Booking />
+            </OrderInfoProvider>
         </DashboardContainer>
     );
 }
