@@ -6,19 +6,22 @@ import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { toBook } from "entities/orders/model/ordersThunk";
 import { selectOrderBookingData } from "entities/orders";
 import { useEffect, useState } from "react";
-import { selectActiveBookingTime } from "entities/toolbar/timeslots";
 import { useBookingSlots } from "features/booking/slots/lib/hooks/useBookingSlots";
+import { useClientForm } from "features/booking/clientInfo";
 
 export const Footer = () => {
     const isConflict = useAppSelector(selectisConflict);
     const bookingData = useAppSelector(selectOrderBookingData);
-    const activeBookingTime = useAppSelector(selectActiveBookingTime);
     const {currentActive} = useBookingSlots();
     const dispatch = useAppDispatch();
     const [isDisabled, setDisable] = useState(false);
+    const { formMethods } = useClientForm();
 
-    const book = () => {
-        dispatch(toBook(bookingData));
+    const book = async () => {
+        const isValid = await formMethods.trigger(['phone', 'name']);
+        if (isValid) {
+            dispatch(toBook(bookingData));
+        }
     }
 
     useEffect(() => {

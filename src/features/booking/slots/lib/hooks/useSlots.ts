@@ -1,6 +1,6 @@
 import { updateBookingDate } from "entities/orders";
 import { selectActiveBookingTime, selectBookingTimes, selectDisableBookingTime, selectTimeslotDate } from "entities/toolbar/timeslots";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { replaceTimeInISODate } from "shared/lib/time";
 import { useBookingSlots } from "./useBookingSlots";
@@ -12,7 +12,6 @@ export const useSlots = () => {
     const timeslotDate = useAppSelector(selectTimeslotDate);
     const {setCurrentActive, currentActive} = useBookingSlots()
 
-    //const [currentActive, setCurrentActive] = useState<string>('');
     const dispatch = useAppDispatch();
 
     const activeSlot = (time: string) => {

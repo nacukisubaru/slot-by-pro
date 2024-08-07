@@ -2,7 +2,7 @@ import { ChangeEvent, useEffect, useRef } from "react";
 import { LabelText } from "shared/ui/label";
 import { Container } from "./styles";
 import { useHookFormMask } from 'use-mask-input';
-import { useForm, Controller, ControllerRenderProps } from 'react-hook-form';
+import { Controller, ControllerRenderProps } from 'react-hook-form';
 import { TagsOptions } from "entities/tags";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { getPersons, resetSearch, selectFilter, usePerson } from "entities/person";
@@ -11,35 +11,27 @@ import { useDebounceCallback } from "shared/lib/debounce";
 import { selectPersons } from "entities/person/model/selector";
 import { Input, InputText } from "shared/ui/Inputs/Input";
 import { Textarea } from "shared/ui/Inputs/textarea";
-import { 
-    selectOrderDetail, updateBookingPersonName, 
-    updateBookingPersonNotes, updateBookingPersonPhone, 
-    updateBookingPersonTags 
+import {
+    selectOrderDetail, updateBookingPersonName,
+    updateBookingPersonNotes, updateBookingPersonPhone,
+    updateBookingPersonTags
 } from "entities/orders";
 import { MultiValue } from "react-select";
 import { Option } from "shared/types";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { Flex } from "shared/ui/flex";
 import { PersonData } from "entities/person";
+import { useClientForm } from "../lib/hooks/useClientForm";
+import { FormValues } from "../types";
+import { Typography } from "shared/ui/typography";
 
-type FormValues = {
-    phone: string;
-    name: string;
-    notes: string;
-};
 
 export const ClientInfo = () => {
-    const { register, control, setValue, handleSubmit } = useForm<FormValues>({
-        defaultValues: {
-            phone: '',
-            name: '',
-            notes: ''
-        }
-    });
+    const { register, control, setValue, handleSubmit, formState: { errors } } = useClientForm().formMethods;
 
     const registerWithMask = useHookFormMask(register);
     const dispatch = useAppDispatch();
-    const filter = useAppSelector(selectFilter)
+    const filter = useAppSelector(selectFilter);
     const { person, searchMode, setOpenPersonBook, setSearchMode, setPerson } = usePerson();
     const phoneMask = useRef('+7 (999) 999-99-99');
     const persons = useAppSelector(selectPersons);
@@ -66,7 +58,7 @@ export const ClientInfo = () => {
         const phone = event.target.value;
         const search = unmaskPhone(phone);
         setSearchMode("searchByPhone");
-        dispatch(updateBookingPersonPhone({phone: search}));
+        dispatch(updateBookingPersonPhone({ phone: search }));
         if (search) {
             debouncedDispatch(search);
         }
@@ -105,7 +97,7 @@ export const ClientInfo = () => {
     ) => {
         const name = event.target.value;
         field.onChange(event);
-        dispatch(updateBookingPersonName({name}));
+        dispatch(updateBookingPersonName({ name }));
     }
 
     const changeNotes = (
@@ -114,12 +106,12 @@ export const ClientInfo = () => {
     ) => {
         const notes = event.target.value;
         field.onChange(event);
-        dispatch(updateBookingPersonNotes({notes}));
+        dispatch(updateBookingPersonNotes({ notes }));
     }
 
     const selectTags = (values: MultiValue<Option>) => {
         const tags = values.map((val) => val.label);
-        dispatch(updateBookingPersonTags({tags}));
+        dispatch(updateBookingPersonTags({ tags }));
     }
 
     useEffect(() => {
@@ -137,15 +129,15 @@ export const ClientInfo = () => {
             };
 
             if (name) {
-                dispatch(updateBookingPersonName({name}));
+                dispatch(updateBookingPersonName({ name }));
             }
-           
+
             if (phone) {
-                dispatch(updateBookingPersonPhone({phone}));
+                dispatch(updateBookingPersonPhone({ phone }));
             }
 
             if (notes) {
-                dispatch(updateBookingPersonNotes({notes}));
+                dispatch(updateBookingPersonNotes({ notes }));
             }
 
             if (tags.length) {
@@ -153,7 +145,6 @@ export const ClientInfo = () => {
             }
 
             setPerson(personData);
-
         }
     }, [orderDetail]);
 
@@ -175,14 +166,28 @@ export const ClientInfo = () => {
                 <Controller
                     name="phone"
                     control={control}
+                    rules={{
+                        validate: (value) => {
+                            console.log(value)
+                            if (!value) {
+                                return true;
+                            }
+                            if (unmaskPhone(value).length !== 12) { 
+                                return 'Некорректный номер телефона' 
+                            }
+                        }
+                    }}
                     render={({ field }) => (
-                        <InputText
-                            {...registerWithMask("phone", [phoneMask.current], { required: true })}
-                            value={field.value}
-                            onChange={(event) => getPersonsByPhone(event, field)}
-                            autoComplete="off"
-                            disabled={!!person?.phone}
-                        />
+                        <>
+                            <InputText
+                                {...registerWithMask("phone", [phoneMask.current])}
+                                value={field.value}
+                                onChange={(event) => getPersonsByPhone(event, field)}
+                                autoComplete="off"
+                                disabled={!!person?.phone}
+                            />
+                            {errors.phone && <Typography colorVariant={"danger"} mode="small">{errors.phone.message}</Typography>}
+                        </>
                     )}
                 />
             </Container>
@@ -191,13 +196,17 @@ export const ClientInfo = () => {
                 <Controller
                     name="name"
                     control={control}
+                    rules={{ required: 'Имя обязательно' }}
                     render={({ field }) => (
-                        <Input
-                            {...field}
-                            value={field.value}
-                            disabled={!!person?.name}
-                            onChange={(event) => changeName(event, field)}
-                        />
+                        <>
+                            <Input
+                                {...field}
+                                value={field.value}
+                                disabled={!!person?.name}
+                                onChange={(event) => changeName(event, field)}
+                            />
+                            {errors.name && <Typography colorVariant={"danger"} mode="small">{errors.name.message}</Typography>}
+                        </>
                     )}
                 />
             </Container>
@@ -207,7 +216,7 @@ export const ClientInfo = () => {
                     name="notes"
                     control={control}
                     render={({ field }) => (
-                        <Textarea 
+                        <Textarea
                             {...field}
                             disabled={!!person?.notes}
                             onChange={(event) => changeNotes(event, field)}
@@ -217,11 +226,11 @@ export const ClientInfo = () => {
             </Container>
             <Container>
                 <LabelText>Теги</LabelText>
-                <TagsOptions 
-                    isForOrder={false} 
+                <TagsOptions
+                    isForOrder={false}
                     tagsOptions={person?.tags}
                     onSelect={selectTags}
-                    readonly={person?.tags ? true: false}
+                    readonly={person?.tags ? true : false}
                 />
             </Container>
         </form>
