@@ -1,9 +1,11 @@
-import { Hallmap } from "entities/hallmap";
+import { Hallmap, selectHallmapSelectedTables } from "entities/hallmap";
 import { FC, useCallback, useEffect, useState } from "react";
 import { Game } from "shared/lib/core";
 import { HallmapWrapper } from "./styles";
 import { TMode } from "entities/hallmap";
 import { PlacesList } from "entities/toolbar/places";
+import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { updateBookingResources } from "entities/orders";
 
 interface HallmapTablesProps {
     hallmapId?: string
@@ -29,7 +31,17 @@ export const HallmapTables: FC<HallmapTablesProps> = ({
         if (hallmap) {
             selectTablesByPlace(1);
         }
-    }, [hallmap, selectTablesByPlace])
+    }, [hallmap, selectTablesByPlace]);
+
+    const selectedResources = useAppSelector(selectHallmapSelectedTables);
+    const dispatch = useAppDispatch();
+
+    useEffect(() => {
+        if (selectedResources.length) {
+            const resources = selectedResources.map((resource) => resource.id);
+            dispatch(updateBookingResources({resources}));
+        } 
+    }, [selectedResources]);
 
     return (
         <HallmapWrapper id={hallmapContainerId}>
