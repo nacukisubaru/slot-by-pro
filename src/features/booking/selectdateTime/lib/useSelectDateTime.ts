@@ -1,7 +1,7 @@
 import { updateBookingDate, updateBookingDuration, updateBookingParticipants } from "entities/orders";
 import { selectTime, selectTimesOptions, selectTimeslotDate } from "entities/toolbar/timeslots";
 import { getBookingTimeslots } from "entities/toolbar/timeslots";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { formatISODate } from "shared/lib/datepicker";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { replaceTimeInISODate, timeToMinutes} from "shared/lib/time";
@@ -13,8 +13,8 @@ export const useSelectDateTime = () => {
     const timesOptions = useAppSelector(selectTimesOptions);
 
     const [date, setDate] = useState(timeslotDate);
-    const [guestCount, setGuest] = useState(1);
-    const [duration, setDuration] = useState(15);
+    const [guestCount, setGuest] = useState(0);
+    const [duration, setDuration] = useState(0);
     const [time, setTimeString] = useState(timeslotTime);
 
     const dispatch = useAppDispatch();
@@ -24,7 +24,6 @@ export const useSelectDateTime = () => {
             let isoDate = formatISODate(date);
             isoDate = replaceTimeInISODate(isoDate, time);
             setDate(isoDate);
-            dispatch(getBookingTimeslots({dt_slot: isoDate, count: guestCount, duration}));
             dispatch(updateBookingDate({date: isoDate}));
         }
     }, [guestCount, duration, time, dispatch]);
@@ -33,7 +32,6 @@ export const useSelectDateTime = () => {
         if (option) {
             const participants = Number(option.value);
             setGuest(participants);
-            dispatch(getBookingTimeslots({dt_slot: date, count: participants, duration}));
             dispatch(updateBookingParticipants({participants}))
         }
     }
@@ -44,19 +42,23 @@ export const useSelectDateTime = () => {
             const dt_slot = replaceTimeInISODate(date, timeValue);
             setTimeString(timeValue);
             setDate(dt_slot);
-            dispatch(getBookingTimeslots({count: guestCount, dt_slot, duration }));
             dispatch(updateBookingDate({date: dt_slot}));
         }
     }
 
     const setDurationTime = (option: TNewValue) => {
         if (option) {
-           const duration = timeToMinutes(option.value);
-           setDuration(duration);
-           dispatch(getBookingTimeslots({count: guestCount, duration, dt_slot: date }));
-           dispatch(updateBookingDuration({duration}));
+            const durationTime = timeToMinutes(option.value);
+            setDuration(durationTime);
+            dispatch(updateBookingDuration({duration}));
         }
     }
+
+    useEffect(() => {
+        if (date && duration && guestCount) {
+            dispatch(getBookingTimeslots({count: guestCount, duration, dt_slot: date }));
+        }
+    }, [date, duration, guestCount]);
 
     return { setGuests, setTime, setDurationTime, setSlotDate, timesOptions, timeslotDate };
 }

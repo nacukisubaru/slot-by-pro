@@ -12,7 +12,7 @@ interface Option {
 
 interface SelectValueProps {
     options?: Options<Option>;
-    defaultValue?: Option;
+    defaultValue?: Option | null;
     onChangeOption?: (newValue: TNewValue) => void;
     interval: number;
 }
