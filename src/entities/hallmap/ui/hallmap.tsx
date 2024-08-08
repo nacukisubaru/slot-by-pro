@@ -7,12 +7,15 @@ import { HallmapContainer } from "./styles";
 import { Stage } from "konva/lib/Stage";
 import { ResourcesFree, ResourcesState, TMode } from "../model/types";
 import { isResourceState } from "../lib/isResourceState";
+import { Order } from "entities/orders";
+import { useOrderResources } from "../lib/hooks/useOrderResources";
 
 interface HallmapProps {
     setHallmap: (game: Game) => void
     id?: string,
     containerId?: string,
     mode?: TMode,
+    order?: Order | null
 }
 
 export const Hallmap: FC<HallmapProps> = ({
@@ -20,6 +23,7 @@ export const Hallmap: FC<HallmapProps> = ({
     id = "hallmap",
     containerId = "hallmap-container",
     mode = "static",
+    order
 }) => {
 
     const dispatch = useAppDispatch();
@@ -31,6 +35,11 @@ export const Hallmap: FC<HallmapProps> = ({
     const [isInitHallmap, setHallmapInit] = useState(false);
     const [game, setGame] = useState<Game | undefined>();
     const [mapInit, setMapInit] = useState(false);
+
+    const {
+        setResourcesByOrder, 
+        getResourcesIdsFormOrder
+    } = useOrderResources(order);
 
     useEffect(() => {
         if (mapInit) {
@@ -76,6 +85,8 @@ export const Hallmap: FC<HallmapProps> = ({
         if (tables.length && stage && !isInitHallmap) {
             setHallmapInit(true);
             const game = new Game({ stage, tables });
+            const orderResources = getResourcesIdsFormOrder();
+
             game.setMode(mode);
             game.onSelectTable = (table: Table) => {
                 dispatch(selectTable({ table }));
@@ -87,15 +98,19 @@ export const Hallmap: FC<HallmapProps> = ({
 
             game.onConflictTable = (table: Table, resolved: boolean) => {
                 if (resolved) {
-                    dispatch(setConflitResolvedTable({table}))
+                    dispatch(setConflitResolvedTable({ table }))
                 } else {
-                    dispatch(setConflitedTable({table}));
+                    dispatch(setConflitedTable({ table }));
                 }
             }
 
+            setResourcesByOrder(game);
+
             if (mode === 'select') {
                 game.resources.map(resource => {
-                    resource.setActive(false);
+                    if (!orderResources.includes(resource.id)) {
+                        resource.setActive(false);
+                    }
                 });
             }
 
@@ -133,14 +148,16 @@ export const Hallmap: FC<HallmapProps> = ({
 
     useEffect(() => {
         if (mode === 'select' && resourcesFree.length && game) {
+            const orderResources = getResourcesIdsFormOrder();
             game.resources.forEach((resource) => {
-                resource.setActive(false)
+                if (!orderResources.includes(resource.id)) {
+                    resource.setActive(false)
+                }
             });
-            
+
             updateTableStatus(game, resourcesFree);
         }
     }, [resourcesFree, game, mode]);
-
 
     return (
         <HallmapContainer id={id} />

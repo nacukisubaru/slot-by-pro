@@ -10,6 +10,7 @@ export interface Person {
 }
 
 export interface PersonData {
+    id?: number;
     name: string;
     phone: string;
     notes: string;

@@ -201,7 +201,7 @@ export class Game {
 					booked: 0,
 					config: table
 				});
-
+				
 				newTable.onSelect = (table: Table) => {
 					if (this.onSelectTable) {
 						this.onSelectTable(table);

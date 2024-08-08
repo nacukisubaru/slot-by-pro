@@ -12,6 +12,7 @@ import { selectPersons } from "entities/person/model/selector";
 import { Input, InputText } from "shared/ui/Inputs/Input";
 import { Textarea } from "shared/ui/Inputs/textarea";
 import {
+    resetBookingPerson,
     selectOrderDetail, updateBookingPersonId, updateBookingPersonName,
     updateBookingPersonNotes, updateBookingPersonPhone,
     updateBookingPersonTags
@@ -38,9 +39,24 @@ export const ClientInfo = () => {
     const orderDetail = useAppSelector(selectOrderDetail);
 
     useEffect(() => {
-        setValue('phone', person?.phone || '');
-        setValue('name', person?.name || '');
-        setValue('notes', person?.notes || '');
+        if (person) {
+            const phone = person.phone || '';
+            const name = person.name || '';
+            const notes = person.notes || '';
+            const personId = person.id;
+
+            setValue('phone', phone);
+            setValue('name', name);
+            setValue('notes', notes);
+
+            dispatch(updateBookingPersonName({ name }));
+            dispatch(updateBookingPersonNotes({ notes }));
+            dispatch(updateBookingPersonPhone({ phone }));
+            
+            if (personId) {
+                dispatch(updateBookingPersonId({ id: personId }));
+            }
+        }
     }, [person, setValue]);
 
     const debouncedDispatch = useDebounceCallback(
@@ -79,6 +95,7 @@ export const ClientInfo = () => {
     const resetClientData = () => {
         setPerson(null);
         dispatch(resetSearch());
+        dispatch(resetBookingPerson());
     }
 
     const changeName = (
@@ -107,12 +124,14 @@ export const ClientInfo = () => {
     useEffect(() => {
         if (orderDetail) {
             const id = orderDetail.person.id;
+            const personId = orderDetail.person.id;
             const name = orderDetail.person.name || ' ';
             const phone = orderDetail.person.phone || ' ';
             const notes = orderDetail.person.notes || ' ';
             const tags = orderDetail.person.tags;
 
             const personData: PersonData = {
+                id: personId,
                 name,
                 phone,
                 notes,

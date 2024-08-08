@@ -291,7 +291,7 @@ export const ordersDelayed = [
             "id": 10,
             "resources": [
                 {
-                    "id": 101,
+                    "id": 1,
                     "uid": "a1b2c3d4-5717-4562-b3fc-2c963f66afa6",
                     "name": "101",
                     "is_active": true,
@@ -301,7 +301,7 @@ export const ordersDelayed = [
                     "place": 1
                 },
                 {
-                    "id": 102,
+                    "id": 2,
                     "uid": "e5f6g7h8-5717-4562-b3fc-2c963f66afa6",
                     "name": "102",
                     "is_active": true,

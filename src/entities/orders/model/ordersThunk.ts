@@ -41,7 +41,7 @@ export const getOrder = createAsyncThunk<Order, {id: number}>(
     'getOrder',
     async (params, { rejectWithValue }) => {
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-            return ordersDelayed[1];
+            return ordersDelayed[0];
         }
         return await thunkAxiosGet({ path: `/api/v1/orders/${params.id}`, rejectWithValue });
     }

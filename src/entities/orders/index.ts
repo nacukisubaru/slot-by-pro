@@ -16,5 +16,6 @@ export {
     updateBookingDate, updateBookingDuration, updateBookingParticipants,
     updateBookingPersonName, updateBookingPersonNotes, updateBookingPersonPhone, 
     updateBookingPersonTags, updateBookingTags, updateBookingNotes, resetOrderDetail,
-    updateBookingResources, updateBookingPersonId, updateBookingId, resetBookingData
+    updateBookingResources, updateBookingPersonId, updateBookingId, resetBookingData,
+    resetBookingPerson
 } from "./model/ordersSlice";

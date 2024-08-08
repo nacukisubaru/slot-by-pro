@@ -5,7 +5,7 @@ import { HallmapWrapper } from "./styles";
 import { TMode } from "entities/hallmap";
 import { PlacesList } from "entities/toolbar/places";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { updateBookingResources } from "entities/orders";
+import { selectOrderDetail, updateBookingResources } from "entities/orders";
 
 interface HallmapTablesProps {
     hallmapId?: string
@@ -20,6 +20,7 @@ export const HallmapTables: FC<HallmapTablesProps> = ({
     mode = "static",
 }) => {
     const [hallmap, setHallmap] = useState<Game | undefined>();
+    const order = useAppSelector(selectOrderDetail);
 
     const selectTablesByPlace = useCallback((place: number) => {
         if (hallmap) {
@@ -46,7 +47,13 @@ export const HallmapTables: FC<HallmapTablesProps> = ({
     return (
         <HallmapWrapper id={hallmapContainerId}>
             <PlacesList selectPlace={selectTablesByPlace} />
-            <Hallmap setHallmap={setHallmap} id={hallmapId} containerId={hallmapContainerId} mode={mode} />
+            <Hallmap 
+                setHallmap={setHallmap} 
+                id={hallmapId} 
+                containerId={hallmapContainerId} 
+                mode={mode}
+                order={order}
+            />
         </HallmapWrapper>
     );
 }

@@ -90,6 +90,15 @@ export const ordersSlice = createSlice({
                 resources: [],
                 tags: []
             }
+        },
+        resetBookingPerson: (state) => {
+            state.orderBookingData.person = {
+                tags: [],
+                name: "",
+                phone: "",
+                email: "",
+                notes: ""
+            };
         }
     },
     extraReducers: (builder) => {
@@ -157,5 +166,6 @@ export const {
     updateBookingPersonName, updateBookingPersonPhone, 
     updateBookingPersonNotes, updateBookingPersonTags,
     updateBookingTags, updateBookingNotes, resetOrderDetail,
-    updateBookingResources, updateBookingPersonId, updateBookingId, resetBookingData
+    updateBookingResources, updateBookingPersonId, updateBookingId, resetBookingData,
+    resetBookingPerson
 } = ordersSlice.actions;

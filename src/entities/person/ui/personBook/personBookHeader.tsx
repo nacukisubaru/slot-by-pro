@@ -15,7 +15,6 @@ import { getPersons } from "../../model/personThunk";
 import { useDebounceCallback } from "shared/lib/debounce";
 import { Typography } from "shared/ui/typography";
 
-
 interface PersonBookHeaderProps {
 }
 

@@ -251,7 +251,7 @@ export class Table{
 		}
 	}
 
-	select(){
+	select() {
 		this.isSelected = !this.isSelected;
 		if(this.isSelected && this.isActive){
 			this.changeAppearence(false, COLORS.SELECTED, false);
@@ -320,7 +320,7 @@ export class Table{
 		this.setBooked(0);
 	}
 
-	setActive(state: boolean){
+	setActive(state: boolean) {
 		this.isActive = state;
 		if(state == false){
 			this.setInactiveAppearence();
