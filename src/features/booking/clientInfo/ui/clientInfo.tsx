@@ -27,7 +27,7 @@ import { Typography } from "shared/ui/typography";
 
 
 export const ClientInfo = () => {
-    const { register, control, setValue, handleSubmit, formState: { errors } } = useClientForm().formMethods;
+    const { register, control, setValue, formState: { errors } } = useClientForm().formMethods;
 
     const registerWithMask = useHookFormMask(register);
     const dispatch = useAppDispatch();
@@ -64,10 +64,6 @@ export const ClientInfo = () => {
         }
     }
 
-    const onSubmit = (data: FormValues) => {
-        console.log(data);
-    };
-
     useEffect(() => {
         if (searchMode === "searchByPhone") {
             if (persons.length &&
@@ -81,13 +77,7 @@ export const ClientInfo = () => {
     }, [persons, filter, searchMode]);
 
     const resetClientData = () => {
-        setPerson({
-            name: '',
-            notes: '',
-            phone: '',
-            tags: []
-        });
-
+        setPerson(null);
         dispatch(resetSearch());
     }
 
@@ -117,16 +107,16 @@ export const ClientInfo = () => {
     useEffect(() => {
         if (orderDetail) {
             const id = orderDetail.person.id;
-            const name = orderDetail.person.name;
-            const phone = orderDetail.person.phone;
-            const notes = orderDetail.person.notes;
+            const name = orderDetail.person.name || ' ';
+            const phone = orderDetail.person.phone || ' ';
+            const notes = orderDetail.person.notes || ' ';
             const tags = orderDetail.person.tags;
 
             const personData: PersonData = {
                 name,
                 phone,
                 notes,
-                tags: []
+                tags
             };
 
             if (name) {
@@ -145,18 +135,14 @@ export const ClientInfo = () => {
                 dispatch(updateBookingPersonId({id}));
             }
 
-            if (tags.length) {
-                personData.tags = tags;
-            }
-
             setPerson(personData);
         }
     }, [orderDetail]);
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form>
             <Flex $justify="flex-end">
-                {person?.name && !orderDetail && (
+                {person?.name && (
                     <CloseIconButton
                         onClick={resetClientData}
                         styles={{
@@ -173,7 +159,6 @@ export const ClientInfo = () => {
                     control={control}
                     rules={{
                         validate: (value) => {
-                            console.log(value)
                             if (!value) {
                                 return true;
                             }
@@ -189,7 +174,7 @@ export const ClientInfo = () => {
                                 value={field.value}
                                 onChange={(event) => getPersonsByPhone(event, field)}
                                 autoComplete="off"
-                                disabled={!!person?.phone}
+                                disabled={person ? true : false}
                             />
                             {errors.phone && <Typography colorVariant={"danger"} mode="small">{errors.phone.message}</Typography>}
                         </>
@@ -207,7 +192,7 @@ export const ClientInfo = () => {
                             <Input
                                 {...field}
                                 value={field.value}
-                                disabled={!!person?.name}
+                                disabled={person ? true : false}
                                 onChange={(event) => changeName(event, field)}
                             />
                             {errors.name && <Typography colorVariant={"danger"} mode="small">{errors.name.message}</Typography>}
@@ -223,7 +208,7 @@ export const ClientInfo = () => {
                     render={({ field }) => (
                         <Textarea
                             {...field}
-                            disabled={!!person?.notes}
+                            disabled={person ? true : false}
                             onChange={(event) => changeNotes(event, field)}
                         />
                     )}
@@ -235,7 +220,7 @@ export const ClientInfo = () => {
                     isForOrder={false}
                     tagsOptions={person?.tags}
                     onSelect={selectTags}
-                    readonly={person?.tags ? true : false}
+                    readonly={person ? true : false}
                 />
             </Container>
         </form>

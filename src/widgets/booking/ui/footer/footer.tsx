@@ -1,9 +1,9 @@
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { ButtonOutlined } from "shared/ui/buttons/buttonOutlined";
 import { Container } from "./styles";
-import { selectisConflict } from "entities/hallmap";
+import { selectHallmapSelectedTables, selectisConflict } from "entities/hallmap";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { editBooking, selectOrderBookingData, selectOrderDetail, toBook, updateBookingId, updateBookingPersonId } from "entities/orders";
+import { editBooking, selectOrderBookingData, selectOrderDetail, toBook, updateBookingId } from "entities/orders";
 import { useEffect, useState } from "react";
 import { useBookingSlots } from "features/booking/slots/lib/hooks/useBookingSlots";
 import { useClientForm } from "features/booking/clientInfo";
@@ -17,6 +17,7 @@ export const Footer = () => {
     const { formMethods } = useClientForm();
     const [isNewBooking, setIsNewBooking] = useState(true);
     const order = useAppSelector(selectOrderDetail);
+    const selectedResources = useAppSelector(selectHallmapSelectedTables);
 
     const book = async () => {
         const isValid = await formMethods.trigger(['phone', 'name']);
@@ -30,12 +31,12 @@ export const Footer = () => {
     }
 
     useEffect(() => {
-        if (isConflict || !currentActive) {
+        if (isConflict || !currentActive || !selectedResources.length) {
             setDisable(true);
         } else {
             setDisable(false);
         }
-    }, [isConflict, currentActive]);
+    }, [isConflict, currentActive, selectedResources]);
 
     useEffect(() => {
         if (order) {

@@ -67,7 +67,7 @@ export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
 
         return await thunkAxiosPost({ 
             path: `/api/v1/orders/book`, 
-            params, 
+            params: {...params, bypass: false}, 
             rejectWithValue,
             headers: {'X-Idempotency-Key': crypto.randomUUID()}
         });
@@ -83,7 +83,7 @@ export const editBooking = createAsyncThunk<OrdersResponce, OrderBookingData>(
 
         return await thunkAxiosRequest({ 
             path: `/api/v1/orders/book`, 
-            params,
+            params: {...params, bypass: false},
             method: 'put',
             rejectWithValue,
             headers: {'X-Idempotency-Key': crypto.randomUUID()}
