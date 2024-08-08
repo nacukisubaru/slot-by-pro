@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { thunkAxiosGet, thunkAxiosPost, thunkAxiosRequest } from "shared/api/thunkQuery";
+import { thunkAxiosRequest } from "shared/api";
 import { Order, OrderBookingData, OrdersByDateTimeParams, OrdersResponce, } from "./types";
 import { orders, ordersByDate, ordersDelayed } from "./mock";
 
@@ -11,7 +11,7 @@ export const getOrdersByDateTime = createAsyncThunk<OrdersResponce, OrdersByDate
             return response;
         }
         
-        return await thunkAxiosGet({ path: `/api/v1/orders`, params, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/orders`, params, rejectWithValue });
     }
 );
 
@@ -23,7 +23,7 @@ export const getOrdersByVisit = createAsyncThunk<OrdersResponce>(
             return response;
         }
         const params = { status: 'visit_started' };
-        return await thunkAxiosGet({ path: `/api/v1/orders`, params, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/orders`, params, rejectWithValue });
     }
 );
 
@@ -33,7 +33,7 @@ export const getOrdersDelayed = createAsyncThunk<Order[]>(
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
             return ordersDelayed;
         }
-        return await thunkAxiosGet({ path: `/api/v1/orders/delayed`, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/orders/delayed`, rejectWithValue });
     }
 );
 
@@ -43,7 +43,7 @@ export const getOrder = createAsyncThunk<Order, {id: number}>(
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
             return ordersDelayed[0];
         }
-        return await thunkAxiosGet({ path: `/api/v1/orders/${params.id}`, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/orders/${params.id}`, rejectWithValue });
     }
 );
 
@@ -54,7 +54,11 @@ export const toStartVisitForOrder = createAsyncThunk<OrdersResponce, { id: numbe
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
             return true;
         }
-        return await thunkAxiosPost({ path: `/api/v1/orders/${params.id}/status/start_visit`, rejectWithValue });
+        return await thunkAxiosRequest({
+            method: 'post', 
+            path: `/api/v1/orders/${params.id}/status/start_visit`, 
+            rejectWithValue 
+        });
     }
 );
 
@@ -65,7 +69,8 @@ export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
             return true;
         }
 
-        return await thunkAxiosPost({ 
+        return await thunkAxiosRequest({
+            method: 'post',
             path: `/api/v1/orders/book`, 
             params: {...params, bypass: false}, 
             rejectWithValue,

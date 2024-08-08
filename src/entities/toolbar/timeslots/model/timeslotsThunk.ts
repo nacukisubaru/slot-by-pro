@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { thunkAxiosGet, thunkAxiosPost } from 'shared/api/thunkQuery'
+import { thunkAxiosRequest } from 'shared/api'
 import { Timeslot, TimeslotsParams, TimeslotsBookingParams, BookingSlot } from './types';
 import { mockData } from './mock';
 
@@ -10,7 +10,7 @@ export const getTimeslots = createAsyncThunk<Timeslot[], TimeslotsParams>(
             return mockData;
         }
         
-        return thunkAxiosGet({path: '/api/v1/slots', params, rejectWithValue});
+        return thunkAxiosRequest({path: '/api/v1/slots', params, rejectWithValue});
     }
 );
 
@@ -21,6 +21,11 @@ export const getBookingTimeslots = createAsyncThunk<BookingSlot[], TimeslotsBook
             return mockData;
         }
         
-        return thunkAxiosPost({path: '/api/v1/slots', params, rejectWithValue});
+        return thunkAxiosRequest({
+            method: 'post',
+            path: '/api/v1/slots', 
+            params, 
+            rejectWithValue
+        });
     }
 );
