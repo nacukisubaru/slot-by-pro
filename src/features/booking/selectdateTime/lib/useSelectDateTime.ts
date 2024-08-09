@@ -24,7 +24,6 @@ export const useSelectDateTime = () => {
             let isoDate = formatISODate(date);
             isoDate = replaceTimeInISODate(isoDate, time);
             setDate(isoDate);
-            dispatch(updateBookingDate({date: isoDate}));
         }
     }, [guestCount, duration, time, dispatch]);
 
@@ -32,7 +31,6 @@ export const useSelectDateTime = () => {
         if (option) {
             const participants = Number(option.value);
             setGuest(participants);
-            dispatch(updateBookingParticipants({participants}))
         }
     }
 
@@ -42,7 +40,6 @@ export const useSelectDateTime = () => {
             const dt_slot = replaceTimeInISODate(date, timeValue);
             setTimeString(timeValue);
             setDate(dt_slot);
-            dispatch(updateBookingDate({date: dt_slot}));
         }
     }
 
@@ -50,12 +47,14 @@ export const useSelectDateTime = () => {
         if (option) {
             const durationTime = timeToMinutes(option.value);
             setDuration(durationTime);
-            dispatch(updateBookingDuration({duration}));
         }
     }
 
     useEffect(() => {
         if (date && duration && guestCount) {
+            dispatch(updateBookingParticipants({participants: guestCount}))
+            dispatch(updateBookingDuration({duration}));
+            dispatch(updateBookingDate({date}));
             dispatch(getBookingTimeslots({count: guestCount, duration, dt_slot: date }));
         }
     }, [date, duration, guestCount]);

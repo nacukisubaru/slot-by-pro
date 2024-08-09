@@ -28,7 +28,7 @@ import { Typography } from "shared/ui/typography";
 
 
 export const ClientInfo = () => {
-    const { register, control, setValue, formState: { errors } } = useClientForm().formMethods;
+    const { register, control, setValue, reset, formState: { errors } } = useClientForm().formMethods;
 
     const registerWithMask = useHookFormMask(register);
     const dispatch = useAppDispatch();
@@ -93,6 +93,7 @@ export const ClientInfo = () => {
     }, [persons, filter, searchMode]);
 
     const resetClientData = () => {
+        reset();
         setPerson(null);
         dispatch(resetSearch());
         dispatch(resetBookingPerson());
@@ -178,7 +179,7 @@ export const ClientInfo = () => {
                     control={control}
                     rules={{
                         validate: (value) => {
-                            if (!value) {
+                            if (!value || person) {
                                 return true;
                             }
                             if (unmaskPhone(value).length !== 12) { 
