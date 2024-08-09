@@ -6,8 +6,8 @@ import { Option } from "shared/types";
 
 export const useOrderOptions = (timesOption: Option, timeslotDate: string) => {
     const orderDetail = useAppSelector(selectOrderDetail);
-    const [dateOption, setDateOption] = useState(timeslotDate);
-    const [timeOption, setTimeOption] = useState(timesOption);
+    const [dateOption, setDateOption] = useState(!orderDetail ? timeslotDate : '');
+    const [timeOption, setTimeOption] = useState(!orderDetail ? timesOption : null);
     const [guestsOption, setGuestsOption] = useState(!orderDetail ? { value: '1', label: '1' } : null);
     const [durationOption, setDurationOption] = useState(!orderDetail ? { value: '02:30', label: '02:30' } : null);
 

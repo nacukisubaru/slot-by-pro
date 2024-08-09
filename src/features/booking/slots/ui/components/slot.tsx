@@ -25,16 +25,20 @@ export const Slot: FC<SlotProps> = ({
     
     const clickBySlotHandler = () => {
         activeSlot(time);
+        dispatch(getResourcesFree({
+            dt_requested_start: date,
+            duration
+        }));
     }
 
-    useEffect(() => {
-        if (currentSlot === time) {
-            dispatch(getResourcesFree({
-                dt_requested_start: date,
-                duration
-            }));
-        }
-    }, [currentSlot, time, date, duration, dispatch]);
+    // useEffect(() => {
+    //     if (currentSlot === time) {
+    //         dispatch(getResourcesFree({
+    //             dt_requested_start: date,
+    //             duration
+    //         }));
+    //     }
+    // }, [currentSlot, time, date, duration, dispatch]);
     
     return (
         <ButtonContained

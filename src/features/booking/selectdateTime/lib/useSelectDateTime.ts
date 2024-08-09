@@ -1,23 +1,35 @@
-import { updateBookingDate, updateBookingDuration, updateBookingParticipants } from "entities/orders";
+import { selectOrderDetail, updateBookingDate, updateBookingDuration, updateBookingParticipants } from "entities/orders";
 import { selectTime, selectTimesOptions, selectTimeslotDate } from "entities/toolbar/timeslots";
 import { getBookingTimeslots } from "entities/toolbar/timeslots";
 import { useCallback, useEffect, useState } from "react";
 import { formatISODate } from "shared/lib/datepicker";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { replaceTimeInISODate, timeToMinutes} from "shared/lib/time";
+import { formatTime, replaceTimeInISODate, timeToMinutes} from "shared/lib/time";
 import { TDay, TNewValue } from "shared/types";
 
 export const useSelectDateTime = () => {
     const timeslotDate = useAppSelector(selectTimeslotDate);
     const timeslotTime = useAppSelector(selectTime);
     const timesOptions = useAppSelector(selectTimesOptions);
+    const order = useAppSelector(selectOrderDetail);
 
-    const [date, setDate] = useState(timeslotDate);
+    const [date, setDate] = useState(!order ? timeslotDate: '');
     const [guestCount, setGuest] = useState(0);
     const [duration, setDuration] = useState(0);
-    const [time, setTimeString] = useState(timeslotTime);
+    const [time, setTimeString] = useState(!order ? timeslotTime: '');
 
     const dispatch = useAppDispatch();
+
+    useEffect(() => {
+        if (order) {
+            const date = order.appointment.dt_start;
+            const formattedTime = formatTime({time: date, byUtc: true});
+            if (formattedTime) {
+                setTimeString(formattedTime.time);
+            }
+            setDate(date);
+        }
+    }, [order]);
 
     const setSlotDate = useCallback((date: TDay) => {
         if (date && time) {

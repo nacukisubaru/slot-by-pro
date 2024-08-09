@@ -6,7 +6,7 @@ import { Option, TNewValue } from 'shared/types';
 interface SelectValueProps {
     name?: string,
     options?: Options<Option>,
-    defaultValue?: Option,
+    defaultValue?: Option | null,
     changeValue?: boolean,
     onChange?: (newValue: TNewValue) => void,
     customMenu?: any,
