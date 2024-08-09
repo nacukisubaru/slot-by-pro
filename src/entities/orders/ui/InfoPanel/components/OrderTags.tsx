@@ -28,7 +28,7 @@ export const OrderTags: FC<OrderTagsProps> = ({tags = [], forOrder = false}) => 
                         tagColor = tagsForPerson.get(tag);
                     }
 
-                    return <TagCard name={tag} border={tagColor} outputCloseButton={false} />;
+                    return <TagCard key={tag} name={tag} border={tagColor} outputCloseButton={false} />;
                 })}
             </Flex>
         </>

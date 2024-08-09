@@ -8,17 +8,18 @@ import { getPlaces } from "../model/placesThunk";
 import { selectPlaces } from "../model/selectors";
 
 interface PlacesListProps {
-    selectPlace: (placeId: number) => void
+    selectPlace: (placeId: number) => void,
+    sendRequestToGetPlaces?: boolean
 }
 
-export const PlacesList: FC<PlacesListProps> = ({ selectPlace }) => {
+export const PlacesList: FC<PlacesListProps> = ({ selectPlace, sendRequestToGetPlaces = true }) => {
     const places = useAppSelector(selectPlaces);
     const dispatch = useAppDispatch();
     const [selectedItem, setSelectedItem] = useState<number>(1);
     const [isPlacesInit, setPlacesInit] = useState(false);
 
     useEffect(() => {
-        if (isPlacesInit) {
+        if (isPlacesInit && sendRequestToGetPlaces) {
             dispatch(getPlaces());
         }
         

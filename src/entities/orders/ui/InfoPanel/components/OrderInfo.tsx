@@ -1,5 +1,5 @@
 import { Appointment, Order, Person } from "entities/orders/model/types"
-import { FC, ReactNode, useEffect, useState } from "react"
+import { FC, ReactNode, useEffect, useRef, useState } from "react"
 import { OrderReservationInfo } from "./ReservarionInfo/OrderReservationInfo";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
 import { OrderPersonInfo } from "./PersonInfo/OrderPersonInfo";
@@ -45,6 +45,9 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
     const tagsForOrder = useAppSelector(selectTagsForOrder);
     const tagsForPerson = useAppSelector(selectTagsForPerson);
     
+    const prevTagsForOrder = useRef<typeof tagsForOrder | null>(null);
+    const prevTagsForPerson = useRef<typeof tagsForPerson | null>(null);
+
     useEffect(() => {
         if (order) {
             const { appointment, person, notes } = order;
@@ -63,13 +66,16 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
 
     useEffect(() => {
         if (order) {
-            if (!tagsForPerson.length) {
+            if (!tagsForPerson.length && prevTagsForPerson.current !== tagsForPerson) {
                 dispatch(getTagsForPerson());
             }
 
-            if (!tagsForOrder.length) {
+            if (!tagsForOrder.length && prevTagsForOrder.current !== tagsForOrder) {
                 dispatch(getTagsForOrder());
             }
+
+            prevTagsForOrder.current = tagsForOrder;
+            prevTagsForPerson.current = tagsForPerson;
         }
     }, [dispatch, tagsForOrder, tagsForPerson, order]);
 

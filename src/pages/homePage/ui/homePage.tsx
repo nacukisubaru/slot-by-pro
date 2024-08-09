@@ -2,10 +2,8 @@
 import { DashboardContainer } from "widgets/dashboardContainer";
 import { TimeLine } from "widgets/hallmapToolbar";
 import { Container } from "./styles";
-import { OrderInfoProvider, updateBookingDate } from "entities/orders";
-import { lazy, useEffect } from "react";
-import { selectHallmapSelectedTables } from "entities/hallmap";
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { OrderInfoProvider } from "entities/orders";
+import { lazy } from "react";
 
 const Booking = lazy(() => import('widgets/booking').then(module => ({ default: module.Booking })));
 const OrderInfoPanel = lazy(() => import('entities/orders').then(module => ({
