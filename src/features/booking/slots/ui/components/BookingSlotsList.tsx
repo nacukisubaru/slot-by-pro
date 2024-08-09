@@ -1,14 +1,14 @@
 import { Flex } from "shared/ui/flex";
 import { useSlots } from "../../lib/hooks/useSlots";
-import { Slot } from "./slot";
+import { BookingSlot } from "./BookingSlot";
 
-export const SlotsList = () => {
+export const BookingSlotsList = () => {
     const { currentActive, bookingTimes, disabledBookingTime, activeSlot } = useSlots();
 
     return (
         <Flex $gap="5px" $wrap="wrap">
             {bookingTimes.map(bookingTime => {
-                return <Slot
+                return <BookingSlot
                     key={bookingTime.time}
                     currentSlot={currentActive}
                     disabledSlot={disabledBookingTime}

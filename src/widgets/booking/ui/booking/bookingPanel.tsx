@@ -1,7 +1,7 @@
 import { BookingInfo } from "features/booking/bookingInfo";
 import { ClientFormProvider, ClientInfo } from "features/booking/clientInfo";
 import { SelectDateTime } from "features/booking/selectdateTime";
-import { BookingSlotsProvider, Slots } from "features/booking/slots";
+import { BookingSlotsProvider, BookingSlots } from "features/booking/slots";
 import { Panel } from "shared/ui/panel";
 import { Content } from "./styles";
 
@@ -19,7 +19,7 @@ export const BookingPanel = () => {
                 <ClientFormProvider>
                     <Content>
                         <SelectDateTime />
-                        <Slots />
+                        <BookingSlots />
                         <BookingInfo />
                         <ClientInfo />
                         <Checkbox>

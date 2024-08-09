@@ -10,7 +10,7 @@ interface SlotProps {
     activeSlot: (bookingTime: BookingTime) => void
 }
 
-export const Slot: FC<SlotProps> = ({
+export const BookingSlot: FC<SlotProps> = ({
     currentSlot,
     disabledSlot,
     bookingTime,

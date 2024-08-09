@@ -5,7 +5,7 @@ import { selectHallmapSelectedTables, selectisConflict } from "entities/hallmap"
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { editBooking, selectOrderBookingData, selectOrderDetail, toBook, updateBookingId } from "entities/orders";
 import { useEffect, useState } from "react";
-import { useBookingSlots } from "features/booking/slots/lib/hooks/useBookingSlots";
+import { useBookingSlots } from "features/booking/slots";
 import { useClientForm } from "features/booking/clientInfo";
 
 export const Footer = () => {
