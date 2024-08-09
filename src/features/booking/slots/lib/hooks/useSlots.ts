@@ -1,30 +1,45 @@
 import { updateBookingDate } from "entities/orders";
-import { selectActiveBookingTime, selectBookingTimes, selectDisableBookingTime, selectTimeslotDate } from "entities/toolbar/timeslots";
-import { useEffect } from "react";
+import { BookingTime, selectActiveBookingTime, selectBookingTimes, selectDisableBookingTime } from "entities/toolbar/timeslots";
+import { useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { replaceTimeInISODate } from "shared/lib/time";
 import { useBookingSlots } from "./useBookingSlots";
+import { getResourcesFree } from "entities/hallmap";
 
 export const useSlots = () => {
     const bookingTimes = useAppSelector(selectBookingTimes);
     const activeBookingTime = useAppSelector(selectActiveBookingTime);
     const disabledBookingTime = useAppSelector(selectDisableBookingTime);
-    const timeslotDate = useAppSelector(selectTimeslotDate);
-    const {setCurrentActive, currentActive} = useBookingSlots()
-
+    const { setCurrentActive, currentActive } = useBookingSlots();
     const dispatch = useAppDispatch();
+    
+    const prevActiveBookingTimeRef = useRef<BookingTime | null>(null);
 
-    const activeSlot = (time: string) => {
-        if (time !== disabledBookingTime) { 
-            setCurrentActive(time);
-            const date = replaceTimeInISODate(timeslotDate, time);
-            dispatch(updateBookingDate({date}));
+    const setResourcesByBookingTime = (bookingTime: BookingTime, updateDateOfBooking: boolean = false) => {
+        if (bookingTime) {
+            if (updateDateOfBooking) {
+                dispatch(updateBookingDate({ date: bookingTime.date }));
+            }
+
+            setCurrentActive(bookingTime.time);
+            dispatch(getResourcesFree({
+                dt_requested_start: bookingTime.date,
+                duration: bookingTime.duration
+            }));
+        }
+    }
+
+    const activeSlot = (bookingTime: BookingTime) => {
+        if (bookingTime.time !== disabledBookingTime) { 
+            setResourcesByBookingTime(bookingTime, true);
         }
     }
 
     useEffect(() => {
-        setCurrentActive(activeBookingTime);
-    }, [activeBookingTime])
-    
-    return {bookingTimes, currentActive, disabledBookingTime, activeSlot};
+        if (activeBookingTime && activeBookingTime !== prevActiveBookingTimeRef.current) {
+            setResourcesByBookingTime(activeBookingTime);
+            prevActiveBookingTimeRef.current = activeBookingTime;
+        }
+    }, [activeBookingTime]);
+
+    return { bookingTimes, currentActive, disabledBookingTime, activeSlot };
 }

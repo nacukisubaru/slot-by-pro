@@ -9,6 +9,6 @@ export {
 } from "./model/selectors";
 export { timeslotsReducer, openSlots, closeSlots, toSelectTimeslot, setTimeslotsState, setTimeslotsMapState } from "./model/timeslotsSlice";
 export { getTimeslotByField, getTimeslotByHours, getTimeslotByMinutesRange, findTimeslotIndexByMinutesRange, getTimeslotIndexByHours } from "./lib/helpers/findTimeslots";
-export type {UpdateTimeslotParams, TimeslotsMap, Timeslot, TimeslotMapItem} from './model/types';
+export type { UpdateTimeslotParams, TimeslotsMap, Timeslot, TimeslotMapItem,BookingTime } from './model/types';
 export { scrollToSlot } from "./lib/helpers/scroll";
 export { isCurrentDateSlotDate, extractBookingTimes } from "./lib/helpers/timeslotDate";

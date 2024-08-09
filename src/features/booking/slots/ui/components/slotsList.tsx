@@ -12,9 +12,7 @@ export const SlotsList = () => {
                     key={bookingTime.time}
                     currentSlot={currentActive}
                     disabledSlot={disabledBookingTime}
-                    time={bookingTime.time}
-                    date={bookingTime.date}
-                    duration={bookingTime.duration}
+                    bookingTime={bookingTime}
                     activeSlot={activeSlot}
                 />;
             })}
