@@ -15,7 +15,8 @@ interface HallmapProps {
     id?: string,
     containerId?: string,
     mode?: TMode,
-    order?: Order | null
+    order?: Order | null,
+    sendRequestToGetResources?: boolean
 }
 
 export const Hallmap: FC<HallmapProps> = ({
@@ -23,7 +24,8 @@ export const Hallmap: FC<HallmapProps> = ({
     id = "hallmap",
     containerId = "hallmap-container",
     mode = "static",
-    order
+    order,
+    sendRequestToGetResources = true
 }) => {
 
     const dispatch = useAppDispatch();
@@ -68,7 +70,10 @@ export const Hallmap: FC<HallmapProps> = ({
 
             window.addEventListener('resize', updateLayout);
 
-            dispatch(getHallmapResources());
+            if (sendRequestToGetResources) {
+                dispatch(getHallmapResources());
+            }
+            
             setStage(stage);
 
             return () => {
