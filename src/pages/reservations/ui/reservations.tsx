@@ -1,5 +1,11 @@
+import { OrderList } from "entities/orders/ui/ordersList/orderList";
 import { DashboardContainer } from "widgets/dashboardContainer";
+import { OrdersBoard } from "widgets/ordersBoard/ordersBoard";
 
 export const Reservations = () => {
-    return (<DashboardContainer><div>content</div></DashboardContainer>);
+    return (
+        <DashboardContainer>
+           <OrdersBoard />
+        </DashboardContainer>
+    );
 }

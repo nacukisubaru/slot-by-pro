@@ -8,13 +8,20 @@ interface TagCardProps {
     name: string,
     border?: string,
     onClick?: () => void,
-    outputCloseButton?: boolean
+    outputCloseButton?: boolean,
+    background?: string
 }
 
-export const TagCard: FC<TagCardProps> = ({ name, border, outputCloseButton = true, onClick }) => {
+export const TagCard: FC<TagCardProps> = ({ 
+    name, 
+    border, 
+    outputCloseButton = true,
+    background,
+    onClick 
+}) => {
     return (
-        <BasicCard fitContent={true} border={border} >
-            <TagContainer>
+        <BasicCard fitContent={true} border={border} isRoundedCorners={true} >
+            <TagContainer $background={background}>
                 <Typography>{name}</Typography>
                 {outputCloseButton && (
                      <SmallCloseIconButton onClick={onClick} />

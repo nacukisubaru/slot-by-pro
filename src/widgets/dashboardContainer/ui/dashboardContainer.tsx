@@ -5,6 +5,8 @@ import { authorize } from "entities/user/auth";
 import { GlobalStyle } from "shared/ui/globalStyles";
 import { useLocation } from "react-router-dom";
 import { ModalProvider } from "shared/ui/modal";
+import { Booking } from "widgets/booking";
+import { OrderInfoProvider } from "entities/orders";
 
 interface DashboardContainer {
     children: ReactNode
@@ -24,7 +26,10 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
         <ModalProvider>
             <Header />
             <GlobalStyle route={location.pathname} />
-            {children}
+            <OrderInfoProvider>
+                {children}
+                <Booking />
+            </OrderInfoProvider>
         </ModalProvider>
     );
 }

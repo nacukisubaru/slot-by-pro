@@ -30,7 +30,7 @@ export const AppRouter = () => {
             ),
         },
         {
-            path: "/reservations",
+            path: "/booking",
             element: (
                 <Suspense fallback={
                     <PreloaderContainer>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { selectFilter, selectPersonError, selectPersonListLoader, selectPersons } from "../../model/selector";
 import { BasicCard } from "shared/ui/cards/basicCard";
@@ -7,8 +7,8 @@ import { usePerson } from "../../lib/hooks/usePerson";
 import { Content } from "./styles";
 import { getPersons } from "../../model/personThunk";
 import { PersonBookHeader } from "./personBookHeader";
+import { Row } from "shared/ui/gridTable";
 
-type Row = React.ReactNode[];
 export const PersonBook = () => {
     const persons = useAppSelector(selectPersons);
     const isLoading = useAppSelector(selectPersonListLoader);
@@ -20,11 +20,12 @@ export const PersonBook = () => {
     const { setPerson, setOpenPersonBook, isOpenPersonBook } = usePerson();
 
     useEffect(() => {
-        setRows(persons.map(person => [
+        const personMap = persons.map(person => [
             person.name,
             person.phone,
             person.notes,
-        ]));
+        ]);
+        setRows( [{list: personMap}]);
     }, [persons]);
 
     const selectPerson = (personIndex: number) => {
@@ -42,7 +43,7 @@ export const PersonBook = () => {
             dispatch(getPersons(filter));
         }
     }
-   
+
     return (
         <BasicCard show={isOpenPersonBook} variant={"secondary"}>
             <Content>
