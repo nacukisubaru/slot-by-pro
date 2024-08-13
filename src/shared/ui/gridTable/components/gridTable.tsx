@@ -8,7 +8,8 @@ import { withPreloader } from "shared/ui/spinner";
 
 const GridRowsWithLoader = withPreloader(GridRows);
 export const GridTable: FC<GridTableProps> = ({ 
-    headers, rows,
+    headers, 
+    tableRows,
     isLoading = false,
     error = null,
     gridSettings = {
@@ -21,14 +22,15 @@ export const GridTable: FC<GridTableProps> = ({
     onScrollEnd 
 }) => {
 
-    const [columnCount] = useState(headers?.length || rows[0].list[0]?.length || 1);
+    const [columnCount] = useState(headers?.length || tableRows[0].rows[0].cells[0]?.length || 1);
+
     return (
         <Container>
             <Rows>
                 {headers && <TableHeader headers={headers} />}
                 <GridRowsWithLoader
                     isLoading={isLoading}
-                    rows={rows}
+                    tableRows={tableRows}
                     columnCount={columnCount}
                     gridSettings={gridSettings}
                     specificColumnSizes={specificColumnSizes}
@@ -36,7 +38,7 @@ export const GridTable: FC<GridTableProps> = ({
                     error={error}
                 />
 
-                {rows.length > 0 && (
+                {tableRows.length > 0 && (
                     <InView
                         as="div"
                         style={{ padding: '2px', marginTop: '-19px' }}

@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { WithPreloaderHOC } from "../spinner";
 
 export interface GridRowsProps extends WithPreloaderHOC {
-    rows: Row[];
+    tableRows: GridRows[];
     onClickOnCard?: (rowIndex: number) => void;
     specificColumnSizes?: ColumnSize[];
     gridSettings?: GridSetting;
@@ -24,16 +24,22 @@ interface GridSetting {
     trackSize?: number
 }
 
-type TColumn = string[] | ReactNode[];
+type TCell = string[] | ReactNode[];
+type THeader =  string | ReactNode;
 
 export interface Row {
-    header?: string | ReactNode;
-    list: TColumn[];
+    header?: THeader,
+    cells: TCell[]
+}
+
+export interface GridRows {
+    header?: THeader,
+    rows: Row[]
 }
 
 interface ColumnSize {
-    index: number, // индекс колонки, начиная с 1
-    size: number  // размер колонки в fr
+    index: number,
+    size: number
 }
 
 export interface RowContainerProps {

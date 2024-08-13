@@ -22,7 +22,10 @@ export interface OrdersResponce {
 
 export interface OrderGroup {
     date: string,
-    list: Order[]
+    orders: {
+        time: string,
+        ordersList: Order[]
+    }[]
 }
 
 export interface OrdersState {

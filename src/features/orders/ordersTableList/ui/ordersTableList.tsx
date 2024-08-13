@@ -5,27 +5,36 @@ import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { GridTable, Row } from "shared/ui/gridTable";
 import { OrderHeader } from "./orderHeader";
+import { GridRows } from "shared/ui/gridTable/types";
+import { Typography } from "shared/ui/typography";
 
 
 export const OrdersTableList = () => {
     const ordersGroups = useAppSelector(selectOrdersGroups);
-    const [rows, setRows] = useState<Row[]>([]);
+    const [rows, setRows] = useState<GridRows[]>([]);
     
     useEffect(() => {
         if (ordersGroups.length) {
-            const rowsArray = ordersGroups.map(orderGroup => {
+            console.log({ordersGroups})
+            const rowsArray: GridRows[] = ordersGroups.map(orderGroup => {
                 return {
-                    header: <OrderHeader currentDate={orderGroup.date} />,
-                    list: orderGroup.list.map(order => [
-                        <OrderPerson person={order.person} />,
-                        <OrderTime order={order} />,
-                        <OrderParticipants order={order} />,
-                        <OrderResources order={order} />,
-                        <OrderTags order={order} />,
-                        'облачко'
-                    ])
+                    header: orderGroup.date,
+                    rows: orderGroup.orders.map(order => {
+                        return {
+                            header: order.time,
+                            cells: order.ordersList.map(order => [
+                                <OrderPerson person={order.person} />,
+                                <OrderTime order={order} />,
+                                <OrderParticipants order={order} />,
+                                <OrderResources order={order} />,
+                                <OrderTags order={order} />,
+                                'облачко'
+                            ])
+                        }
+                    })
                 }
             });
+            console.log({rowsArray})
             setRows(rowsArray);
         }
     }, [ordersGroups]);
@@ -34,7 +43,7 @@ export const OrdersTableList = () => {
     useEffect(() => {
         dispatch(getOrdersByDatesRange({
             dt_start__lte: '2024-09-05T20:00:00Z',
-            dt_end__lte: '2024-09-11T17:45:00Z'
+            dt_end__lte: '2024-09-11T17:45:00Z',
         }));
     }, []);
 
@@ -42,7 +51,7 @@ export const OrdersTableList = () => {
         <>
             {rows.length && (
                 <GridTable
-                    rows={rows}
+                    tableRows={rows}
                     gridSettings={{
                         moreSpaceForLastColumn: false,
                         columnSize: 8

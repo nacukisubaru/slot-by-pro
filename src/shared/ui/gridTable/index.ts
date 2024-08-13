@@ -1,3 +1,3 @@
 export { GridTable } from "./components/gridTable";
 export { TableHeader } from "./components/tableHeader";
-export type { Row } from "./types";
+export type { Row, GridRows } from "./types";

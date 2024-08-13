@@ -1,6 +1,6 @@
 import React from "react";
 import { Typography } from "shared/ui/typography";
-import { RowContainer } from "../styles";
+import { GridContainer } from "../styles";
 import { TableHeaderProps } from "../types";
 
 export const TableHeader: React.FC<TableHeaderProps> = ({ 
@@ -14,7 +14,7 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
     return (
         <>
             {headers && headers.length && (
-                <RowContainer 
+                <GridContainer
                     $columns={gridSettings.moreSpaceForLastColumn ? headers.length - 1 : headers.length}
                     $columnSize={gridSettings.columnSize}
                     $trackSize={gridSettings.trackSize}
@@ -24,7 +24,7 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
                             <Typography mode={"small"}>{header}</Typography>
                         </div>
                     ))}
-                </RowContainer>
+                </GridContainer>
             )}
         </>
     );

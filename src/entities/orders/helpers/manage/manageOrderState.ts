@@ -1,36 +1,77 @@
 import { Order, OrderGroup } from "entities/orders/model/types";
+import { extractDate } from "shared/lib/time";
 
 export const groupOrdersByDate = (ordersList: Order[], state: { ordersGroups: OrderGroup[] }) => {
     const ordersGroupsLength = state.ordersGroups.length;
-    const lastOrderTable = state.ordersGroups[ordersGroupsLength - 1];
-    const ordersFromLastOrder = lastOrderTable?.list[0];
+    const lastOrderTable = ordersGroupsLength > 0 ? state.ordersGroups[ordersGroupsLength - 1] : null;
 
-    const newOrdersMap = new Map<string, Order[]>();
-
-    const extractDate = (isoString: string) => isoString.split('T')[0];
+    // A nested map: { date -> { time -> Order[] } }
+    const newOrdersMap = new Map<string, Map<string, Order[]>>();
 
     ordersList.forEach((order) => {
-        const orderDate = extractDate(order.dt_start);
-        const lastOrderDate = ordersFromLastOrder ? extractDate(ordersFromLastOrder.dt_start) : null;
+        const [orderDate, orderTime] = extractDate(order.dt_start);
 
-        if (!lastOrderDate || lastOrderDate !== orderDate) {
-            if (!newOrdersMap.has(orderDate)) {
-                newOrdersMap.set(orderDate, []);
+        // Initialize date map if it doesn't exist
+        if (!newOrdersMap.has(orderDate)) {
+            newOrdersMap.set(orderDate, new Map());
+        }
+
+        const timeMap = newOrdersMap.get(orderDate)!;
+
+        // Initialize time map if it doesn't exist
+        if (!timeMap.has(orderTime)) {
+            timeMap.set(orderTime, []);
+        }
+
+        // Add the order to the appropriate time list
+        timeMap.get(orderTime)!.push(order);
+    });
+
+    // Create a new array for the updated order groups
+    const newOrdersGroups: OrderGroup[] = [];
+
+    if (lastOrderTable) {
+        // Convert the existing orders object into a map for easy updates
+        const existingOrdersMap = new Map<string, Map<string, Order[]>>();
+
+        Object.entries(lastOrderTable.orders).forEach(([time, ordersList]) => {
+            const date = lastOrderTable.date;
+
+            if (!existingOrdersMap.has(date)) {
+                existingOrdersMap.set(date, new Map());
             }
-            newOrdersMap.get(orderDate)!.push(order);
-        } else {
-            if (!lastOrderTable.list.some(o => extractDate(o.dt_start) === orderDate)) {
-                lastOrderTable.list = lastOrderTable.list.concat(order);
-            }
+
+            const timeMap = existingOrdersMap.get(date)!;
+            timeMap.set(time, ordersList);
+        });
+
+        // Merge existing orders with new orders
+        existingOrdersMap.forEach((timeMap, date) => {
+            const updatedOrdersList = Array.from(timeMap.entries()).map(([time, ordersList]) => ({
+                time,
+                ordersList: [...ordersList, ...(newOrdersMap.get(date)?.get(time) || [])]
+            }));
+
+            newOrdersGroups.push({
+                date,
+                orders: updatedOrdersList
+            });
+        });
+    }
+
+    // Add new orders groups that were not present in the lastOrderTable
+    newOrdersMap.forEach((timeMap, date) => {
+        if (!newOrdersGroups.some(group => group.date === date)) {
+            newOrdersGroups.push({
+                date,
+                orders: Array.from(timeMap.entries()).map(([time, ordersList]) => ({
+                    time,
+                    ordersList
+                }))
+            });
         }
     });
 
-    const newOrders = Array.from(newOrdersMap.entries()).map(([date, orders]) => ({
-        date,
-        list: orders
-    }));
-
-    if (newOrders.length) {
-        state.ordersGroups.push(...newOrders);
-    }
-}
+    // Replace the old ordersGroups with the new updated one
+    state.ordersGroups = newOrdersGroups;
+};

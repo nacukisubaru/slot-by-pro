@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { RowContainerProps } from "./types";
 
-export const RowContainer = styled.div<RowContainerProps>`
+export const GridContainer = styled.div<RowContainerProps>`
     display: grid;
     grid-template-columns: ${props => {
         const columnSizes = Array(props.$columns).fill(`${props.$columnSize}fr`);
