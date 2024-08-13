@@ -1,12 +1,10 @@
-import { OrderList } from "entities/orders/ui/ordersList/orderList";
+import { OrdersTableList } from "features/orders/ordersTableList";
 import { Container } from "./styles";
 
 export const OrdersBoard = () => {
     return (
         <Container>
-            <OrderList />
-            
+            <OrdersTableList />
         </Container>
-        
     );
 }

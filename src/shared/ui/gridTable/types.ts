@@ -27,7 +27,7 @@ interface GridSetting {
 type TColumn = string[] | ReactNode[];
 
 export interface Row {
-    header?: string;
+    header?: string | ReactNode;
     list: TColumn[];
 }
 

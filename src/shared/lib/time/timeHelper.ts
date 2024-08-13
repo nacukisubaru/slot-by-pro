@@ -169,3 +169,5 @@ export const generateDurationObjects = (startDuration: string, endDuration: stri
 };
 
 export const durationObjects = generateDurationObjects('01:00', '05:00', 15);
+
+export const extractDate = (isoString: string) => isoString.split('T');

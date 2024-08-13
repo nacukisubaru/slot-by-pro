@@ -51,3 +51,8 @@ export const selectOrderDetail = createSelector(
     selectBase,
     (state: OrdersState) => state.orderDetail
 );
+
+export const selectOrdersGroups = createSelector(
+    selectBase,
+    (state: OrdersState) => state.ordersGroups
+);
