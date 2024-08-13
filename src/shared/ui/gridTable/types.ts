@@ -21,7 +21,7 @@ export interface GridTableProps extends GridRowsProps {
 interface GridSetting {
     moreSpaceForLastColumn: boolean,
     columnSize: number,
-    trackSize: number
+    trackSize?: number
 }
 
 type TColumn = string[] | ReactNode[];
@@ -39,7 +39,7 @@ interface ColumnSize {
 export interface RowContainerProps {
     $columns: number,
     $columnSize: number,
-    $trackSize: number,
+    $trackSize?: number,
     $specificColumnSizes?: ColumnSize[]
 }
 
