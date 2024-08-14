@@ -27,6 +27,7 @@ const initialState: OrdersState = {
     quantityOrdersByStatus: 0,
     quantityDelayedOrders: 0,
     loading: true,
+    loadingDetail: true,
     error: null,
 };
 
@@ -162,15 +163,15 @@ export const ordersSlice = createSlice({
             })
 
             .addCase(getOrder.pending, (state) => {
-                state.loading = true;
+                state.loadingDetail = true;
                 state.orderDetail = null;
             })
             .addCase(getOrder.fulfilled, (state, action: PayloadAction<Order>) => {
-                state.loading = false;
+                state.loadingDetail = false;
                 state.orderDetail = action.payload;
             })
             .addCase(getOrder.rejected, (state, action) => {
-                state.loading = false;
+                state.loadingDetail = false;
                 state.error = action.payload;
             })
     },

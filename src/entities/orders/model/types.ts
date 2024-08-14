@@ -38,6 +38,7 @@ export interface OrdersState {
     quantityOrdersByStatus: number,
     quantityDelayedOrders: number,
     loading: boolean,
+    loadingDetail: boolean,
     error: unknown | null
 }
 

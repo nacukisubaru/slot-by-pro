@@ -12,14 +12,14 @@ import { Panel } from "shared/ui/panel";
 import { useOrderInfo } from "./provider/useOrderInfo";
 import { useModal } from "shared/lib/modal";
 import { ButtonText } from "shared/ui/buttons/buttonText";
-import { resetOrderDetail, selectOrderDetail, selectOrdersError, selectOrdersLoader } from "entities/orders";
+import { resetOrderDetail, selectOrderDetail, selectOrderLoader, selectOrdersError } from "entities/orders";
 
 export const OrderInfoPanel = () => {
     const OrderInfoWithLoader = withPreloader(OrderInfo);
     const { isOpen, selectedId, toggleOpen } = useOrderInfo();
 
     const orderDetail = useAppSelector(selectOrderDetail);
-    const isLoading = useAppSelector(selectOrdersLoader);
+    const isLoading = useAppSelector(selectOrderLoader);
     const error = useAppSelector(selectOrdersError);
 
     const dispatch = useAppDispatch();

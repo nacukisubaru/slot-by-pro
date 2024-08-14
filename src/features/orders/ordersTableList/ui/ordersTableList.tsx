@@ -1,5 +1,5 @@
-import { OrderParticipants, OrderPerson, OrderResources, OrderTags, OrderTime } from "entities/orders";
-import { getOrdersByDatesRange } from "entities/orders/model/ordersThunk";
+import { OrderParticipants, OrderPerson, OrderResources, OrderTags, OrderTime, useOrderInfo } from "entities/orders";
+import { getOrder, getOrdersByDatesRange } from "entities/orders/model/ordersThunk";
 import { selectOrdersError, selectOrdersGroups, selectOrdersLoader } from "entities/orders/model/selectors";
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
@@ -8,11 +8,11 @@ import { GridRows } from "shared/ui/gridTable/types";
 import { OrderTimeHeader } from "./headers/orderTimeHeader/orderTimeHeader";
 import { OrderDateHeader } from "./headers/orderDateHeader/orderDateHeader";
 
-
 export const OrdersTableList = () => {
     const ordersGroups = useAppSelector(selectOrdersGroups);
     const loader = useAppSelector(selectOrdersLoader);
     const error = useAppSelector(selectOrdersError);
+    const {open} = useOrderInfo();
 
     const [rows, setRows] = useState<GridRows[]>([]);
 
@@ -53,6 +53,11 @@ export const OrdersTableList = () => {
         }));
     }, []);
 
+    const selectOrder = (id: number) => {
+        dispatch(getOrder({id}));
+        open();
+    }
+
     return (
         <>
             {rows.length > 0 && (
@@ -62,6 +67,7 @@ export const OrdersTableList = () => {
                         moreSpaceForLastColumn: false,
                         columnSize: 8
                     }}
+                    onClickOnCard={selectOrder}
                     specificColumnSizes={[
                         { index: 3, size: 2 },
                         { index: 5, size: 26 }
