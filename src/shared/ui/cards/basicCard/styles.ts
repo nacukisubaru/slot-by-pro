@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 import { CardProps } from "./types";
-import { DISABLED_COLOR, MAIN_BG_COLOR, SECONDARY_BG_COLOR } from "shared/consts";
+import { DISABLED_COLOR, INFO_COLOR, MAIN_BG_COLOR, SECONDARY_BG_COLOR } from "shared/consts";
 
 export const Card = styled.div<CardProps>`
     ${props => !props.$show && css`
@@ -25,6 +25,8 @@ export const Card = styled.div<CardProps>`
                 return MAIN_BG_COLOR;
             case "disabled":
                 return DISABLED_COLOR;
+            case "info":
+                return INFO_COLOR
             case "default":
                 return "#FFFFFF";
             default:
