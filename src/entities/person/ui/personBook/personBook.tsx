@@ -7,7 +7,6 @@ import { usePerson } from "../../lib/hooks/usePerson";
 import { Content } from "./styles";
 import { getPersons } from "../../model/personThunk";
 import { PersonBookHeader } from "./personBookHeader";
-import { Row } from "shared/ui/gridTable";
 import { GridRows } from "shared/ui/gridTable/types";
 
 export const PersonBook = () => {
@@ -16,22 +15,19 @@ export const PersonBook = () => {
     const error = useAppSelector(selectPersonError);
     const filter = useAppSelector(selectFilter);
     const dispatch = useAppDispatch();
-    const [rows, setRows] = useState<GridRows[]>([]);
-    const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
     const { setPerson, setOpenPersonBook, isOpenPersonBook } = usePerson();
 
-    useEffect(() => {
-        const personMap: Row[] = persons.map(person => {
-            return {
-                cells: [
-                    person.name,
-                    person.phone,
-                    person.notes,
-                ]
-            };
-        });
+    const [rows, setRows] = useState<GridRows[]>([]);
+    const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
 
-        setRows([{rows: personMap}]);
+    useEffect(() => {
+        const personMap = persons.map(person => [
+            person.name,
+            person.phone,
+            person.notes,
+        ]);
+
+        setRows([{rows: [{cells: personMap}]}]);
     }, [persons]);
 
     const selectPerson = (personIndex: number) => {

@@ -35,14 +35,14 @@ export const groupOrdersByDate = (ordersList: Order[], state: { ordersGroups: Or
         const existingOrdersMap = new Map<string, Map<string, Order[]>>();
 
         Object.entries(lastOrderTable.orders).forEach(([time, ordersList]) => {
-            const date = lastOrderTable.date;
+            const date = lastOrderTable.date
 
             if (!existingOrdersMap.has(date)) {
                 existingOrdersMap.set(date, new Map());
             }
-
+            const orders = ordersList as unknown as Order[];
             const timeMap = existingOrdersMap.get(date)!;
-            timeMap.set(time, ordersList);
+            timeMap.set(time, orders);
         });
 
         // Merge existing orders with new orders
