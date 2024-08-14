@@ -9,12 +9,17 @@ import { useModal } from "shared/lib/modal";
 import { getPersons, selectFilter, usePerson } from "entities/person";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { resetBookingData, selectOrderDetail, useOrderInfo } from "entities/orders";
+import { useEffect, useState } from "react";
 
 export const Header = () => {
     const { closeModal } = useModal();
     const { setOpenPersonBook, setSearchMode, isOpenPersonBook, searchMode } = usePerson();
+    const { close } = useOrderInfo();
     const dispatch = useAppDispatch();
     const filter = useAppSelector(selectFilter);
+    const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
+    const orderDetail = useAppSelector(selectOrderDetail);
 
     const showHidePersonBookHandler = () => {
         if (searchMode === "searchByName") {
@@ -30,6 +35,18 @@ export const Header = () => {
 
         dispatch(getPersons({ ...filter, search: '' }));
     };
+
+    const closeBooking = () => {
+        closeModal();
+        close();
+        dispatch(resetBookingData());
+    }
+
+    useEffect(() => {
+        if (orderDetail) {
+           setHeaderTitle(orderDetail.id.toString());
+        }
+    }, [orderDetail]);
 
     return (
         <Container>
@@ -50,12 +67,12 @@ export const Header = () => {
                             </Flex>
                         </ButtonContained>
                     )}
-                    <CloseIconButton onClick={closeModal} />
+                    <CloseIconButton onClick={closeBooking} />
                 </Flex>
             </Container>
             <BasicCard fitContent={true}>
                 <CardContent>
-                    <Typography mode={"large"} colorVariant={"main"}>Новый гость</Typography>
+                    <Typography mode={"large"} colorVariant={"main"}>{headerTitle}</Typography>
                 </CardContent>
             </BasicCard>
         </Container>

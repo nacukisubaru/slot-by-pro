@@ -1,7 +1,7 @@
 import { BookingInfo } from "features/booking/bookingInfo";
-import { ClientInfo } from "features/booking/clientInfo";
+import { ClientFormProvider, ClientInfo } from "features/booking/clientInfo";
 import { SelectDateTime } from "features/booking/selectdateTime";
-import { Slots } from "features/booking/slots";
+import { BookingSlotsProvider, BookingSlots } from "features/booking/slots";
 import { Panel } from "shared/ui/panel";
 import { Content } from "./styles";
 
@@ -10,20 +10,25 @@ import { Header } from "../header/header";
 import { Checkbox } from "shared/ui/checkbox";
 import { Typography } from "shared/ui/typography";
 
+
 export const BookingPanel = () => {
     return (
         <Panel>
             <Header />
-            <Content>
-                <SelectDateTime />
-                <Slots />
-                <BookingInfo />
-                <ClientInfo />
-                <Checkbox>
-                    <Typography>Ручное бронирование</Typography>
-                </Checkbox>
-            </Content>
-            <Footer />
+            <BookingSlotsProvider>
+                <ClientFormProvider>
+                    <Content>
+                        <SelectDateTime />
+                        <BookingSlots />
+                        <BookingInfo />
+                        <ClientInfo />
+                        <Checkbox>
+                            <Typography>Ручное бронирование</Typography>
+                        </Checkbox>
+                    </Content>
+                    <Footer />
+                </ClientFormProvider>
+            </BookingSlotsProvider>
         </Panel>
     );
 }

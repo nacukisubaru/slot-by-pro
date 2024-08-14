@@ -1,4 +1,5 @@
 import { Resource } from "entities/hallmap/model/types";
+import { Person } from "entities/person";
 
 type Status = 'new' | 'appointed' | 'visit_started' | 'visit_ended' | 'visit_missed' | 'waiting_list' | 'canceled' | 'in_progress';
 
@@ -16,12 +17,25 @@ export interface OrdersResponce {
 
 export interface OrdersState {
     orders: Order[],
+    orderDetail: Order | null,
     ordersDelayed: Order[],
     ordersByVisit: Order[],
+    orderBookingData: OrderBookingData,
     quantityOrdersByStatus: number,
     quantityDelayedOrders: number,
     loading: boolean,
     error: unknown | null
+}
+
+export interface OrderBookingData {
+    id?: number;
+    dt_start: string;
+    duration: number;
+    participants_count: number;
+    notes: string;
+    person: Person;
+    resources: number[],
+    tags: string[]
 }
 
 export type Appointment = {
@@ -37,17 +51,6 @@ export type Appointment = {
     dt_visit_end: string;
     hold_resources: boolean;
     bypass: boolean;
-};
-
-export type Person = {
-    id: number;
-    uid: string;
-    dt_created: string;
-    name: string;
-    phone: string;
-    email: string;
-    notes: string;
-    tags: string[];
 };
 
 export type Order = {

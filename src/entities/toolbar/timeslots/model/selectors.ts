@@ -74,8 +74,8 @@ export const selectActiveBookingTime = createSelector(
     selectBase,
     (state: TimeslotState) => {
         const bookingTime = state.bookingTimes.find((bookingTime: BookingTime) => bookingTime.isExact && bookingTime.hasSeats);
-        if (!bookingTime) {return '';}
-        return bookingTime.time;
+        if (!bookingTime) {return null;}
+        return bookingTime;
     }
 );
 

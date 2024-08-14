@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
@@ -6,7 +6,7 @@ import { Option, TNewValue } from 'shared/types';
 interface SelectValueProps {
     name?: string,
     options?: Options<Option>,
-    defaultValue?: Option,
+    defaultValue?: Option | null,
     changeValue?: boolean,
     onChange?: (newValue: TNewValue) => void,
     customMenu?: any,
@@ -32,6 +32,15 @@ export const SelectValue: FC<SelectValueProps> = ({
             }
         }
     }
+
+    useEffect(() => {
+        if (defaultValue) {
+            setSelectedOption(defaultValue);
+            if (onChange) {
+                onChange(defaultValue);
+            }
+        }
+    }, [defaultValue]);
 
     return (
         <Select

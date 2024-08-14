@@ -170,6 +170,7 @@ export class Game {
 			const form = table.resourceType.form;
 			const capacity = table.resourceType.capacity;
 			const name = table.resource.name;
+			const id = table.resource.id;
 			const size: TSize = table.resourceType.size;
 
 			const isActive = table.resource.is_active;
@@ -192,7 +193,7 @@ export class Game {
 
 			if (coord.x || coord.y) {
 				const newTable = this.addTable({
-					id: Number(name),
+					id,
 					form,
 					capacity,
 					name,
@@ -200,7 +201,7 @@ export class Game {
 					booked: 0,
 					config: table
 				});
-
+				
 				newTable.onSelect = (table: Table) => {
 					if (this.onSelectTable) {
 						this.onSelectTable(table);

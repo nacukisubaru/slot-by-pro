@@ -1,0 +1,45 @@
+import { updateBookingDate } from "entities/orders";
+import { BookingTime, selectActiveBookingTime, selectBookingTimes, selectDisableBookingTime } from "entities/toolbar/timeslots";
+import { useEffect, useRef } from "react";
+import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { useBookingSlots } from "./useBookingSlots";
+import { getResourcesFree } from "entities/hallmap";
+
+export const useSlots = () => {
+    const bookingTimes = useAppSelector(selectBookingTimes);
+    const activeBookingTime = useAppSelector(selectActiveBookingTime);
+    const disabledBookingTime = useAppSelector(selectDisableBookingTime);
+    const { setCurrentActive, currentActive } = useBookingSlots();
+    const dispatch = useAppDispatch();
+    
+    const prevActiveBookingTimeRef = useRef<BookingTime | null>(null);
+
+    const setResourcesByBookingTime = (bookingTime: BookingTime, updateDateOfBooking: boolean = false) => {
+        if (bookingTime) {
+            if (updateDateOfBooking) {
+                dispatch(updateBookingDate({ date: bookingTime.date }));
+            }
+
+            setCurrentActive(bookingTime.time);
+            dispatch(getResourcesFree({
+                dt_requested_start: bookingTime.date,
+                duration: bookingTime.duration
+            }));
+        }
+    }
+
+    const activeSlot = (bookingTime: BookingTime) => {
+        if (bookingTime.time !== disabledBookingTime) { 
+            setResourcesByBookingTime(bookingTime, true);
+        }
+    }
+
+    useEffect(() => {
+        if (activeBookingTime && activeBookingTime !== prevActiveBookingTimeRef.current) {
+            setResourcesByBookingTime(activeBookingTime);
+            prevActiveBookingTimeRef.current = activeBookingTime;
+        }
+    }, [activeBookingTime]);
+
+    return { bookingTimes, currentActive, disabledBookingTime, activeSlot };
+}

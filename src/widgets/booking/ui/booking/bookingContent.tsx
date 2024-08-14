@@ -15,6 +15,7 @@ export const BookingContent = () => {
                     hallmapId="hallmap-modal"
                     hallmapContainerId="hallmap-modal-container"
                     mode="select"
+                    sendRequestToGetResources={false}
                 />
             </FlexContainer>
             <BookingPanel />

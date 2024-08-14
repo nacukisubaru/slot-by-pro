@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { thunkAxiosGet } from "shared/api";
+import { thunkAxiosRequest } from "shared/api";
 import { mockTagsData } from "./mock";
 
 export const getTagsForPerson = createAsyncThunk(
@@ -9,7 +9,7 @@ export const getTagsForPerson = createAsyncThunk(
             return mockTagsData.personTags;
         }
         const params = { is_for_persons: true };
-        return await thunkAxiosGet({ path: `/api/v1/tags`, params, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/tags`, params, rejectWithValue });
     }
 );
 
@@ -20,6 +20,6 @@ export const getTagsForOrder = createAsyncThunk(
             return mockTagsData.orderTags;
         }
         const params = { is_for_orders: true };
-        return await thunkAxiosGet({ path: `/api/v1/tags`, params, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/tags`, params, rejectWithValue });
     }
 );

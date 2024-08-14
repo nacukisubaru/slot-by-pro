@@ -131,6 +131,20 @@ export const timeToMinutes = (time: string): number => {
     return hours * 60 + minutes;
 };
 
+export const minutesToTime = (minutes: number): string => {
+    if (typeof minutes !== 'number' || minutes < 0 || !Number.isInteger(minutes)) {
+        throw new Error('Invalid input. Minutes must be a non-negative integer.');
+    }
+
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    const paddedHours = hours.toString().padStart(2, '0');
+    const paddedMinutes = remainingMinutes.toString().padStart(2, '0');
+
+    return `${paddedHours}:${paddedMinutes}`;
+};
+
 export const generateDurations = (startDuration: string, endDuration: string, interval: number): string[] => {
     const startDate = parse(startDuration, 'HH:mm', new Date(0));
     const endDate = parse(endDuration, 'HH:mm', new Date(0));

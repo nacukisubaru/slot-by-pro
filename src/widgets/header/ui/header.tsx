@@ -16,6 +16,7 @@ import { useModal } from "shared/lib/modal";
 
 export const Header = () => {
     const {openModal} = useModal();
+
     return (
         <Wrapper>
             <Logo />

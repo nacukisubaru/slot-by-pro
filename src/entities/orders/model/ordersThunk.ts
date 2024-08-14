@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { thunkAxiosGet, thunkAxiosPost } from "shared/api/thunkQuery";
-import { Order, OrdersByDateTimeParams, OrdersResponce, } from "./types";
+import { thunkAxiosRequest } from "shared/api";
+import { Order, OrderBookingData, OrdersByDateTimeParams, OrdersResponce, } from "./types";
 import { orders, ordersByDate, ordersDelayed } from "./mock";
 
 export const getOrdersByDateTime = createAsyncThunk<OrdersResponce, OrdersByDateTimeParams>(
@@ -11,7 +11,7 @@ export const getOrdersByDateTime = createAsyncThunk<OrdersResponce, OrdersByDate
             return response;
         }
         
-        return await thunkAxiosGet({ path: `/api/v1/orders`, params, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/orders`, params, rejectWithValue });
     }
 );
 
@@ -23,7 +23,7 @@ export const getOrdersByVisit = createAsyncThunk<OrdersResponce>(
             return response;
         }
         const params = { status: 'visit_started' };
-        return await thunkAxiosGet({ path: `/api/v1/orders`, params, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/orders`, params, rejectWithValue });
     }
 );
 
@@ -33,9 +33,20 @@ export const getOrdersDelayed = createAsyncThunk<Order[]>(
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
             return ordersDelayed;
         }
-        return await thunkAxiosGet({ path: `/api/v1/orders/delayed`, rejectWithValue });
+        return await thunkAxiosRequest({ path: `/api/v1/orders/delayed`, rejectWithValue });
     }
 );
+
+export const getOrder = createAsyncThunk<Order, {id: number}>(
+    'getOrder',
+    async (params, { rejectWithValue }) => {
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            return ordersDelayed[0];
+        }
+        return await thunkAxiosRequest({ path: `/api/v1/orders/${params.id}`, rejectWithValue });
+    }
+);
+
 
 export const toStartVisitForOrder = createAsyncThunk<OrdersResponce, { id: number }>(
     'toStartVisitForOrder',
@@ -43,6 +54,44 @@ export const toStartVisitForOrder = createAsyncThunk<OrdersResponce, { id: numbe
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
             return true;
         }
-        return await thunkAxiosPost({ path: `/api/v1/orders/${params.id}/status/start_visit`, rejectWithValue });
+        return await thunkAxiosRequest({
+            method: 'post', 
+            path: `/api/v1/orders/${params.id}/status/start_visit`, 
+            rejectWithValue 
+        });
+    }
+);
+
+export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
+    'toBook',
+    async (params, { rejectWithValue }) => {
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            return true;
+        }
+
+        return await thunkAxiosRequest({
+            method: 'post',
+            path: `/api/v1/orders/book`, 
+            params: {...params, bypass: false}, 
+            rejectWithValue,
+            headers: {'X-Idempotency-Key': crypto.randomUUID()}
+        });
+    }
+);
+
+export const editBooking = createAsyncThunk<OrdersResponce, OrderBookingData>(
+    'editBooking',
+    async (params, { rejectWithValue }) => {
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            return true;
+        }
+
+        return await thunkAxiosRequest({ 
+            path: `/api/v1/orders/book`, 
+            params: {...params, bypass: false},
+            method: 'put',
+            rejectWithValue,
+            headers: {'X-Idempotency-Key': crypto.randomUUID()}
+        });
     }
 );

@@ -8,6 +8,7 @@ import { useSelectDateTime } from "../lib/useSelectDateTime";
 import { durationObjects } from "shared/lib/time";
 import { SelectTimeIncrement } from "shared/ui/select/selectTimeIncrement";
 import { SelectIncrement } from "shared/ui/select/selectIncrement";
+import { useOrderOptions } from "../lib/useOrderOptions";
 
 export const SelectDateTime = () => {
     const { 
@@ -15,13 +16,18 @@ export const SelectDateTime = () => {
         setSlotDate, timesOptions, timeslotDate
     } = useSelectDateTime();
 
+    const {
+        dateOption, durationOption, 
+        timeOption, guestsOption
+    } = useOrderOptions(timesOptions[0], timeslotDate);
+
     return (
         <Wrapper>
             <DateContainer>
                 <Flex $gap="6px" $justify="space-between">
                     <InputDateContainer>
                         <LabelText htmlFor="date-select">Дата</LabelText>
-                        <SelectCalendarProvider setDate={setSlotDate} date={timeslotDate}>
+                        <SelectCalendarProvider setDate={setSlotDate} date={dateOption}>
                             <SelectDate
                                 customMenu={SelectMenu}
                                 customValue={SelectDateValue}
@@ -35,7 +41,7 @@ export const SelectDateTime = () => {
                         <SelectValue
                             options={timesOptions}
                             onChange={setTime}
-                            defaultValue={timesOptions[0]}
+                            defaultValue={timeOption}
                         />
                    </InputTimeContainer>
                 </Flex>
@@ -63,7 +69,7 @@ export const SelectDateTime = () => {
                             { value: '15', label: '15' },
                         ]}
                         onChangeOption={setGuests}
-                        defaultValue={{ value: '1', label: '1' }} />
+                        defaultValue={guestsOption} />
                 </Container>
 
                 <Container>
@@ -71,7 +77,7 @@ export const SelectDateTime = () => {
                     <SelectTimeIncrement
                           options={durationObjects}
                           onChangeOption={setDurationTime}
-                          defaultValue={{ value: '02:30', label: '02:30' }}
+                          defaultValue={durationOption}
                           interval={15}
                     />                    
                 </Container>

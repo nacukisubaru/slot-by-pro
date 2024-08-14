@@ -5,7 +5,7 @@ export interface PersonContextType {
     person: PersonData | null;
     isOpenPersonBook: boolean;
     searchMode: TSearchMode;
-    setPerson: (person: PersonData) => void;
+    setPerson: (person: PersonData | null) => void;
     setOpenPersonBook: Dispatch<SetStateAction<boolean>>;
     setSearchMode: Dispatch<SetStateAction<TSearchMode>>;
 }

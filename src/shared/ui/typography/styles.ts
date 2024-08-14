@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 import { TypographyTextProps } from "./types";
-import { MAIN_TEXT_COLOR, TEXT_COLOR } from "shared/consts";
+import { FULL_SLOT, MAIN_TEXT_COLOR, TEXT_COLOR } from "shared/consts";
 
 export const TypographyText = styled.p<TypographyTextProps>`
     font-family: Open Sans;
@@ -28,6 +28,8 @@ export const TypographyText = styled.p<TypographyTextProps>`
         switch (props.$colorVariant) {
             case "main":
                 return MAIN_TEXT_COLOR;
+            case "danger":
+                return FULL_SLOT;
             case "white":
                 return "white";
             case "default":
