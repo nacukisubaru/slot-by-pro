@@ -27,6 +27,7 @@ const initialState: OrdersState = {
     quantityOrdersByStatus: 0,
     quantityDelayedOrders: 0,
     loading: true,
+    loadingOrderGroups: true,
     loadingDetail: true,
     error: null,
 };
@@ -126,11 +127,11 @@ export const ordersSlice = createSlice({
                 state.orders = [];
             })
             .addCase(getOrdersByDatesRange.fulfilled, (state, action: PayloadAction<OrdersResponce>) => {
-                state.loading = false;
+                state.loadingOrderGroups = false;
                 groupOrdersByDate(action.payload.results, state);
             })
             .addCase(getOrdersByDatesRange.rejected, (state, action) => {
-                state.loading = false;
+                state.loadingOrderGroups = false;
                 state.error = action.payload;
             })
 

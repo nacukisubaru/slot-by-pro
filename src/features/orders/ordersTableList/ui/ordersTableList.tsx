@@ -1,6 +1,6 @@
 import { OrderParticipants, OrderPerson, OrderResources, OrderTags, OrderTime, useOrderInfo } from "entities/orders";
 import { getOrder, getOrdersByDatesRange } from "entities/orders/model/ordersThunk";
-import { selectOrdersError, selectOrdersGroups, selectOrdersLoader } from "entities/orders/model/selectors";
+import { selectOrdersError, selectOrdersGroups, selectOrdersGroupsLoader } from "entities/orders/model/selectors";
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { GridTable } from "shared/ui/gridTable";
@@ -10,7 +10,7 @@ import { OrderDateHeader } from "./headers/orderDateHeader/orderDateHeader";
 
 export const OrdersTableList = () => {
     const ordersGroups = useAppSelector(selectOrdersGroups);
-    const loader = useAppSelector(selectOrdersLoader);
+    const loader = useAppSelector(selectOrdersGroupsLoader);
     const error = useAppSelector(selectOrdersError);
     const {open} = useOrderInfo();
 
@@ -47,6 +47,7 @@ export const OrdersTableList = () => {
 
     const dispatch = useAppDispatch();
     useEffect(() => {
+        new Date();
         dispatch(getOrdersByDatesRange({
             dt_start__lte: '2024-09-05T20:00:00Z',
             dt_end__lte: '2024-09-11T17:45:00Z',

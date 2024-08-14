@@ -10,7 +10,7 @@ export {
     selectOrders, selectOrdersDelayed, selectQuanOrdersDelayed,
     selectQuanOrdersByStatus, selectOrdersError, selectOrdersLoader, 
     selectOrdersByVisit, selectOrderBookingData, selectOrderDetail,
-    selectOrdersGroups, selectOrderLoader
+    selectOrdersGroups, selectOrderLoader, selectOrdersGroupsLoader
 } from "./model/selectors";
 export { ordersReducer } from "./model/ordersSlice";
 export { 
