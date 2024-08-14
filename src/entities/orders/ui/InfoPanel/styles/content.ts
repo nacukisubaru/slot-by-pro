@@ -23,6 +23,7 @@ export const CardContent = styled.div`
 `;
 
 export const ButtonsContainer = styled.div`
+    margin-top: auto;
 `;
 
 export const ButtonContainer = styled.div`
@@ -44,5 +45,5 @@ export const TablesList = styled.div`
 
 export const OrderInfoContent = styled.div`
     overflow-y: auto;
-    height: 69vh;
+    height: 100%;
 `;

@@ -3,7 +3,6 @@ import styled, { css } from "styled-components";
 
 export const PanelStyles = styled.div<{$isOpen: boolean }>`
     background: ${SECONDARY_BG_COLOR};
-    height: 97vh;
     padding: 12px;
     padding-top: 16px;
     z-index: 0;
