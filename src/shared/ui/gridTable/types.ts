@@ -29,7 +29,10 @@ type THeader =  string | ReactNode;
 
 export interface Row {
     header?: THeader,
-    cells: TCell[]
+    cells: {
+        id?: number,
+        fields: TCell[]
+    }[]
 }
 
 export interface GridRows {

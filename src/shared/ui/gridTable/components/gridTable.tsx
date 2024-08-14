@@ -22,7 +22,7 @@ export const GridTable: FC<GridTableProps> = ({
     onScrollEnd 
 }) => {
 
-    const [columnCount] = useState(headers?.length || tableRows[0].rows[0].cells[0]?.length || 1);
+    const [columnCount] = useState(headers?.length || tableRows[0]?.rows[0]?.cells[0].fields?.length || 1);
 
     return (
         <Container>

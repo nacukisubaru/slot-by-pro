@@ -3,38 +3,39 @@ import { getOrdersByDatesRange } from "entities/orders/model/ordersThunk";
 import { selectOrdersGroups } from "entities/orders/model/selectors";
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { GridTable, Row } from "shared/ui/gridTable";
-import { OrderHeader } from "./orderHeader";
+import { GridTable } from "shared/ui/gridTable";
 import { GridRows } from "shared/ui/gridTable/types";
-import { Typography } from "shared/ui/typography";
 
 
 export const OrdersTableList = () => {
     const ordersGroups = useAppSelector(selectOrdersGroups);
     const [rows, setRows] = useState<GridRows[]>([]);
-    
+
     useEffect(() => {
         if (ordersGroups.length) {
-            console.log({ordersGroups})
             const rowsArray: GridRows[] = ordersGroups.map(orderGroup => {
                 return {
                     header: orderGroup.date,
                     rows: orderGroup.orders.map(order => {
                         return {
                             header: order.time,
-                            cells: order.ordersList.map(order => [
-                                <OrderPerson person={order.person} />,
-                                <OrderTime order={order} />,
-                                <OrderParticipants order={order} />,
-                                <OrderResources order={order} />,
-                                <OrderTags order={order} />,
-                                'облачко'
-                            ])
+                            cells: order.ordersList.map(order => {
+                                return {
+                                    id: order.id,
+                                    fields: [
+                                        <OrderPerson person={order.person} />,
+                                        <OrderTime order={order} />,
+                                        <OrderParticipants order={order} />,
+                                        <OrderResources order={order} />,
+                                        <OrderTags order={order} />,
+                                        'облачко'
+                                    ]
+                                }
+                            })
                         }
                     })
                 }
             });
-            console.log({rowsArray})
             setRows(rowsArray);
         }
     }, [ordersGroups]);
@@ -49,7 +50,7 @@ export const OrdersTableList = () => {
 
     return (
         <>
-            {rows.length && (
+            {rows.length > 0 && (
                 <GridTable
                     tableRows={rows}
                     gridSettings={{

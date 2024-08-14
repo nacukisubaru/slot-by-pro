@@ -1,5 +1,6 @@
 import { Order, OrderGroup } from "entities/orders/model/types";
-import { extractDate } from "shared/lib/time";
+import { formatWithLocale } from "shared/lib/datepicker";
+import { formatTime, FormatTimeObject } from "shared/lib/time";
 
 export const groupOrdersByDate = (ordersList: Order[], state: { ordersGroups: OrderGroup[] }) => {
     const ordersGroupsLength = state.ordersGroups.length;
@@ -9,7 +10,9 @@ export const groupOrdersByDate = (ordersList: Order[], state: { ordersGroups: Or
     const newOrdersMap = new Map<string, Map<string, Order[]>>();
 
     ordersList.forEach((order) => {
-        const [orderDate, orderTime] = extractDate(order.dt_start);
+        const formattedTime = formatTime({time: order.dt_start, byUtc: true}) as FormatTimeObject;
+        const orderDate = formatWithLocale(new Date(order.dt_start), 'dd MMMM yyyy');
+        const orderTime = formattedTime.time;
 
         // Initialize date map if it doesn't exist
         if (!newOrdersMap.has(orderDate)) {
@@ -35,8 +38,7 @@ export const groupOrdersByDate = (ordersList: Order[], state: { ordersGroups: Or
         const existingOrdersMap = new Map<string, Map<string, Order[]>>();
 
         Object.entries(lastOrderTable.orders).forEach(([time, ordersList]) => {
-            const date = lastOrderTable.date
-
+            const date = lastOrderTable.date;
             if (!existingOrdersMap.has(date)) {
                 existingOrdersMap.set(date, new Map());
             }

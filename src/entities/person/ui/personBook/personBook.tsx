@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectFilter, selectPersonError, selectPersonListLoader, selectPersons } from "../../model/selector";
+import { selectFilter, selectPersonError, selectPersonListLoader, selectPersons, selectPersonsMap } from "../../model/selector";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { GridTable } from "shared/ui/gridTable";
 import { usePerson } from "../../lib/hooks/usePerson";
@@ -11,6 +11,7 @@ import { GridRows } from "shared/ui/gridTable/types";
 
 export const PersonBook = () => {
     const persons = useAppSelector(selectPersons);
+    const personsMap = useAppSelector(selectPersonsMap);
     const isLoading = useAppSelector(selectPersonListLoader);
     const error = useAppSelector(selectPersonError);
     const filter = useAppSelector(selectFilter);
@@ -21,17 +22,22 @@ export const PersonBook = () => {
     const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
 
     useEffect(() => {
-        const personMap = persons.map(person => [
-            person.name,
-            person.phone,
-            person.notes,
-        ]);
+        const personMap = persons.map(person => {
+            return {
+                id: person.id,
+                fields: [
+                    person.name,
+                    person.phone,
+                    person.notes,
+                ]
+            }
+        });
 
         setRows([{rows: [{cells: personMap}]}]);
     }, [persons]);
 
-    const selectPerson = (personIndex: number) => {
-        const person = persons[personIndex];
+    const selectPerson = (personId: number) => {
+        const person = personsMap.get(personId);
         if (person) {
             setPerson({
                 ...person
