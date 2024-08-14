@@ -66,11 +66,7 @@ export const ClientInfo = () => {
         500
     );
 
-    const getPersonsByPhone = (
-        event: ChangeEvent<HTMLInputElement>,
-        field: ControllerRenderProps<FormValues, "phone">
-    ) => {
-        field.onChange(event);
+    const getPersonsByPhone = (event: ChangeEvent<HTMLInputElement>) => {
         const phone = event.target.value;
         const search = unmaskPhone(phone);
         setSearchMode("searchByPhone");
@@ -173,33 +169,23 @@ export const ClientInfo = () => {
                 )}
             </Flex>
             <Container>
-                <LabelText>Телефон</LabelText>
-                <Controller
-                    name="phone"
-                    control={control}
-                    rules={{
+                <LabelText>Телефон</LabelText>  
+                <InputText
+                    {...registerWithMask("phone", [phoneMask.current], {
                         validate: (value) => {
                             if (!value || person) {
                                 return true;
                             }
-                            if (unmaskPhone(value).length !== 12) { 
-                                return 'Некорректный номер телефона' 
+                            if (unmaskPhone(value).length !== 12) {
+                                return 'Некорректный номер телефона';
                             }
                         }
-                    }}
-                    render={({ field }) => (
-                        <>
-                            <InputText
-                                {...registerWithMask("phone", [phoneMask.current])}
-                                value={field.value}
-                                onChange={(event) => getPersonsByPhone(event, field)}
-                                autoComplete="off"
-                                disabled={person ? true : false}
-                            />
-                            {errors.phone && <Typography colorVariant={"danger"} mode="small">{errors.phone.message}</Typography>}
-                        </>
-                    )}
+                    })}
+                    onChange={getPersonsByPhone}
+                    autoComplete="off"
+                    disabled={person ? true : false}
                 />
+                {errors.phone && <Typography colorVariant={"danger"} mode="small">{errors.phone.message}</Typography>}
             </Container>
             <Container>
                 <LabelText>Имя и фамилия</LabelText>
@@ -210,7 +196,7 @@ export const ClientInfo = () => {
                     render={({ field }) => (
                         <>
                             <Input
-                                {...field}
+                                name={field.name}
                                 value={field.value}
                                 disabled={person ? true : false}
                                 onChange={(event) => changeName(event, field)}
@@ -227,7 +213,7 @@ export const ClientInfo = () => {
                     control={control}
                     render={({ field }) => (
                         <Textarea
-                            {...field}
+                            name={field.name}
                             disabled={person ? true : false}
                             onChange={(event) => changeNotes(event, field)}
                         />
