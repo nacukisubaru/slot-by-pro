@@ -4,6 +4,7 @@ import ImageStatus from './imageStatus';
 import TableQuad from './tableQuad';
 import TableCircle from './tableCircle';
 import { Rect } from 'konva/lib/shapes/Rect';
+import Controls from '../controls';
 export class Table{
 	options: any = {
 		id: 0,
@@ -28,6 +29,7 @@ export class Table{
 	shape: any;
 	imageStatus: ImageStatus | undefined;
 	table: any;
+	controlsRef: Controls;
 	draggable = true;
 	onClick: ((arg: any) => void) | undefined;
 	onUpdate: ((arg: any) => undefined) | undefined;
@@ -35,8 +37,9 @@ export class Table{
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 
-	constructor(options = {}){
+	constructor(options = {}, controlsRef: Controls){
 		this.options = options;
+		this.controlsRef = controlsRef;
 		this.validate();
 		this.init();
 		this.initId();
@@ -141,6 +144,18 @@ export class Table{
 		});
 
 		this.element.on('dragend', (_: any) => {
+			// bbBox optimization
+			const absX = Math.abs(this.element.x());
+			const absY = Math.abs(this.element.y());
+			const bbBox = this.controlsRef.getBoundingBox();
+	  
+			if(absX > bbBox.maxX){
+			  this.controlsRef.updateBoundingBox(absX);
+			}
+			if(absY > bbBox.maxY){
+			  this.controlsRef.updateBoundingBox(undefined, absY);
+			}
+
 			if(self.onUpdate){
 				self.onUpdate(self);
 			}

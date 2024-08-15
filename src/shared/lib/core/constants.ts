@@ -101,7 +101,8 @@ export const MODES = {
 
 export const GRID_QUAD = 50;
 
-export const MAX_SCALE = 2;
-export const MIN_SCALE = .5;
+export const MAX_SCALE = 1.5
+export const MIN_SCALE = 0.5
+export const MAP_SCALES = [0.5, 1, 1.5];
 
 export {FONT, TABLE, COLORS, STATUSES, SIZE_MATRIX, SQUARE_ROTATION};
