@@ -43,7 +43,7 @@ export const PersonBook = () => {
     }, [persons]);
 
     const selectPerson = (personId: number) => {
-        const person = personsMap.get(personId);
+        const person = personsMap.get(String(personId));
         if (person) {
             setPerson({
                 ...person
