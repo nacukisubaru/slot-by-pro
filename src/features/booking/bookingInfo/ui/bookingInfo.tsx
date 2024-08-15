@@ -14,7 +14,6 @@ type FormValues = {
 };
 
 export const BookingInfo = () => {
-
     const { control, setValue } = useForm<FormValues>({
         defaultValues: {
             notes: ''
@@ -23,12 +22,12 @@ export const BookingInfo = () => {
     const [tagsOption, setTagsOption] = useState<string[] | []>([]);
 
     const orderDetail = useAppSelector(selectOrderDetail);
-
     const dispatch = useAppDispatch();
+
     const selectTag = (values: MultiValue<Option>) => {
         const tags = values.map((val) => val.label);
-        dispatch(updateBookingTags({tags}));
-    }
+        dispatch(updateBookingTags({ tags }));
+    };
 
     const changeNotes = (
         event: ChangeEvent<HTMLTextAreaElement>,
@@ -36,8 +35,8 @@ export const BookingInfo = () => {
     ) => {
         const notes = event.target.value;
         field.onChange(event);
-        dispatch(updateBookingNotes({notes}));
-    }
+        dispatch(updateBookingNotes({ notes }));
+    };
 
     useEffect(() => {
         if (orderDetail) {
@@ -45,8 +44,8 @@ export const BookingInfo = () => {
             const tags = orderDetail.tags;
 
             if (notes) {
-                setValue('notes', notes); 
-                dispatch(updateBookingNotes({notes}));
+                setValue('notes', notes);
+                dispatch(updateBookingNotes({ notes }));
             }
 
             if (tags.length) {
@@ -55,6 +54,7 @@ export const BookingInfo = () => {
         }
     }, [orderDetail]);
 
+
     return (
         <>
             <Container>
@@ -62,24 +62,26 @@ export const BookingInfo = () => {
                 <Controller
                     name="notes"
                     control={control}
-                    render={({ field }) => (
-                        <Textarea 
-                            {...field}
-                            value={field.value}
-                            onChange={(event) => changeNotes(event, field)}
-                        />
-                    )}
+                    render={
+                        ({ field }) => (
+                            <Textarea
+                                name={field.name}
+                                value={field.value}
+                                onChange={(event) => changeNotes(event, field)}
+                            />
+                        )
+                    }
                 />
             </Container>
 
             <Container>
                 <LabelText>Теги</LabelText>
-                <TagsOptions 
-                    isForOrder={true} 
+                <TagsOptions
+                    isForOrder={true}
                     onSelect={selectTag}
                     tagsOptions={tagsOption}
                 />
             </Container>
         </>
     );
-}
+};
