@@ -8,7 +8,7 @@ export const OrderResources: FC<{order: Order}> = ({ order }) => {
   
     return (
         <Flex $gap="5px" $wrap="wrap">
-            {order.appointment.resources.map(resource => {
+            {order.appointment?.resources?.map(resource => {
                 return <TagCard 
                     key={resource.id} 
                     name={resource.name}

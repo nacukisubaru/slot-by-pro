@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { FC, useEffect, useState, useRef } from "react";
-import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForOrderMap, selectTagsForPerson, selectTagsForPersonMap } from "entities/tags";
+import { FC, useEffect, useState } from "react";
+import { selectTagsForOrder, selectTagsForOrderMap, selectTagsForPerson, selectTagsForPersonMap } from "entities/tags";
 import { Option } from "shared/types";
 import { SelectTag } from "shared/ui/select/selectTag";
 import { MultiValue } from "react-select";
@@ -25,20 +25,6 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
     const tags = useAppSelector(isForOrder ? selectTagsForOrder : selectTagsForPerson);
     const tagsForPerson = useAppSelector(selectTagsForPersonMap);
     const tagsForOrder = useAppSelector(selectTagsForOrderMap);
-
-    const prevTagsRef = useRef<typeof tags | null>(null);
-
-    useEffect(() => {
-        if (tags.length === 0 && prevTagsRef.current !== tags) {
-            if (isForOrder) {
-                dispatch(getTagsForOrder());
-            } else {
-                dispatch(getTagsForPerson());
-            }
-        }
-
-        prevTagsRef.current = tags;
-    }, [dispatch, tags, isForOrder]);
 
     useEffect(() => {
         setOptions(tags.map(tag => ({

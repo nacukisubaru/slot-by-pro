@@ -7,8 +7,6 @@ import { WithPreloaderHOC } from "shared/ui/spinner";
 import { OrderTags } from "./OrderTags";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { CardContent, OrderInfoContent } from "../styles/content";
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { getTagsForOrder, getTagsForPerson, selectTagsForOrder, selectTagsForPerson } from "entities/tags";
 
 interface OrderInfoProps extends WithPreloaderHOC {
     order: Order | null
@@ -40,13 +38,6 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
     const [appointment, setAppointment] = useState<Appointment | null>(null);
     const [notes, setNotes] = useState<string>('');
     const [person, setPerson] = useState<Person | null>(null);
-    const dispatch = useAppDispatch();
-
-    const tagsForOrder = useAppSelector(selectTagsForOrder);
-    const tagsForPerson = useAppSelector(selectTagsForPerson);
-    
-    const prevTagsForOrder = useRef<typeof tagsForOrder | null>(null);
-    const prevTagsForPerson = useRef<typeof tagsForPerson | null>(null);
 
     useEffect(() => {
         if (order) {
@@ -63,21 +54,6 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
             }
         }
     }, [order]);
-
-    useEffect(() => {
-        if (order) {
-            if (!tagsForPerson.length && prevTagsForPerson.current !== tagsForPerson) {
-                dispatch(getTagsForPerson());
-            }
-
-            if (!tagsForOrder.length && prevTagsForOrder.current !== tagsForOrder) {
-                dispatch(getTagsForOrder());
-            }
-
-            prevTagsForOrder.current = tagsForOrder;
-            prevTagsForPerson.current = tagsForPerson;
-        }
-    }, [dispatch, tagsForOrder, tagsForPerson, order]);
 
     return (
         <OrderInfoContent>

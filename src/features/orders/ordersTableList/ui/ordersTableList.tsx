@@ -1,7 +1,7 @@
-import { OrderParticipants, OrderPerson, OrderResources, OrderTags, OrderTime, useOrderInfo } from "entities/orders";
+import { Order, OrderParticipants, OrderPerson, OrderResources, OrderTags, OrderTime, useOrderInfo } from "entities/orders";
 import { getOrder, getOrdersByDatesRange } from "entities/orders/model/ordersThunk";
 import { selectOrdersError, selectOrdersGroups, selectOrdersGroupsLoader } from "entities/orders/model/selectors";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { GridTable } from "shared/ui/gridTable";
 import { GridRows } from "shared/ui/gridTable/types";
@@ -13,13 +13,15 @@ export const OrdersTableList = () => {
     const ordersGroups = useAppSelector(selectOrdersGroups);
     const loader = useAppSelector(selectOrdersGroupsLoader);
     const error = useAppSelector(selectOrdersError);
+    const dispatch = useAppDispatch();
     const {open} = useOrderInfo();
 
     const [rows, setRows] = useState<GridRows[]>([]);
+    const isCalledGetOrderFunc = useRef(false);
 
     useEffect(() => {
         if (ordersGroups.length) {
-            const rowsArray: GridRows[] = ordersGroups.map(orderGroup => {
+            const rowsArray = ordersGroups.map(orderGroup => {
                 return {
                     header: <OrderDateHeader date={orderGroup.date} />,
                     rows: orderGroup.orders.map(order => {
@@ -46,14 +48,26 @@ export const OrdersTableList = () => {
         }
     }, [ordersGroups]);
 
-    const dispatch = useAppDispatch();
+    const getOrdersByCurrentDate = useCallback(() => {
+        if (!isCalledGetOrderFunc.current) {
+            const today = new Date();
+            today.setUTCHours(0, 0, 0, 0);
+
+            const dayAfterTomorrow = new Date(today);
+            dayAfterTomorrow.setUTCDate(dayAfterTomorrow.getUTCDate() + 2);
+            dayAfterTomorrow.setUTCHours(0, 0, 0, 0);
+
+            dispatch(getOrdersByDatesRange({
+                dt_start__lte: today.toISOString(),
+                dt_end__lte: dayAfterTomorrow.toISOString(),
+            }));
+            isCalledGetOrderFunc.current = true;
+        }
+    }, [dispatch, isCalledGetOrderFunc]);
+
     useEffect(() => {
-        new Date();
-        dispatch(getOrdersByDatesRange({
-            dt_start__lte: '2024-09-05T20:00:00Z',
-            dt_end__lte: '2024-09-11T17:45:00Z',
-        }));
-    }, []);
+        getOrdersByCurrentDate();
+    }, [getOrdersByCurrentDate]);
 
     const selectOrder = (id: number) => {
         dispatch(getOrder({id}));
@@ -70,7 +84,6 @@ export const OrdersTableList = () => {
             }}
             onClickOnCard={selectOrder}
             specificColumnSizes={[
-                { index: 3, size: 2 },
                 { index: 5, size: 26 }
             ]}
             isLoading={loader}

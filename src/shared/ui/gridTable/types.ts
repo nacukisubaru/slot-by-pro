@@ -21,19 +21,18 @@ interface GridSetting {
     trackSize?: number
 }
 
-type TCell = string[] | ReactNode[];
-type THeader =  string | ReactNode;
+type Field = string | ReactNode | JSX.Element;
 
 export interface Row {
-    header?: THeader,
+    header?: Field,
     cells: {
         id?: number,
-        fields: TCell[]
+        fields: Field[]
     }[]
 }
 
 export interface GridRows {
-    header?: THeader,
+    header?: Field,
     rows: Row[]
 }
 
