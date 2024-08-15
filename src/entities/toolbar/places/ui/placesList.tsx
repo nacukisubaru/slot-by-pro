@@ -24,7 +24,7 @@ export const PlacesList: FC<PlacesListProps> = ({ selectPlace, sendRequestToGetP
         }
         
         setPlacesInit(true)
-    }, [isPlacesInit, dispatch])
+    }, [isPlacesInit, sendRequestToGetPlaces, dispatch])
 
     const selectPlaceHandler = (placeId: number) => {
         setSelectedItem(placeId);

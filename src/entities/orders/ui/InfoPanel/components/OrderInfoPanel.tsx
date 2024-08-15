@@ -37,7 +37,7 @@ export const OrderInfoPanel = () => {
         } else {
             dispatch(resetOrderDetail());
         }
-    }, [isOpen, selectedId]);
+    }, [isOpen, selectedId, dispatch]);
 
     return (
         <Panel isOpen={isOpen}>

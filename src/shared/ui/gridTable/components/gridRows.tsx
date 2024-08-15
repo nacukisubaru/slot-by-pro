@@ -1,4 +1,3 @@
-import { Typography } from "shared/ui/typography";
 import { Card, Cell, GridContainer } from "../styles";
 import { FC, Fragment } from "react";
 import { GridRowsProps } from "../types";

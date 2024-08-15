@@ -1,5 +1,5 @@
-import { Appointment, Order, Person } from "entities/orders/model/types"
-import { FC, ReactNode, useEffect, useRef, useState } from "react"
+import { Appointment, Order } from "entities/orders/model/types"
+import { FC, ReactNode, useEffect, useState } from "react"
 import { OrderReservationInfo } from "./ReservarionInfo/OrderReservationInfo";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
 import { OrderPersonInfo } from "./PersonInfo/OrderPersonInfo";
@@ -7,6 +7,7 @@ import { WithPreloaderHOC } from "shared/ui/spinner";
 import { OrderTags } from "./OrderTags";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { CardContent, OrderInfoContent } from "../styles/content";
+import { Person } from "entities/person";
 
 interface OrderInfoProps extends WithPreloaderHOC {
     order: Order | null

@@ -44,7 +44,10 @@ export const HallmapTables: FC<HallmapTablesProps> = ({
             const resources = selectedResources.map((resource) => resource.id);
             dispatch(updateBookingResources({resources}));
         } 
-    }, [selectedResources]);
+    }, [
+        selectedResources, 
+        dispatch
+    ]);
 
     return (
         <HallmapWrapper id={hallmapContainerId}>

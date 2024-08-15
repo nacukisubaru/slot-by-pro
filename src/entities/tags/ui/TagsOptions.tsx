@@ -1,4 +1,4 @@
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { useAppSelector } from "shared/lib/store";
 import { FC, useEffect, useState } from "react";
 import { selectTagsForOrder, selectTagsForOrderMap, selectTagsForPerson, selectTagsForPersonMap } from "entities/tags";
 import { Option } from "shared/types";
@@ -18,7 +18,6 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
     onSelect,
     readonly = false
 }) => {
-    const dispatch = useAppDispatch();
     const [options, setOptions] = useState<Option[]>([]);
     const [values, setValues] = useState<Option[]>([]);
 

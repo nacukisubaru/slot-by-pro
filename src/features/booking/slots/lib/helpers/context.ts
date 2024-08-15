@@ -1,4 +1,4 @@
-import { createContext, Dispatch } from "react";
+import { createContext } from "react";
 export interface BookingSlotsContextType {
     setCurrentActive: (current: string) => void
     currentActive: string

@@ -40,7 +40,10 @@ export const SelectValue: FC<SelectValueProps> = ({
                 onChange(defaultValue);
             }
         }
-    }, [defaultValue]);
+    }, [
+        defaultValue, 
+        onChange
+    ]);
 
     return (
         <Select

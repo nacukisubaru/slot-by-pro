@@ -1,4 +1,4 @@
-import { FC, useState } from "react";
+import { FC } from "react";
 import { Container, Rows } from "../styles";
 import { TableHeader } from "./tableHeader";
 import { InView } from 'react-intersection-observer';

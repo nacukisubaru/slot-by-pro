@@ -1,4 +1,4 @@
-import { Order, OrderParticipants, OrderPerson, OrderResources, OrderTags, OrderTime, useOrderInfo } from "entities/orders";
+import { OrderParticipants, OrderPerson, OrderResources, OrderTags, OrderTime, useOrderInfo } from "entities/orders";
 import { getOrder, getOrdersByDatesRange } from "entities/orders/model/ordersThunk";
 import { selectOrdersError, selectOrdersGroups, selectOrdersGroupsLoader } from "entities/orders/model/selectors";
 import { useCallback, useEffect, useRef, useState } from "react";

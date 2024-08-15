@@ -34,7 +34,7 @@ export const useOrderOptions = (timesOption: Option, timeslotDate: string) => {
             const durationTime = minutesToTime(duration);
             setDurationOption({ value: durationTime, label: durationTime });
         }
-    }, [orderDetail]);
+    }, [orderDetail, dispatch]);
 
     return {
         dateOption,

@@ -43,7 +43,7 @@ export const Footer = () => {
             setIsNewBooking(false);
             dispatch(updateBookingId({id: order.id}));
         }
-    }, [order]);
+    }, [order, dispatch]);
 
     return (
         <Container>

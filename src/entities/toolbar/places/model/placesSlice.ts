@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { getPlaces } from "./placesThunk";
-import { Place, PlacesResponce, PlacesState } from "./types";
+import { Place, PlacesState } from "./types";
 
 const initialState: PlacesState = {
     places: [],
