@@ -23,7 +23,7 @@ export const BookingInfo = () => {
 
     const orderDetail = useAppSelector(selectOrderDetail);
     const dispatch = useAppDispatch();
-
+    
     const selectTag = (values: MultiValue<Option>) => {
         const tags = values.map((val) => val.label);
         dispatch(updateBookingTags({ tags }));
@@ -44,7 +44,7 @@ export const BookingInfo = () => {
             const tags = orderDetail.tags;
 
             if (notes) {
-                setValue('notes', notes);
+                setValue('notes', notes); 
                 dispatch(updateBookingNotes({ notes }));
             }
 
@@ -52,8 +52,7 @@ export const BookingInfo = () => {
                 setTagsOption(tags);
             }
         }
-    }, [orderDetail]);
-
+    }, [orderDetail, setValue, dispatch]);
 
     return (
         <>
@@ -62,26 +61,24 @@ export const BookingInfo = () => {
                 <Controller
                     name="notes"
                     control={control}
-                    render={
-                        ({ field }) => (
-                            <Textarea
-                                name={field.name}
-                                value={field.value}
-                                onChange={(event) => changeNotes(event, field)}
-                            />
-                        )
-                    }
+                    render={({ field }) => (                        
+                        <Textarea 
+                            name={field.name}
+                            value={field.value}
+                            onChange={(event) => changeNotes(event, field)}
+                        />
+                    )}
                 />
             </Container>
 
             <Container>
                 <LabelText>Теги</LabelText>
-                <TagsOptions
-                    isForOrder={true}
+                <TagsOptions 
+                    isForOrder={true} 
                     onSelect={selectTag}
                     tagsOptions={tagsOption}
                 />
             </Container>
         </>
     );
-};
+}
