@@ -1,9 +1,10 @@
-import { MODES, TABLE } from './constants';
+import { MODES, TABLE, MAP_SCALES } from './constants';
 import { GameConstructorParams, TSize } from './types';
 import { HallmapTable } from 'entities/hallmap';
 import { Layer } from 'konva/lib/Layer';
 import Table from './table/table';
 import Zone from './zone';
+import Controls from './controls'
 import { Stage } from 'konva/lib/Stage';
 import { KonvaEventObject } from 'konva/lib/Node';
 import Konva from 'konva';
@@ -30,7 +31,7 @@ const loadImages = () => {
 }
 
 export const assets = loadImages();
-
+// export const stageControls = new Controls(stage);
 export class Game {
 	resources: Table[] = [];
 	resourcesMap = new Map();
@@ -42,12 +43,15 @@ export class Game {
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 	private mode = '';
 	private backgroundImage: any;
+	private controls: Controls;
 
 	private layer: Layer | undefined;
 	private stage: Stage;
 	private tables: HallmapTable[] = [];
 
 	constructor({ onReady, onSelectTable, onDeselectTable, onConflictTable, stage, tables }: GameConstructorParams) {
+		this.controls = new Controls(stage);
+
 		if (onReady) {
 			this.onReady = onReady;
 		}
@@ -63,11 +67,12 @@ export class Game {
 		if (onConflictTable) {
 			this.onConflictTable = onConflictTable;
 		}
-
+		
 		this.stage = stage;
 		this.tables = tables;
 		this.init();
-		this.stage.on('wheel', this.scaling);
+		this.stage.on('wheel', (e: any) => this.controls.scaling(e));
+    	this.controls.initialize(this.resources);
 		this.setMode(MODES.EDITOR);
 	}
 
@@ -110,7 +115,6 @@ export class Game {
 		const scaleY = this.stage.height() / height;
 
 		const scale = Math.min(scaleX, scaleY) * 0.7;
-
 		this.stage.scale({ x: scale, y: scale });
 
 		this.stage.position({
@@ -151,15 +155,6 @@ export class Game {
 		if (this.layer) {
 			this.layer.add(bg);
 		}
-	}
-
-
-	private scaling(event: KonvaEventObject<WheelEvent>) {
-		event.evt.preventDefault();
-		const oldScale = event.currentTarget.scaleX();
-		const wheel = event.evt.deltaY > 0 ? 1.1 : 0.9;
-		const newScale = oldScale * wheel;
-		event.currentTarget.scale({ x: newScale, y: newScale });
 	}
 
 	private createTables() {
@@ -236,6 +231,18 @@ export class Game {
 		})	
 	}
 
+	private attachEventsTable(table: Table) {
+		table.element.on('click', () => {
+			if (this.mode == MODES.SELECT) {
+				if (!table.isSelectable || !table.isActive) {
+					table.deselect();
+					table.setInactiveAppearence();
+				}
+
+			}
+		})
+	}
+
 	setBg(image: typeof Image) {
 		if (this.backgroundImage) {
 			this.backgroundImage.image(image);
@@ -243,8 +250,7 @@ export class Game {
 	}
 
 	setScale(factor: number) {
-		this.stage.scaleX(factor);
-		this.stage.scaleY(factor);
+		this.controls.setScale(factor);
 	}
 
 	setMode(state: string) {
@@ -296,18 +302,6 @@ export class Game {
 		}
 	}
 
-	attachEvents(table: Table) {
-		table.element.on('click', () => {
-			if (this.mode == MODES.SELECT) {
-				if (!table.isSelectable || !table.isActive) {
-					table.deselect();
-					table.setInactiveAppearence();
-				}
-
-			}
-		})
-	}
-
 	selectResources(resources: Table[]) {
 		for (let i = 0; i < resources.length; i++) {
 			resources[i].select();
@@ -335,12 +329,12 @@ export class Game {
 		this.zones = this.zones.filter((z) => !selected.includes(z));
 	}
 	addTable(options = {}) {
-		const table = new Table(options);
+		const table = new Table(options, this.controls);
 		this.resources.push(table);
 		if (this.layer) {
 			this.layer.add(table.element);
 		}
-		this.attachEvents(table);
+		this.attachEventsTable(table);
 		this.setMode(this.mode);
 		return table;
 	}
