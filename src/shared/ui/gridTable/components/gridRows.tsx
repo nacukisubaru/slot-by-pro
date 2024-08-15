@@ -18,10 +18,10 @@ export const GridRows: FC<GridRowsProps> = ({
         <>
             {tableRows.map((tableRow) => (
                 <>
-                    <div>{tableRow.header}</div>
+                    {tableRow.header}
                     {tableRow.rows.map((row, tableRowIndex) => (
                         <Fragment key={tableRowIndex}>
-                            <div>{row.header}</div>
+                            {row.header}
                             {row.cells.map(((cell, rowIndex) =>
                                 <Card
                                     onClick={() => { cell.id && onClickOnCard?.(cell.id) }}

@@ -47,7 +47,7 @@ export const Card = styled.div`
     border-radius: 24px;
     background: #FFFFFF;
     cursor: pointer;
-    
+    padding: 0 16px;
     @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
         width: fit-content;
     }

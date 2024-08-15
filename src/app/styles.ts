@@ -1,32 +1,25 @@
-import { MAIN_COLOR, MAIN_HOVER_COLOR } from "shared/consts";
-import { createGlobalStyle, css } from "styled-components";
+import { MAIN_BG_COLOR, MAIN_COLOR, MAIN_HOVER_COLOR } from "shared/consts";
+import { createGlobalStyle } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
    
     :root {
         font-family: Open Sans;
         font-weight: 400;
-        
-        color-scheme: light dark;
-        color: rgba(255, 255, 255, 0.87);
-        background-color: #242424;
 
         font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
- 
+
     }
 
     body {
+        height: 100%;
         margin: 0;
-        background: #F3F4F7;
+        background: ${MAIN_BG_COLOR};
         color: black;
-
-        ${import.meta.env.VITE_STYLES_DARK && css`
-            background: unset;
-            color: white;
-        `}
+        overflow: hidden; 
     }
 
     .rdp {

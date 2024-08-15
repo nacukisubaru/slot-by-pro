@@ -7,6 +7,7 @@ import { GridTable } from "shared/ui/gridTable";
 import { GridRows } from "shared/ui/gridTable/types";
 import { OrderTimeHeader } from "./headers/orderTimeHeader/orderTimeHeader";
 import { OrderDateHeader } from "./headers/orderDateHeader/orderDateHeader";
+import { OrderNotesMarker } from "entities/orders";
 
 export const OrdersTableList = () => {
     const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -33,7 +34,7 @@ export const OrdersTableList = () => {
                                         <OrderParticipants order={order} />,
                                         <OrderResources order={order} />,
                                         <OrderTags order={order} />,
-                                        'облачко'
+                                        <OrderNotesMarker order={order} />
                                     ]
                                 }
                             })
