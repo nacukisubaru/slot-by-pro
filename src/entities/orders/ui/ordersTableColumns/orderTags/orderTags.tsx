@@ -7,9 +7,8 @@ import { Flex } from "shared/ui/flex";
 
 export const OrderTags: FC<{order: Order}> = ({ order }) => {
     const tagsForOrder = useAppSelector(selectTagsForOrderMap);
-  
     return (
-        <Flex $gap="5px">
+        <Flex $gap="5px" $wrap="wrap">
             {order.tags.map(tag => {
                 return <TagCard key={tag} name={tag} border={tagsForOrder.get(tag)} outputCloseButton={false} />;
             })}

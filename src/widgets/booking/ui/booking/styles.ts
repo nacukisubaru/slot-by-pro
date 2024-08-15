@@ -38,3 +38,7 @@ export const FlexContainer = styled.div<{$show: boolean}>`
         display: none;
     `}
 `;
+
+export const PanelContent = styled.div`
+    height: 97vh;
+`;

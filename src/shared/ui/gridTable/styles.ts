@@ -33,9 +33,6 @@ export const Cell = styled.div`
         width: 100%;
     }
 
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 `;
 
 export const Rows = styled.div`
@@ -48,7 +45,7 @@ export const Card = styled.div`
     background: #FFFFFF;
     cursor: pointer;
     padding: 0 16px;
-    @media only screen and (min-device-width : 768px) and (max-device-width : 768px) {
+    @media only screen and (min-device-width : 768px) and (max-device-width : 1024px) {
         width: fit-content;
     }
 

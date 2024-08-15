@@ -20,5 +20,5 @@ export const Container = styled.div`
 `;
 
 export const MarginLeft = styled.div`
-        margin-left: 25px;
+    margin-left: 25px;
 `;

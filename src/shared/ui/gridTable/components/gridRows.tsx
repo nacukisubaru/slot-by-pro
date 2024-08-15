@@ -35,7 +35,7 @@ export const GridRows: FC<GridRowsProps> = ({
                                     >
                                         {cell.fields.map(((cell, cellIndex) =>
                                             <Cell key={cellIndex}>
-                                                <Typography truncate={true}>{cell}</Typography>
+                                                {cell}
                                             </Cell>
                                         ))}
                                     </GridContainer>
