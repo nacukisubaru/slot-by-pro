@@ -59,6 +59,7 @@ export const PersonBook = () => {
                 <GridTable
                     headers={headers}
                     tableRows={rows}
+                    columnCount={3}
                     onClickOnCard={selectPerson}
                     onScrollEnd={getByNextPage}
                     isLoading={isLoading}

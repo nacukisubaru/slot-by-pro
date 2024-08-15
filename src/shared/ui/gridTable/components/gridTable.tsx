@@ -19,11 +19,9 @@ export const GridTable: FC<GridTableProps> = ({
     },
     specificColumnSizes,
     onClickOnCard,
-    onScrollEnd 
+    onScrollEnd,
+    columnCount
 }) => {
-
-    const [columnCount] = useState(headers?.length || tableRows[0]?.rows[0]?.cells[0].fields?.length || 1);
-
     return (
         <Container>
             <Rows>

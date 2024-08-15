@@ -60,24 +60,20 @@ export const OrdersTableList = () => {
     }
 
     return (
-        <>
-            {rows.length > 0 && (
-                <GridTable
-                    tableRows={rows}
-                    gridSettings={{
-                        moreSpaceForLastColumn: false,
-                        columnSize: 8
-                    }}
-                    onClickOnCard={selectOrder}
-                    specificColumnSizes={[
-                        { index: 3, size: 2 },
-                        { index: 5, size: 26 }
-                    ]}
-                    isLoading={loader}
-                    error={error}
-                />
-            )}
-
-        </>
+        <GridTable
+            tableRows={rows}
+            columnCount={6}
+            gridSettings={{
+                moreSpaceForLastColumn: false,
+                columnSize: 8
+            }}
+            onClickOnCard={selectOrder}
+            specificColumnSizes={[
+                { index: 3, size: 2 },
+                { index: 5, size: 26 }
+            ]}
+            isLoading={loader}
+            error={error}
+        />
     );
 }

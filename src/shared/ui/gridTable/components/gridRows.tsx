@@ -1,9 +1,9 @@
 import { Typography } from "shared/ui/typography";
 import { Card, Cell, GridContainer } from "../styles";
 import { FC, Fragment } from "react";
-import { GridRowsComponentProps } from "../types";
+import { GridRowsProps } from "../types";
 
-export const GridRows: FC<GridRowsComponentProps> = ({
+export const GridRows: FC<GridRowsProps> = ({
     tableRows,
     onClickOnCard,
     columnCount,

@@ -6,9 +6,6 @@ export interface GridRowsProps extends WithPreloaderHOC {
     onClickOnCard?: (rowIndex: number) => void;
     specificColumnSizes?: ColumnSize[];
     gridSettings?: GridSetting;
-}
-
-export interface GridRowsComponentProps extends GridRowsProps {
     columnCount: number;
 }
 
