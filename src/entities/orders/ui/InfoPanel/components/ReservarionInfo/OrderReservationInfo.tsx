@@ -1,28 +1,11 @@
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
-import { CardContent, Container,TablesList } from "../../styles/content";
 import { Flex } from "shared/ui/flex";
 import { FC, useEffect, useState } from "react";
 import { OrderReservationInfoProps } from "../../types/props";
 import { formatDuration, formatTime } from "shared/lib/time";
-import { Content } from "./styles";
-
-interface CardProps {
-    children: React.ReactNode
-    fitContent?: boolean
-}
-
-const Card: FC<CardProps> = ({ children, fitContent = true }) => {
-    return (
-        <BasicCard variant="main" fitContent={fitContent}>
-            <CardContent>
-                <Typography>
-                    {children}
-                </Typography>
-            </CardContent>
-        </BasicCard>
-    );
-};
+import { Container, Content, TablesList } from "./styles";
+import { TextCard } from "shared/ui/cards/textCard";
 
 export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({ appointment, notes }) => {
     const EnhancedTypography = withTypographyContainer(Typography);
@@ -47,13 +30,13 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({ appointmen
                         <Flex $direction="column">
                             <Container>
                                 <EnhancedTypography mode="small">Время</EnhancedTypography >
-                                <Card>{visitStart}</Card>
+                                <TextCard>{visitStart}</TextCard>
                             </Container>
 
                             {visitStart && appointment.duration && (
                                 <Container>
                                     <EnhancedTypography mode="small">Продолжительность</EnhancedTypography >
-                                    <Card>{formatDuration(appointment.dt_visit_start, appointment.duration)}</Card>
+                                    <TextCard>{formatDuration(appointment.dt_visit_start, appointment.duration)}</TextCard>
                                 </Container>
                             )}
                         </Flex>
@@ -63,7 +46,7 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({ appointmen
                                 {appointment.participants_count && (
                                     <>
                                         <EnhancedTypography mode="small">Количество гостей</EnhancedTypography >
-                                        <Card>{appointment.participants_count}</Card>
+                                        <TextCard>{appointment.participants_count}</TextCard>
                                     </>
                                 )}
                             </Container>
@@ -73,7 +56,7 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({ appointmen
                                     <EnhancedTypography mode="small">Стол</EnhancedTypography>
                                     <TablesList>
                                         {appointment.resources.map((resource) => {
-                                            return <Card key={resource.id}>{resource.name}</Card>;
+                                            return <TextCard key={resource.id}>{resource.name}</TextCard>;
                                         })}
                                     </TablesList>
                                 </Container>
@@ -85,7 +68,7 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({ appointmen
                     {notes && (
                         <>
                             <EnhancedTypography mode="small">Комментарий по бронированию</EnhancedTypography >
-                            <Card fitContent={false}>{notes}</Card>
+                            <TextCard fitContent={false}>{notes}</TextCard>
                         </>
                     )}
 

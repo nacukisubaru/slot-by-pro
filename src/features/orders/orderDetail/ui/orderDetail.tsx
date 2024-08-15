@@ -1,20 +1,25 @@
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
-import { ButtonContainer, ButtonsContainer, TopButtonsContainer } from "../styles/content";
 import { Flex } from "shared/ui/flex";
 import { useEffect } from "react";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { PenIconButton } from "shared/ui/buttons/iconButtons/penButton";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { getOrder, toStartVisitForOrder } from "../../../model/ordersThunk";
+
 import { withPreloader } from "shared/ui/spinner";
-import { OrderInfo } from "./OrderInfo";
+
 import { Panel } from "shared/ui/panel";
-import { useOrderInfo } from "./provider/useOrderInfo";
 import { useModal } from "shared/lib/modal";
 import { ButtonText } from "shared/ui/buttons/buttonText";
-import { resetOrderDetail, selectOrderDetail, selectOrderLoader, selectOrdersError } from "entities/orders";
+import { 
+    getOrder,
+    OrderInfo, resetOrderDetail, selectOrderDetail, 
+    selectOrderLoader, selectOrdersError, 
+    toStartVisitForOrder, 
+    useOrderInfo
+} from "entities/orders";
+import { ButtonContainer, ButtonsContainer, TopButtonsContainer } from "./styles";
 
-export const OrderInfoPanel = () => {
+export const OrderDetail = () => {
     const OrderInfoWithLoader = withPreloader(OrderInfo);
     const { isOpen, selectedId, toggleOpen } = useOrderInfo();
 

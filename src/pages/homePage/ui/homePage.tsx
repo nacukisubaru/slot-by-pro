@@ -4,8 +4,8 @@ import { TimeLine } from "widgets/hallmapToolbar";
 import { Container } from "./styles";
 import { lazy } from "react";
 
-const OrderInfoPanel = lazy(() => import('entities/orders').then(module => ({
-    default: module.OrderInfoPanel
+const OrderDetail = lazy(() => import('features/orders/orderDetail').then(module => ({
+    default: module.OrderDetail
 })));
 
 const HallmapTables = lazy(() => import('widgets/hallmapTables').then(module => ({
@@ -25,7 +25,7 @@ export const HomePage = () => {
                     hallmapId="hallmap"
                     hallmapContainerId="hallmap-container"
                 />
-                <OrderInfoPanel />
+                <OrderDetail />
                 <Guests />
             </Container>
         </DashboardContainer>

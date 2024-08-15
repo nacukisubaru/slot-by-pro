@@ -1,10 +1,11 @@
-import { OrderInfoPanel, OrderInfoProvider } from "entities/orders";
+import { OrderInfoProvider } from "entities/orders";
 import { Guests } from "features/hallmapToolbar/guests";
+import { OrderDetail } from "features/orders/orderDetail";
 
 export const GuestsTool = () => {
     return (
         <OrderInfoProvider>
-            <OrderInfoPanel />
+            <OrderDetail />
             <Guests />
         </OrderInfoProvider>
     );

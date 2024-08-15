@@ -1,9 +1,8 @@
 import { BasicCard } from "shared/ui/cards/basicCard";
-import { AdditionalContent, SubContent } from "../../styles/content";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
 import { FC } from "react";
 import { OrderPersonInfoProps } from "../../types/props";
-import { Content } from "./styles";
+import { AdditionalContent, Content, SubContent } from "./styles";
 
 const EnhancedTypography = withTypographyContainer(Typography);
 
@@ -33,7 +32,6 @@ export const OrderPersonInfo: FC<OrderPersonInfoProps> = ({ person }) => {
                         </BasicCard>
                     </>
                 )}
-                
             </Content>
         </BasicCard>
     );

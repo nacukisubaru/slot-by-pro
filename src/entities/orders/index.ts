@@ -1,6 +1,5 @@
 export { useOrderInfo } from "./ui/InfoPanel/components/provider/useOrderInfo";
 export { OrderInfoProvider } from "./ui/InfoPanel/components/provider/OrderProvider";
-export { OrderInfoPanel } from "./ui/InfoPanel/components/OrderInfoPanel";
 export type { Order } from "./model/types";
 export { 
     getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed, 
@@ -27,3 +26,4 @@ export { OrderResources } from "./ui/ordersTableColumns/orderResources/orderReso
 export { OrderTags } from "./ui/ordersTableColumns/orderTags/orderTags";
 export { OrderTime } from "./ui/ordersTableColumns/orderTime/orderTime";
 export { OrderNotesMarker } from "./ui/ordersTableColumns/orderNotesMarker/orderNotesMarker";
+export { OrderInfo } from "./ui/InfoPanel/components/OrderInfo/OrderInfo";

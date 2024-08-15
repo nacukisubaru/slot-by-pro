@@ -1,6 +1,6 @@
 import { OrdersTableList } from "features/orders/ordersTableList";
 import { Container, MarginLeft } from "./styles";
-import { OrderInfoPanel } from "entities/orders";
+import { OrderDetail } from "features/orders/orderDetail";
 
 export const OrdersBoard = () => {
     return (
@@ -8,7 +8,7 @@ export const OrdersBoard = () => {
             <MarginLeft>
                 <OrdersTableList />
             </MarginLeft>
-            <OrderInfoPanel />
+            <OrderDetail />
         </Container>
     );
 }

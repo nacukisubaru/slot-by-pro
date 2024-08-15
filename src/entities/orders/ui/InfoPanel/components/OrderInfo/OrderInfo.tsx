@@ -1,38 +1,23 @@
 import { Appointment, Order } from "entities/orders/model/types"
-import { FC, ReactNode, useEffect, useState } from "react"
-import { OrderReservationInfo } from "./ReservarionInfo/OrderReservationInfo";
+import { FC, useEffect, useState } from "react"
+import { OrderReservationInfo } from "../ReservarionInfo/OrderReservationInfo";
 import { Typography, withTypographyContainer } from "shared/ui/typography";
-import { OrderPersonInfo } from "./PersonInfo/OrderPersonInfo";
+import { OrderPersonInfo } from "../PersonInfo/OrderPersonInfo";
 import { WithPreloaderHOC } from "shared/ui/spinner";
 import { OrderTags } from "./OrderTags";
-import { BasicCard } from "shared/ui/cards/basicCard";
-import { CardContent, OrderInfoContent } from "../styles/content";
+//import { BasicCard } from "shared/ui/cards/basicCard";
+import { 
+    //CardContent, 
+    OrderInfoContent } from "./styles";
 import { Person } from "entities/person";
 
 interface OrderInfoProps extends WithPreloaderHOC {
     order: Order | null
 }
 
-const EnhancedTypography = withTypographyContainer(Typography);
+//TODO расскоментировать когда появится возможность прикрутить апи и редизайн
+//const EnhancedTypography = withTypographyContainer(Typography);
 const Title = withTypographyContainer(Typography, '16px');
-
-//TO DO refactor возможно card выделить в shared
-interface CardProps {
-    children: ReactNode,
-    fitContent?: boolean
-}
-
-const Card: FC<CardProps> = ({ children, fitContent = true }) => {
-    return (
-        <BasicCard variant="default" fitContent={fitContent}>
-            <CardContent>
-                <Typography>
-                    {children}
-                </Typography>
-            </CardContent>
-        </BasicCard>
-    );
-};
 
 export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
 
@@ -81,11 +66,19 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
                     )}
                 </>
             )}
-
+            
+            {/* 
+            TODO расскоментировать когда появится возможность прикрутить апи и редизайн
             <EnhancedTypography mode="small">Кол-во визитов</EnhancedTypography >
             <BasicCard variant="main">
-                <Card>14</Card>
-            </BasicCard>
+                <BasicCard variant="default" fitContent={true}>
+                    <CardContent>
+                        <Typography>
+                            14
+                        </Typography>
+                    </CardContent>
+                </BasicCard>
+            </BasicCard> */}
         </OrderInfoContent>
     );
 }
