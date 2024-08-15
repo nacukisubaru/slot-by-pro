@@ -4,10 +4,12 @@ import { selectFilter, selectPersonError, selectPersonListLoader, selectPersons,
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { GridTable } from "shared/ui/gridTable";
 import { usePerson } from "../../lib/hooks/usePerson";
-import { Content } from "./styles";
+import { Content, PersonName } from "./styles";
 import { getPersons } from "../../model/personThunk";
 import { PersonBookHeader } from "./personBookHeader";
 import { GridRows } from "shared/ui/gridTable/types";
+import { Truncate } from "shared/ui/truncate";
+import { Typography } from "shared/ui/typography";
 
 export const PersonBook = () => {
     const persons = useAppSelector(selectPersons);
@@ -26,7 +28,11 @@ export const PersonBook = () => {
             return {
                 id: person.id,
                 fields: [
-                    person.name,
+                    <Truncate>
+                       <PersonName>
+                            <Typography truncate={true}>{person.name}</Typography>
+                        </PersonName>
+                    </Truncate>,
                     person.phone,
                     person.notes,
                 ]
