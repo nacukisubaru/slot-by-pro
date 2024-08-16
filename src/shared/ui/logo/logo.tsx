@@ -3,6 +3,6 @@ import { LogoText } from "./style";
 
 export const Logo = () => {
     return (
-        <Link to='/'><LogoText role="logo">Matreshka</LogoText></Link>
+        <Link to='/'><LogoText role="logo">SlotBy</LogoText></Link>
     );
 }
