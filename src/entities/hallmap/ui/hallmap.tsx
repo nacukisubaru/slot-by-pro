@@ -84,7 +84,12 @@ export const Hallmap: FC<HallmapProps> = ({
         }
 
         setMapInit(true);
-    }, [mapInit, id, containerId, dispatch]);
+    }, [
+        mapInit, 
+        id, containerId, 
+        sendRequestToGetResources, 
+        dispatch
+    ]);
 
     useEffect(() => {
         if (tables.length && stage && !isInitHallmap) {
@@ -123,7 +128,14 @@ export const Hallmap: FC<HallmapProps> = ({
             setGame(game);
         }
 
-    }, [tables, stage, mode, isInitHallmap, setHallmap, dispatch]);
+    }, [
+        tables, stage, mode, 
+        isInitHallmap, 
+        setHallmap, 
+        dispatch, 
+        getResourcesIdsFormOrder,
+        setResourcesByOrder
+    ]);
 
     const updateTableStatus = (
         game: Game,
@@ -162,7 +174,12 @@ export const Hallmap: FC<HallmapProps> = ({
 
             updateTableStatus(game, resourcesFree);
         }
-    }, [resourcesFree, game, mode]);
+    }, [
+        resourcesFree, 
+        game, 
+        mode,
+        getResourcesIdsFormOrder
+    ]);
 
     return (
         <HallmapContainer id={id} />

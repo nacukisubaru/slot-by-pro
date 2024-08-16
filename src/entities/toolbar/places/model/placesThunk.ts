@@ -1,9 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { thunkAxiosRequest } from "shared/api";
-import { PlacesResponce } from "./types";
+import { Place } from "./types";
 import { mockPlacesResponse } from "./mock";
 
-export const getPlaces = createAsyncThunk<PlacesResponce>(
+export const getPlaces = createAsyncThunk<Place[]>(
     'getPlaces',
     async (_, { rejectWithValue }) => {
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {

@@ -13,7 +13,7 @@ import { Typography } from "shared/ui/typography";
 
 export const BookingPanel = () => {
     return (
-        <Panel>
+        <Panel height={"97vh"}>
             <Header />
             <BookingSlotsProvider>
                 <ClientFormProvider>

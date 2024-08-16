@@ -16,7 +16,7 @@ describe('<Header />', () => {
         const logo = screen.getByRole('logo');
 
         expect(logo).toBeInTheDocument();
-        expect(logo).toHaveTextContent('Matreshka');
+        expect(logo).toHaveTextContent('SlotBy');
         expect(input).toBeInTheDocument();
         expect(button).toBeInTheDocument();
         expect(button).toHaveTextContent('Забронировать');

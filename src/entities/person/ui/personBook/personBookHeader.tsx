@@ -1,5 +1,5 @@
 import { usePerson } from "entities/person/lib/hooks/usePerson";
-import { FC, ReactNode, useEffect, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { Flex } from "shared/ui/flex";
 import { Header } from "./styles";

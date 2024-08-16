@@ -13,12 +13,16 @@ export const OrderInfoProvider: FC<OrderInfoProviderProps> = ({ children }) => {
         setIsOpen(prev => !prev);
     };
 
+    const open = () => {
+        setIsOpen(true);
+    }
+
     const close = () => {
         setIsOpen(false);
     }
 
     return (
-        <OrderInfoContext.Provider value={{ isOpen, toggleOpen, selectedId, setSelectedId, close }}>
+        <OrderInfoContext.Provider value={{ isOpen, toggleOpen, selectedId, setSelectedId, close, open }}>
             {children}
         </OrderInfoContext.Provider>
     );

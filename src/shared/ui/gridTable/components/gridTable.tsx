@@ -1,4 +1,4 @@
-import { FC, useState } from "react";
+import { FC } from "react";
 import { Container, Rows } from "../styles";
 import { TableHeader } from "./tableHeader";
 import { InView } from 'react-intersection-observer';
@@ -8,27 +8,35 @@ import { withPreloader } from "shared/ui/spinner";
 
 const GridRowsWithLoader = withPreloader(GridRows);
 export const GridTable: FC<GridTableProps> = ({ 
-    headers, rows,
+    headers, 
+    tableRows,
     isLoading = false,
     error = null,
+    gridSettings = {
+        moreSpaceForLastColumn: true, 
+        columnSize: 1, 
+        trackSize: 3
+    },
+    specificColumnSizes,
     onClickOnCard,
-    onScrollEnd 
+    onScrollEnd,
+    columnCount
 }) => {
-    const [columnCount] = useState(headers?.length || rows[0]?.length || 1);
-
     return (
         <Container>
             <Rows>
                 {headers && <TableHeader headers={headers} />}
                 <GridRowsWithLoader
                     isLoading={isLoading}
-                    rows={rows}
+                    tableRows={tableRows}
                     columnCount={columnCount}
+                    gridSettings={gridSettings}
+                    specificColumnSizes={specificColumnSizes}
                     onClickOnCard={onClickOnCard} 
-                    error={error} 
+                    error={error}
                 />
 
-                {rows.length > 0 && (
+                {tableRows.length > 0 && (
                     <InView
                         as="div"
                         style={{ padding: '2px', marginTop: '-19px' }}

@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { getPlaces } from "./placesThunk";
-import { PlacesResponce, PlacesState } from "./types";
+import { Place, PlacesState } from "./types";
 
 const initialState: PlacesState = {
     places: [],
@@ -18,9 +18,9 @@ export const placesSlice = createSlice({
             .addCase(getPlaces.pending, (state) => {
                 state.loading = true;
             })
-            .addCase(getPlaces.fulfilled, (state, action: PayloadAction<PlacesResponce>) => {
+            .addCase(getPlaces.fulfilled, (state, action: PayloadAction<Place[]>) => {
                 state.loading = false;
-                const places = action.payload.results;
+                const places = action.payload;
                 if (places) {
                     state.places = places.sort((a, b) => a.id - b.id);
                 }

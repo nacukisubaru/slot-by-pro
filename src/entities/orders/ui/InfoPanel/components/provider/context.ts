@@ -6,6 +6,7 @@ interface OrderInfoContextType {
     selectedId: number;
     setSelectedId: (id: number) => void;
     close: () => void;
+    open: () => void;
 }
 
 

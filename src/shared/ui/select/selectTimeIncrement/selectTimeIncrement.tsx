@@ -96,7 +96,10 @@ export const SelectTimeIncrement: FC<SelectValueProps> = ({
                 onChangeOption(defaultValue);
             }
         }
-    }, [defaultValue]);
+    }, [
+        defaultValue, 
+        onChangeOption
+    ]);
 
     return (
         <Select

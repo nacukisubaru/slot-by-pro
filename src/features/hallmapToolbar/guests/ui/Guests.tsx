@@ -29,7 +29,7 @@ export const Guests = () => {
     const error = useAppSelector(selectOrdersError);
     const isLoading = useAppSelector(selectOrdersLoader);
     const dispatch = useAppDispatch();
-    const { toggleOpen, setSelectedId } = useOrderInfo();
+    const { toggleOpen, setSelectedId, isOpen } = useOrderInfo();
     const [isGuestsInit, setGuestsInit] = useState(false);
 
     const getWaitingGuests = (timeslot: TimeslotMapItem) => {
@@ -73,52 +73,55 @@ export const Guests = () => {
     }, [isGuestsInit, dispatch]);
 
     return (
+        <>
+            {!isOpen && (
+                <GuestsPanel>
+                    <Tabs>
+                        <TabContainer>
+                            <Tab
+                                value='Опаздывают'
+                                currentTab={currentTab}
+                                onClick={selectTab}
+                            >
+                                Опаздывают
+                            </Tab>
+                            {quanOrders > 0 && (
+                                <TabCounter $left="127px">
+                                    <SmallCircleButton color={FULL_SLOT} />
+                                </TabCounter>
+                            )}
+                        </TabContainer>
 
-        <GuestsPanel>
-            <Tabs>
-                <TabContainer>
-                    <Tab
-                        value='Опаздывают'
-                        currentTab={currentTab}
-                        onClick={selectTab}
-                    >
-                        Опаздывают
-                    </Tab>
-                    {quanOrders > 0 && (
-                        <TabCounter $left="127px">
-                            <SmallCircleButton color={FULL_SLOT} />
-                        </TabCounter>
-                    )}
-                </TabContainer>
+                        <TabContainer>
+                            <Tab value='Ожидание' currentTab={currentTab} onClick={selectTab}>
+                                Ожидание
+                            </Tab>
+                            <TabCounter>
+                                <SmallCircleButton color={MAIN_COLOR}>{quanOrdersByStatus}</SmallCircleButton>
+                            </TabCounter>
+                        </TabContainer>
 
-                <TabContainer>
-                    <Tab value='Ожидание' currentTab={currentTab} onClick={selectTab}>
-                        Ожидание
-                    </Tab>
-                    <TabCounter>
-                        <SmallCircleButton color={MAIN_COLOR}>{quanOrdersByStatus}</SmallCircleButton>
-                    </TabCounter>
-                </TabContainer>
+                        <Tab value='Зал' currentTab={currentTab} onClick={selectTab}>
+                            <Flex $gap="10px">
+                                Зал
+                            </Flex>
+                        </Tab>
+                    </Tabs>
 
-                <Tab value='Зал' currentTab={currentTab} onClick={selectTab}>
-                    <Flex $gap="10px">
-                        Зал
-                    </Flex>
-                </Tab>
-            </Tabs>
+                    <TabPanel value='Опаздывают' state={currentTab}>
+                        <GuestsCardsListWithPreloader orders={ordersDelayed} select={select} isLoading={isLoading} error={error} />
+                    </TabPanel>
 
-            <TabPanel value='Опаздывают' state={currentTab}>
-                <GuestsCardsListWithPreloader orders={ordersDelayed} select={select} isLoading={isLoading} error={error} />
-            </TabPanel>
+                    <TabPanel value='Ожидание' state={currentTab}>
+                        <Timebar />
+                        <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
+                    </TabPanel>
 
-            <TabPanel value='Ожидание' state={currentTab}>
-                <Timebar />
-                <GuestsCardsListWithPreloader orders={orders} select={select} isLoading={isLoading} error={error} />
-            </TabPanel>
-
-            <TabPanel value='Зал' state={currentTab}>
-                <GuestsCardsListWithPreloader orders={ordersByVisit} select={select} isLoading={isLoading} error={error} />
-            </TabPanel>
-        </GuestsPanel>
+                    <TabPanel value='Зал' state={currentTab}>
+                        <GuestsCardsListWithPreloader orders={ordersByVisit} select={select} isLoading={isLoading} error={error} />
+                    </TabPanel>
+                </GuestsPanel>
+            )}
+        </>
     );
 }

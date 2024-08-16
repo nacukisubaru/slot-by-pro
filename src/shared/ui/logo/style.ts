@@ -6,4 +6,8 @@ export const LogoText = styled.p`
     font-weight: 800;
     color: ${MAIN_COLOR};
     font-size: 24px;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
 `;

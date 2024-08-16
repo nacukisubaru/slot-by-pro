@@ -7,6 +7,11 @@ export interface OrdersByDateTimeParams {
     dt_start: string
 }
 
+export interface OrdersByDatesRangeParams {
+    dt_start__lte: string,
+    dt_end__lte: string
+}
+
 export interface OrdersByStatusParams {
     status: Status
 }
@@ -15,8 +20,17 @@ export interface OrdersResponce {
     results: Order[];
 }
 
+export interface OrderGroup {
+    date: string,
+    orders: {
+        time: string,
+        ordersList: Order[]
+    }[]
+}
+
 export interface OrdersState {
     orders: Order[],
+    ordersGroups: OrderGroup[],
     orderDetail: Order | null,
     ordersDelayed: Order[],
     ordersByVisit: Order[],
@@ -24,6 +38,8 @@ export interface OrdersState {
     quantityOrdersByStatus: number,
     quantityDelayedOrders: number,
     loading: boolean,
+    loadingDetail: boolean,
+    loadingOrderGroups: boolean,
     error: unknown | null
 }
 

@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { thunkAxiosRequest } from "shared/api";
-import { Order, OrderBookingData, OrdersByDateTimeParams, OrdersResponce, } from "./types";
+import { Order, OrderBookingData, OrdersByDatesRangeParams, OrdersByDateTimeParams, OrdersResponce, } from "./types";
 import { orders, ordersByDate, ordersDelayed } from "./mock";
 
 export const getOrdersByDateTime = createAsyncThunk<OrdersResponce, OrdersByDateTimeParams>(
@@ -8,6 +8,18 @@ export const getOrdersByDateTime = createAsyncThunk<OrdersResponce, OrdersByDate
     async (params, { rejectWithValue }) => {
         if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
             const response = { results: ordersByDate[params.dt_start] };
+            return response;
+        }
+        
+        return await thunkAxiosRequest({ path: `/api/v1/orders`, params, rejectWithValue });
+    }
+);
+
+export const getOrdersByDatesRange = createAsyncThunk<OrdersResponce, OrdersByDatesRangeParams>(
+    'getOrdersByDatesRange',
+    async (params, { rejectWithValue }) => {
+        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+            const response = { results: ordersByDate[params.dt_start__lte] };
             return response;
         }
         

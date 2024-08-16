@@ -1,9 +1,11 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { getOrder, getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed } from "./ordersThunk";
+import { getOrder, getOrdersByDatesRange, getOrdersByDateTime, getOrdersByVisit, getOrdersDelayed } from "./ordersThunk";
 import { Order, OrdersResponce, OrdersState } from "./types";
+import { groupOrdersByDate } from "../helpers/manage/manageOrderState";
 
 const initialState: OrdersState = {
     orders: [],
+    ordersGroups: [],
     orderDetail: null,
     ordersDelayed: [],
     ordersByVisit: [],
@@ -25,6 +27,8 @@ const initialState: OrdersState = {
     quantityOrdersByStatus: 0,
     quantityDelayedOrders: 0,
     loading: true,
+    loadingOrderGroups: true,
+    loadingDetail: true,
     error: null,
 };
 
@@ -117,6 +121,20 @@ export const ordersSlice = createSlice({
                 state.error = action.payload;
             })
 
+
+            .addCase(getOrdersByDatesRange.pending, (state) => {
+                state.loading = true;
+                state.orders = [];
+            })
+            .addCase(getOrdersByDatesRange.fulfilled, (state, action: PayloadAction<OrdersResponce>) => {
+                state.loadingOrderGroups = false;
+                groupOrdersByDate(action.payload.results, state);
+            })
+            .addCase(getOrdersByDatesRange.rejected, (state, action) => {
+                state.loadingOrderGroups = false;
+                state.error = action.payload;
+            })
+
             .addCase(getOrdersByVisit.pending, (state) => {
                 state.loading = true;
                 state.orders = [];
@@ -146,15 +164,15 @@ export const ordersSlice = createSlice({
             })
 
             .addCase(getOrder.pending, (state) => {
-                state.loading = true;
+                state.loadingDetail = true;
                 state.orderDetail = null;
             })
             .addCase(getOrder.fulfilled, (state, action: PayloadAction<Order>) => {
-                state.loading = false;
+                state.loadingDetail = false;
                 state.orderDetail = action.payload;
             })
             .addCase(getOrder.rejected, (state, action) => {
-                state.loading = false;
+                state.loadingDetail = false;
                 state.error = action.payload;
             })
     },

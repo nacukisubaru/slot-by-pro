@@ -162,7 +162,7 @@ describe('<Timeline />', () => {
             </Provider>
         );
 
-        vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
+        vi.spyOn(thunkQ, 'thunkAxiosRequest').mockResolvedValue(mockarray);
 
         const datePickerInputComponent = screen.getByTestId('date-picker-input');
         const forward = within(datePickerInputComponent).getByRole('arrow-right-button');
@@ -184,7 +184,7 @@ describe('<Timeline />', () => {
             </Provider>
         );
 
-        vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
+        vi.spyOn(thunkQ, 'thunkAxiosRequest').mockResolvedValue(mockarray);
 
         const datePickerInputComponent = screen.getByTestId('date-picker-input');
         const back = within(datePickerInputComponent).getByRole('arrow-left-button');
@@ -207,7 +207,7 @@ describe('<Timeline />', () => {
             </Provider>
         );
 
-        vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
+        vi.spyOn(thunkQ, 'thunkAxiosRequest').mockResolvedValue(mockarray);
 
         const dateElement = screen.getByRole("date-text");
         expect(dateElement).toBeInTheDocument();
@@ -233,7 +233,7 @@ describe('<Timeline />', () => {
             </Provider>
         );
 
-        vi.spyOn(thunkQ, 'thunkAxiosGet').mockResolvedValue(mockarray);
+        vi.spyOn(thunkQ, 'thunkAxiosRequest').mockResolvedValue(mockarray);
 
         const args = { date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd') };
         await store.dispatch(getTimeslots(args));

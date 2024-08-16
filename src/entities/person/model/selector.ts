@@ -1,5 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { PersonState } from './types';
+import { Person, PersonState } from './types';
 
 const selectPersonBase = createSelector(
     (state: RootState) => state,
@@ -9,6 +9,19 @@ const selectPersonBase = createSelector(
 export const selectPersons = createSelector(
     selectPersonBase,
     (state: PersonState) => state.persons
+);
+
+export const selectPersonsMap = createSelector(
+    selectPersonBase,
+    (state: PersonState): Map<string, Person> => {
+        const personsMap = new Map<string, Person>();
+
+        state.persons.forEach(person => {
+            personsMap.set(String(person.id), person);
+        });
+
+        return personsMap;
+    }
 );
 
 export const selectPersonListLoader = createSelector(

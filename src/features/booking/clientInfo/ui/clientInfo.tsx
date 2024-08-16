@@ -57,7 +57,7 @@ export const ClientInfo = () => {
                 dispatch(updateBookingPersonId({ id: personId }));
             }
         }
-    }, [person, setValue]);
+    }, [person, setValue, dispatch]);
 
     const debouncedDispatch = useDebounceCallback(
         (search: string) => {
@@ -86,7 +86,7 @@ export const ClientInfo = () => {
                 setOpenPersonBook(false);
             }
         }
-    }, [persons, filter, searchMode]);
+    }, [persons, filter, searchMode, setOpenPersonBook]);
 
     const resetClientData = () => {
         reset();
@@ -153,7 +153,7 @@ export const ClientInfo = () => {
 
             setPerson(personData);
         }
-    }, [orderDetail]);
+    }, [orderDetail, dispatch, setPerson]);
 
     return (
         <form>
@@ -169,7 +169,7 @@ export const ClientInfo = () => {
                 )}
             </Flex>
             <Container>
-                <LabelText>Телефон</LabelText>  
+                <LabelText>Телефон</LabelText>
                 <InputText
                     {...registerWithMask("phone", [phoneMask.current], {
                         validate: (value) => {

@@ -1,6 +1,6 @@
 import { updateBookingDate } from "entities/orders";
 import { BookingTime, selectActiveBookingTime, selectBookingTimes, selectDisableBookingTime } from "entities/toolbar/timeslots";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
 import { useBookingSlots } from "./useBookingSlots";
 import { getResourcesFree } from "entities/hallmap";
@@ -14,7 +14,10 @@ export const useSlots = () => {
     
     const prevActiveBookingTimeRef = useRef<BookingTime | null>(null);
 
-    const setResourcesByBookingTime = (bookingTime: BookingTime, updateDateOfBooking: boolean = false) => {
+    const setResourcesByBookingTime = useCallback((
+        bookingTime: BookingTime, 
+        updateDateOfBooking: boolean = false
+    ) => {
         if (bookingTime) {
             if (updateDateOfBooking) {
                 dispatch(updateBookingDate({ date: bookingTime.date }));
@@ -26,7 +29,7 @@ export const useSlots = () => {
                 duration: bookingTime.duration
             }));
         }
-    }
+    }, [dispatch, setCurrentActive]);
 
     const activeSlot = (bookingTime: BookingTime) => {
         if (bookingTime.time !== disabledBookingTime) { 
@@ -39,7 +42,7 @@ export const useSlots = () => {
             setResourcesByBookingTime(activeBookingTime);
             prevActiveBookingTimeRef.current = activeBookingTime;
         }
-    }, [activeBookingTime]);
+    }, [activeBookingTime, setResourcesByBookingTime]);
 
     return { bookingTimes, currentActive, disabledBookingTime, activeSlot };
 }

@@ -90,7 +90,10 @@ export const SelectIncrement: FC<SelectValueProps> = ({
                 onChangeOption(defaultValue);
             }
         }
-    }, [defaultValue]);
+    }, [
+        defaultValue, 
+        onChangeOption
+    ]);
 
     return (
         <Select

@@ -1,11 +1,11 @@
+import { ReactNode } from "react";
 import { WithPreloaderHOC } from "../spinner";
 
 export interface GridRowsProps extends WithPreloaderHOC {
-    rows: React.ReactNode[][];
+    tableRows: GridRows[];
     onClickOnCard?: (rowIndex: number) => void;
-}
-
-export interface GridRowsComponentProps extends GridRowsProps {
+    specificColumnSizes?: ColumnSize[];
+    gridSettings?: GridSetting;
     columnCount: number;
 }
 
@@ -13,4 +13,42 @@ export interface GridTableProps extends GridRowsProps {
     headers?: string[];
     onScrollEnd?: () => void;
     isLoading: boolean;
+}
+
+interface GridSetting {
+    moreSpaceForLastColumn: boolean,
+    columnSize: number,
+    trackSize?: number
+}
+
+type Field = string | ReactNode | JSX.Element;
+
+export interface Row {
+    header?: Field,
+    cells: {
+        id?: number,
+        fields: Field[]
+    }[]
+}
+
+export interface GridRows {
+    header?: Field,
+    rows: Row[]
+}
+
+interface ColumnSize {
+    index: number,
+    size: number
+}
+
+export interface RowContainerProps {
+    $columns: number,
+    $columnSize: number,
+    $trackSize?: number,
+    $specificColumnSizes?: ColumnSize[]
+}
+
+export interface TableHeaderProps {
+    headers: string[],
+    gridSettings?: GridSetting
 }

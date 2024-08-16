@@ -37,6 +37,11 @@ export const selectOrdersLoader = createSelector(
     (state: OrdersState) => state.loading
 );
 
+export const selectOrderLoader = createSelector(
+    selectBase,
+    (state: OrdersState) => state.loadingDetail
+);
+
 export const selectOrdersByVisit = createSelector(
     selectBase,
     (state: OrdersState) => state.ordersByVisit
@@ -50,4 +55,14 @@ export const selectOrderBookingData = createSelector(
 export const selectOrderDetail = createSelector(
     selectBase,
     (state: OrdersState) => state.orderDetail
+);
+
+export const selectOrdersGroups = createSelector(
+    selectBase,
+    (state: OrdersState) => state.ordersGroups
+);
+
+export const selectOrdersGroupsLoader = createSelector(
+    selectBase,
+    (state: OrdersState) => state.loadingOrderGroups
 );
