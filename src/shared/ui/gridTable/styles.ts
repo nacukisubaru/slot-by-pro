@@ -18,7 +18,7 @@ export const GridContainer = styled.div<RowContainerProps>`
 
         return columnSizes.join(' ');
     }};
-    gap: 48px;
+    gap: 25px;
     padding: 16px 12px;
     min-width: 600px;
     margin-bottom: 16px;
