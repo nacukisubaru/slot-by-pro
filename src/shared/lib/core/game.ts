@@ -74,6 +74,8 @@ export class Game {
 		this.stage.on('wheel', (e: any) => this.controls.scaling(e));
     	this.controls.initialize(this.resources);
 		this.setMode(MODES.EDITOR);
+
+		window.game = this;
 	}
 
 	getStageContent() {
@@ -127,6 +129,101 @@ export class Game {
 		}
 	}
 
+	setBg(image: typeof Image) {
+		if (this.backgroundImage) {
+			this.backgroundImage.image(image);
+		}
+	}
+
+	setScale(factor: number) {
+		this.controls.setScale(factor);
+	}
+
+	setMode(state: string) {
+		this.mode = state;
+		this.deselect();
+
+		if (state == MODES.STATIC) {
+			this.resources.forEach(table => {
+				table.draggable = false;
+				if (!table.isActive) {
+					table.setActive(false);
+				}
+				table.canSelect = false;
+				table.setStatus(table.status);
+				table.setBooked(table.options.booked);
+			});
+			this.zones.forEach(zone => zone.show());
+		}
+		if (state == MODES.EDITOR) {
+
+			this.resources.forEach(table => {
+				table.draggable = true
+				if (!table.isActive) {
+					table.setActive(false);
+				}
+				else {
+					table.setActiveAppearence();
+				}
+				table.canSelect = true;
+			});
+			this.zones.forEach(zone => zone.show());
+
+		}
+		if (state == MODES.SELECT) {
+			this.resources.forEach(table => {
+				table.draggable = false;
+				table.setActiveAppearence();
+				if (table.isActive == false) {
+					table.setInactiveAppearence();
+				}
+
+				if (table.isSelectable == false) {
+					table.setInactiveAppearence();
+				}
+
+				table.canSelect = true;
+			});
+			this.zones.forEach(zone => zone.hide());
+		}
+	}
+
+	selectResources(resources: Table[]) {
+		for (let i = 0; i < resources.length; i++) {
+			resources[i].select();
+		}
+	}
+
+	deselect() {
+		for (let i = 0; i < this.resources.length; i++) {
+			this.resources[i].deselect();
+		}
+	}
+
+	addZone(tables: Table[], color: string, title: string) {
+		const zone = new Zone(tables, color, title);
+		this.zones.push(zone);
+
+		return zone;
+	}
+
+	removeZones(ids: number[]) {
+		const selected = this.zones.filter(z => {
+			return ids.find(zoneId => zoneId == z.id);
+		});
+		selected.forEach(selectedZone => selectedZone.remove());
+		this.zones = this.zones.filter((z) => !selected.includes(z));
+	}
+	addTable(options = {}) {
+		const table = new Table(options, this.controls);
+		this.resources.push(table);
+		if (this.layer) {
+			this.layer.add(table.element);
+		}
+		this.attachEventsTable(table);
+		this.setMode(this.mode);
+		return table;
+	}
 
 	private init() {
 		this.createTables();
@@ -240,102 +337,6 @@ export class Game {
 
 			}
 		})
-	}
-
-	setBg(image: typeof Image) {
-		if (this.backgroundImage) {
-			this.backgroundImage.image(image);
-		}
-	}
-
-	setScale(factor: number) {
-		this.controls.setScale(factor);
-	}
-
-	setMode(state: string) {
-		this.mode = state;
-		this.deselect();
-
-		if (state == MODES.STATIC) {
-			this.resources.forEach(table => {
-				table.draggable = false;
-				if (!table.isActive) {
-					table.setActive(false);
-				}
-				table.canSelect = false;
-				table.setStatus(table.status);
-				table.setBooked(table.options.booked);
-			});
-			this.zones.forEach(zone => zone.show());
-		}
-		if (state == MODES.EDITOR) {
-
-			this.resources.forEach(table => {
-				table.draggable = true
-				if (!table.isActive) {
-					table.setActive(false);
-				}
-				else {
-					table.setActiveAppearence();
-				}
-				table.canSelect = true;
-			});
-			this.zones.forEach(zone => zone.show());
-
-		}
-		if (state == MODES.SELECT) {
-			this.resources.forEach(table => {
-				table.draggable = false;
-				table.setActiveAppearence();
-				if (table.isActive == false) {
-					table.setInactiveAppearence();
-				}
-
-				if (table.isSelectable == false) {
-					table.setInactiveAppearence();
-				}
-
-				table.canSelect = true;
-			});
-			this.zones.forEach(zone => zone.hide());
-		}
-	}
-
-	selectResources(resources: Table[]) {
-		for (let i = 0; i < resources.length; i++) {
-			resources[i].select();
-		}
-	}
-
-	deselect() {
-		for (let i = 0; i < this.resources.length; i++) {
-			this.resources[i].deselect();
-		}
-	}
-
-	addZone(tables: Table[], color: string, title: string) {
-		const zone = new Zone(tables, color, title);
-		this.zones.push(zone);
-
-		return zone;
-	}
-
-	removeZones(ids: number[]) {
-		const selected = this.zones.filter(z => {
-			return ids.find(zoneId => zoneId == z.id);
-		});
-		selected.forEach(selectedZone => selectedZone.remove());
-		this.zones = this.zones.filter((z) => !selected.includes(z));
-	}
-	addTable(options = {}) {
-		const table = new Table(options, this.controls);
-		this.resources.push(table);
-		if (this.layer) {
-			this.layer.add(table.element);
-		}
-		this.attachEventsTable(table);
-		this.setMode(this.mode);
-		return table;
 	}
 }
 
