@@ -8,6 +8,7 @@ import { GridRows } from "shared/ui/gridTable/types";
 import { OrderTimeHeader } from "./headers/orderTimeHeader/orderTimeHeader";
 import { OrderDateHeader } from "./headers/orderDateHeader/orderDateHeader";
 import { OrderNotesMarker } from "entities/orders";
+import { usePagination } from "shared/lib/pagination";
 
 export const OrdersTableList = () => {
     const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -15,6 +16,7 @@ export const OrdersTableList = () => {
     const error = useAppSelector(selectOrdersError);
     const dispatch = useAppDispatch();
     const {open} = useOrderInfo();
+    const {updateFilters, fetchDataWithDispatch} = usePagination(getOrdersByDatesRange);
 
     const [rows, setRows] = useState<GridRows[]>([]);
     const isCalledGetOrderFunc = useRef(false);
@@ -27,7 +29,7 @@ export const OrdersTableList = () => {
                     rows: orderGroup.orders.map(order => {
                         return {
                             header: <OrderTimeHeader time={order.time} />,
-                            cells: order.ordersList.map(order => {
+                            cells: order?.ordersList?.map(order => {
                                 return {
                                     id: order.id,
                                     fields: [
@@ -48,7 +50,7 @@ export const OrdersTableList = () => {
         }
     }, [ordersGroups]);
 
-    const getOrdersByCurrentDate = useCallback(() => {
+    const getOrdersByCurrentDate = useCallback(async () => {
         if (!isCalledGetOrderFunc.current) {
             const today = new Date();
             today.setUTCHours(0, 0, 0, 0);
@@ -58,9 +60,18 @@ export const OrdersTableList = () => {
             dayAfterTomorrow.setUTCHours(0, 0, 0, 0);
 
             dispatch(getOrdersByDatesRange({
-                dt_start__lte: today.toISOString(),
-                dt_end__lte: dayAfterTomorrow.toISOString(),
+                // dt_start__lte: today.toISOString(),
+                // dt_end__lte: dayAfterTomorrow.toISOString(),
+                page: 1
             }));
+
+            // await updateFilters({
+            //     dt_start__lte: today.toISOString(),
+            //     dt_end__lte: dayAfterTomorrow.toISOString(),
+            // });
+
+            // fetchDataWithDispatch();
+
             isCalledGetOrderFunc.current = true;
         }
     }, [dispatch, isCalledGetOrderFunc]);
@@ -86,6 +97,11 @@ export const OrdersTableList = () => {
             specificColumnSizes={[
                 { index: 5, size: 26 }
             ]}
+            onScrollEnd={() => {
+                dispatch(getOrdersByDatesRange({
+                    page: 2
+                }));
+            }}
             isLoading={loader}
             error={error}
         />
