@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 import { TDay, TDaysRange } from "shared/types";
+import { DateTime } from 'luxon';
 
 export const formatWithLocale = (day: TDay, formatString: string) => {
     if (day) {
@@ -38,4 +39,9 @@ export const formatDateToDaysRangeStr = (daysRange: TDaysRange) => {
     }
 
     return daysRangeStr;
+}
+
+export const JSDateFromISO = (isoString: string) => {
+    const date = DateTime.fromISO(isoString, { zone: 'utc' });
+    return date.toISODate();
 }

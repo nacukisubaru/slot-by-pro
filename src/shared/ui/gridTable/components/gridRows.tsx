@@ -1,10 +1,12 @@
 import { Card, Cell, GridContainer } from "../styles";
 import { FC, Fragment } from "react";
 import { GridRowsProps } from "../types";
+import { InView } from "react-intersection-observer";
 
 export const GridRows: FC<GridRowsProps> = ({
     tableRows,
     onClickOnCard,
+    onScrollEnd,
     columnCount,
     gridSettings = {
         moreSpaceForLastColumn: true,
@@ -45,6 +47,16 @@ export const GridRows: FC<GridRowsProps> = ({
                     ))}
                 </>
             ))}
+
+            <InView
+                as="div"
+                style={{ padding: '2px', marginTop: '-19px' }}
+                onChange={(inView, _) => {
+                    if (inView && onScrollEnd) {
+                        onScrollEnd();
+                    }
+                }}
+            />
         </>
     );
 }

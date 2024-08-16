@@ -32,21 +32,10 @@ export const GridTable: FC<GridTableProps> = ({
                     columnCount={columnCount}
                     gridSettings={gridSettings}
                     specificColumnSizes={specificColumnSizes}
-                    onClickOnCard={onClickOnCard} 
+                    onClickOnCard={onClickOnCard}
+                    onScrollEnd={onScrollEnd}
                     error={error}
                 />
-
-                {tableRows.length > 0 && (
-                    <InView
-                        as="div"
-                        style={{ padding: '2px', marginTop: '-19px' }}
-                        onChange={(inView, _) => {
-                            if (inView && onScrollEnd) {
-                                onScrollEnd();
-                            }
-                        }}
-                    />
-                )}
             </Rows>
         </Container>
     );

@@ -4,6 +4,7 @@ import { WithPreloaderHOC } from "../spinner";
 export interface GridRowsProps extends WithPreloaderHOC {
     tableRows: GridRows[];
     onClickOnCard?: (rowIndex: number) => void;
+    onScrollEnd?: () => void;
     specificColumnSizes?: ColumnSize[];
     gridSettings?: GridSetting;
     columnCount: number;
@@ -11,7 +12,6 @@ export interface GridRowsProps extends WithPreloaderHOC {
 
 export interface GridTableProps extends GridRowsProps {
     headers?: string[];
-    onScrollEnd?: () => void;
     isLoading: boolean;
 }
 

@@ -16,7 +16,7 @@ export const OrdersTableList = () => {
     const error = useAppSelector(selectOrdersError);
     const dispatch = useAppDispatch();
     const {open} = useOrderInfo();
-    const {updateFilters, fetchDataWithDispatch} = usePagination(getOrdersByDatesRange);
+    const {updateFilters, fetchDataWithDispatch} = usePagination(getOrdersByDatesRange as any);
 
     const [rows, setRows] = useState<GridRows[]>([]);
     const isCalledGetOrderFunc = useRef(false);
@@ -51,34 +51,28 @@ export const OrdersTableList = () => {
     }, [ordersGroups]);
 
     const getOrdersByCurrentDate = useCallback(async () => {
-        if (!isCalledGetOrderFunc.current) {
-            const today = new Date();
-            today.setUTCHours(0, 0, 0, 0);
+        const today = new Date();
+        today.setUTCHours(0, 0, 0, 0);
 
-            const dayAfterTomorrow = new Date(today);
-            dayAfterTomorrow.setUTCDate(dayAfterTomorrow.getUTCDate() + 2);
-            dayAfterTomorrow.setUTCHours(0, 0, 0, 0);
+        const dayAfterTomorrow = new Date(today);
+        dayAfterTomorrow.setUTCDate(dayAfterTomorrow.getUTCDate() + 2);
+        dayAfterTomorrow.setUTCHours(0, 0, 0, 0);
 
-            dispatch(getOrdersByDatesRange({
-                // dt_start__lte: today.toISOString(),
-                // dt_end__lte: dayAfterTomorrow.toISOString(),
-                page: 1
-            }));
+        await updateFilters({
+            dt_start__lte: today.toISOString(),
+            dt_end__lte: dayAfterTomorrow.toISOString(),
+        });
 
-            // await updateFilters({
-            //     dt_start__lte: today.toISOString(),
-            //     dt_end__lte: dayAfterTomorrow.toISOString(),
-            // });
+        fetchDataWithDispatch();
 
-            // fetchDataWithDispatch();
-
-            isCalledGetOrderFunc.current = true;
-        }
-    }, [dispatch, isCalledGetOrderFunc]);
+    }, [dispatch]);
 
     useEffect(() => {
-        getOrdersByCurrentDate();
-    }, [getOrdersByCurrentDate]);
+        if (!isCalledGetOrderFunc.current) {
+            getOrdersByCurrentDate();
+            isCalledGetOrderFunc.current = true;
+        }
+    }, [getOrdersByCurrentDate, isCalledGetOrderFunc]);
 
     const selectOrder = (id: number) => {
         dispatch(getOrder({id}));
@@ -97,11 +91,7 @@ export const OrdersTableList = () => {
             specificColumnSizes={[
                 { index: 5, size: 26 }
             ]}
-            onScrollEnd={() => {
-                dispatch(getOrdersByDatesRange({
-                    page: 2
-                }));
-            }}
+            onScrollEnd={fetchDataWithDispatch}
             isLoading={loader}
             error={error}
         />

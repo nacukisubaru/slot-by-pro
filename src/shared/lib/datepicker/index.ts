@@ -1,3 +1,3 @@
-export { formatISODate, formatWithLocale } from './dateHelper';
+export { formatISODate, formatWithLocale, JSDateFromISO } from './dateHelper';
 export { useDatePicker } from './useDatePicker';
 export { useOutsideClickClose } from './useOutsideClickClose';
