@@ -19,7 +19,6 @@ export default class Controls {
 
 	constructor(stage: Konva.Stage) {
 		this.stage = stage;
-		// this.scaling();
 		this.setScale(1);
 		this.initBoundingBox();
 	}
