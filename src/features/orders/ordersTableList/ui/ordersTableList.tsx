@@ -97,8 +97,8 @@ export const OrdersTableList = () => {
             onClickOnCard={selectOrder}
             specificColumnSizes={[
                 { index: 3, size: 3 },
-                { index: 4, size: 10 },
-                { index: 5, size: 23 }
+                { index: 4, size: 18 },
+                { index: 5, size: 31 }
             ]}
             onScrollEnd={loadMore}
             isLoading={loader}

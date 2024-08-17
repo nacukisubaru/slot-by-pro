@@ -13,10 +13,12 @@ export const OrderResources: FC<{
 
     return (
         <Flex $gap="5px" $wrap="wrap" $cursor="pointer">
-            {order.appointment?.resources?.map(resource => {
+            {order.appointment?.resources?.map((resource, index) => {
+                if (index > 3) {return;}
+                
                 return <TagCard 
                     key={resource.id}
-                    name={resource.name}
+                    name={ index === 3 ? `+${String(order.appointment?.resources.length - 3)}` : resource.name}
                     background={SECONDARY_BG_COLOR}
                     outputCloseButton={false}
                     border={selectedOrderId === order.id ? MAIN_COLOR : ''} 
