@@ -1,5 +1,5 @@
 export interface Person {
-    id?: number;
+    id: number;
     tags: string[];
     uid?: string;
     dt_created?: string;
@@ -9,7 +9,7 @@ export interface Person {
     notes: string;
 }
 
-export interface PersonData {
+export interface PersonData  {
     id?: number;
     name: string;
     phone: string;

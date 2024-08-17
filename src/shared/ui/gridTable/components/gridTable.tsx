@@ -1,7 +1,6 @@
 import { FC } from "react";
 import { Container, Rows } from "../styles";
 import { TableHeader } from "./tableHeader";
-import { InView } from 'react-intersection-observer';
 import { GridTableProps } from "../types";
 import { GridRows } from "./gridRows";
 import { withPreloader } from "shared/ui/spinner";
@@ -18,6 +17,7 @@ export const GridTable: FC<GridTableProps> = ({
         trackSize: 3
     },
     specificColumnSizes,
+    highlightCardAfterClick = false,
     onClickOnCard,
     onScrollEnd,
     columnCount
@@ -32,6 +32,7 @@ export const GridTable: FC<GridTableProps> = ({
                     columnCount={columnCount}
                     gridSettings={gridSettings}
                     specificColumnSizes={specificColumnSizes}
+                    highlightCardAfterClick={highlightCardAfterClick}
                     onClickOnCard={onClickOnCard}
                     onScrollEnd={onScrollEnd}
                     error={error}

@@ -18,7 +18,7 @@ export const OrderTime: FC<{ order: Order }> = ({ order }) => {
     }, [order]);
 
     return (
-        <Flex $gap="5px">
+        <Flex $gap="5px" $cursor="pointer">
             <TimeIcon />
             <AlignSelf>
                 <Typography>

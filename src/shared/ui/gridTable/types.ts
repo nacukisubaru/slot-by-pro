@@ -8,6 +8,7 @@ export interface GridRowsProps extends WithPreloaderHOC {
     specificColumnSizes?: ColumnSize[];
     gridSettings?: GridSetting;
     columnCount: number;
+    highlightCardAfterClick: boolean;
 }
 
 export interface GridTableProps extends GridRowsProps {
@@ -26,7 +27,7 @@ type Field = string | ReactNode | JSX.Element;
 export interface Row {
     header?: Field,
     cells: {
-        id?: number,
+        id: number,
         fields: Field[]
     }[]
 }
@@ -51,4 +52,8 @@ export interface RowContainerProps {
 export interface TableHeaderProps {
     headers: string[],
     gridSettings?: GridSetting
+}
+
+export interface CardProps {
+    $selected: boolean
 }

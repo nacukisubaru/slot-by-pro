@@ -37,6 +37,7 @@ export interface OrdersState {
     orderBookingData: OrderBookingData,
     quantityOrdersByStatus: number,
     quantityDelayedOrders: number,
+    selectedOrderId: number,
     loading: boolean,
     loadingDetail: boolean,
     loadingOrderGroups: boolean,
@@ -49,9 +50,12 @@ export interface OrderBookingData {
     duration: number;
     participants_count: number;
     notes: string;
-    person: Person;
+    person: OrderBookingPerson;
     resources: number[],
     tags: string[]
+}
+interface OrderBookingPerson extends Omit<Person, 'id' | 'email' | 'uid' | 'dt_created'> {
+    id?: number
 }
 
 export type Appointment = {

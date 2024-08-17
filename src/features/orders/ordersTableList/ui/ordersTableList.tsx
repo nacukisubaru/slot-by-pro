@@ -36,7 +36,9 @@ export const OrdersTableList = () => {
                                         <OrderPerson person={order.person} />,
                                         <OrderTime order={order} />,
                                         <OrderParticipants order={order} />,
-                                        <OrderResources order={order} />,
+                                        <OrderResources 
+                                            order={order}
+                                        />,
                                         <OrderTags order={order} />,
                                         <OrderNotesMarker order={order} />
                                     ]
@@ -87,6 +89,7 @@ export const OrdersTableList = () => {
                 moreSpaceForLastColumn: false,
                 columnSize: 8
             }}
+            highlightCardAfterClick={true}
             onClickOnCard={selectOrder}
             specificColumnSizes={[
                 { index: 3, size: 3 },

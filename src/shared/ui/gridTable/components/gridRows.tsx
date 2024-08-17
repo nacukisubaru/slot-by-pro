@@ -1,5 +1,5 @@
 import { Card, Cell, GridContainer } from "../styles";
-import { FC, Fragment } from "react";
+import { FC, Fragment, useState } from "react";
 import { GridRowsProps } from "../types";
 import { InView } from "react-intersection-observer";
 
@@ -8,6 +8,7 @@ export const GridRows: FC<GridRowsProps> = ({
     onClickOnCard,
     onScrollEnd,
     columnCount,
+    highlightCardAfterClick,
     gridSettings = {
         moreSpaceForLastColumn: true,
         columnSize: 1,
@@ -15,6 +16,15 @@ export const GridRows: FC<GridRowsProps> = ({
     },
     specificColumnSizes
 }) => {
+
+    const [currentRowId, setCurrentRowId] = useState<number>(0);
+    const handleClickByRowCard = (id: number) => () => {
+        onClickOnCard?.(id);
+        if (highlightCardAfterClick) {
+            setCurrentRowId(id);
+        }
+    }
+
     return (
         <>
             {tableRows.map((tableRow) => (
@@ -25,8 +35,9 @@ export const GridRows: FC<GridRowsProps> = ({
                             {row.header}
                             {row.cells.map(((cell, rowIndex) =>
                                 <Card
-                                    onClick={() => { cell.id && onClickOnCard?.(cell.id) }}
+                                    onClick={handleClickByRowCard(cell.id)}
                                     key={rowIndex}
+                                    $selected={currentRowId === cell.id}
                                 >
                                     <GridContainer
                                         $columns={gridSettings.moreSpaceForLastColumn ? columnCount - 1 : columnCount}

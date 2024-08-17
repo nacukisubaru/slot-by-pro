@@ -18,7 +18,6 @@ const initialState: OrdersState = {
             tags: [],
             name: "",
             phone: "",
-            email: "",
             notes: ""
         },
         resources: [],
@@ -26,6 +25,7 @@ const initialState: OrdersState = {
     },
     quantityOrdersByStatus: 0,
     quantityDelayedOrders: 0,
+    selectedOrderId: 0,
     loading: true,
     loadingOrderGroups: true,
     loadingDetail: true,
@@ -88,7 +88,6 @@ export const ordersSlice = createSlice({
                     tags: [],
                     name: "",
                     phone: "",
-                    email: "",
                     notes: ""
                 },
                 resources: [],
@@ -100,10 +99,9 @@ export const ordersSlice = createSlice({
                 tags: [],
                 name: "",
                 phone: "",
-                email: "",
                 notes: ""
             };
-        }
+        },
     },
     extraReducers: (builder) => {
         builder
@@ -130,7 +128,6 @@ export const ordersSlice = createSlice({
                 state.loadingOrderGroups = false;
                 const groupedOrders = groupOrdersByDate(action.payload.results, state);
                 state.ordersGroups = state.ordersGroups.concat(groupedOrders);
-
             })
             .addCase(getOrdersByDatesRange.rejected, (state, action) => {
                 state.loadingOrderGroups = false;
@@ -165,9 +162,10 @@ export const ordersSlice = createSlice({
                 state.error = action.payload;
             })
 
-            .addCase(getOrder.pending, (state) => {
+            .addCase(getOrder.pending, (state, action) => {
                 state.loadingDetail = true;
                 state.orderDetail = null;
+                state.selectedOrderId = action.meta.arg.id;
             })
             .addCase(getOrder.fulfilled, (state, action: PayloadAction<Order>) => {
                 state.loadingDetail = false;

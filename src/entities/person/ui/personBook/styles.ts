@@ -21,5 +21,5 @@ export const Header = styled.div`
 `;
 
 export const PersonName = styled.div`
-    width: '150px'
+    width: 150px;
 `;

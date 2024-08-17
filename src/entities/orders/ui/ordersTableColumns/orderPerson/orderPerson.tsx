@@ -11,7 +11,7 @@ interface OrderPersonProps {
 
 export const OrderPerson: FC<OrderPersonProps> = ({ person }) => {
     return (
-        <Flex $direction="column">
+        <Flex $direction="column" $cursor="pointer">
             <Truncate>
                 <NameContainer>
                     <Typography truncate={true}>

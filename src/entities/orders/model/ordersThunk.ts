@@ -56,6 +56,9 @@ export const getOrder = createAsyncThunk<Order, {id: number}>(
             return ordersDelayed[0];
         }
         return await thunkAxiosRequest({ path: `/api/v1/orders/${params.id}`, rejectWithValue });
+    },
+    {
+        getPendingMeta: (params) => params
     }
 );
 

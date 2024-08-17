@@ -7,7 +7,7 @@ import { AlignSelf } from "./styles";
 
 export const OrderParticipants: FC<{ order: Order }> = ({ order }) => {
     return (
-        <Flex $gap="5px" $alignItems="center">
+        <Flex $gap="5px" $alignItems="center" $cursor="pointer">
             <GuestsIcon />
             <AlignSelf>
                 <Typography>
