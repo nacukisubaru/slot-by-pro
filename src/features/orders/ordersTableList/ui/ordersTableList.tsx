@@ -9,6 +9,7 @@ import { OrderTimeHeader } from "./headers/orderTimeHeader/orderTimeHeader";
 import { OrderDateHeader } from "./headers/orderDateHeader/orderDateHeader";
 import { OrderNotesMarker } from "entities/orders";
 import { usePagination } from "shared/lib/pagination";
+import { AsyncThunk } from "@reduxjs/toolkit";
 
 export const OrdersTableList = () => {
     const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -16,7 +17,11 @@ export const OrdersTableList = () => {
     const error = useAppSelector(selectOrdersError);
     const dispatch = useAppDispatch();
     const {open} = useOrderInfo();
-    const {updateFilters, fetchDataWithDispatch} = usePagination(getOrdersByDatesRange as any);
+    const {
+        fetchDataWithDispatch, 
+        loadMore,
+        isLoading
+    } = usePagination(getOrdersByDatesRange as AsyncThunk<any, any, any>);
 
     const [rows, setRows] = useState<GridRows[]>([]);
     const isCalledGetOrderFunc = useRef(false);
@@ -60,12 +65,11 @@ export const OrdersTableList = () => {
         dayAfterTomorrow.setUTCDate(dayAfterTomorrow.getUTCDate() + 2);
         dayAfterTomorrow.setUTCHours(0, 0, 0, 0);
 
-        await updateFilters({
+        fetchDataWithDispatch({
             dt_start__lte: today.toISOString(),
             dt_end__lte: dayAfterTomorrow.toISOString(),
+            page: 1
         });
-
-        fetchDataWithDispatch();
 
     }, [dispatch]);
 
@@ -96,8 +100,9 @@ export const OrdersTableList = () => {
                 { index: 4, size: 10 },
                 { index: 5, size: 23 }
             ]}
-            onScrollEnd={fetchDataWithDispatch}
+            onScrollEnd={loadMore}
             isLoading={loader}
+            isLoadingBottom={isLoading}
             error={error}
         />
     );

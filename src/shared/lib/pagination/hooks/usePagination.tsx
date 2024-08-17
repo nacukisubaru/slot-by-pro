@@ -1,27 +1,37 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useAppDispatch } from "shared/lib/store";
 import { getPageFromNext } from "../helpers/pageHelper";
-import { UnknownAction } from "@reduxjs/toolkit";
+import { AsyncThunkAction } from "@reduxjs/toolkit";
+import { Filters, PaginationHook } from "./types";
 
-export function usePagination<T>(
-	fetchData: (filters: Filters) => UnknownAction
-): PaginationHook<T> {
+export function usePagination(
+	fetchData: (filters: Filters) => AsyncThunkAction<any, any, any>
+): PaginationHook {
 	const dispatch = useAppDispatch();
 	const [filters, setFilters] = useState<Filters>({ page: 1 });
-	const [data, setData] = useState<T[]>([]);
+	const [isExistNextPage, nextPageExist] = useState(true);
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [error, setError] = useState<Error | null>(null);
 
-	const fetchDataWithDispatch = async () => {
+	const fetchDataWithDispatch = async (filtersParam?: Filters) => {
 		setIsLoading(true);
 		 try {
-			const response: any = await dispatch(fetchData(filters));
+			let currentFilters = filters;
+			if (filtersParam) {
+				currentFilters = filtersParam;
+				setFilters((prevFilters) => ({ ...prevFilters, ...currentFilters }));
+			}
+
+			const response: any = await dispatch(fetchData(currentFilters));
 			const nextPage = getPageFromNext(response.payload.next ?? '');
 
 			if (nextPage) {
 				setFilters((prevFilters) => ({ ...prevFilters, page: nextPage }));
+				nextPageExist(true);
+			} else {
+				nextPageExist(false);
 			}
-
+			
 			setError(null);
 		} catch (err) {
 			setError(err as Error);
@@ -30,16 +40,23 @@ export function usePagination<T>(
 		}
 	}
 
+	const loadMore = () => {
+		if (!isExistNextPage) {
+			return;
+		}
+
+		fetchDataWithDispatch();
+	};
+
 	const updateFilters = (newFilters: Partial<Filters>) => {
 		setFilters((prevFilters) => ({ ...prevFilters, ...newFilters, page: 1 }));
-		setData([]);
 	};
 
 	return {
-		data,
 		isLoading,
 		error,
 		updateFilters,
-		fetchDataWithDispatch
+		fetchDataWithDispatch,
+		loadMore
 	};
 }

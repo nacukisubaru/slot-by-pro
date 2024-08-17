@@ -1,14 +1,9 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { PersonState, PersonResponse } from './types';
+import { createSlice } from '@reduxjs/toolkit';
+import { PersonState } from './types';
 import { getPersons } from './personThunk';
-import { getPageFromPayload } from 'shared/helpers';
 
 const initialState: PersonState = {
     persons: [],
-    filter: {
-        page: 1,
-        search: ''
-    },
     loading: false,
     error: null,
 };
@@ -17,28 +12,22 @@ const personSlice = createSlice({
     name: 'person',
     initialState,
     reducers: {
-        resetSearch: (state) => {
-            state.filter.search = '';
-        }
     },
     extraReducers: (builder) => {
         builder
-            .addCase(getPersons.pending, (state, action) => {
+            .addCase(getPersons.pending, (state) => {
                 state.loading = true;
                 state.error = null;
-                state.filter = action.meta.arg;
             })
-            .addCase(getPersons.fulfilled, (state, action: PayloadAction<PersonResponse>) => {
+            .addCase(getPersons.fulfilled, (state, action) => {
                 const persons = action.payload.results;
-                const page = getPageFromPayload(action as PayloadAction<{ next: string }>);
-                // state.persons = state.persons.concat(persons);
-                state.persons = persons;
-
-                if (page) {
-                    state.filter.page = page;
+                const page = action.meta.arg.page;
+                if (page && page > 1) {
+                    state.persons = state.persons.concat(persons);     
                 } else {
-                   delete state.filter.page;
+                    state.persons = persons;
                 }
+
                 state.loading = false;
             })
             .addCase(getPersons.rejected, (state, action) => {
@@ -49,4 +38,3 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
-export const { resetSearch } = personSlice.actions;

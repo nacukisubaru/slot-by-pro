@@ -19,7 +19,6 @@ export interface PersonData  {
 
 export interface PersonState {
     persons: Person[];
-    filter: PersonParams;
     loading: boolean;
     error: unknown | null;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { selectFilter, selectPersonError, selectPersonListLoader, selectPersons, selectPersonsMap } from "../../model/selector";
+import { useAppSelector } from "shared/lib/store";
+import { selectPersonError, selectPersonListLoader, selectPersons, selectPersonsMap } from "../../model/selector";
 import { BasicCard } from "shared/ui/cards/basicCard";
 import { GridTable } from "shared/ui/gridTable";
 import { usePerson } from "../../lib/hooks/usePerson";
@@ -10,15 +10,19 @@ import { PersonBookHeader } from "./personBookHeader";
 import { GridRows } from "shared/ui/gridTable/types";
 import { Truncate } from "shared/ui/truncate";
 import { Typography } from "shared/ui/typography";
+import { usePagination } from "shared/lib/pagination";
 
 export const PersonBook = () => {
     const persons = useAppSelector(selectPersons);
     const personsMap = useAppSelector(selectPersonsMap);
-    const isLoading = useAppSelector(selectPersonListLoader);
+    const isLoadingGeneral = useAppSelector(selectPersonListLoader);
     const error = useAppSelector(selectPersonError);
-    const filter = useAppSelector(selectFilter);
-    const dispatch = useAppDispatch();
     const { setPerson, setOpenPersonBook, isOpenPersonBook } = usePerson();
+    const {
+        fetchDataWithDispatch, 
+        loadMore, 
+        isLoading
+    } = usePagination(getPersons);
 
     const [rows, setRows] = useState<GridRows[]>([]);
     const [headers] = useState(["Имя и фамилия", "Номер телефона", "Комментарий"]);
@@ -52,23 +56,21 @@ export const PersonBook = () => {
         }
     }
 
-    const getByNextPage = () => {
-        if (filter.page) {
-            dispatch(getPersons(filter));
-        }
-    }
-
     return (
         <BasicCard show={isOpenPersonBook} variant={"secondary"}>
             <Content>
-                <PersonBookHeader />
+                <PersonBookHeader 
+                    fetch={fetchDataWithDispatch}
+                />
                 <GridTable
                     headers={headers}
                     tableRows={rows}
                     columnCount={3}
                     onClickOnCard={selectPerson}
-                    onScrollEnd={getByNextPage}
-                    isLoading={isLoading}
+                    onScrollEnd={loadMore}
+                    highlightCardAfterClick={false}
+                    isLoading={isLoadingGeneral}
+                    isLoadingBottom={isLoading}
                     error={error}
                 />
             </Content>

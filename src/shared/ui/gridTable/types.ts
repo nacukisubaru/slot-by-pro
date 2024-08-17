@@ -8,7 +8,8 @@ export interface GridRowsProps extends WithPreloaderHOC {
     specificColumnSizes?: ColumnSize[];
     gridSettings?: GridSetting;
     columnCount: number;
-    highlightCardAfterClick: boolean;
+    highlightCardAfterClick?: boolean;
+    isLoadingBottom: boolean;
 }
 
 export interface GridTableProps extends GridRowsProps {

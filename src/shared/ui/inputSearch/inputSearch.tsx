@@ -1,9 +1,9 @@
-import React, { FC, useEffect, useState } from "react";
+import { ChangeEvent, FC, useEffect, useState } from "react";
 import { Close, Input, InputWrapper } from "./styles";
 import { CloseIconButton } from "../buttons/iconButtons/closeButton";
 
 interface InputSearchProps {
-    onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    onChange: (event: ChangeEvent<HTMLInputElement>) => void;
     clear?: boolean
 }
 
@@ -17,7 +17,7 @@ export const InputSearch: FC<InputSearchProps> = ({ onChange, clear = false }) =
 
     const handleClear = () => {
         setInputValue('');
-        onChange({ target: { value: '' } } as React.ChangeEvent<HTMLInputElement>);
+        onChange({ target: { value: '' } } as ChangeEvent<HTMLInputElement>);
     };
 
     useEffect(() => {

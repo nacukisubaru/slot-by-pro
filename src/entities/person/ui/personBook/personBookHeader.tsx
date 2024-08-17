@@ -3,37 +3,34 @@ import { FC, useEffect, useState } from "react";
 import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
 import { Flex } from "shared/ui/flex";
 import { Header } from "./styles";
-import { resetSearch } from "entities/person/model/personSlice";
-import { useAppDispatch } from "shared/lib/store";
-
-import {  useAppSelector } from "shared/lib/store";
+import { useAppSelector } from "shared/lib/store";
 import { selectFilter } from "../../model/selector";
-
 import { InputSearch } from "shared/ui/inputSearch";
 import { SearchContainer } from "./styles";
-import { getPersons } from "../../model/personThunk";
 import { useDebounceCallback } from "shared/lib/debounce";
 import { Typography } from "shared/ui/typography";
+import { Filters } from "shared/lib/pagination";
 
 interface PersonBookHeaderProps {
+    fetch: (filters: Filters) => void
 }
 
-export const PersonBookHeader: FC<PersonBookHeaderProps> = () => {
+export const PersonBookHeader: FC<PersonBookHeaderProps> = ({
+    fetch
+}) => {
     const { setOpenPersonBook, setSearchMode, searchMode, isOpenPersonBook } = usePerson();
     const filter = useAppSelector(selectFilter);
-    const dispatch = useAppDispatch();
     const [isResetSearch, resetSearchInput] = useState(false);
 
     const closePersonBook = () => {
         setOpenPersonBook(false);
         setSearchMode("searchByName");
-        dispatch(resetSearch());
         resetSearchInput(true);
     };
 
     const debouncedDispatch = useDebounceCallback(
         (search: string) => {
-            dispatch(getPersons({ ...filter, search }));
+            fetch({search, page: 1});
         },
         500
     );

@@ -24,6 +24,9 @@ export const getOrdersByDatesRange = createAsyncThunk<OrdersResponce, OrdersByDa
         }
         
         return await thunkAxiosRequest({ path: `/api/v1/orders`, params, rejectWithValue });
+    },
+    {
+        getPendingMeta: (params) => params
     }
 );
 

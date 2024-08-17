@@ -5,7 +5,7 @@ import { useHookFormMask } from 'use-mask-input';
 import { Controller, ControllerRenderProps } from 'react-hook-form';
 import { TagsOptions } from "entities/tags";
 import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { getPersons, resetSearch, selectFilter, usePerson } from "entities/person";
+import { getPersons, selectFilter, usePerson } from "entities/person";
 import { unmaskPhone } from "shared/lib/string";
 import { useDebounceCallback } from "shared/lib/debounce";
 import { selectPersons } from "entities/person/model/selector";
@@ -91,7 +91,6 @@ export const ClientInfo = () => {
     const resetClientData = () => {
         reset();
         setPerson(null);
-        dispatch(resetSearch());
         dispatch(resetBookingPerson());
     }
 

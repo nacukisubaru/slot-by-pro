@@ -9,7 +9,8 @@ export interface OrdersByDateTimeParams {
 
 export interface OrdersByDatesRangeParams {
     dt_start__lte: string,
-    dt_end__lte: string
+    dt_end__lte: string,
+    page?: number
 }
 
 export interface OrdersByStatusParams {

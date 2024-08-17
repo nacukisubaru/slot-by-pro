@@ -1,7 +1,10 @@
-import { Card, Cell, GridContainer } from "../styles";
+import { Card, Cell, GridContainer, PreloaderContainer } from "../styles";
 import { FC, Fragment, useState } from "react";
 import { GridRowsProps } from "../types";
-import { InView } from "react-intersection-observer";
+import { withPreloader } from "shared/ui/spinner";
+import { GridView } from "./gridView";
+
+const InView = withPreloader(GridView, PreloaderContainer);
 
 export const GridRows: FC<GridRowsProps> = ({
     tableRows,
@@ -9,6 +12,7 @@ export const GridRows: FC<GridRowsProps> = ({
     onScrollEnd,
     columnCount,
     highlightCardAfterClick,
+    isLoadingBottom,
     gridSettings = {
         moreSpaceForLastColumn: true,
         columnSize: 1,
@@ -17,7 +21,7 @@ export const GridRows: FC<GridRowsProps> = ({
     specificColumnSizes
 }) => {
 
-    const [currentRowId, setCurrentRowId] = useState<number>(0);
+    const [currentRowId, setCurrentRowId] = useState<number | undefined>(undefined);
     const handleClickByRowCard = (id: number) => () => {
         onClickOnCard?.(id);
         if (highlightCardAfterClick) {
@@ -60,13 +64,9 @@ export const GridRows: FC<GridRowsProps> = ({
             ))}
 
             <InView
-                as="div"
-                style={{ padding: '2px', marginTop: '-19px' }}
-                onChange={(inView, _) => {
-                    if (inView && onScrollEnd) {
-                        onScrollEnd();
-                    }
-                }}
+                isLoading={isLoadingBottom}
+                onScrollEnd={onScrollEnd} 
+                error={undefined}
             />
         </>
     );

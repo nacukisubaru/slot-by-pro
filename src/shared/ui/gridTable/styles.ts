@@ -61,3 +61,8 @@ export const Card = styled.div<CardProps>`
         width: fit-content;
     }
 `;
+
+export const PreloaderContainer = styled.div`
+    display: flex;
+    justify-content: center;
+`;

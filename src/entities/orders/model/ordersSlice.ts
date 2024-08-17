@@ -124,10 +124,16 @@ export const ordersSlice = createSlice({
                 state.loading = true;
                 state.orders = [];
             })
-            .addCase(getOrdersByDatesRange.fulfilled, (state, action: PayloadAction<OrdersResponce>) => {
+            .addCase(getOrdersByDatesRange.fulfilled, (state, action) => {
                 state.loadingOrderGroups = false;
                 const groupedOrders = groupOrdersByDate(action.payload.results, state);
-                state.ordersGroups = state.ordersGroups.concat(groupedOrders);
+                
+                const page = action.meta.arg.page;
+                if (page && page > 1) {
+                    state.ordersGroups = state.ordersGroups.concat(groupedOrders);
+                } else {
+                    state.ordersGroups = groupedOrders;
+                }
             })
             .addCase(getOrdersByDatesRange.rejected, (state, action) => {
                 state.loadingOrderGroups = false;

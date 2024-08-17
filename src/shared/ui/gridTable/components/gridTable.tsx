@@ -18,6 +18,7 @@ export const GridTable: FC<GridTableProps> = ({
     },
     specificColumnSizes,
     highlightCardAfterClick = false,
+    isLoadingBottom = false,
     onClickOnCard,
     onScrollEnd,
     columnCount
@@ -28,6 +29,7 @@ export const GridTable: FC<GridTableProps> = ({
                 {headers && <TableHeader headers={headers} />}
                 <GridRowsWithLoader
                     isLoading={isLoading}
+                    isLoadingBottom={isLoadingBottom}
                     tableRows={tableRows}
                     columnCount={columnCount}
                     gridSettings={gridSettings}
