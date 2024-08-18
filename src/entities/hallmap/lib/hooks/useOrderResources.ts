@@ -24,7 +24,7 @@ export const useOrderResources = (order: Order | null | undefined) => {
                 }
             });
         }
-    }, [getResourcesIdsFormOrder]);
+    }, [getResourcesIdsFormOrder, order]);
 
     return {
         setResourcesByOrder,

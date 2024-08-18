@@ -18,7 +18,7 @@ export const OrdersTableList = () => {
     const dispatch = useAppDispatch();
     const {open} = useOrderInfo();
     const {
-        fetchDataWithDispatch, 
+        fetchDataWithDispatch,
         loadMore,
         isLoading
     } = usePagination(getOrdersByDatesRange as AsyncThunk<any, any, any>);
@@ -71,7 +71,7 @@ export const OrdersTableList = () => {
             page: 1
         });
 
-    }, [dispatch]);
+    }, [fetchDataWithDispatch]);
 
     useEffect(() => {
         if (!isCalledGetOrderFunc.current) {
@@ -96,9 +96,10 @@ export const OrdersTableList = () => {
             highlightCardAfterClick={true}
             onClickOnCard={selectOrder}
             specificColumnSizes={[
-                { index: 3, size: 3 },
-                { index: 4, size: 18 },
-                { index: 5, size: 31 }
+                { index: 2, size: 25 },
+                { index: 3, size: 4 },
+                { index: 4, size: 42 },
+                { index: 5, size: 82 }
             ]}
             onScrollEnd={loadMore}
             isLoading={loader}

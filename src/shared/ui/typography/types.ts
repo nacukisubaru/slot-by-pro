@@ -1,6 +1,12 @@
 import { ReactNode } from "react";
 
-export interface TypographyProps {
+export interface ITypography {
+    isBold?: boolean,
+    colorVariant?: TColorVariant
+    truncate?: boolean
+}
+
+export interface TypographyProps extends ITypography {
     mode?: TMode,
     isBold?: boolean,
     colorVariant?: TColorVariant

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
@@ -23,27 +23,23 @@ export const SelectValue: FC<SelectValueProps> = ({
     customValue, customControl, customInput 
 }) => {
     const [selectedOption, setSelectedOption] = useState(defaultValue);
+    const changedByDefault = useRef(false);
 
-    const changeHandler = (newValue: TNewValue) => {
+    const changeHandler = useCallback((newValue: TNewValue) => {
         if (newValue) {
             setSelectedOption(newValue);
             if (onChange) {
                 onChange(newValue);
             }
         }
-    }
+    }, [onChange]);
 
     useEffect(() => {
-        if (defaultValue) {
-            setSelectedOption(defaultValue);
-            if (onChange) {
-                onChange(defaultValue);
-            }
+        if (defaultValue && !changedByDefault.current) {
+            changeHandler(defaultValue);
+            changedByDefault.current = true;
         }
-    }, [
-        defaultValue, 
-        onChange
-    ]);
+    }, [defaultValue, changeHandler]);
 
     return (
         <Select

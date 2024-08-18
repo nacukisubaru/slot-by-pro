@@ -21,7 +21,11 @@ export const OrderResources: FC<{
                     name={ index === 3 ? `+${String(order.appointment?.resources.length - 3)}` : resource.name}
                     background={SECONDARY_BG_COLOR}
                     outputCloseButton={false}
-                    border={selectedOrderId === order.id ? MAIN_COLOR : ''} 
+                    border={selectedOrderId === order.id ? MAIN_COLOR : ''}
+                    typographyProps={{
+                        colorVariant: index === 3 && selectedOrderId !== order.id ? "main" : "default",
+                        isBold: index === 3
+                    }}
                 />;
             })}
         </Flex>

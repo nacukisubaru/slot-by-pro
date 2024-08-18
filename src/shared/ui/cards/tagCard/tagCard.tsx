@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { Typography } from "shared/ui/typography";
+import { ITypography, Typography } from "shared/ui/typography";
 import { BasicCard } from "../basicCard";
 import { TagContainer } from "./styles";
 import { SmallCloseIconButton } from "shared/ui/buttons/iconButtons/smallCloseButton";
@@ -9,7 +9,8 @@ interface TagCardProps {
     border?: string,
     onClick?: () => void,
     outputCloseButton?: boolean,
-    background?: string
+    background?: string,
+    typographyProps?: ITypography
 }
 
 export const TagCard: FC<TagCardProps> = ({ 
@@ -17,12 +18,13 @@ export const TagCard: FC<TagCardProps> = ({
     border, 
     outputCloseButton = true,
     background,
-    onClick 
+    onClick,
+    typographyProps
 }) => {
     return (
         <BasicCard fitContent={true} border={border} isRoundedCorners={true} >
             <TagContainer $background={background}>
-                <Typography>{name}</Typography>
+                <Typography {...typographyProps}>{name}</Typography>
                 {outputCloseButton && (
                      <SmallCloseIconButton onClick={onClick} />
                 )}
