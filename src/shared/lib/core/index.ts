@@ -1,3 +1,3 @@
-export { Game } from "./game";
+export { Game } from './game';
 export type { TSize } from './types';
-export { Table } from "./table/table";
+export { Table } from './table/table';

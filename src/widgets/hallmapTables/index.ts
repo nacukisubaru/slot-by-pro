@@ -1,1 +1,1 @@
-export { HallmapTables } from "./ui/hallmapTables";
+export { HallmapTables } from './ui/hallmapTables';

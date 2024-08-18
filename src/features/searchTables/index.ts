@@ -1,1 +1,1 @@
-export {Search} from "./ui/search/search"
+export { Search } from './ui/search/search';

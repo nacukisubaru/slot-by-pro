@@ -1,28 +1,32 @@
-import { createAsyncThunk } from "@reduxjs/toolkit";
-import { thunkAxiosRequest } from "shared/api";
-import { PersonParams, PersonResponse } from "./types";
-import { data } from "./data";
+import { createAsyncThunk } from '@reduxjs/toolkit';
+import { thunkAxiosRequest } from 'shared/api';
+import { PersonParams, PersonResponse } from './types';
+import { data } from './data';
 
 export const getPersons = createAsyncThunk<PersonResponse, PersonParams>(
-    'getPersons',
-    async (params, { rejectWithValue }) => {
-        if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-            let page: number = 1;
-            if (params.page) {
-                page = params.page;
-            }
-            const data2: any = data;
-            return data2[page];
-        }
+	'getPersons',
+	async (params, { rejectWithValue }) => {
+		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+			let page: number = 1;
+			if (params.page) {
+				page = params.page;
+			}
+			const data2: any = data;
+			return data2[page];
+		}
 
-        const search = params.search;
-        if (search && search.includes('+7') && search.length <= 5) {
-            return;
-        }
+		const search = params.search;
+		if (search && search.includes('+7') && search.length <= 5) {
+			return;
+		}
 
-        return await thunkAxiosRequest({ path: `/api/v1/persons`, params, rejectWithValue });
-    },
-    {
-        getPendingMeta: (params) => params
-    }
+		return await thunkAxiosRequest({
+			path: `/api/v1/persons`,
+			params,
+			rejectWithValue,
+		});
+	},
+	{
+		getPendingMeta: params => params,
+	},
 );

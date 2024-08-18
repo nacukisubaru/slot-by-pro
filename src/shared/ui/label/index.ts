@@ -1,1 +1,1 @@
-export { LabelText } from "./label";
+export { LabelText } from './label';

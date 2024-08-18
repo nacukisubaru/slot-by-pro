@@ -1,60 +1,60 @@
-import { ReactNode } from "react";
-import { WithPreloaderHOC } from "../spinner";
+import { ReactNode } from 'react';
+import { WithPreloaderHOC } from '../spinner';
 
 export interface GridRowsProps extends WithPreloaderHOC {
-    tableRows: GridRows[];
-    onClickOnCard?: (rowIndex: number) => void;
-    onScrollEnd?: () => void;
-    specificColumnSizes?: ColumnSize[];
-    gridSettings?: GridSetting;
-    columnCount: number;
-    highlightCardAfterClick?: boolean;
-    isLoadingBottom: boolean;
+	tableRows: GridRows[];
+	onClickOnCard?: (rowIndex: number) => void;
+	onScrollEnd?: () => void;
+	specificColumnSizes?: ColumnSize[];
+	gridSettings?: GridSetting;
+	columnCount: number;
+	highlightCardAfterClick?: boolean;
+	isLoadingBottom: boolean;
 }
 
 export interface GridTableProps extends GridRowsProps {
-    headers?: string[];
-    isLoading: boolean;
+	headers?: string[];
+	isLoading: boolean;
 }
 
 interface GridSetting {
-    moreSpaceForLastColumn: boolean,
-    columnSize: number,
-    trackSize?: number
+	moreSpaceForLastColumn: boolean;
+	columnSize: number;
+	trackSize?: number;
 }
 
 type Field = string | ReactNode | JSX.Element;
 
 export interface Row {
-    header?: Field,
-    cells: {
-        id: number,
-        fields: Field[]
-    }[]
+	header?: Field;
+	cells: {
+		id: number;
+		fields: Field[];
+	}[];
 }
 
 export interface GridRows {
-    header?: Field,
-    rows: Row[]
+	header?: Field;
+	rows: Row[];
 }
 
 interface ColumnSize {
-    index: number,
-    size: number
+	index: number;
+	size: number;
 }
 
 export interface RowContainerProps {
-    $columns: number,
-    $columnSize: number,
-    $trackSize?: number,
-    $specificColumnSizes?: ColumnSize[]
+	$columns: number;
+	$columnSize: number;
+	$trackSize?: number;
+	$specificColumnSizes?: ColumnSize[];
 }
 
 export interface TableHeaderProps {
-    headers: string[],
-    gridSettings?: GridSetting
+	headers: string[];
+	gridSettings?: GridSetting;
 }
 
 export interface CardProps {
-    $selected: boolean
+	$selected: boolean;
 }

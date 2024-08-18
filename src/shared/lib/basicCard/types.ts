@@ -1,5 +1,5 @@
 export interface CardContextType {
-    showCard: () => void, 
-    hideCard: () => void, 
-    isCardVisible: boolean
+	showCard: () => void;
+	hideCard: () => void;
+	isCardVisible: boolean;
 }

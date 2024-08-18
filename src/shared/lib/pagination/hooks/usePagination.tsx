@@ -1,11 +1,11 @@
-import { useCallback, useState } from "react";
-import { useAppDispatch } from "shared/lib/store";
-import { getPageFromNext } from "../helpers/pageHelper";
-import { AsyncThunkAction } from "@reduxjs/toolkit";
-import { Filters, PaginationHook } from "./types";
+import { useCallback, useState } from 'react';
+import { useAppDispatch } from 'shared/lib/store';
+import { getPageFromNext } from '../helpers/pageHelper';
+import { AsyncThunkAction } from '@reduxjs/toolkit';
+import { Filters, PaginationHook } from './types';
 
 export function usePagination(
-	fetchData: (filters: Filters) => AsyncThunkAction<any, any, any>
+	fetchData: (filters: Filters) => AsyncThunkAction<any, any, any>,
 ): PaginationHook {
 	const dispatch = useAppDispatch();
 	const [filters, setFilters] = useState<Filters>({ page: 1 });
@@ -13,32 +13,41 @@ export function usePagination(
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [error, setError] = useState<Error | null>(null);
 
-	const fetchDataWithDispatch = useCallback(async (filtersParam?: Filters) => {
-		setIsLoading(true);
-		 try {
-			let currentFilters = filters;
-			if (filtersParam) {
-				currentFilters = filtersParam;
-				setFilters((prevFilters) => ({ ...prevFilters, ...currentFilters }));
-			}
+	const fetchDataWithDispatch = useCallback(
+		async (filtersParam?: Filters) => {
+			setIsLoading(true);
+			try {
+				let currentFilters = filters;
+				if (filtersParam) {
+					currentFilters = filtersParam;
+					setFilters(prevFilters => ({
+						...prevFilters,
+						...currentFilters,
+					}));
+				}
 
-			const response: any = await dispatch(fetchData(currentFilters));
-			const nextPage = getPageFromNext(response.payload.next ?? '');
+				const response: any = await dispatch(fetchData(currentFilters));
+				const nextPage = getPageFromNext(response.payload.next ?? '');
 
-			if (nextPage) {
-				setFilters((prevFilters) => ({ ...prevFilters, page: nextPage }));
-				nextPageExist(true);
-			} else {
-				nextPageExist(false);
+				if (nextPage) {
+					setFilters(prevFilters => ({
+						...prevFilters,
+						page: nextPage,
+					}));
+					nextPageExist(true);
+				} else {
+					nextPageExist(false);
+				}
+
+				setError(null);
+			} catch (err) {
+				setError(err as Error);
+			} finally {
+				setIsLoading(false);
 			}
-			
-			setError(null);
-		} catch (err) {
-			setError(err as Error);
-		} finally {
-			setIsLoading(false);
-		}
-	}, [dispatch, fetchData, filters]);
+		},
+		[dispatch, fetchData, filters],
+	);
 
 	const loadMore = () => {
 		if (!isExistNextPage) {
@@ -49,7 +58,7 @@ export function usePagination(
 	};
 
 	const updateFilters = (newFilters: Partial<Filters>) => {
-		setFilters((prevFilters) => ({ ...prevFilters, ...newFilters, page: 1 }));
+		setFilters(prevFilters => ({ ...prevFilters, ...newFilters, page: 1 }));
 	};
 
 	return {
@@ -57,6 +66,6 @@ export function usePagination(
 		error,
 		updateFilters,
 		fetchDataWithDispatch,
-		loadMore
+		loadMore,
 	};
 }

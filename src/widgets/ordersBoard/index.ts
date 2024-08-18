@@ -1,1 +1,1 @@
-export { OrdersBoard } from "./ui/ordersBoard";
+export { OrdersBoard } from './ui/ordersBoard';

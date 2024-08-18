@@ -1,3 +1,3 @@
-export { withTypographyContainer } from "./withTypography";
-export { Typography } from "./Typography";
-export type { ITypography } from "./types";
+export { withTypographyContainer } from './withTypography';
+export { Typography } from './Typography';
+export type { ITypography } from './types';

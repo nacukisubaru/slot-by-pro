@@ -1,5 +1,5 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 export const NameContainer = styled.div`
-    width: 12vw;
+	width: 12vw;
 `;

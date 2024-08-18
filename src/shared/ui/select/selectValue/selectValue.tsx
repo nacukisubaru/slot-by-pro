@@ -4,57 +4,63 @@ import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
 
 interface SelectValueProps {
-    name?: string,
-    options?: Options<Option>,
-    defaultValue?: Option | null,
-    changeValue?: boolean,
-    onChange?: (newValue: TNewValue) => void,
-    customMenu?: any,
-    customValue?: any,
-    customInput?: any,
-    customControl?: any
+	name?: string;
+	options?: Options<Option>;
+	defaultValue?: Option | null;
+	changeValue?: boolean;
+	onChange?: (newValue: TNewValue) => void;
+	customMenu?: any;
+	customValue?: any;
+	customInput?: any;
+	customControl?: any;
 }
 
-export const SelectValue: FC<SelectValueProps> = ({ 
-    onChange, 
-    options, 
-    defaultValue, 
-    customMenu, 
-    customValue, customControl, customInput 
+export const SelectValue: FC<SelectValueProps> = ({
+	onChange,
+	options,
+	defaultValue,
+	customMenu,
+	customValue,
+	customControl,
+	customInput,
 }) => {
-    const [selectedOption, setSelectedOption] = useState(defaultValue);
-    const changedByDefault = useRef(false);
+	const [selectedOption, setSelectedOption] = useState(defaultValue);
+	const changedByDefault = useRef(false);
 
-    const changeHandler = useCallback((newValue: TNewValue) => {
-        if (newValue) {
-            setSelectedOption(newValue);
-            if (onChange) {
-                onChange(newValue);
-            }
-        }
-    }, [onChange]);
+	const changeHandler = useCallback(
+		(newValue: TNewValue) => {
+			if (newValue) {
+				setSelectedOption(newValue);
+				if (onChange) {
+					onChange(newValue);
+				}
+			}
+		},
+		[onChange],
+	);
 
-    useEffect(() => {
-        if (defaultValue && !changedByDefault.current) {
-            changeHandler(defaultValue);
-            changedByDefault.current = true;
-        }
-    }, [defaultValue, changeHandler]);
+	useEffect(() => {
+		if (defaultValue && !changedByDefault.current) {
+			changeHandler(defaultValue);
+			changedByDefault.current = true;
+		}
+	}, [defaultValue, changeHandler]);
 
-    return (
-        <Select
-            styles={selectStyles}
-            defaultValue={defaultValue}
-            options={options}
-            value={selectedOption}
-            onChange={changeHandler}
-            components={{
-                Menu: customMenu ? customMenu : components.Menu,
-                ValueContainer: customValue ? customValue : components.ValueContainer,
-                Input: customInput ? customInput : components.Input,
-                Control: customControl ? customControl : components.Control,
-            }}
-            
-        />
-    );
-}
+	return (
+		<Select
+			styles={selectStyles}
+			defaultValue={defaultValue}
+			options={options}
+			value={selectedOption}
+			onChange={changeHandler}
+			components={{
+				Menu: customMenu ? customMenu : components.Menu,
+				ValueContainer: customValue
+					? customValue
+					: components.ValueContainer,
+				Input: customInput ? customInput : components.Input,
+				Control: customControl ? customControl : components.Control,
+			}}
+		/>
+	);
+};

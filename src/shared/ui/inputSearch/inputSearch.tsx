@@ -1,44 +1,47 @@
-import { ChangeEvent, FC, useEffect, useState } from "react";
-import { Close, Input, InputWrapper } from "./styles";
-import { CloseIconButton } from "../buttons/iconButtons/closeButton";
+import { ChangeEvent, FC, useEffect, useState } from 'react';
+import { Close, Input, InputWrapper } from './styles';
+import { CloseIconButton } from '../buttons/iconButtons/closeButton';
 
 interface InputSearchProps {
-    onChange: (event: ChangeEvent<HTMLInputElement>) => void;
-    clear?: boolean
+	onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+	clear?: boolean;
 }
 
-export const InputSearch: FC<InputSearchProps> = ({ onChange, clear = false }) => {
-    const [inputValue, setInputValue] = useState('');
+export const InputSearch: FC<InputSearchProps> = ({
+	onChange,
+	clear = false,
+}) => {
+	const [inputValue, setInputValue] = useState('');
 
-    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setInputValue(event.target.value);
-        onChange(event);
-    };
+	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+		setInputValue(event.target.value);
+		onChange(event);
+	};
 
-    const handleClear = () => {
-        setInputValue('');
-        onChange({ target: { value: '' } } as ChangeEvent<HTMLInputElement>);
-    };
+	const handleClear = () => {
+		setInputValue('');
+		onChange({ target: { value: '' } } as ChangeEvent<HTMLInputElement>);
+	};
 
-    useEffect(() => {
-        if (clear) {
-            setInputValue('');
-        }
-    }, [clear]);
+	useEffect(() => {
+		if (clear) {
+			setInputValue('');
+		}
+	}, [clear]);
 
-    return (
-        <InputWrapper>
-            <Input
-                role="input-search"
-                value={inputValue}
-                onChange={handleChange}
-                autoComplete="off"
-            />
-            {inputValue && (
-                <Close>
-                    <CloseIconButton onClick={handleClear} />
-                </Close>
-            )}
-        </InputWrapper>
-    );
+	return (
+		<InputWrapper>
+			<Input
+				role="input-search"
+				value={inputValue}
+				onChange={handleChange}
+				autoComplete="off"
+			/>
+			{inputValue && (
+				<Close>
+					<CloseIconButton onClick={handleClear} />
+				</Close>
+			)}
+		</InputWrapper>
+	);
 };

@@ -1,8 +1,6 @@
-import { FC, InputHTMLAttributes } from "react";
-import { InputText } from "./styles";
+import { FC, InputHTMLAttributes } from 'react';
+import { InputText } from './styles';
 
-export const Input:FC<InputHTMLAttributes<HTMLInputElement>> = (props) => {
-    return (
-        <InputText {...props} autoComplete="off" />
-    );
-}
+export const Input: FC<InputHTMLAttributes<HTMLInputElement>> = props => {
+	return <InputText {...props} autoComplete="off" />;
+};

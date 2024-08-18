@@ -1,39 +1,39 @@
-import { createSelector } from "@reduxjs/toolkit";
-import { Tag, TagsState } from "./types";
+import { createSelector } from '@reduxjs/toolkit';
+import { Tag, TagsState } from './types';
 
 const selectBase = createSelector(
-    (state: RootState) => state,
-    (state: RootState) => state.tagsReducer
+	(state: RootState) => state,
+	(state: RootState) => state.tagsReducer,
 );
 
 export const selectTagsForPerson = createSelector(
-    selectBase,
-    (state: TagsState) => state.tagsForPerson
+	selectBase,
+	(state: TagsState) => state.tagsForPerson,
 );
 
 export const selectTagsForOrder = createSelector(
-    selectBase,
-    (state: TagsState) => state.tagsForOrder
+	selectBase,
+	(state: TagsState) => state.tagsForOrder,
 );
 
 export const selectTagsForPersonMap = createSelector(
-    selectTagsForPerson,
-    (tags: Tag[]) => {
-        const map = new Map<string, string>();
-        tags.forEach(tag => {
-            map.set(tag.name, tag.color);
-        });
-        return map;
-    }
+	selectTagsForPerson,
+	(tags: Tag[]) => {
+		const map = new Map<string, string>();
+		tags.forEach(tag => {
+			map.set(tag.name, tag.color);
+		});
+		return map;
+	},
 );
 
 export const selectTagsForOrderMap = createSelector(
-    selectTagsForOrder,
-    (tags: Tag[]) => {
-        const map = new Map<string, string>();
-        tags.forEach(tag => {
-            map.set(tag.name, tag.color);
-        });
-        return map;
-    }
+	selectTagsForOrder,
+	(tags: Tag[]) => {
+		const map = new Map<string, string>();
+		tags.forEach(tag => {
+			map.set(tag.name, tag.color);
+		});
+		return map;
+	},
 );

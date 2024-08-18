@@ -1,53 +1,54 @@
-import { screen, render, fireEvent  } from "@testing-library/react"
-import { it, expect, describe } from 'vitest'
-import { formatDateToDaysRangeStr, formatWithLocale } from "shared/lib/datepicker/dateHelper";
-import { addDays } from "date-fns";
-import { DatePickerRange } from "./datePickerRange";
+import { screen, render, fireEvent } from '@testing-library/react';
+import { it, expect, describe } from 'vitest';
+import {
+	formatDateToDaysRangeStr,
+	formatWithLocale,
+} from 'shared/lib/datepicker/dateHelper';
+import { addDays } from 'date-fns';
+import { DatePickerRange } from './datePickerRange';
 
 describe('<DatePickerRange />', () => {
-    it('open and close calendar', () => {
-        render(<DatePickerRange />);
-        const dateInput = screen.getByRole("date-input");
-        expect(dateInput).toBeInTheDocument();
-        
-        expect(screen.queryByRole("calendar")).not.toBeInTheDocument();
-        fireEvent.click(dateInput);
-        expect(screen.queryByRole("calendar")).toBeInTheDocument();
-        fireEvent.click(dateInput);
-        expect(screen.queryByRole("calendar")).not.toBeInTheDocument();
-    });
+	it('open and close calendar', () => {
+		render(<DatePickerRange />);
+		const dateInput = screen.getByRole('date-input');
+		expect(dateInput).toBeInTheDocument();
 
-    it('switch date in calendar', () => {
-        render(<DatePickerRange />);
+		expect(screen.queryByRole('calendar')).not.toBeInTheDocument();
+		fireEvent.click(dateInput);
+		expect(screen.queryByRole('calendar')).toBeInTheDocument();
+		fireEvent.click(dateInput);
+		expect(screen.queryByRole('calendar')).not.toBeInTheDocument();
+	});
 
-        const dateInput = screen.getByRole("date-input");
-        expect(dateInput).toBeInTheDocument();
-        fireEvent.click(dateInput);
+	it('switch date in calendar', () => {
+		render(<DatePickerRange />);
 
-        const day = new Date();
-        const nextDay = addDays(day, 1);
-        const today = screen.getByText(formatWithLocale(day, `dd`));
-        const tomorrow = screen.getByText(formatWithLocale(nextDay, `dd`));
+		const dateInput = screen.getByRole('date-input');
+		expect(dateInput).toBeInTheDocument();
+		fireEvent.click(dateInput);
 
-        fireEvent.click(today);
+		const day = new Date();
+		const nextDay = addDays(day, 1);
+		const today = screen.getByText(formatWithLocale(day, `dd`));
+		const tomorrow = screen.getByText(formatWithLocale(nextDay, `dd`));
 
-        const formatDateToday = formatDateToDaysRangeStr({
-            from: day
-        });
-       
-        const formatDateTomorrow = formatDateToDaysRangeStr({
-            from: day,
-            to: nextDay
-        });
+		fireEvent.click(today);
 
-        const dateTodaySelect = screen.getByDisplayValue(formatDateToday);
-        expect(dateTodaySelect).toBeInTheDocument();
+		const formatDateToday = formatDateToDaysRangeStr({
+			from: day,
+		});
 
-        fireEvent.click(tomorrow);
+		const formatDateTomorrow = formatDateToDaysRangeStr({
+			from: day,
+			to: nextDay,
+		});
 
-        const dateTomorrowSelect = screen.getByDisplayValue(formatDateTomorrow);
-        expect(dateTomorrowSelect).toBeInTheDocument();
-    });
+		const dateTodaySelect = screen.getByDisplayValue(formatDateToday);
+		expect(dateTodaySelect).toBeInTheDocument();
 
+		fireEvent.click(tomorrow);
 
-})
+		const dateTomorrowSelect = screen.getByDisplayValue(formatDateTomorrow);
+		expect(dateTomorrowSelect).toBeInTheDocument();
+	});
+});

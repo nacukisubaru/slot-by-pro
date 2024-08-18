@@ -1,43 +1,41 @@
-import { useEffect, useState } from "react";
-import { Preloader, PreloaderContainer } from "./styles";
-import { WithPreloaderHOC } from ".";
+import { useEffect, useState } from 'react';
+import { Preloader, PreloaderContainer } from './styles';
+import { WithPreloaderHOC } from '.';
 
 export function withPreloader<P extends WithPreloaderHOC>(
-    Component: React.ComponentType<P>,
-    PreloaderSpinnerContainer = PreloaderContainer,
-    PreloaderSpinner: React.ComponentType = Preloader,
+	Component: React.ComponentType<P>,
+	PreloaderSpinnerContainer = PreloaderContainer,
+	PreloaderSpinner: React.ComponentType = Preloader,
 ) {
-    return (props: Omit<P, keyof WithPreloaderHOC> & WithPreloaderHOC) => {
-        const [showPreloader, setShowPreloader] = useState(true);
-        const {isLoading, error, ...restProps} = props;
+	return (props: Omit<P, keyof WithPreloaderHOC> & WithPreloaderHOC) => {
+		const [showPreloader, setShowPreloader] = useState(true);
+		const { isLoading, error, ...restProps } = props;
 
-        useEffect(() => {
-           
-            let timer: NodeJS.Timeout;
-            if (isLoading) {
-                setShowPreloader(true);
-            } else {
-                timer = setTimeout(() => {
-                    setShowPreloader(false);
-                }, 500);
-            }
+		useEffect(() => {
+			let timer: NodeJS.Timeout;
+			if (isLoading) {
+				setShowPreloader(true);
+			} else {
+				timer = setTimeout(() => {
+					setShowPreloader(false);
+				}, 500);
+			}
 
-            return () => clearTimeout(timer);
-            
-        }, [isLoading]);
+			return () => clearTimeout(timer);
+		}, [isLoading]);
 
-        return (<>
-            {showPreloader ? (
-                <PreloaderSpinnerContainer>
-                    <PreloaderSpinner />
-                </PreloaderSpinnerContainer>
-            ) : !error && (
-                <Component {...(restProps as P)} />
-            )}
+		return (
+			<>
+				{showPreloader ? (
+					<PreloaderSpinnerContainer>
+						<PreloaderSpinner />
+					</PreloaderSpinnerContainer>
+				) : (
+					!error && <Component {...(restProps as P)} />
+				)}
 
-            {error && (
-                <div>Извините кажется произошла ошибка</div>
-            )}
-        </>);
-    }
+				{error && <div>Извините кажется произошла ошибка</div>}
+			</>
+		);
+	};
 }

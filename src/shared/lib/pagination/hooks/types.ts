@@ -1,28 +1,28 @@
 export interface FetchResponse {
-    payload: Payload
+	payload: Payload;
 }
 
 export interface Payload {
-    results: unknown[];
-    next?: string;
+	results: unknown[];
+	next?: string;
 }
 
 export interface DataItem {
-    id: number;
-    name: string;
+	id: number;
+	name: string;
 }
 
 export interface Filters {
-    page: number;
-    [key: string]: any;
+	page: number;
+	[key: string]: any;
 }
 
 export type TUpdateFiltersFunc = (newFilters: Partial<Filters>) => void;
 
 export interface PaginationHook {
-    isLoading: boolean;
-    error: Error | null;
-    updateFilters: TUpdateFiltersFunc;
-    fetchDataWithDispatch: (filtersParam?: Filters) => void;
-    loadMore: () => void;
+	isLoading: boolean;
+	error: Error | null;
+	updateFilters: TUpdateFiltersFunc;
+	fetchDataWithDispatch: (filtersParam?: Filters) => void;
+	loadMore: () => void;
 }

@@ -1,47 +1,43 @@
-import { FC, MutableRefObject, useEffect } from "react";
-import { useDatePicker } from "shared/lib/datepicker";
-import { DatePickerInput } from "shared/ui/datepicker"
-import { SelectDayFunction } from "../lib/types";
-import { useGetSlotsByDate } from "../lib/useGetSlotsByDate";
+import { FC, MutableRefObject, useEffect } from 'react';
+import { useDatePicker } from 'shared/lib/datepicker';
+import { DatePickerInput } from 'shared/ui/datepicker';
+import { SelectDayFunction } from '../lib/types';
+import { useGetSlotsByDate } from '../lib/useGetSlotsByDate';
 
 interface DatePickerProps {
-    selectDateRef?: MutableRefObject<SelectDayFunction>
+	selectDateRef?: MutableRefObject<SelectDayFunction>;
 }
 
-export const DatePicker: FC<DatePickerProps> = ({
-    selectDateRef
-}) => {
+export const DatePicker: FC<DatePickerProps> = ({ selectDateRef }) => {
+	const { getSlotsByDate } = useGetSlotsByDate();
 
-    const {getSlotsByDate} = useGetSlotsByDate();
+	const {
+		selectedDate,
+		isOpenCalendar,
+		openCalendar,
+		selectDayAndCloseCalendar,
+		selectDay,
+		nextDay,
+		prevDay,
+	} = useDatePicker({ select: getSlotsByDate });
 
-    const {
-        selectedDate,
-        isOpenCalendar,
-        openCalendar,
-        selectDayAndCloseCalendar,
-        selectDay,
-        nextDay,
-        prevDay
-    } = useDatePicker({ select: getSlotsByDate });
+	useEffect(() => {
+		if (selectDateRef && selectDateRef.current) {
+			selectDateRef.current = selectDay;
+		}
+	}, [selectDateRef, selectDay]);
 
-  
-    useEffect(() => {
-        if (selectDateRef && selectDateRef.current) {
-            selectDateRef.current = selectDay;
-        }
-    }, [selectDateRef, selectDay]);
-
-    return (
-        <div data-testid="date-picker-input">
-            <DatePickerInput
-                leftControlClick={prevDay}
-                rightControlClick={nextDay}
-                dateTextClick={openCalendar}
-                onSelect={selectDayAndCloseCalendar}
-                onMonthChange={selectDay}
-                isOpenCalendar={isOpenCalendar}
-                selected={selectedDate}
-            />
-        </div>
-    )
-}
+	return (
+		<div data-testid="date-picker-input">
+			<DatePickerInput
+				leftControlClick={prevDay}
+				rightControlClick={nextDay}
+				dateTextClick={openCalendar}
+				onSelect={selectDayAndCloseCalendar}
+				onMonthChange={selectDay}
+				isOpenCalendar={isOpenCalendar}
+				selected={selectedDate}
+			/>
+		</div>
+	);
+};

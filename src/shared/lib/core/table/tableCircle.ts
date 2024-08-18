@@ -2,7 +2,7 @@ import { COLORS } from '../constants';
 import { Group } from 'konva/lib/Group';
 import { Circle } from 'konva/lib/shapes/Circle';
 
-class TableCircle{
+class TableCircle {
 	options: any = {};
 	draggable = true;
 	element = new Group({
@@ -16,11 +16,11 @@ class TableCircle{
 		m: 35,
 		l: 40,
 		xl: 50,
-	}
+	};
 
 	radius: any = this.sizes.s;
 
-	constructor(options = {}){
+	constructor(options = {}) {
 		this.options = options;
 
 		this.initShape();
@@ -28,9 +28,9 @@ class TableCircle{
 		this.reorder();
 	}
 
-	private initShape(){
-		this.radius = this.sizes[`${this.options.size}`]
-		
+	private initShape() {
+		this.radius = this.sizes[`${this.options.size}`];
+
 		this.shape = new Circle({
 			x: 0,
 			y: 0,
@@ -43,7 +43,7 @@ class TableCircle{
 		this.element.add(this.shape);
 	}
 
-	private initSeats(){
+	private initSeats() {
 		const TAU = Math.PI * 2;
 		let seats = new Group();
 		this.seats = seats;
@@ -55,20 +55,16 @@ class TableCircle{
 				radius: 10,
 				fill: COLORS.SEATS.INACTIVE,
 			});
-			seat.y(Math.cos(i * (TAU / this.options.capacity) ) * this.radius );
-			seat.x(Math.sin(i * (TAU / this.options.capacity) ) * this.radius );
-
+			seat.y(Math.cos(i * (TAU / this.options.capacity)) * this.radius);
+			seat.x(Math.sin(i * (TAU / this.options.capacity)) * this.radius);
 
 			seats.add(seat);
-
 		}
 
 		this.element.add(seats);
-
 	}
 
-
-	private reorder(){
+	private reorder() {
 		this.element.children[1].zIndex(0);
 	}
 }

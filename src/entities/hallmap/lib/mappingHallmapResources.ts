@@ -1,45 +1,50 @@
-import { HallmapResources, HallmapTable, LayoutItem } from "../model/types";
+import { HallmapResources, HallmapTable, LayoutItem } from '../model/types';
 
 export const mapResourcesHallmap = ({
-    resources,
-    resourceTypes,
-    layoutItems
+	resources,
+	resourceTypes,
+	layoutItems,
 }: HallmapResources) => {
-    if ((!resources || !resources.length) ||
-        (!resourceTypes || !resourceTypes.length) ||
-        (!layoutItems || !layoutItems.length)) {
-        return false;
-    }
-  
-    const layoutItemsMap = new Map();
-    layoutItems.map(item => {
-        layoutItemsMap.set(item.resource, item);
-    })
+	if (
+		!resources ||
+		!resources.length ||
+		!resourceTypes ||
+		!resourceTypes.length ||
+		!layoutItems ||
+		!layoutItems.length
+	) {
+		return false;
+	}
 
-    const resourceTypesMap = new Map();
-    resourceTypes.map(type => {
-        resourceTypesMap.set(type.id, type);
-    })
+	const layoutItemsMap = new Map();
+	layoutItems.map(item => {
+		layoutItemsMap.set(item.resource, item);
+	});
 
-    const hallmapTables: HallmapTable[] = [];
-    resources.map(resource => {
-        const layoutItem: LayoutItem = layoutItemsMap.get(resource.id);
-        
-        let config = layoutItem.config;
-        if (config && !config.x && !config.y) {
-            config = null;
-        }
+	const resourceTypesMap = new Map();
+	resourceTypes.map(type => {
+		resourceTypesMap.set(type.id, type);
+	});
 
-        const resourceType = resourceTypesMap.get(resource.resource_type);
+	const hallmapTables: HallmapTable[] = [];
+	resources.map(resource => {
+		const layoutItem: LayoutItem = layoutItemsMap.get(resource.id);
 
-        const hallmapTable: HallmapTable = {
-            resourceType,
-            resource,
-            config
-        };
+		let config = layoutItem.config;
+		if (config && !config.x && !config.y) {
+			config = null;
+		}
 
-        hallmapTables.push(hallmapTable);
-    })
-    
-    return hallmapTables;
-}
+		const resourceType = resourceTypesMap.get(resource.resource_type);
+
+		const hallmapTable: HallmapTable = {
+			resourceType,
+			resource,
+			config,
+		};
+
+		hallmapTables.push(hallmapTable);
+	});
+
+	return hallmapTables;
+};

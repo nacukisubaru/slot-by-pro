@@ -1,109 +1,119 @@
-import { renderHook, act } from "@testing-library/react"
-import { it, expect, describe } from 'vitest'
-import { addDays, subDays } from "date-fns";
+import { renderHook, act } from '@testing-library/react';
+import { it, expect, describe } from 'vitest';
+import { addDays, subDays } from 'date-fns';
 import { useDatePicker } from 'shared/lib/datepicker';
 
 describe('useDatePicker', () => {
- 
-    it('open and close calendar', () => {
+	it('open and close calendar', () => {
+		const { result } = renderHook(useDatePicker);
 
-        const { result } = renderHook(useDatePicker);
+		act(() => {
+			result.current.openCalendar();
+		});
 
-        act(() => {
-            result.current.openCalendar();
-        });
+		expect(result.current.isOpenCalendar).toBe(true);
 
-        expect(result.current.isOpenCalendar).toBe(true);
+		act(() => {
+			result.current.openCalendar();
+		});
 
-        act(() => {
-            result.current.openCalendar();
-        });
+		expect(result.current.isOpenCalendar).toBe(false);
+	});
 
-        expect(result.current.isOpenCalendar).toBe(false);
-    });
+	it('next and previous date change', () => {
+		const { result } = renderHook(useDatePicker);
 
-    it('next and previous date change', () => {
+		act(() => {
+			result.current.nextDay();
+		});
 
-        const { result } = renderHook(useDatePicker);
+		const nextDate = addDays(new Date(), 1);
+		const nextDateString = nextDate.toLocaleDateString();
+		expect(result.current.selectedDate?.toLocaleDateString()).toBe(
+			nextDateString,
+		);
 
-        act(() => {
-            result.current.nextDay();
-        });
+		act(() => {
+			result.current.prevDay();
+		});
 
-        const nextDate = addDays(new Date(), 1);
-        const nextDateString = nextDate.toLocaleDateString();
-        expect(result.current.selectedDate?.toLocaleDateString()).toBe(nextDateString);
+		const prevDate = subDays(nextDate, 1);
+		const prevDateString = prevDate.toLocaleDateString();
+		expect(result.current.selectedDate?.toLocaleDateString()).toBe(
+			prevDateString,
+		);
+	});
 
-        act(() => {
-            result.current.prevDay();
-        });
+	it('select day and set day test', () => {
+		const { result } = renderHook(useDatePicker);
 
-        const prevDate = subDays(nextDate, 1);
-        const prevDateString = prevDate.toLocaleDateString();
-        expect(result.current.selectedDate?.toLocaleDateString()).toBe(prevDateString);
+		const nextDate = addDays(new Date(), 1);
+		const nextDateString = nextDate.toLocaleDateString();
 
-    });
+		act(() => {
+			result.current.setDay(new Date());
+		});
 
-    it('select day and set day test', () => {
+		expect(result.current.selectedDate?.toLocaleDateString()).toBe(
+			nextDateString,
+		);
 
-        const { result } = renderHook(useDatePicker);
-        
-        const nextDate = addDays(new Date(), 1);
-        const nextDateString = nextDate.toLocaleDateString();
+		act(() => {
+			result.current.setDay(new Date(), 'minus');
+		});
 
-        act(() => {
-            result.current.setDay(new Date());
-        });
+		const prevDate = subDays(new Date(), 1).toLocaleDateString();
+		expect(result.current.selectedDate?.toLocaleDateString()).toBe(
+			prevDate,
+		);
 
-        expect(result.current.selectedDate?.toLocaleDateString()).toBe(nextDateString);
+		act(() => {
+			result.current.setDay(new Date(), 'minus');
+		});
 
-        act(() => {
-            result.current.setDay(new Date(), 'minus')
-        });
- 
-        const prevDate = subDays(new Date(), 1).toLocaleDateString();
-        expect(result.current.selectedDate?.toLocaleDateString()).toBe(prevDate);
+		act(() => {
+			result.current.selectDay(new Date());
+		});
 
-        act(() => {
-            result.current.setDay(new Date(), 'minus')
-        });
+		expect(result.current.selectedDate?.toLocaleDateString()).toBe(
+			new Date().toLocaleDateString(),
+		);
+	});
 
-        act(() => {
-            result.current.selectDay(new Date())
-        });
+	it('select day and close', () => {
+		const { result } = renderHook(useDatePicker);
 
-        expect(result.current.selectedDate?.toLocaleDateString()).toBe(new Date().toLocaleDateString());
-    })
+		act(() => {
+			result.current.openCalendar();
+			result.current.selectDayAndCloseCalendar(subDays(new Date(), 1));
+		});
 
-    it('select day and close', () => {
-        const { result } = renderHook(useDatePicker);
+		expect(result.current.isOpenCalendar).toBe(false);
+		expect(result.current.selectedDate?.toLocaleDateString()).toBe(
+			subDays(new Date(), 1).toLocaleDateString(),
+		);
+	});
 
-        act(() => {
-            result.current.openCalendar();
-            result.current.selectDayAndCloseCalendar(subDays(new Date(), 1));
-        });
+	it('select days range and close', () => {
+		const { result } = renderHook(useDatePicker);
 
-        expect(result.current.isOpenCalendar).toBe(false);
-        expect(result.current.selectedDate?.toLocaleDateString()).toBe(subDays(new Date(), 1).toLocaleDateString());
-    })
+		act(() => {
+			result.current.openCalendar();
+			result.current.selectDaysRangeAndCloseCalendar({
+				from: subDays(new Date(), 1),
+				to: new Date(),
+			});
+		});
 
-    it('select days range and close', () => {
-        const { result } = renderHook(useDatePicker);
+		expect(result.current.isOpenCalendar).toBe(false);
 
-        act(() => {
-            result.current.openCalendar();
-            result.current.selectDaysRangeAndCloseCalendar({from: subDays(new Date(), 1), to: new Date()})
-        });
+		const daysRange = result.current.daysRange;
+		const from =
+			daysRange && daysRange.from && daysRange.from.toLocaleDateString();
+		const to =
+			daysRange && daysRange.to && daysRange.to.toLocaleDateString();
 
-        expect(result.current.isOpenCalendar).toBe(false);
-
-        const daysRange = result.current.daysRange;
-        const from = daysRange && daysRange.from && daysRange.from.toLocaleDateString();
-        const to = daysRange && daysRange.to && daysRange.to.toLocaleDateString();
-
-        expect(from).toBe(subDays(new Date(), 1).toLocaleDateString());
-        expect(to).toBe(new Date().toLocaleDateString());
-    })
-
+		expect(from).toBe(subDays(new Date(), 1).toLocaleDateString());
+		expect(to).toBe(new Date().toLocaleDateString());
+	});
 });
-

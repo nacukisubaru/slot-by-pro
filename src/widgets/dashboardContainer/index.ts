@@ -1,1 +1,1 @@
-export { DashboardContainer } from "./ui/dashboardContainer";
+export { DashboardContainer } from './ui/dashboardContainer';

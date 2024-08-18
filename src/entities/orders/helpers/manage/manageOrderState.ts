@@ -1,17 +1,26 @@
-import { Order, OrderGroup } from "entities/orders/model/types";
-import { formatWithLocale } from "shared/lib/datepicker";
-import { extractDate, formatTime, FormatTimeObject } from "shared/lib/time";
+import { Order, OrderGroup } from 'entities/orders/model/types';
+import { formatWithLocale } from 'shared/lib/datepicker';
+import { extractDate, formatTime, FormatTimeObject } from 'shared/lib/time';
 
-export const groupOrdersByDate = (ordersList: Order[], state: { ordersGroups: OrderGroup[] }) => {
+export const groupOrdersByDate = (
+	ordersList: Order[],
+	state: { ordersGroups: OrderGroup[] },
+) => {
 	const newOrdersMap = new Map<string, Map<string, Order[]>>();
 	const newOrdersGroups: OrderGroup[] = [];
 	const ordersGroupsLength = state.ordersGroups.length;
-	const lastOrderTable = ordersGroupsLength > 0 ? state.ordersGroups[ordersGroupsLength - 1] : null;
+	const lastOrderTable =
+		ordersGroupsLength > 0
+			? state.ordersGroups[ordersGroupsLength - 1]
+			: null;
 	const ordersMap = new Map<string, Order[]>();
 
-	ordersList.forEach((order) => {
+	ordersList.forEach(order => {
 		const [date] = extractDate(order.dt_start);
-		const formattedTime = formatTime({ time: order.dt_start, byUtc: true }) as FormatTimeObject;
+		const formattedTime = formatTime({
+			time: order.dt_start,
+			byUtc: true,
+		}) as FormatTimeObject;
 		const orderDate = formatWithLocale(new Date(date), 'dd MMMM yyyy');
 		const orderTime = formattedTime.time;
 
@@ -42,11 +51,12 @@ export const groupOrdersByDate = (ordersList: Order[], state: { ordersGroups: Or
 		lastOrderTable.orders.forEach(orderTable => {
 			const orderByTime = ordersMap.get(orderTable.time);
 			if (orderByTime) {
-				console.log({orderByTime})
-				orderTable.ordersList = orderTable.ordersList.concat(orderByTime);
+				console.log({ orderByTime });
+				orderTable.ordersList =
+					orderTable.ordersList.concat(orderByTime);
 				ordersMap.delete(orderTable.time);
 			}
-		})
+		});
 
 		Object.entries(ordersMap).forEach(([time, ordersList]) => {
 			lastOrderTable.orders.push({ time, ordersList });
@@ -58,8 +68,8 @@ export const groupOrdersByDate = (ordersList: Order[], state: { ordersGroups: Or
 			date,
 			orders: Array.from(timeMap.entries()).map(([time, ordersList]) => ({
 				time,
-				ordersList
-			}))
+				ordersList,
+			})),
 		});
 	});
 

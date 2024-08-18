@@ -1,12 +1,10 @@
-import { FC, ReactNode } from "react";
-import { CircleButton } from "./style";
+import { FC, ReactNode } from 'react';
+import { CircleButton } from './style';
 
 interface ProfileButton {
-    children: ReactNode
+	children: ReactNode;
 }
 
-export const ProfileButton: FC<ProfileButton> = ({children}) => {
-    return (
-        <CircleButton>{children}</CircleButton>
-    );
-}
+export const ProfileButton: FC<ProfileButton> = ({ children }) => {
+	return <CircleButton>{children}</CircleButton>;
+};

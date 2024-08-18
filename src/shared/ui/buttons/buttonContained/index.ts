@@ -1,1 +1,1 @@
-export {ButtonContained} from './buttonContained';
+export { ButtonContained } from './buttonContained';

@@ -1,1 +1,1 @@
-export {InputSearch} from "./inputSearch";
+export { InputSearch } from './inputSearch';
