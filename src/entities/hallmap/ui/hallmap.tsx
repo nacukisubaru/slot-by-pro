@@ -16,7 +16,7 @@ import {
 import { HallmapContainer } from './styles';
 import { Stage } from 'konva/lib/Stage';
 import { ResourcesFree, ResourcesState, TMode } from '../model/types';
-import { isResourceState } from '../lib/isResourceState';
+import { isResourceState } from '../lib/helpers/resources/isResourceState';
 import { Order } from 'entities/orders';
 import { useOrderResources } from '../lib/hooks/useOrderResources';
 

@@ -15,7 +15,7 @@ import {
 } from 'entities/orders';
 import { useEffect, useState } from 'react';
 import { useBookingSlots } from 'features/booking/slots';
-import { useClientForm } from 'features/booking/clientInfo';
+import { useClientForm } from 'features/booking/BookingClientForm';
 
 export const Footer = () => {
 	const isConflict = useAppSelector(selectisConflict);
