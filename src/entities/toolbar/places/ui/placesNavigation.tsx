@@ -31,16 +31,14 @@ export const PlacesNavigation: FC<PlacesNavigationProps> = ({
 
 	const selectPlaceHandler = (placeId: number) => {
 		setSelectedItem(placeId);
+		selectTablesByPlace(placeId);
 	};
 
-	const selectTablesByPlace = useCallback(
-		(place: number) => {
-			if (hallmap) {
-				hallmap.focusOnTablesByPlace(place);
-			}
-		},
-		[hallmap],
-	);
+	const selectTablesByPlace = useCallback((place: number) => {
+		if (hallmap) {
+			hallmap.focusOnTablesByPlace(place);
+		}
+	}, [hallmap]);
 
 	useEffect(() => {
 		if (hallmap) {

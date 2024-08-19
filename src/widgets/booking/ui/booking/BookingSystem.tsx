@@ -11,7 +11,7 @@ export const BookingSystem = () => {
 			<PersonBook />
 			<FlexContainer $show={!isOpenPersonBook}>
 				<ResourcesPanel />
-				<HallmapManager 
+				<HallmapManager
 					hallmapId="hallmap-modal"
 					hallmapContainerId="hallmap-modal-container"
 					mode="select"

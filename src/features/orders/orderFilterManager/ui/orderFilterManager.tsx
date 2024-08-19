@@ -1,3 +1,3 @@
 export const OrderFilterManager = () => {
-    return (<></>);
-}
+	return <></>;
+};

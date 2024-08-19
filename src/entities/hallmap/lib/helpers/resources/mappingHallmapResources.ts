@@ -1,4 +1,8 @@
-import { HallmapResources, HallmapTable, LayoutItem } from '../../../model/types';
+import {
+	HallmapResources,
+	HallmapTable,
+	LayoutItem,
+} from '../../../model/types';
 
 export const mapResourcesHallmap = ({
 	resources,

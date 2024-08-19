@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { mappingTimeslots } from './mapping/mappingTimeslots';
-import { Timeslot } from '../../model/types';
+import { mappingTimeslots } from './mappingTimeslots';
+import { Timeslot } from '../../../model/types';
 import { FREE_SLOT } from 'shared/consts/styleValues';
 
 // Мок функции formatTime

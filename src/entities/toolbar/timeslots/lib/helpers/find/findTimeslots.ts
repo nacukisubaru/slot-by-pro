@@ -1,5 +1,4 @@
-import { TimeslotMapItem, TimeslotsMap } from "entities/toolbar/timeslots";
-
+import { TimeslotMapItem, TimeslotsMap } from 'entities/toolbar/timeslots';
 
 export const getTimeslotByHours = (
 	timeslotsMap: TimeslotsMap[],

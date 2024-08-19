@@ -1,1 +1,1 @@
-export { HallmapManager } from "./ui/hallmapManager";
+export { HallmapManager } from './ui/hallmapManager';

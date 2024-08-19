@@ -1,1 +1,1 @@
-export { HallmapEventDashboard } from "./ui/hallmapEventDashboard";
+export { HallmapEventDashboard } from './ui/hallmapEventDashboard';

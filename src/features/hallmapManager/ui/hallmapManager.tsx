@@ -34,11 +34,10 @@ export const HallmapManager: FC<HallmapTablesProps> = ({
 		}
 	}, [selectedResources, dispatch]);
 
-
 	return (
 		<HallmapWrapper id={hallmapContainerId}>
 			<PlacesNavigation
-                hallmap={hallmap}
+				hallmap={hallmap}
 				sendRequestToGetPlaces={sendRequestToGetResources}
 			/>
 			<Hallmap

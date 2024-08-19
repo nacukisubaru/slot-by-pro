@@ -1,5 +1,8 @@
 import { BookingForm } from 'features/booking/bookingForm';
-import { ClientFormProvider, BookingClientForm} from 'features/booking/BookingClientForm';
+import {
+	ClientFormProvider,
+	BookingClientForm,
+} from 'features/booking/BookingClientForm';
 import { BookingDateTime } from 'features/booking/bookingDateTime';
 import { BookingSlotsProvider, BookingSlots } from 'features/booking/slots';
 import { Panel } from 'shared/ui/panel';

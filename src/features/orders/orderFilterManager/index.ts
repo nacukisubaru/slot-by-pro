@@ -1,1 +1,1 @@
-export { OrderFilterManager } from "./ui/orderFilterManager";
+export { OrderFilterManager } from './ui/orderFilterManager';

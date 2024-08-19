@@ -1,4 +1,4 @@
-import { ResourcesState } from "entities/hallmap/model/types";
+import { ResourcesState } from 'entities/hallmap/model/types';
 
 export const isResourceState = (resource: any): resource is ResourcesState => {
 	return (

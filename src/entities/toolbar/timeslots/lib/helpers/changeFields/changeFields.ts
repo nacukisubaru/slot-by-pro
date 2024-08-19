@@ -1,6 +1,6 @@
 import { formatTime } from 'shared/lib/time';
 import { TimeslotMapItem, TimeslotsMap } from '../../../model/types';
-import { getTimeslotByField, getTimeslotByHours } from '../findTimeslots';
+import { getTimeslotByField, getTimeslotByHours } from '../find/findTimeslots';
 
 interface ByFieldParams {
 	field: string;
