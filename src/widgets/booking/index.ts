@@ -1,1 +1,1 @@
-export { Booking } from "./ui/booking/booking";
+export { Booking } from './ui/booking/booking';

@@ -1,5 +1,5 @@
-import { MAIN_BG_COLOR, MAIN_COLOR, MAIN_HOVER_COLOR } from "shared/consts";
-import { createGlobalStyle } from "styled-components";
+import { MAIN_BG_COLOR, MAIN_COLOR, MAIN_HOVER_COLOR } from 'shared/consts';
+import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`
    

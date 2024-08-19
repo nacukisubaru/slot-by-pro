@@ -1,105 +1,105 @@
-import { useState } from "react";
-import { DateRange } from "react-day-picker";
-import { TDay, TDaysRange } from "shared/types";
-import { formatWithLocale } from "./dateHelper";
-import { useOutsideClickClose } from "./useOutsideClickClose";
+import { useState } from 'react';
+import { DateRange } from 'react-day-picker';
+import { TDay, TDaysRange } from 'shared/types';
+import { formatWithLocale } from './dateHelper';
+import { useOutsideClickClose } from './useOutsideClickClose';
 
 interface useDatePickerParams {
-    select?: (date: Date) => void | Promise<any>, 
-    selectRange?: (date: TDaysRange) => void
+	select?: (date: Date) => void | Promise<any>;
+	selectRange?: (date: TDaysRange) => void;
 }
 
 export const useDatePicker = (params?: useDatePickerParams) => {
-    const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
-    const [daysRange, setDaysRange] = useState<DateRange | undefined>();
-    const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
-    
-    const closeCalendar = () => {
-        if (isOpenCalendar) {
-            setOpenCalendar(false);
-        }
-    }
+	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
+	const [daysRange, setDaysRange] = useState<DateRange | undefined>();
+	const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
 
-    useOutsideClickClose(closeCalendar, 'date-picker');
+	const closeCalendar = () => {
+		if (isOpenCalendar) {
+			setOpenCalendar(false);
+		}
+	};
 
-    const openCalendar = () => {
-        if (isOpenCalendar) {
-            setOpenCalendar(false);
-        } else {
-            setOpenCalendar(true);
-        }
-    }
+	useOutsideClickClose(closeCalendar, 'date-picker');
 
-    const selectDayAndCloseCalendar = (day: TDay) => {
-        setOpenCalendar(false);
-        selectDay(day);
-    }
+	const openCalendar = () => {
+		if (isOpenCalendar) {
+			setOpenCalendar(false);
+		} else {
+			setOpenCalendar(true);
+		}
+	};
 
-    const selectDaysRangeAndCloseCalendar = (daysRange: TDaysRange) => {
-        if (daysRange?.to) {
-            setOpenCalendar(false);
-        }
+	const selectDayAndCloseCalendar = (day: TDay) => {
+		setOpenCalendar(false);
+		selectDay(day);
+	};
 
-        selectDaysRange(daysRange);
-    }
+	const selectDaysRangeAndCloseCalendar = (daysRange: TDaysRange) => {
+		if (daysRange?.to) {
+			setOpenCalendar(false);
+		}
 
-    const selectDay = (day: TDay): Promise<any> | void => {
-        if (day) {
-            day = new Date(day);
-            setSelectedDate(day);
-            if (params && params.select) { 
-                return params.select(day);
-            }
-        }
-    }
+		selectDaysRange(daysRange);
+	};
 
-    const selectDaysRange = (daysRange: TDaysRange) => {
-        setDaysRange(daysRange);
-        params && params.selectRange && params.selectRange(daysRange);
-    }
+	const selectDay = (day: TDay): Promise<any> | void => {
+		if (day) {
+			day = new Date(day);
+			setSelectedDate(day);
+			if (params && params.select) {
+				return params.select(day);
+			}
+		}
+	};
 
-    const increaseOrDecreaseDay = (day: TDay, action: string = 'plus') => {
-        if (day) {
-            let newDate = 0;
-            if (action === 'plus') {
-                newDate = day.getDate() + 1;
-            } else if (action === 'minus') {
-                newDate = day.getDate() - 1;
-            }
+	const selectDaysRange = (daysRange: TDaysRange) => {
+		setDaysRange(daysRange);
+		params && params.selectRange && params.selectRange(daysRange);
+	};
 
-            day.setDate(newDate);
-            return day;
-        }
-    }
+	const increaseOrDecreaseDay = (day: TDay, action: string = 'plus') => {
+		if (day) {
+			let newDate = 0;
+			if (action === 'plus') {
+				newDate = day.getDate() + 1;
+			} else if (action === 'minus') {
+				newDate = day.getDate() - 1;
+			}
 
-    const setDay = (day: TDay, action: string = 'plus') => {
-        day = increaseOrDecreaseDay(day, action);
-        if (day) {
-            selectDay(day);
-        }
-    }
+			day.setDate(newDate);
+			return day;
+		}
+	};
 
-    const nextDay = () => {
-        setDay(selectedDate, 'plus');
-    }
+	const setDay = (day: TDay, action: string = 'plus') => {
+		day = increaseOrDecreaseDay(day, action);
+		if (day) {
+			selectDay(day);
+		}
+	};
 
-    const prevDay = () => {
-        setDay(selectedDate, 'minus');
-    }
-    
-    return {
-        prevDay, 
-        nextDay, 
-        setDay, 
-        formatWithLocale, 
-        selectDayAndCloseCalendar,
-        openCalendar,
-        selectDay,
-        setSelectedDate,
-        setDaysRange,
-        selectDaysRangeAndCloseCalendar,
-        daysRange,
-        isOpenCalendar,
-        selectedDate
-    };
-}
+	const nextDay = () => {
+		setDay(selectedDate, 'plus');
+	};
+
+	const prevDay = () => {
+		setDay(selectedDate, 'minus');
+	};
+
+	return {
+		prevDay,
+		nextDay,
+		setDay,
+		formatWithLocale,
+		selectDayAndCloseCalendar,
+		openCalendar,
+		selectDay,
+		setSelectedDate,
+		setDaysRange,
+		selectDaysRangeAndCloseCalendar,
+		daysRange,
+		isOpenCalendar,
+		selectedDate,
+	};
+};

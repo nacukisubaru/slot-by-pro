@@ -1,5 +1,9 @@
-import { DashboardContainer } from "widgets/dashboardContainer";
+import { DashboardContainer } from 'widgets/dashboardContainer';
 
 export const Applications = () => {
-    return (<DashboardContainer><div>content</div></DashboardContainer>);
-}
+	return (
+		<DashboardContainer>
+			<div>content</div>
+		</DashboardContainer>
+	);
+};

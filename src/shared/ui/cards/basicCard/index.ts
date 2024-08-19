@@ -1,2 +1,2 @@
-export { BasicCardProvider } from "./basicCardProvider";
-export { BasicCard } from "./basicCard";
+export { BasicCardProvider } from './basicCardProvider';
+export { BasicCard } from './basicCard';

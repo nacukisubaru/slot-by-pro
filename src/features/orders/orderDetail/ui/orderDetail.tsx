@@ -1,70 +1,83 @@
-import { ButtonContained } from "shared/ui/buttons/buttonContained";
-import { Flex } from "shared/ui/flex";
-import { useEffect } from "react";
-import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
-import { PenIconButton } from "shared/ui/buttons/iconButtons/penButton";
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+import { Flex } from 'shared/ui/flex';
+import { useEffect } from 'react';
+import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
+import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 
-import { withPreloader } from "shared/ui/spinner";
+import { withPreloader } from 'shared/ui/spinner';
 
-import { Panel } from "shared/ui/panel";
-import { useModal } from "shared/lib/modal";
-import { ButtonText } from "shared/ui/buttons/buttonText";
-import { 
-    getOrder,
-    OrderInfo, resetOrderDetail, selectOrderDetail, 
-    selectOrderLoader, selectOrdersError, 
-    toStartVisitForOrder, 
-    useOrderInfo
-} from "entities/orders";
-import { ButtonContainer, ButtonsContainer, TopButtonsContainer } from "./styles";
+import { Panel } from 'shared/ui/panel';
+import { useModal } from 'shared/lib/modal';
+import { ButtonText } from 'shared/ui/buttons/buttonText';
+import {
+	getOrder,
+	OrderInfo,
+	resetOrderDetail,
+	selectOrderDetail,
+	selectOrderLoader,
+	selectOrdersError,
+	toStartVisitForOrder,
+	useOrderInfo,
+} from 'entities/orders';
+import {
+	ButtonContainer,
+	ButtonsContainer,
+	TopButtonsContainer,
+} from './styles';
 
 export const OrderDetail = () => {
-    const OrderInfoWithLoader = withPreloader(OrderInfo);
-    const { isOpen, selectedId, toggleOpen } = useOrderInfo();
+	const OrderInfoWithLoader = withPreloader(OrderInfo);
+	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
 
-    const orderDetail = useAppSelector(selectOrderDetail);
-    const isLoading = useAppSelector(selectOrderLoader);
-    const error = useAppSelector(selectOrdersError);
+	const orderDetail = useAppSelector(selectOrderDetail);
+	const isLoading = useAppSelector(selectOrderLoader);
+	const error = useAppSelector(selectOrdersError);
 
-    const dispatch = useAppDispatch();
-    const { openModal } = useModal();
+	const dispatch = useAppDispatch();
+	const { openModal } = useModal();
 
-    const accomodateGuests = async () => {
-        if (selectedId) {
-            await dispatch(toStartVisitForOrder({ id: selectedId }));
-        }
-    }
+	const accomodateGuests = async () => {
+		if (selectedId) {
+			await dispatch(toStartVisitForOrder({ id: selectedId }));
+		}
+	};
 
-    useEffect(() => {
-        if (isOpen && selectedId) {
-            dispatch(getOrder({id: selectedId}));
-        } else {
-            dispatch(resetOrderDetail());
-        }
-    }, [isOpen, selectedId, dispatch]);
+	useEffect(() => {
+		if (isOpen && selectedId) {
+			dispatch(getOrder({ id: selectedId }));
+		} else {
+			dispatch(resetOrderDetail());
+		}
+	}, [isOpen, selectedId, dispatch]);
 
-    return (
-        <Panel isOpen={isOpen}>
-            <TopButtonsContainer>
-                <PenIconButton onClick={openModal} />
-                <CloseIconButton onClick={toggleOpen} />
-            </TopButtonsContainer>
+	return (
+		<Panel isOpen={isOpen}>
+			<TopButtonsContainer>
+				<PenIconButton onClick={openModal} />
+				<CloseIconButton onClick={toggleOpen} />
+			</TopButtonsContainer>
 
-            <OrderInfoWithLoader order={orderDetail} isLoading={isLoading} error={error} />
+			<OrderInfoWithLoader
+				order={orderDetail}
+				isLoading={isLoading}
+				error={error}
+			/>
 
-            <ButtonsContainer>
-                <ButtonContainer>
-                    <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
-                        Гости пришли
-                    </ButtonContained>
-                </ButtonContainer>
-                <Flex $justify="space-between">
-                    <ButtonText color="danger">Отменить бронь</ButtonText>
-                    <ButtonText color="main">В лист ожидания</ButtonText>
-                </Flex>
-            </ButtonsContainer>
-
-        </Panel>
-    );
-}
+			<ButtonsContainer>
+				<ButtonContainer>
+					<ButtonContained
+						isFullWidth={true}
+						onClick={accomodateGuests}
+					>
+						Гости пришли
+					</ButtonContained>
+				</ButtonContainer>
+				<Flex $justify="space-between">
+					<ButtonText color="danger">Отменить бронь</ButtonText>
+					<ButtonText color="main">В лист ожидания</ButtonText>
+				</Flex>
+			</ButtonsContainer>
+		</Panel>
+	);
+};

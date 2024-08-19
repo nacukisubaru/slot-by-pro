@@ -1,5 +1,5 @@
 export interface GuestsState {
-    selectedTab: TGuestsTab
+	selectedTab: TGuestsTab;
 }
 
 export type TGuestsTab = 'Опаздывают' | 'Ожидание' | 'Зал';

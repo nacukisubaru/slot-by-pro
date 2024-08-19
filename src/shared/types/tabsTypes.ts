@@ -1,27 +1,27 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 
 export interface TabsProps {
-    children: ReactNode
-    styles?: {tabwrapperMargin: string}
+	children: ReactNode;
+	styles?: { tabwrapperMargin: string };
 }
 
 export interface TabProps {
-    children: ReactNode
-    onClick: (value: number | string) => void
-    value: number | string
-    currentTab: number | string
+	children: ReactNode;
+	onClick: (value: number | string) => void;
+	value: number | string;
+	currentTab: number | string;
 }
 
 export interface TabsPanelProps {
-    value: number | string
-    state: number | string
-    children: ReactNode
+	value: number | string;
+	state: number | string;
+	children: ReactNode;
 }
 
 export interface TabElementProps {
-    $isHighlighted?: boolean
+	$isHighlighted?: boolean;
 }
 
 export interface TabsWrapperProps {
-    $margin?: string
+	$margin?: string;
 }

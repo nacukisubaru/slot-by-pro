@@ -1,10 +1,10 @@
-import { FULL_SLOT } from "shared/consts"
+import { FULL_SLOT } from 'shared/consts';
 
 const FONT = {
 	REGULAR: 'Cervo Regular',
 	MEDIUM: 'Cervo Medium',
 	LIGHT: 'Cervo Light',
-}
+};
 
 const TABLE = {
 	FORMS: {
@@ -28,39 +28,39 @@ const TABLE = {
 		DELAY: 'delay',
 		BUSY: 'busy',
 		ENDING: 'ending',
-	}
-}
+	},
+};
 
 const SQUARE_ROTATION = {
 	VERTICAL: 'rectv',
 	HORIZONTAL: 'recth',
-}
+};
 
 const SIZE_MATRIX: any = {
 	CIRCLE: {
-		S: [2,3,4],
-		M: [3,4,5,6],
-		L: [4,5,6,8],
-		XL: [6,8,10,12],
+		S: [2, 3, 4],
+		M: [3, 4, 5, 6],
+		L: [4, 5, 6, 8],
+		XL: [6, 8, 10, 12],
 	},
 	QUAD: {
 		// S: [2,4],
 		// M: [4,8],
-		L: [4,8,12],
+		L: [4, 8, 12],
 		// XL: [8,12],
 	},
 	SQUARE: {
-		S: [2,4],
-		M: [4,6],
-		L: [6,8,10],
-		XL: [8,10,12, 24],
-	}
-}
+		S: [2, 4],
+		M: [4, 6],
+		L: [6, 8, 10],
+		XL: [8, 10, 12, 24],
+	},
+};
 
 const COLORS = {
 	SEATS: {
 		ACTIVE: '#808080',
-		INACTIVE: '#E6E6E6'
+		INACTIVE: '#E6E6E6',
 	},
 	BORDER: '#222222',
 	SELECTED: '#2E9BEF',
@@ -80,9 +80,9 @@ const COLORS = {
 		},
 		ENDING: {
 			BG: '#F4A99A',
-		}
-	}
-}
+		},
+	},
+};
 
 const STATUSES = {
 	FREE: 'free',
@@ -91,17 +91,17 @@ const STATUSES = {
 	BUSY: 'busy',
 	ENDING: 'ending',
 	INACTIVE: 'inactive',
-}
+};
 
 export const MODES = {
 	EDITOR: 'editor',
 	STATIC: 'static',
 	SELECT: 'select',
-}
+};
 
 export const GRID_QUAD = 50;
 
 export const MAX_SCALE = 2;
-export const MIN_SCALE = .5;
+export const MIN_SCALE = 0.5;
 
-export {FONT, TABLE, COLORS, STATUSES, SIZE_MATRIX, SQUARE_ROTATION};
+export { FONT, TABLE, COLORS, STATUSES, SIZE_MATRIX, SQUARE_ROTATION };

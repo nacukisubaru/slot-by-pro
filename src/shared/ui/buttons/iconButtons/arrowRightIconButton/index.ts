@@ -1,1 +1,1 @@
-export { ArrowRightIconButton } from "./arrowRightIconButton";
+export { ArrowRightIconButton } from './arrowRightIconButton';

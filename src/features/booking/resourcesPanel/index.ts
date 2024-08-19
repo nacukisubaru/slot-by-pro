@@ -1,1 +1,1 @@
-export { ResourcesPanel } from "./ui/ResourcesPanel";
+export { ResourcesPanel } from './ui/ResourcesPanel';

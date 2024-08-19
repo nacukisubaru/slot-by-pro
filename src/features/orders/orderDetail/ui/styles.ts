@@ -1,13 +1,12 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
-export const ButtonsContainer = styled.div`
-`;
+export const ButtonsContainer = styled.div``;
 
 export const ButtonContainer = styled.div`
-    margin-bottom: 5px;
+	margin-bottom: 5px;
 `;
 
 export const TopButtonsContainer = styled.div`
-    display: flex;
-    justify-content: flex-end;
+	display: flex;
+	justify-content: flex-end;
 `;

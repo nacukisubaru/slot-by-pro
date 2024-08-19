@@ -1,88 +1,102 @@
-import { Resource } from "entities/hallmap/model/types";
-import { Person } from "entities/person";
+import { Resource } from 'entities/hallmap/model/types';
+import { Person } from 'entities/person';
 
-type Status = 'new' | 'appointed' | 'visit_started' | 'visit_ended' | 'visit_missed' | 'waiting_list' | 'canceled' | 'in_progress';
+type Status =
+	| 'new'
+	| 'appointed'
+	| 'visit_started'
+	| 'visit_ended'
+	| 'visit_missed'
+	| 'waiting_list'
+	| 'canceled'
+	| 'in_progress';
 
 export interface OrdersByDateTimeParams {
-    dt_start: string
+	dt_start: string;
 }
 
 export interface OrdersByDatesRangeParams {
-    dt_start__lte: string,
-    dt_end__lte: string
+	dt_start__lte: string;
+	dt_end__lte: string;
+	page?: number;
 }
 
 export interface OrdersByStatusParams {
-    status: Status
+	status: Status;
 }
 
 export interface OrdersResponce {
-    results: Order[];
+	results: Order[];
 }
 
 export interface OrderGroup {
-    date: string,
-    orders: {
-        time: string,
-        ordersList: Order[]
-    }[]
+	date: string;
+	orders: {
+		time: string;
+		ordersList: Order[];
+	}[];
 }
 
 export interface OrdersState {
-    orders: Order[],
-    ordersGroups: OrderGroup[],
-    orderDetail: Order | null,
-    ordersDelayed: Order[],
-    ordersByVisit: Order[],
-    orderBookingData: OrderBookingData,
-    quantityOrdersByStatus: number,
-    quantityDelayedOrders: number,
-    loading: boolean,
-    loadingDetail: boolean,
-    loadingOrderGroups: boolean,
-    error: unknown | null
+	orders: Order[];
+	ordersGroups: OrderGroup[];
+	orderDetail: Order | null;
+	ordersDelayed: Order[];
+	ordersByVisit: Order[];
+	orderBookingData: OrderBookingData;
+	quantityOrdersByStatus: number;
+	quantityDelayedOrders: number;
+	selectedOrderId: number;
+	loading: boolean;
+	loadingDetail: boolean;
+	loadingOrderGroups: boolean;
+	error: unknown | null;
 }
 
 export interface OrderBookingData {
-    id?: number;
-    dt_start: string;
-    duration: number;
-    participants_count: number;
-    notes: string;
-    person: Person;
-    resources: number[],
-    tags: string[]
+	id?: number;
+	dt_start: string;
+	duration: number;
+	participants_count: number;
+	notes: string;
+	person: OrderBookingPerson;
+	resources: number[];
+	tags: string[];
+}
+interface OrderBookingPerson
+	extends Omit<Person, 'id' | 'email' | 'uid' | 'dt_created'> {
+	id?: number;
 }
 
 export type Appointment = {
-    id: number;
-    resources: Resource[];
-    uid: string;
-    dt_created: string;
-    dt_start: string;
-    dt_end: string;
-    duration: number;
-    participants_count: number;
-    dt_visit_start: string;
-    dt_visit_end: string;
-    hold_resources: boolean;
-    bypass: boolean;
+	id: number;
+	resources: Resource[];
+	uid: string;
+	dt_created: string;
+	dt_start: string;
+	dt_end: string;
+	duration: number;
+	participants_count: number;
+	dt_visit_start: string;
+	dt_visit_end: string;
+	hold_resources: boolean;
+	bypass: boolean;
 };
 
 export type Order = {
-    id: number;
-    appointment: Appointment;
-    person: Person;
-    uid: string;
-    dt_created: string;
-    dt_start: string;
-    dt_end: string;
-    duration: number;
-    participants_count: number;
-    prepayment_amount: number | null;
-    prepayment_method: string;
-    has_preorder: boolean;
-    notes: string;
-    status: 'new' | 'confirmed' | 'cancelled';
-    tags: string[];
+	id: number;
+	appointment: Appointment;
+	person: Person;
+	uid: string;
+	dt_created: string;
+	dt_start: string;
+	dt_end: string;
+	duration: number;
+	participants_count: number;
+	prepayment_amount: number | null;
+	prepayment_method: string;
+	has_preorder: boolean;
+	notes: string;
+	status: 'new' | 'confirmed' | 'cancelled';
+	tags: string[];
 };

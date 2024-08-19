@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
-import { LogoText } from "./style";
+import { Link } from 'react-router-dom';
+import { LogoText } from './style';
 
 export const Logo = () => {
-    return (
-        <Link to='/'><LogoText role="logo">SlotBy</LogoText></Link>
-    );
-}
+	return (
+		<Link to="/">
+			<LogoText role="logo">SlotBy</LogoText>
+		</Link>
+	);
+};

@@ -1,1 +1,1 @@
-export { TagCard } from "./tagCard";
+export { TagCard } from './tagCard';

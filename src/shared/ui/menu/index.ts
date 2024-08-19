@@ -1,2 +1,2 @@
-export {Menu} from './menu';
-export {MenuItem} from './menuItem';
+export { Menu } from './menu';
+export { MenuItem } from './menuItem';

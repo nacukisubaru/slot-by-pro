@@ -1,10 +1,17 @@
-import { COLORS, GRID_QUAD, SIZE_MATRIX, SQUARE_ROTATION, STATUSES, TABLE } from '../constants';
+import {
+	COLORS,
+	GRID_QUAD,
+	SIZE_MATRIX,
+	SQUARE_ROTATION,
+	STATUSES,
+	TABLE,
+} from '../constants';
 import TableSquare from './tableSquare';
 import ImageStatus from './imageStatus';
 import TableQuad from './tableQuad';
 import TableCircle from './tableCircle';
 import { Rect } from 'konva/lib/shapes/Rect';
-export class Table{
+export class Table {
 	options: any = {
 		id: 0,
 		form: '',
@@ -15,7 +22,7 @@ export class Table{
 		state: 'free',
 		notes: ['note', 'note'],
 		config: {},
-	}
+	};
 	status = '';
 	isActive = false;
 	isSelectable = true;
@@ -35,82 +42,96 @@ export class Table{
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 
-	constructor(options = {}){
+	constructor(options = {}) {
 		this.options = options;
 		this.validate();
 		this.init();
 		this.initId();
 		this.initImageStatus();
-		this.updatePositionImageStatus(this.options.form)
+		this.updatePositionImageStatus(this.options.form);
 		this.setStatus(this.options.status);
 		this.setBooked(this.options.booked);
 		this.setSelectable(this.isSelectable);
 		this.snapToGrid();
 	}
 
-	private validate(){
+	private validate() {
 		let form;
 		let size;
 		let capacity;
 
 		// form
-		try{
+		try {
 			form = this.options.form.toUpperCase();
 		} catch {
-			console.warn('table has invalid form type, replaced on square form');
+			console.warn(
+				'table has invalid form type, replaced on square form',
+			);
 			form = TABLE.FORMS.SQUARE.toUpperCase();
 			this.options.form = form.toLowerCase();
 		}
-		if(!TABLE.FORMS.hasOwnProperty(form)){
-			console.warn('table has invalid form type, replaced on square form');
+		if (!TABLE.FORMS.hasOwnProperty(form)) {
+			console.warn(
+				'table has invalid form type, replaced on square form',
+			);
 			form = TABLE.FORMS.SQUARE.toUpperCase();
 			this.options.form = form.toLowerCase();
 		}
 
 		// size
-		try{
+		try {
 			size = this.options.size.toUpperCase();
 		} catch {
-			console.warn('table has invalid size type, replaced on m size as fallback');
+			console.warn(
+				'table has invalid size type, replaced on m size as fallback',
+			);
 			size = TABLE.SIZES.M.toUpperCase();
 			this.options.size = form.toLowerCase();
 		}
-		if(!TABLE.SIZES.hasOwnProperty(size)){
-			console.warn('table has invalid size type, replaced on m size as fallback');
+		if (!TABLE.SIZES.hasOwnProperty(size)) {
+			console.warn(
+				'table has invalid size type, replaced on m size as fallback',
+			);
 			size = TABLE.SIZES.M.toUpperCase();
 			this.options.size = form.toLowerCase();
 		}
 
 		// capacity
-		if(!this.options.capacity){
+		if (!this.options.capacity) {
 			capacity = SIZE_MATRIX[`${form}`][size.toUpperCase()][0];
 			this.options.capacity = capacity;
-			console.warn(`table has invalid capacity number, replaced on ${capacity}`);
+			console.warn(
+				`table has invalid capacity number, replaced on ${capacity}`,
+			);
 		}
 
-		let checkCapacity = SIZE_MATRIX[`${form}`][size.toUpperCase()].some((v: any) => v == this.options.capacity);
-		if(!checkCapacity){
+		let checkCapacity = SIZE_MATRIX[`${form}`][size.toUpperCase()].some(
+			(v: any) => v == this.options.capacity,
+		);
+		if (!checkCapacity) {
 			capacity = SIZE_MATRIX[`${form}`][size.toUpperCase()][0];
 			this.options.capacity = capacity;
-			console.warn(`table has invalid capacity number, replaced on ${capacity}`);
+			console.warn(
+				`table has invalid capacity number, replaced on ${capacity}`,
+			);
 		}
 	}
 
-	private initId(){
+	private initId() {
 		this.id = this.options.id || this.shape._id;
 	}
-	
-	private init(){
-		const {options} = this;
+
+	private init() {
+		const { options } = this;
 		let table: any;
 
-		if(options.form == TABLE.FORMS.SQUARE){
+		if (options.form == TABLE.FORMS.SQUARE) {
 			table = new TableSquare(options);
 		}
-		if(options.form == TABLE.FORMS.QUAD){
+		if (options.form == TABLE.FORMS.QUAD) {
 			table = new TableQuad(options);
 		}
-		if(options.form == TABLE.FORMS.CIRCLE){
+		if (options.form == TABLE.FORMS.CIRCLE) {
 			table = new TableCircle(options);
 		}
 
@@ -119,15 +140,13 @@ export class Table{
 		this.shape = table.shape;
 		this.table = table;
 
-		
-
-		if(this.options.hasOwnProperty('isSelectable')){
+		if (this.options.hasOwnProperty('isSelectable')) {
 			this.isSelectable = this.options.isSelectable;
 		}
-		if(this.options.hasOwnProperty('isActive')){
+		if (this.options.hasOwnProperty('isActive')) {
 			this.isActive = this.options.isActive;
 		}
-		
+
 		this.dragsControl();
 	}
 
@@ -141,80 +160,94 @@ export class Table{
 		});
 
 		this.element.on('dragend', (_: any) => {
-			if(self.onUpdate){
+			if (self.onUpdate) {
 				self.onUpdate(self);
 			}
 		});
 
-		this.element.on('click',  (_: any) => {
+		this.element.on('click', (_: any) => {
 			// if(self.isActive == false){
 			// 	return;
 			// }
 
-			if(self.canSelect){
+			if (self.canSelect) {
 				self.select();
 			}
 
-			if(self.onClick){
+			if (self.onClick) {
 				self.onClick(self);
 			}
 		});
 	}
 
-	private initImageStatus(){
+	private initImageStatus() {
 		const options = {
 			booked: this.options.booked,
 			name: this.options.name,
 			state: this.options.state,
-		}
+		};
 		const imageStatus = new ImageStatus(options);
 		this.imageStatus = imageStatus;
-		
+
 		this.element.add(imageStatus.element);
 	}
 
-	private updatePositionImageStatus(type: string){
+	private updatePositionImageStatus(type: string) {
 		const imageStatus: any = this.imageStatus;
 		const imageStatusRect = imageStatus.element.getClientRect();
 
-		if(type == TABLE.FORMS.SQUARE){
-			imageStatus.element.x((this.shape.width() + 30) / 2 - imageStatus.element.width() / 2 - 5)
-			imageStatus.element.y(this.shape.height() / 2 - imageStatus.element.height() / 2)
-			imageStatus.element.rotate(-imageStatus.element.getAbsoluteRotation())
+		if (type == TABLE.FORMS.SQUARE) {
+			imageStatus.element.x(
+				(this.shape.width() + 30) / 2 -
+					imageStatus.element.width() / 2 -
+					5,
+			);
+			imageStatus.element.y(
+				this.shape.height() / 2 - imageStatus.element.height() / 2,
+			);
+			imageStatus.element.rotate(
+				-imageStatus.element.getAbsoluteRotation(),
+			);
 
-			if(this.table.rotation == SQUARE_ROTATION.VERTICAL){
+			if (this.table.rotation == SQUARE_ROTATION.VERTICAL) {
 				imageStatus.element.rotation(-90);
-				imageStatus.element.y(this.shape.height() - imageStatus.element.height() / 2)
+				imageStatus.element.y(
+					this.shape.height() - imageStatus.element.height() / 2,
+				);
 			}
 		}
 
-		if(type == TABLE.FORMS.QUAD){
-			imageStatus.element.x((this.shape.width()) / 2 - imageStatus.bookedBGNode.width() / 2)
-			imageStatus.element.y((this.shape.height()) / 2 - imageStatusRect.height / 2 - 5)
+		if (type == TABLE.FORMS.QUAD) {
+			imageStatus.element.x(
+				this.shape.width() / 2 - imageStatus.bookedBGNode.width() / 2,
+			);
+			imageStatus.element.y(
+				this.shape.height() / 2 - imageStatusRect.height / 2 - 5,
+			);
 		}
-		if(type == TABLE.FORMS.CIRCLE){
-			imageStatus.element.x(0 - imageStatus.bookedBGNode.width() / 2)
-			imageStatus.element.y(0 - imageStatusRect.height / 2 - 5)
+		if (type == TABLE.FORMS.CIRCLE) {
+			imageStatus.element.x(0 - imageStatus.bookedBGNode.width() / 2);
+			imageStatus.element.y(0 - imageStatusRect.height / 2 - 5);
 		}
 	}
 
-	private snapToGrid(){
+	private snapToGrid() {
 		this.element.on('dragend', (_: any) => {
 			this.element.position({
 				x: Math.round(this.element.x() / GRID_QUAD) * GRID_QUAD,
-				y: Math.round(this.element.y() / GRID_QUAD) * GRID_QUAD
+				y: Math.round(this.element.y() / GRID_QUAD) * GRID_QUAD,
 			});
 		});
 	}
 
-	private setSoonIcon(state: boolean){
+	private setSoonIcon(state: boolean) {
 		if (this.imageStatus) {
 			this.imageStatus.setSoon(state);
 		}
 	}
 
-	rotate(rType: string){
-		if(!this.table.rotate){
+	rotate(rType: string) {
+		if (!this.table.rotate) {
 			return;
 		}
 
@@ -222,28 +255,33 @@ export class Table{
 		this.updatePositionImageStatus(TABLE.FORMS.SQUARE);
 	}
 
-	changeAppearence(bgColor: string | false, borderColor: string, seatsColor: string | false, opacity? : number){
+	changeAppearence(
+		bgColor: string | false,
+		borderColor: string,
+		seatsColor: string | false,
+		opacity?: number,
+	) {
 		const resetToDefaults = () => {
 			this.shape.opacity(1);
 			this.table.seats.children.forEach((seat: any) => {
 				seat.opacity(1);
 			});
-		}
+		};
 
 		resetToDefaults();
 
-		if(bgColor){
+		if (bgColor) {
 			this.shape.fill(bgColor);
 		}
-		if(borderColor){
+		if (borderColor) {
 			this.shape.stroke(borderColor);
 		}
-		if(seatsColor){
+		if (seatsColor) {
 			this.table.seats.children.forEach((seat: any) => {
 				seat.fill(seatsColor);
 			});
 		}
-		if(opacity){
+		if (opacity) {
 			this.shape.opacity(opacity);
 			this.table.seats.children.forEach((seat: any) => {
 				seat.opacity(opacity);
@@ -253,27 +291,27 @@ export class Table{
 
 	select() {
 		this.isSelected = !this.isSelected;
-		if(this.isSelected && this.isActive){
+		if (this.isSelected && this.isActive) {
 			this.changeAppearence(false, COLORS.SELECTED, false);
 			this.shape.strokeWidth(4);
 
-			if(this.onSelect){
+			if (this.onSelect) {
 				this.onSelect(this);
 			}
 		} else {
 			this.deselect();
 		}
 	}
-	
-	deselect(){
+
+	deselect() {
 		this.isSelected = false;
 		this.shape.strokeWidth(1);
-		
+
 		if (this.onDeselectTable) {
 			this.onDeselectTable(this);
 		}
-		
-		if(!this.isActive){
+
+		if (!this.isActive) {
 			this.setInactiveAppearence();
 			return;
 		}
@@ -292,7 +330,7 @@ export class Table{
 		}
 	}
 
-	setInactiveAppearence(){
+	setInactiveAppearence() {
 		let colorBorder = COLORS.SEATS.INACTIVE;
 		if (this.isSelected) {
 			colorBorder = COLORS.SELECTED_CONFLICT;
@@ -301,7 +339,12 @@ export class Table{
 			}
 		}
 
-		this.changeAppearence(COLORS.SEATS.INACTIVE, colorBorder, COLORS.SEATS.INACTIVE, .5);
+		this.changeAppearence(
+			COLORS.SEATS.INACTIVE,
+			colorBorder,
+			COLORS.SEATS.INACTIVE,
+			0.5,
+		);
 		this.setSoonIcon(false);
 		this.setBooked(0);
 	}
@@ -315,48 +358,72 @@ export class Table{
 			}
 		}
 
-		this.changeAppearence(COLORS.TABLE.FREE.BG, colorBorder, COLORS.SEATS.ACTIVE);
+		this.changeAppearence(
+			COLORS.TABLE.FREE.BG,
+			colorBorder,
+			COLORS.SEATS.ACTIVE,
+		);
 		this.setSoonIcon(false);
 		this.setBooked(0);
 	}
 
 	setActive(state: boolean) {
 		this.isActive = state;
-		if(state == false){
+		if (state == false) {
 			this.setInactiveAppearence();
 		} else {
 			this.setActiveAppearence();
 		}
 	}
 
-	setSelectable(state: boolean){
+	setSelectable(state: boolean) {
 		this.isSelectable = state;
 	}
 
-	setStatus(status: string){
+	setStatus(status: string) {
 		this.status = status;
 
 		this.setSoonIcon(false);
 
-		if(this.isActive == false){
-			return
+		if (this.isActive == false) {
+			return;
 		}
 
-		if(status == STATUSES.FREE){
-			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.FREE) {
+			this.changeAppearence(
+				COLORS.TABLE.FREE.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 		}
-		if(status == STATUSES.WAITING){
-			this.changeAppearence(COLORS.TABLE.WAITING.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.WAITING) {
+			this.changeAppearence(
+				COLORS.TABLE.WAITING.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 			// this.setSoonIcon(true);
 		}
-		if(status == STATUSES.DELAY){
-			this.changeAppearence(COLORS.TABLE.DELAY.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.DELAY) {
+			this.changeAppearence(
+				COLORS.TABLE.DELAY.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 		}
-		if(status == STATUSES.BUSY){
-			this.changeAppearence(COLORS.TABLE.BUSY.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.BUSY) {
+			this.changeAppearence(
+				COLORS.TABLE.BUSY.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 		}
-		if(status == STATUSES.ENDING){
-			this.changeAppearence(COLORS.TABLE.ENDING.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.ENDING) {
+			this.changeAppearence(
+				COLORS.TABLE.ENDING.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 		}
 	}
 }

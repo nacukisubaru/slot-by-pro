@@ -1,8 +1,8 @@
-import { SingleValue } from "react-select";
+import { SingleValue } from 'react-select';
 
 export interface Option {
-    value: string;
-    label: string;
+	value: string;
+	label: string;
 }
 
 export type TNewValue = SingleValue<Option>;

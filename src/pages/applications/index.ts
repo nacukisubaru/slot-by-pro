@@ -1,1 +1,1 @@
-export {Applications} from './ui/Applications';
+export { Applications } from './ui/Applications';

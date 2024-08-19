@@ -1,1 +1,1 @@
-export { TextCard } from "./TextCard";
+export { TextCard } from './TextCard';

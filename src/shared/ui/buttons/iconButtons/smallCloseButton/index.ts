@@ -1,1 +1,1 @@
-export { SmallCloseIconButton } from "./smallCloseButton";
+export { SmallCloseIconButton } from './smallCloseButton';

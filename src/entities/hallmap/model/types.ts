@@ -1,102 +1,102 @@
-import { Table, TSize } from "shared/lib/core"
-import { TNext } from "shared/types"
+import { Table, TSize } from 'shared/lib/core';
+import { TNext } from 'shared/types';
 
 export type TMode = 'static' | 'select' | 'editor';
 
 export interface HallmapResources {
-    resources: Resource[],
-    resourceTypes: ResourceType[],
-    layoutItems: LayoutItem[]
+	resources: Resource[];
+	resourceTypes: ResourceType[];
+	layoutItems: LayoutItem[];
 }
 
 export interface HallmapTable {
-    resourceType: ResourceType,
-    resource: Resource,
-    config: TConfig
+	resourceType: ResourceType;
+	resource: Resource;
+	config: TConfig;
 }
 
 export interface HallmapState extends HallmapResources {
-    hallmapTables: HallmapTable[],
-    resourcesState: ResourcesState[],
-    resourcesFree: ResourcesFree[],
-    selectedTables: Table[],
-    conflictedTables: string[],
-    isConflict: boolean,
-    loading: boolean,
-    error: unknown | null
+	hallmapTables: HallmapTable[];
+	resourcesState: ResourcesState[];
+	resourcesFree: ResourcesFree[];
+	selectedTables: Table[];
+	conflictedTables: string[];
+	isConflict: boolean;
+	loading: boolean;
+	error: unknown | null;
 }
 
 export interface Resource {
-    id: number,
-    uid: string,
-    name: string,
-    is_active: boolean,
-    notes: string,
-    use_by: string,
-    resource_type: number,
-    place: number
+	id: number;
+	uid: string;
+	name: string;
+	is_active: boolean;
+	notes: string;
+	use_by: string;
+	resource_type: number;
+	place: number;
 }
 
 export interface ResourceType {
-    id: number,
-    name: string,
-    capacity: number,
-    size: TSize,
-    form: string
+	id: number;
+	name: string;
+	capacity: number;
+	size: TSize;
+	form: string;
 }
 
 export type TConfig = Config | null;
 
 export interface Config {
-    x: number,
-    y: number
+	x: number;
+	y: number;
 }
 
 export interface LayoutItem {
-    id: number,
-    config: TConfig,
-    layout: number,
-    resource: number
+	id: number;
+	config: TConfig;
+	layout: number;
+	resource: number;
 }
 
 export interface ResourceResponce {
-    next: TNext,
-    results: Resource[]
+	next: TNext;
+	results: Resource[];
 }
 
 export interface ResourceTypeResponce {
-    next: TNext,
-    results: ResourceType[]
+	next: TNext;
+	results: ResourceType[];
 }
 
 export interface LayoutItemResponce {
-    next: TNext,
-    results: LayoutItem[]
+	next: TNext;
+	results: LayoutItem[];
 }
 
 export interface ResourcesState {
-    id: number;
-    name: string;
-    is_active: boolean;
-    state: string;
-    booked: number;
+	id: number;
+	name: string;
+	is_active: boolean;
+	state: string;
+	booked: number;
 }
 
 export interface ResourcesStateParams {
-    dt_requested: string
+	dt_requested: string;
 }
 
 export interface ResourcesFree {
-    id: number;
-    name: string;
-    gap_start: string; 
-    gap_end: string;
-    gap_min_duration: number;
-    nearest: string;
-    incomplete: string;
+	id: number;
+	name: string;
+	gap_start: string;
+	gap_end: string;
+	gap_min_duration: number;
+	nearest: string;
+	incomplete: string;
 }
 
 export interface ResourcesFreeParams {
-    dt_requested_start: string;
-    duration: number;
+	dt_requested_start: string;
+	duration: number;
 }

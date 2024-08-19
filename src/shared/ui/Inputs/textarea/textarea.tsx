@@ -1,6 +1,8 @@
-import { TextareaHTMLAttributes } from "react"
-import { TextareaField } from "./styles"
+import { TextareaHTMLAttributes } from 'react';
+import { TextareaField } from './styles';
 
-export const Textarea = (props: TextareaHTMLAttributes<HTMLTextAreaElement>) => {
-    return <TextareaField {...props} autoComplete="off" />
-}
+export const Textarea = (
+	props: TextareaHTMLAttributes<HTMLTextAreaElement>,
+) => {
+	return <TextareaField {...props} autoComplete="off" />;
+};
