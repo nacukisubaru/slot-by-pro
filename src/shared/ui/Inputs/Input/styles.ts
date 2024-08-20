@@ -21,7 +21,7 @@ export const sharedStyles = css<InputProps>`
 	border: 1px solid white;
 	font-size: ${props => props.$fontSize || '14px'};
 	height: ${props => props.$height || '40px'};
-	width: ${props => props.$width || 'initial'};
+	width: ${props => props.$width || '96%'};
 	padding: ${props => props.$padding || 'initial'};
 	background: white;
 	color: ${TEXT_COLOR};
@@ -29,7 +29,6 @@ export const sharedStyles = css<InputProps>`
 	font-size: 16px;
 	font-family: Open Sans;
 
-	width: 96%;
 	outline: none;
 
 	${props =>
@@ -46,9 +45,6 @@ export const sharedStyles = css<InputProps>`
 
 export const InputText = styled.input<InputProps>`
 	${sharedStyles}
-	height: ${props => props.$height || '40px'};
-	width: ${props => props.$width || 'initial'};
-	padding: ${props => props.$padding || 'initial'};
 
 	&:disabled {
 		background-color: ${DISABLED_INPUT_COLOR};
