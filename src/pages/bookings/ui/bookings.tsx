@@ -8,7 +8,9 @@ import { OrderFilterPanel } from 'widgets/orderFilterPanel';
 export const Bookings = () => {
 	return (
 		<DashboardContainer>
-			<PaginationFilterProvider fetchData={getOrdersByFilter as AsyncThunk<any, any, any>}>
+			<PaginationFilterProvider
+				fetchData={getOrdersByFilter as AsyncThunk<any, any, any>}
+			>
 				<OrderFilterPanel />
 				<OrderDashboard />
 			</PaginationFilterProvider>

@@ -6,9 +6,7 @@ import {
 	OrderTime,
 	useOrderInfo,
 } from 'entities/orders';
-import {
-	getOrder,
-} from 'entities/orders/model/ordersThunk';
+import { getOrder } from 'entities/orders/model/ordersThunk';
 import {
 	selectOrdersError,
 	selectOrdersGroups,
@@ -30,7 +28,8 @@ export const OrdersTableList = () => {
 	const dispatch = useAppDispatch();
 	const { open } = useOrderInfo();
 
-	const { fetchDataWithDispatch, loadMore, isLoading } = usePaginationFilter();
+	const { fetchDataWithDispatch, loadMore, isLoading } =
+		usePaginationFilter();
 
 	const [rows, setRows] = useState<GridRows[]>([]);
 	const isCalledGetOrderFunc = useRef(false);

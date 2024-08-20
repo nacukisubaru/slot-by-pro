@@ -5,17 +5,17 @@ import closeWhiteIcon from 'assets/icons/small-close-white-icon.svg';
 
 interface SmallCloseIconButtonProps {
 	onClick?: () => void;
-	variant?: "default" | "white";
+	variant?: 'default' | 'white';
 }
 
 export const SmallCloseIconButton: FC<SmallCloseIconButtonProps> = ({
 	onClick,
-	variant
+	variant,
 }) => {
 	return (
 		<IconButton
 			role="close-button"
-			iconSrc={variant === "white" ? closeWhiteIcon : closeIcon }
+			iconSrc={variant === 'white' ? closeWhiteIcon : closeIcon}
 			styles={{ iconHeight: '12px', width: '16px', height: '16px' }}
 			onClick={onClick}
 		/>

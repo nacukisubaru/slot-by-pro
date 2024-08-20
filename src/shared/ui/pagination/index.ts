@@ -1,1 +1,1 @@
-export { PaginationFilterProvider } from "./ui/paginationFilterProvider";
+export { PaginationFilterProvider } from './ui/paginationFilterProvider';

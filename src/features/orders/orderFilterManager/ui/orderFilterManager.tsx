@@ -1,15 +1,14 @@
-import { BasicCard } from "shared/ui/cards/basicCard";
-import { DatePickerRange } from "shared/ui/datepicker";
-import { CardContent, FilterPanel } from "./styles";
-import { TDaysRange } from "shared/types";
-import { formatISODate } from "shared/lib/datepicker";
-import { usePaginationFilter } from "shared/lib/pagination";
-import { Flex } from "shared/ui/flex";
-import { TagCard } from "shared/ui/cards/tagCard";
-import { MAIN_BG_COLOR, MAIN_COLOR } from "shared/consts";
+import { BasicCard } from 'shared/ui/cards/basicCard';
+import { DatePickerRange } from 'shared/ui/datepicker';
+import { CardContent, FilterPanel } from './styles';
+import { TDaysRange } from 'shared/types';
+import { formatISODate } from 'shared/lib/datepicker';
+import { usePaginationFilter } from 'shared/lib/pagination';
+import { Flex } from 'shared/ui/flex';
+import { TagCard } from 'shared/ui/cards/tagCard';
+import { MAIN_BG_COLOR, MAIN_COLOR } from 'shared/consts';
 
 export const OrderFilterManager = () => {
-
 	const { fetchDataWithDispatch } = usePaginationFilter();
 
 	const getOrdersByDates = (days: TDaysRange) => {
@@ -20,27 +19,27 @@ export const OrderFilterManager = () => {
 			fetchDataWithDispatch({
 				dt_start__gte: formatISODate(daysFrom),
 				dt_end__lte: formatISODate(daysTo),
-				page: 1
+				page: 1,
 			});
 		}
-	}
+	};
 
 	return (
 		<FilterPanel>
-			<BasicCard variant={"main"}>
+			<BasicCard variant={'main'}>
 				<CardContent>
 					<Flex>
 						<DatePickerRange selectRange={getOrdersByDates} />
 						<Flex $gap="5px">
-							<TagCard 
+							<TagCard
 								name="тег"
-								outputCloseButtonVariant={"white"} 
-								variant={"main"}
+								outputCloseButtonVariant={'white'}
+								variant={'main'}
 							/>
-							<TagCard 
+							<TagCard
 								name="тег2"
-								outputCloseButtonVariant={"white"} 
-								variant={"main"}
+								outputCloseButtonVariant={'white'}
+								variant={'main'}
 							/>
 						</Flex>
 					</Flex>

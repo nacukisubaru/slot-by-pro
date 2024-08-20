@@ -32,7 +32,7 @@ export const TypographyText = styled.p<TypographyTextProps>`
 				return FULL_SLOT;
 			case 'white':
 				return 'white';
-			case 'inherit': 
+			case 'inherit':
 				return 'inherit';
 			case 'default':
 				return TEXT_COLOR;
