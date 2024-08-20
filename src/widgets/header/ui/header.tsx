@@ -33,7 +33,7 @@ export const Header = () => {
 						iconHeight: '17px',
 						paddingButton: '9px 6px',
 					}}
-					link="/booking"
+					link="/bookings"
 				/>
 				<MenuItem
 					iconSrc={menuLayersIcon}

@@ -9,9 +9,9 @@ const HomePage = lazy(() =>
 	})),
 );
 
-const Reservations = lazy(() =>
-	import('pages/reservations').then(module => ({
-		default: module.Reservations,
+const Bookings = lazy(() =>
+	import('pages/bookings').then(module => ({
+		default: module.Bookings,
 	})),
 );
 
@@ -38,7 +38,7 @@ export const AppRouter = () => {
 			),
 		},
 		{
-			path: '/booking',
+			path: '/bookings',
 			element: (
 				<Suspense
 					fallback={
@@ -47,7 +47,7 @@ export const AppRouter = () => {
 						</PreloaderContainer>
 					}
 				>
-					<Reservations />
+					<Bookings />
 				</Suspense>
 			),
 		},
