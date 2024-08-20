@@ -22,4 +22,4 @@ export interface TypographyTextProps {
 }
 
 export type TMode = 'small' | 'medium' | 'large' | 'h3' | 'h2' | 'h1';
-export type TColorVariant = 'white' | 'main' | 'danger' | 'default';
+export type TColorVariant = 'white' | 'main' | 'danger' | 'default' | 'inherit';

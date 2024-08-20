@@ -46,7 +46,9 @@ export const sharedStyles = css<InputProps>`
 
 export const InputText = styled.input<InputProps>`
 	${sharedStyles}
-	padding-left: 12px;
+	height: ${props => props.$height || '40px'};
+	width: ${props => props.$width || 'initial'};
+	padding: ${props => props.$padding || 'initial'};
 
 	&:disabled {
 		background-color: ${DISABLED_INPUT_COLOR};

@@ -28,7 +28,7 @@ export const OrderResources: FC<{
 								  )}`
 								: resource.name
 						}
-						background={SECONDARY_BG_COLOR}
+						variant={"secondary"}
 						outputCloseButton={false}
 						border={selectedOrderId === order.id ? MAIN_COLOR : ''}
 						typographyProps={{

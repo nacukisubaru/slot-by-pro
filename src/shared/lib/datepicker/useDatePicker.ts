@@ -55,7 +55,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 
 	const selectDaysRange = (daysRange: TDaysRange) => {
 		setDaysRange(daysRange);
-		params && params.selectRange && params.selectRange(daysRange);
+		params?.selectRange?.(daysRange);
 	};
 
 	const increaseOrDecreaseDay = (day: TDay, action: string = 'plus') => {

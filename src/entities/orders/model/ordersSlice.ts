@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import {
 	getOrder,
-	getOrdersByDatesRange,
+	getOrdersByFilter,
 	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
@@ -158,11 +158,11 @@ export const ordersSlice = createSlice({
 				state.error = action.payload;
 			})
 
-			.addCase(getOrdersByDatesRange.pending, state => {
+			.addCase(getOrdersByFilter.pending, state => {
 				state.loading = true;
 				state.orders = [];
 			})
-			.addCase(getOrdersByDatesRange.fulfilled, (state, action) => {
+			.addCase(getOrdersByFilter.fulfilled, (state, action) => {
 				state.loadingOrderGroups = false;
 				const groupedOrders = groupOrdersByDate(
 					action.payload.results,
@@ -177,7 +177,7 @@ export const ordersSlice = createSlice({
 					state.ordersGroups = groupedOrders;
 				}
 			})
-			.addCase(getOrdersByDatesRange.rejected, (state, action) => {
+			.addCase(getOrdersByFilter.rejected, (state, action) => {
 				state.loadingOrderGroups = false;
 				state.error = action.payload;
 			})

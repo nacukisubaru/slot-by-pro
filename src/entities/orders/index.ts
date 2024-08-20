@@ -9,7 +9,7 @@ export {
 	getOrder,
 	editBooking,
 	toBook,
-	getOrdersByDatesRange,
+	getOrdersByFilter,
 } from './model/ordersThunk';
 export {
 	selectOrders,

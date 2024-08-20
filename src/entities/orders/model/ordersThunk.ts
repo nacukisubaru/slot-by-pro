@@ -3,8 +3,8 @@ import { thunkAxiosRequest } from 'shared/api';
 import {
 	Order,
 	OrderBookingData,
-	OrdersByDatesRangeParams,
 	OrdersByDateTimeParams,
+	OrdersByFilterParams,
 	OrdersResponce,
 } from './types';
 import { orders, ordersByDate, ordersDelayed } from './mock';
@@ -25,11 +25,11 @@ export const getOrdersByDateTime = createAsyncThunk<
 	});
 });
 
-export const getOrdersByDatesRange = createAsyncThunk<
+export const getOrdersByFilter = createAsyncThunk<
 	OrdersResponce,
-	OrdersByDatesRangeParams
+	OrdersByFilterParams
 >(
-	'getOrdersByDatesRange',
+	'getOrdersByFilter',
 	async (params, { rejectWithValue }) => {
 		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
 			const response = { results: ordersByDate[params.dt_start__lte] };

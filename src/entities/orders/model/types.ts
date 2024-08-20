@@ -15,7 +15,7 @@ export interface OrdersByDateTimeParams {
 	dt_start: string;
 }
 
-export interface OrdersByDatesRangeParams {
+export interface OrdersByFilterParams {
 	dt_start__lte: string;
 	dt_end__lte: string;
 	page?: number;

@@ -1,10 +1,11 @@
 import { FC } from 'react';
 import { useDatePicker } from 'shared/lib/datepicker';
 import { InputText } from 'shared/ui/Inputs/Input';
-import { InputWrapper } from './styles';
+import { Container, InputWrapper, MaginLeft } from './styles';
 import { CalendarDatePicker } from '../calendarDatePicker/calendarDatePicker';
 import { DatePickerRangeProps } from 'shared/types';
-import { formatDateToDaysRangeStr } from 'shared/lib/datepicker/dateHelper';
+import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
+import { Flex } from 'shared/ui/flex';
 
 export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 	const {
@@ -15,24 +16,43 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 	} = useDatePicker({ selectRange });
 
 	return (
-		<>
-			<InputWrapper onClick={openCalendar}>
-				<InputText
-					role="date-input"
-					value={formatDateToDaysRangeStr(daysRange)}
-					$width="285px"
-					$padding="0 0 0 10px"
-					$fontSize="15px"
-					$cursorPointer={true}
-					readOnly
+		<Container>
+			<Flex>
+				<InputWrapper onClick={openCalendar}>
+					<InputText
+						role="date-input"
+						className="date-picker"
+						value={formatWithLocale(daysRange?.from, 'dd MMMM yyyy')}
+						$width="66%"
+						$height='28px'
+						$padding="0 0 0 31px"
+						$fontSize="15px"
+						$cursorPointer={true}
+						readOnly
+					/>
+				</InputWrapper>
+				<InputWrapper onClick={openCalendar}>
+					<InputText
+						role="date-input"
+						className="date-picker"
+						value={formatWithLocale(daysRange?.to, 'dd MMMM yyyy')}
+						$width="66%"
+						$height='28px'
+						$padding="0 0 0 31px"
+						$fontSize="15px"
+						$cursorPointer={true}
+						readOnly
+					/>
+				</InputWrapper>
+			</Flex>
+			<MaginLeft>
+				<CalendarDatePicker
+					mode="range"
+					selectedRange={daysRange}
+					onSelectRange={selectDaysRangeAndCloseCalendar}
+					isOpenCalendar={isOpenCalendar}
 				/>
-			</InputWrapper>
-			<CalendarDatePicker
-				mode="range"
-				selectedRange={daysRange}
-				onSelectRange={selectDaysRangeAndCloseCalendar}
-				isOpenCalendar={isOpenCalendar}
-			/>
-		</>
+			</MaginLeft>
+		</Container>
 	);
 };

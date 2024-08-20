@@ -8,7 +8,6 @@ import {
 } from 'entities/orders';
 import {
 	getOrder,
-	getOrdersByDatesRange,
 } from 'entities/orders/model/ordersThunk';
 import {
 	selectOrdersError,
@@ -22,8 +21,7 @@ import { GridRows } from 'shared/ui/gridTable/types';
 import { OrderTimeHeader } from './headers/orderTimeHeader/orderTimeHeader';
 import { OrderDateHeader } from './headers/orderDateHeader/orderDateHeader';
 import { OrderNotesMarker } from 'entities/orders';
-import { usePagination } from 'shared/lib/pagination';
-import { AsyncThunk } from '@reduxjs/toolkit';
+import { usePaginationFilter } from 'shared/lib/pagination';
 
 export const OrdersTableList = () => {
 	const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -31,9 +29,8 @@ export const OrdersTableList = () => {
 	const error = useAppSelector(selectOrdersError);
 	const dispatch = useAppDispatch();
 	const { open } = useOrderInfo();
-	const { fetchDataWithDispatch, loadMore, isLoading } = usePagination(
-		getOrdersByDatesRange as AsyncThunk<any, any, any>,
-	);
+
+	const { fetchDataWithDispatch, loadMore, isLoading } = usePaginationFilter();
 
 	const [rows, setRows] = useState<GridRows[]>([]);
 	const isCalledGetOrderFunc = useRef(false);
@@ -76,7 +73,7 @@ export const OrdersTableList = () => {
 		dayAfterTomorrow.setUTCHours(0, 0, 0, 0);
 
 		fetchDataWithDispatch({
-			dt_start__lte: today.toISOString(),
+			dt_start__gte: today.toISOString(),
 			dt_end__lte: dayAfterTomorrow.toISOString(),
 			page: 1,
 		});
