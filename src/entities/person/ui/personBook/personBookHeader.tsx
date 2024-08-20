@@ -3,22 +3,18 @@ import { FC, useEffect, useState } from 'react';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { Flex } from 'shared/ui/flex';
 import { Header } from './styles';
-import { useAppSelector } from 'shared/lib/store';
-import { selectFilter } from '../../model/selector';
 import { InputSearch } from 'shared/ui/inputSearch';
 import { SearchContainer } from './styles';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { Typography } from 'shared/ui/typography';
-import { Filters } from 'shared/lib/pagination';
+import { usePaginationFilter } from 'shared/lib/pagination';
 
-interface PersonBookHeaderProps {
-	fetch: (filters: Filters) => void;
-}
+interface PersonBookHeaderProps {}
 
-export const PersonBookHeader: FC<PersonBookHeaderProps> = ({ fetch }) => {
+export const PersonBookHeader: FC<PersonBookHeaderProps> = () => {
 	const { setOpenPersonBook, setSearchMode, searchMode, isOpenPersonBook } =
 		usePerson();
-	const filter = useAppSelector(selectFilter);
+	const { fetchDataWithDispatch, filters } = usePaginationFilter();
 	const [isResetSearch, resetSearchInput] = useState(false);
 
 	const closePersonBook = () => {
@@ -28,7 +24,7 @@ export const PersonBookHeader: FC<PersonBookHeaderProps> = ({ fetch }) => {
 	};
 
 	const debouncedDispatch = useDebounceCallback((search: string) => {
-		fetch({ search, page: 1 });
+		fetchDataWithDispatch({ search, page: 1 });
 	}, 500);
 
 	const search = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,7 +47,7 @@ export const PersonBookHeader: FC<PersonBookHeaderProps> = ({ fetch }) => {
 					</SearchContainer>
 				) : (
 					<Typography mode={'large'}>
-						Поиск по номеру телефона: {filter.search}
+						Поиск по номеру телефона: {filters.search}
 					</Typography>
 				)}
 				<CloseIconButton onClick={closePersonBook} />

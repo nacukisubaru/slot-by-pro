@@ -22,6 +22,7 @@ export type TUpdateFiltersFunc = (newFilters: Partial<Filters>) => void;
 export interface PaginationHook {
 	isLoading: boolean;
 	error: Error | null;
+	filters: Filters;
 	updateFilters: TUpdateFiltersFunc;
 	fetchDataWithDispatch: (filtersParam?: Filters) => void;
 	loadMore: () => void;

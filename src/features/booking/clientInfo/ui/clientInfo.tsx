@@ -5,7 +5,7 @@ import { useHookFormMask } from 'use-mask-input';
 import { Controller, ControllerRenderProps } from 'react-hook-form';
 import { TagsOptions } from 'entities/tags';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { getPersons, selectFilter, usePerson } from 'entities/person';
+import { usePerson } from 'entities/person';
 import { unmaskPhone } from 'shared/lib/string';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { selectPersons } from 'entities/person/model/selector';
@@ -28,6 +28,7 @@ import { PersonData } from 'entities/person';
 import { useClientForm } from '../lib/hooks/useClientForm';
 import { FormValues } from '../types';
 import { Typography } from 'shared/ui/typography';
+import { usePaginationFilter } from 'shared/lib/pagination';
 
 export const ClientInfo = () => {
 	const {
@@ -40,9 +41,9 @@ export const ClientInfo = () => {
 
 	const registerWithMask = useHookFormMask(register);
 	const dispatch = useAppDispatch();
-	const filter = useAppSelector(selectFilter);
 	const { person, searchMode, setOpenPersonBook, setSearchMode, setPerson } =
 		usePerson();
+	const { fetchDataWithDispatch, filters } = usePaginationFilter();
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const persons = useAppSelector(selectPersons);
 	const orderDetail = useAppSelector(selectOrderDetail);
@@ -69,7 +70,7 @@ export const ClientInfo = () => {
 	}, [person, setValue, dispatch]);
 
 	const debouncedDispatch = useDebounceCallback((search: string) => {
-		dispatch(getPersons({ ...filter, search }));
+		fetchDataWithDispatch({ search, page: 1 });
 	}, 500);
 
 	const getPersonsByPhone = (event: ChangeEvent<HTMLInputElement>) => {
@@ -84,13 +85,13 @@ export const ClientInfo = () => {
 
 	useEffect(() => {
 		if (searchMode === 'searchByPhone') {
-			if (persons.length && filter.search && filter.search?.length > 5) {
+			if (persons.length && filters.search?.length > 5) {
 				setOpenPersonBook(true);
 			} else {
 				setOpenPersonBook(false);
 			}
 		}
-	}, [persons, filter, searchMode, setOpenPersonBook]);
+	}, [persons, filters, searchMode, setOpenPersonBook]);
 
 	const resetClientData = () => {
 		reset();

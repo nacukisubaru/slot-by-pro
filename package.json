@@ -13,7 +13,8 @@
     "tsc": "tsc",
     "host": "vite preview --host --port 4173",
     "test": "vitest",
-    "test:ui": "vitest --ui"
+    "test:ui": "vitest --ui",
+    "precommit": "npm rum format & npm run lint & npm run tsc"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.2.5",

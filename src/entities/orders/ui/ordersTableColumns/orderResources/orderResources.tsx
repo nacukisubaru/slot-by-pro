@@ -1,7 +1,7 @@
 import { selectOrderId } from 'entities/orders';
 import { Order } from 'entities/orders/model/types';
 import { FC } from 'react';
-import { MAIN_COLOR, SECONDARY_BG_COLOR } from 'shared/consts';
+import { MAIN_COLOR } from 'shared/consts';
 import { useAppSelector } from 'shared/lib/store';
 import { TagCard } from 'shared/ui/cards/tagCard';
 import { Flex } from 'shared/ui/flex';

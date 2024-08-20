@@ -2,12 +2,13 @@ import { HallmapTables } from 'widgets/hallmapTables';
 import { FlexContainer } from './styles';
 import { BookingPanel } from './bookingPanel';
 import { ResourcesPanel } from 'features/booking/resourcesPanel';
-import { PersonBook, usePerson } from 'entities/person';
+import { getPersons, PersonBook, usePerson } from 'entities/person';
+import { PaginationFilterProvider } from 'shared/ui/pagination';
 
 export const BookingContent = () => {
 	const { isOpenPersonBook } = usePerson();
 	return (
-		<>
+		<PaginationFilterProvider fetchData={getPersons}>
 			<PersonBook />
 			<FlexContainer $show={!isOpenPersonBook}>
 				<ResourcesPanel />
@@ -19,6 +20,6 @@ export const BookingContent = () => {
 				/>
 			</FlexContainer>
 			<BookingPanel />
-		</>
+		</PaginationFilterProvider>
 	);
 };

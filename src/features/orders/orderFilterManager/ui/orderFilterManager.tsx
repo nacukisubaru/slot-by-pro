@@ -6,7 +6,6 @@ import { formatISODate } from 'shared/lib/datepicker';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { Flex } from 'shared/ui/flex';
 import { TagCard } from 'shared/ui/cards/tagCard';
-import { MAIN_BG_COLOR, MAIN_COLOR } from 'shared/consts';
 
 export const OrderFilterManager = () => {
 	const { fetchDataWithDispatch } = usePaginationFilter();

@@ -64,6 +64,7 @@ export function usePagination(
 	return {
 		isLoading,
 		error,
+		filters,
 		updateFilters,
 		fetchDataWithDispatch,
 		loadMore,
