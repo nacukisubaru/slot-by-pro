@@ -1,5 +1,7 @@
+import { useModal } from 'shared/lib/modal';
 import { FilterIconButton } from 'shared/ui/buttons/iconButtons/filterButton';
 
 export const OrderFilterButton = () => {
-	return <FilterIconButton onClick={() => {}} />;
+	const { openModal } = useModal();
+	return <FilterIconButton onClick={openModal} />;
 };

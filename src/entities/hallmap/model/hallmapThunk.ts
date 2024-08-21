@@ -63,3 +63,13 @@ export const getResourcesFree = createAsyncThunk<
 		rejectWithValue,
 	});
 });
+
+export const getResources = createAsyncThunk<Resource[]>(
+	'getResources',
+	async (_, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/resources`,
+			rejectWithValue,
+		});
+	},
+);

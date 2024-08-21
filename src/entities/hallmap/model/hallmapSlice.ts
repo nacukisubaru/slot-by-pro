@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import {
 	getHallmapResources,
+	getResources,
 	getResourcesFree,
 	getResourcesState,
 } from './hallmapThunk';
@@ -8,6 +9,7 @@ import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
 import {
 	HallmapResources,
 	HallmapState,
+	Resource,
 	ResourcesFree,
 	ResourcesState,
 } from './types';
@@ -133,6 +135,21 @@ const hallmapSlice = createSlice({
 				},
 			)
 			.addCase(getResourcesFree.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload ?? null;
+			})
+
+			.addCase(getResources.pending, state => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(
+				getResources.fulfilled,
+				(state, action: PayloadAction<Resource[]>) => {
+					state.resources = action.payload;
+				},
+			)
+			.addCase(getResources.rejected, (state, action) => {
 				state.loading = false;
 				state.error = action.payload ?? null;
 			});
