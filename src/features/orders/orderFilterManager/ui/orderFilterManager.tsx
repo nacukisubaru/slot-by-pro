@@ -1,11 +1,13 @@
 import { BasicCard } from 'shared/ui/cards/basicCard';
 import { DatePickerRange } from 'shared/ui/datepicker';
-import { CardContent, FilterPanel } from './styles';
+import { CardContent, FilterPanel, MarginLeftAuto } from './styles';
 import { TDaysRange } from 'shared/types';
 import { formatISODate } from 'shared/lib/datepicker';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { Flex } from 'shared/ui/flex';
 import { TagCard } from 'shared/ui/cards/tagCard';
+import { OrderFilterButton } from './orderFilterButton';
+import { ButtonText } from 'shared/ui/buttons/buttonText';
 
 export const OrderFilterManager = () => {
 	const { fetchDataWithDispatch } = usePaginationFilter();
@@ -27,9 +29,10 @@ export const OrderFilterManager = () => {
 		<FilterPanel>
 			<BasicCard variant={'main'}>
 				<CardContent>
-					<Flex>
+					<Flex $gap='55px' $alignItems='center'>
 						<DatePickerRange selectRange={getOrdersByDates} />
-						<Flex $gap="5px">
+						<Flex $gap="8px">
+							<OrderFilterButton />
 							<TagCard
 								name="тег"
 								outputCloseButtonVariant={'white'}
@@ -41,6 +44,9 @@ export const OrderFilterManager = () => {
 								variant={'main'}
 							/>
 						</Flex>
+						<MarginLeftAuto>
+							<ButtonText>Сбросить</ButtonText>
+						</MarginLeftAuto>
 					</Flex>
 				</CardContent>
 			</BasicCard>

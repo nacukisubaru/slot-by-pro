@@ -17,7 +17,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 
 	return (
 		<Container>
-			<Flex>
+			<Flex $gap='43px'>
 				<InputWrapper onClick={openCalendar}>
 					<InputText
 						role="date-input"
@@ -26,7 +26,6 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 							daysRange?.from,
 							'dd MMMM yyyy',
 						)}
-						$width="66%"
 						$height="28px"
 						$padding="0 0 0 31px"
 						$fontSize="15px"
@@ -39,7 +38,6 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 						role="date-input"
 						className="date-picker"
 						value={formatWithLocale(daysRange?.to, 'dd MMMM yyyy')}
-						$width="66%"
 						$height="28px"
 						$padding="0 0 0 31px"
 						$fontSize="15px"
