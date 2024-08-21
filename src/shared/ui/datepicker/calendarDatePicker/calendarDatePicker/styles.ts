@@ -1,4 +1,3 @@
-import { MAIN_COLOR } from 'shared/consts';
 import styled, { css } from 'styled-components';
 import { createGlobalStyle } from 'styled-components';
 
@@ -21,8 +20,6 @@ export const CalendarWrapper = styled.div<CalendarWrapper>`
 			opacity: 1;
 		`};
 `;
-
-
 
 export const GlobalStyle = createGlobalStyle`
 	.rdp {

@@ -14,12 +14,12 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 		timeRange,
 		openCalendar,
 		selectDaysRangeAndCloseCalendar,
-		modifyTimeInDaysRange
+		modifyTimeInDaysRange,
 	} = useDatePicker({ selectRange });
 
 	return (
 		<Container>
-			<Flex $gap='43px'>
+			<Flex $gap="43px">
 				<InputWrapper onClick={openCalendar}>
 					<InputText
 						role="date-input"
@@ -39,7 +39,10 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 					<InputText
 						role="date-input"
 						className="date-picker"
-						value={formatWithLocale(daysRange?.to, 'dd MMMM yyyy HH:mm')}
+						value={formatWithLocale(
+							daysRange?.to,
+							'dd MMMM yyyy HH:mm',
+						)}
 						$height="28px"
 						$padding="0 0 0 31px"
 						$fontSize="15px"
@@ -55,8 +58,8 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 					onSelectRange={selectDaysRangeAndCloseCalendar}
 					isOpenCalendar={isOpenCalendar}
 					timePicker={{
-						onTimeChange: modifyTimeInDaysRange, 
-						timeRange
+						onTimeChange: modifyTimeInDaysRange,
+						timeRange,
 					}}
 				/>
 			</MaginLeft>

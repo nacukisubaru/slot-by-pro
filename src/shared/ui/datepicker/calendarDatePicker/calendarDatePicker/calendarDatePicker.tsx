@@ -40,9 +40,9 @@ export const CalendarDatePicker: FC<CalendarDatePickerProps> = ({
 			{timePicker && (
 				<>
 					<GlobalStyle />
-					<CalendarTimePickerRange 
-						timeRange={timePicker.timeRange} 
-						onTimeChange={timePicker.onTimeChange} 
+					<CalendarTimePickerRange
+						timeRange={timePicker.timeRange}
+						onTimeChange={timePicker.onTimeChange}
 					/>
 					<CalendarTimePicker
 						timeValue={timePicker.timeValue}

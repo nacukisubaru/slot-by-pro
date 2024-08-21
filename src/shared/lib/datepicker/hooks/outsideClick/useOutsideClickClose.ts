@@ -1,10 +1,9 @@
 import { useCallback, useEffect } from 'react';
 
 export const useOutsideClickClose = (close: () => void, className: string) => {
-
 	const isClickOutsideElement = (
 		e: MouseEvent,
-		elementClass: string
+		elementClass: string,
 	): boolean => {
 		const elements = document.getElementsByClassName(elementClass);
 
@@ -18,14 +17,15 @@ export const useOutsideClickClose = (close: () => void, className: string) => {
 
 		for (let i = 0; i < elements.length; i++) {
 			const element = elements[i] as HTMLElement;
-			const { top, left, bottom, right } = element.getBoundingClientRect();
+			const { top, left, bottom, right } =
+				element.getBoundingClientRect();
 
-			existInBoundariesList.push((
+			existInBoundariesList.push(
 				clientX < left ||
-				clientX > right ||
-				clientY < top ||
-				clientY > bottom
-			));
+					clientX > right ||
+					clientY < top ||
+					clientY > bottom,
+			);
 		}
 
 		if (existInBoundariesList.includes(false)) {

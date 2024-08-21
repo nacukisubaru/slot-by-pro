@@ -13,7 +13,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 	const [time, setTime] = useState('');
 	const [timeRange, setTimeRange] = useState<TimeRange>({
 		from: '00:00',
-		to: '00:00'
+		to: '00:00',
 	});
 
 	const closeCalendar = () => {
@@ -61,13 +61,14 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 	};
 
 	const modifyTimeInDaysRange = (time: string, isStart: boolean = true) => {
-		console.log({timeRange})
+		console.log({ timeRange });
 		const prepareDaysRange: TDaysRange = {
-			from: daysRange?.from, to: daysRange?.to
+			from: daysRange?.from,
+			to: daysRange?.to,
 		};
 
 		const prepareTimeRange: TimeRange = {
-			from: undefined
+			from: undefined,
 		};
 
 		if (isStart && daysRange?.from) {
@@ -80,8 +81,8 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 
 		setDaysRange(prepareDaysRange);
 		params?.selectRange?.(prepareDaysRange);
-		setTimeRange(prepareTimeRange)
-	}
+		setTimeRange(prepareTimeRange);
+	};
 
 	const modifyTimeInDate = (time: string) => {
 		if (selectedDate) {
@@ -90,7 +91,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 			params?.select?.(date);
 			setTime(time);
 		}
-	}
+	};
 
 	const increaseOrDecreaseDay = (day: TDay, action: string = 'plus') => {
 		if (day) {
@@ -138,6 +139,6 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		isOpenCalendar,
 		selectedDate,
 		timeRange,
-		time
+		time,
 	};
 };
