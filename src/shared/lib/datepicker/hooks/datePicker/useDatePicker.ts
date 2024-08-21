@@ -1,18 +1,20 @@
 import { useState } from 'react';
 import { DateRange } from 'react-day-picker';
 import { TDay, TDaysRange } from 'shared/types';
-import { formatWithLocale } from './dateHelper';
-import { useOutsideClickClose } from './useOutsideClickClose';
-
-interface useDatePickerParams {
-	select?: (date: Date) => void | Promise<any>;
-	selectRange?: (date: TDaysRange) => void;
-}
+import { formatWithLocale } from '../../helpers/dateHelper';
+import { useOutsideClickClose } from '../outsideClick/useOutsideClickClose';
+import { setTimeToDateObject } from '../../../time';
+import { TimeRange, useDatePickerParams } from './types';
 
 export const useDatePicker = (params?: useDatePickerParams) => {
 	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
 	const [daysRange, setDaysRange] = useState<DateRange | undefined>();
 	const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
+	const [time, setTime] = useState('');
+	const [timeRange, setTimeRange] = useState<TimeRange>({
+		from: '00:00',
+		to: '00:00'
+	});
 
 	const closeCalendar = () => {
 		if (isOpenCalendar) {
@@ -58,6 +60,38 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		params?.selectRange?.(daysRange);
 	};
 
+	const modifyTimeInDaysRange = (time: string, isStart: boolean = true) => {
+		console.log({timeRange})
+		const prepareDaysRange: TDaysRange = {
+			from: daysRange?.from, to: daysRange?.to
+		};
+
+		const prepareTimeRange: TimeRange = {
+			from: undefined
+		};
+
+		if (isStart && daysRange?.from) {
+			prepareTimeRange.from = time;
+			prepareDaysRange.from = setTimeToDateObject(time, daysRange.from);
+		} else if (daysRange?.to) {
+			prepareTimeRange.to = time;
+			prepareDaysRange.to = setTimeToDateObject(time, daysRange.to);
+		}
+
+		setDaysRange(prepareDaysRange);
+		params?.selectRange?.(prepareDaysRange);
+		setTimeRange(prepareTimeRange)
+	}
+
+	const modifyTimeInDate = (time: string) => {
+		if (selectedDate) {
+			const date = setTimeToDateObject(time, selectedDate);
+			setSelectedDate(date);
+			params?.select?.(date);
+			setTime(time);
+		}
+	}
+
 	const increaseOrDecreaseDay = (day: TDay, action: string = 'plus') => {
 		if (day) {
 			let newDate = 0;
@@ -98,8 +132,12 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		setSelectedDate,
 		setDaysRange,
 		selectDaysRangeAndCloseCalendar,
+		modifyTimeInDaysRange,
+		modifyTimeInDate,
 		daysRange,
 		isOpenCalendar,
 		selectedDate,
+		timeRange,
+		time
 	};
 };

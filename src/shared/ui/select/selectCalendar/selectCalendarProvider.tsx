@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 import { useOutsideClickClose } from 'shared/lib/datepicker';
-import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
+import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
 import {
 	MenuCalendarContext,
 	SelectCalendarProviderProps,

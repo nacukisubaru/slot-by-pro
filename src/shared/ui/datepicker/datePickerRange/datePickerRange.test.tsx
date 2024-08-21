@@ -3,7 +3,7 @@ import { it, expect, describe } from 'vitest';
 import {
 	formatDateToDaysRangeStr,
 	formatWithLocale,
-} from 'shared/lib/datepicker/dateHelper';
+} from 'shared/lib/datepicker/helpers/dateHelper';
 import { addDays } from 'date-fns';
 import { DatePickerRange } from './datePickerRange';
 

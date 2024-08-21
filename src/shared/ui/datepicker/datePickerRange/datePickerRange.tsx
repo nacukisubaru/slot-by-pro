@@ -2,17 +2,19 @@ import { FC } from 'react';
 import { useDatePicker } from 'shared/lib/datepicker';
 import { InputText } from 'shared/ui/Inputs/Input';
 import { Container, InputWrapper, MaginLeft } from './styles';
-import { CalendarDatePicker } from '../calendarDatePicker/calendarDatePicker';
+import { CalendarDatePicker } from '../calendarDatePicker/calendarDatePicker/calendarDatePicker';
 import { DatePickerRangeProps } from 'shared/types';
-import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
+import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
 import { Flex } from 'shared/ui/flex';
 
 export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 	const {
 		daysRange,
 		isOpenCalendar,
+		timeRange,
 		openCalendar,
 		selectDaysRangeAndCloseCalendar,
+		modifyTimeInDaysRange
 	} = useDatePicker({ selectRange });
 
 	return (
@@ -24,7 +26,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 						className="date-picker"
 						value={formatWithLocale(
 							daysRange?.from,
-							'dd MMMM yyyy',
+							'dd MMMM yyyy HH:mm',
 						)}
 						$height="28px"
 						$padding="0 0 0 31px"
@@ -37,7 +39,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 					<InputText
 						role="date-input"
 						className="date-picker"
-						value={formatWithLocale(daysRange?.to, 'dd MMMM yyyy')}
+						value={formatWithLocale(daysRange?.to, 'dd MMMM yyyy HH:mm')}
 						$height="28px"
 						$padding="0 0 0 31px"
 						$fontSize="15px"
@@ -52,6 +54,10 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 					selectedRange={daysRange}
 					onSelectRange={selectDaysRangeAndCloseCalendar}
 					isOpenCalendar={isOpenCalendar}
+					timePicker={{
+						onTimeChange: modifyTimeInDaysRange, 
+						timeRange
+					}}
 				/>
 			</MaginLeft>
 		</Container>

@@ -1,4 +1,4 @@
-import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
+import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
 import { useCalendarDatepicker } from 'shared/lib/selectCalendar';
 import { TDay } from 'shared/types';
 import { CalendarDatePicker } from 'shared/ui/datepicker/calendarDatePicker';

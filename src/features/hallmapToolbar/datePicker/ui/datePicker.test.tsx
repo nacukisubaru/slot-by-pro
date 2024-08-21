@@ -3,7 +3,7 @@ import { it, expect, describe } from 'vitest';
 import {
 	formatDateToDayMonthAndWeek,
 	formatWithLocale,
-} from 'shared/lib/datepicker/dateHelper';
+} from 'shared/lib/datepicker/helpers/dateHelper';
 import { addDays } from 'date-fns';
 import { configureStore } from '@reduxjs/toolkit';
 import { authReducer } from 'entities/user/auth';

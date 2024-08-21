@@ -1,28 +1,38 @@
 import { useCallback, useEffect } from 'react';
 
 export const useOutsideClickClose = (close: () => void, className: string) => {
+
 	const isClickOutsideElement = (
 		e: MouseEvent,
-		elementClass: string,
+		elementClass: string
 	): boolean => {
-		const element = document.querySelector(
-			`.${elementClass}`,
-		) as HTMLElement | null;
+		const elements = document.getElementsByClassName(elementClass);
 
-		if (element) {
-			const { top, left, bottom, right } =
-				element.getBoundingClientRect();
-			const { clientX, clientY } = e;
+		if (elements.length === 0) {
+			return false;
+		}
 
-			return (
+		const { clientX, clientY } = e;
+
+		const existInBoundariesList = [];
+
+		for (let i = 0; i < elements.length; i++) {
+			const element = elements[i] as HTMLElement;
+			const { top, left, bottom, right } = element.getBoundingClientRect();
+
+			existInBoundariesList.push((
 				clientX < left ||
 				clientX > right ||
 				clientY < top ||
 				clientY > bottom
-			);
+			));
 		}
 
-		return false;
+		if (existInBoundariesList.includes(false)) {
+			return false;
+		}
+
+		return true;
 	};
 
 	const closeCalendar = useCallback(
