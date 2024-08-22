@@ -14,7 +14,7 @@ export const Checkbox: FC<CheckboxProps> = ({
 	const [checked, setChecked] = useState(isChecked);
 
 	const handleChange = () => {
-		onChange();
+		onChange?.();
 		setChecked(!isChecked);
 	};
 

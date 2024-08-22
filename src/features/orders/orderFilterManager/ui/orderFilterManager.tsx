@@ -5,10 +5,10 @@ import { TDaysRange } from 'shared/types';
 import { formatISODate, getDateRangeFromToday } from 'shared/lib/datepicker';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { Flex } from 'shared/ui/flex';
-import { TagCard } from 'shared/ui/cards/tagCard';
 import { OrderFilterButton } from './orderFilterButton';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { OrderFilterTags } from './orderFilterTags';
 
 export const OrderFilterManager = () => {
 	const { fetchDataWithDispatch } = usePaginationFilter();
@@ -54,16 +54,9 @@ export const OrderFilterManager = () => {
 						/>
 						<Flex $gap="8px">
 							<OrderFilterButton />
-							<TagCard
-								name="тег"
-								outputCloseButtonVariant={'white'}
-								variant={'main'}
-							/>
-							<TagCard
-								name="тег2"
-								outputCloseButtonVariant={'white'}
-								variant={'main'}
-							/>
+							<Flex $wrap="wrap" $gap="5px">
+								<OrderFilterTags></OrderFilterTags>
+							</Flex>
 						</Flex>
 						<MarginLeftAuto>
 							<ButtonText>Сбросить</ButtonText>
