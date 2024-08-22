@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { useDatePicker } from 'shared/lib/datepicker';
 import { InputText } from 'shared/ui/Inputs/Input';
 import { Container, InputWrapper, MaginLeft } from './styles';
@@ -7,7 +7,10 @@ import { DatePickerRangeProps } from 'shared/types';
 import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
 import { Flex } from 'shared/ui/flex';
 
-export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
+export const DatePickerRange: FC<DatePickerRangeProps> = ({
+	selectRange,
+	defaultRange,
+}) => {
 	const {
 		daysRange,
 		isOpenCalendar,
@@ -15,7 +18,14 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({ selectRange }) => {
 		openCalendar,
 		selectDaysRangeAndCloseCalendar,
 		modifyTimeInDaysRange,
+		setDaysRange,
 	} = useDatePicker({ selectRange });
+
+	useEffect(() => {
+		if (defaultRange) {
+			setDaysRange(defaultRange);
+		}
+	}, [defaultRange, setDaysRange]);
 
 	return (
 		<Container>

@@ -2,15 +2,18 @@ import { BasicCard } from 'shared/ui/cards/basicCard';
 import { DatePickerRange } from 'shared/ui/datepicker';
 import { CardContent, FilterPanel, MarginLeftAuto } from './styles';
 import { TDaysRange } from 'shared/types';
-import { formatISODate } from 'shared/lib/datepicker';
+import { formatISODate, getDateRangeFromToday } from 'shared/lib/datepicker';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { Flex } from 'shared/ui/flex';
 import { TagCard } from 'shared/ui/cards/tagCard';
 import { OrderFilterButton } from './orderFilterButton';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export const OrderFilterManager = () => {
 	const { fetchDataWithDispatch } = usePaginationFilter();
+	const [defaultDatesRange, setDefaultDatesRange] = useState<TDaysRange>();
+	const isCalledSetDateRange = useRef(false);
 
 	const getOrdersByDates = (days: TDaysRange) => {
 		const daysFrom = days?.from;
@@ -25,12 +28,30 @@ export const OrderFilterManager = () => {
 		}
 	};
 
+	const setDateRange = useCallback(async () => {
+		const [from, to] = getDateRangeFromToday(2, true);
+		setDefaultDatesRange({
+			from,
+			to,
+		});
+	}, []);
+
+	useEffect(() => {
+		if (!isCalledSetDateRange.current) {
+			setDateRange();
+			isCalledSetDateRange.current = true;
+		}
+	}, [setDateRange]);
+
 	return (
 		<FilterPanel>
 			<BasicCard variant={'main'}>
 				<CardContent>
 					<Flex $gap="55px" $alignItems="center">
-						<DatePickerRange selectRange={getOrdersByDates} />
+						<DatePickerRange
+							selectRange={getOrdersByDates}
+							defaultRange={defaultDatesRange}
+						/>
 						<Flex $gap="8px">
 							<OrderFilterButton />
 							<TagCard

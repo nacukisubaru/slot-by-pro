@@ -20,6 +20,7 @@ import { OrderTimeHeader } from './headers/orderTimeHeader/orderTimeHeader';
 import { OrderDateHeader } from './headers/orderDateHeader/orderDateHeader';
 import { OrderNotesMarker } from 'entities/orders';
 import { usePaginationFilter } from 'shared/lib/pagination';
+import { getDateRangeFromToday } from 'shared/lib/datepicker';
 
 export const OrdersTableList = () => {
 	const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -64,12 +65,7 @@ export const OrdersTableList = () => {
 	}, [ordersGroups]);
 
 	const getOrdersByCurrentDate = useCallback(async () => {
-		const today = new Date();
-		today.setUTCHours(0, 0, 0, 0);
-
-		const dayAfterTomorrow = new Date(today);
-		dayAfterTomorrow.setUTCDate(dayAfterTomorrow.getUTCDate() + 2);
-		dayAfterTomorrow.setUTCHours(0, 0, 0, 0);
+		const [today, dayAfterTomorrow] = getDateRangeFromToday(2);
 
 		fetchDataWithDispatch({
 			dt_start__gte: today.toISOString(),
