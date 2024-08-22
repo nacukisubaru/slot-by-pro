@@ -29,7 +29,6 @@ export const getColourStyles = (
 				borderRadius: '24px',
 			};
 			if (isOption(data)) {
-				console.log({ data, tagColor });
 				if (tagColor) {
 					style.border = `2px solid ${tagColor}`;
 				} else {

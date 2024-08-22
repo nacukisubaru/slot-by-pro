@@ -8,7 +8,7 @@ interface SelectTagProps {
 	value?: Option[];
 	readonly?: boolean;
 	tagColor?: string;
-	onSelect?: (value: MultiValue<unknown>) => void;
+	onSelect?: (value: MultiValue<Option>) => void;
 }
 
 //TODO поменять типы на нормальные
@@ -34,12 +34,15 @@ export const SelectTag: FC<SelectTagProps> = ({
 	useEffect(() => {
 		if (value.length) {
 			setSelectedOption(value);
+		} else {
+			setSelectedOption([]);
 		}
 	}, [value, setSelectedOption]);
 
 	const selectOption = (value: MultiValue<unknown>) => {
-		setSelectedOption(value);
-		onSelect && onSelect(value);
+		const val = value as MultiValue<Option>;
+		setSelectedOption(val);
+		onSelect && onSelect(val);
 	};
 
 	return (

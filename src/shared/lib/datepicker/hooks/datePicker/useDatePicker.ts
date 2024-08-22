@@ -61,7 +61,6 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 	};
 
 	const modifyTimeInDaysRange = (time: string, isStart: boolean = true) => {
-		console.log({ timeRange });
 		const prepareDaysRange: TDaysRange = {
 			from: daysRange?.from,
 			to: daysRange?.to,

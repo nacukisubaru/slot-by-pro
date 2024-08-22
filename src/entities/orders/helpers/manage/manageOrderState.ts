@@ -51,7 +51,6 @@ export const groupOrdersByDate = (
 		lastOrderTable.orders.forEach(orderTable => {
 			const orderByTime = ordersMap.get(orderTable.time);
 			if (orderByTime) {
-				console.log({ orderByTime });
 				orderTable.ordersList =
 					orderTable.ordersList.concat(orderByTime);
 				ordersMap.delete(orderTable.time);

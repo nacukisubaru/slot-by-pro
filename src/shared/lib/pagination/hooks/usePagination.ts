@@ -61,6 +61,11 @@ export function usePagination(
 		setFilters(prevFilters => ({ ...prevFilters, ...newFilters, page: 1 }));
 	};
 
+	const resetFilters = async (newFilters?: Partial<Filters>) => {
+		setFilters({ ...newFilters, page: 1 });
+		fetchDataWithDispatch({ ...newFilters, page: 1 });
+	};
+
 	return {
 		isLoading,
 		error,
@@ -68,5 +73,6 @@ export function usePagination(
 		updateFilters,
 		fetchDataWithDispatch,
 		loadMore,
+		resetFilters,
 	};
 }

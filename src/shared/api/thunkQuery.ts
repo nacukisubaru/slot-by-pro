@@ -24,7 +24,7 @@ export const queryBuilder = (path: string, params: Params): string => {
 	for (const inc in params) {
 		if (Array.isArray(params[inc])) {
 			(params[inc] as Array<string | number | boolean>).forEach(item => {
-				url += `${inc}[]=${item}&`;
+				url += `${inc}=${item}&`;
 			});
 		} else {
 			url += `${inc}=${params[inc]}&`;

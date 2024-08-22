@@ -26,4 +26,5 @@ export interface PaginationHook {
 	updateFilters: TUpdateFiltersFunc;
 	fetchDataWithDispatch: (filtersParam?: Filters) => void;
 	loadMore: () => void;
+	resetFilters: (newFilters?: Partial<Filters>) => void;
 }
