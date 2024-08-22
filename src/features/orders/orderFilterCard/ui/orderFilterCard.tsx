@@ -17,6 +17,7 @@ import {
 	GuestsAndTagsFilters,
 	InputTextContainer,
 	SelectTagsContainer,
+	TagsOptionsContanier,
 } from './styles';
 import { InputText } from 'shared/ui/Inputs/Input';
 import { Flex } from 'shared/ui/flex';
@@ -26,10 +27,13 @@ import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { Filter } from './types';
 import { MultiValue } from 'react-select';
+import { selectOrderTagsOptions, selectTagsForOrderMap } from 'entities/tags';
 
 export const OrderFilterCard = () => {
 	const dispatch = useAppDispatch();
 	const resourcesOptions: Option[] = useAppSelector(selectResourcesOptions);
+	const tagsOptions = useAppSelector(selectOrderTagsOptions);
+	const tagsForOrderMap = useAppSelector(selectTagsForOrderMap);
 	const initComponentRef = useRef(false);
 	const { updateFilters, fetchDataWithDispatch, resetFilters } =
 		usePaginationFilter();
@@ -38,6 +42,7 @@ export const OrderFilterCard = () => {
 	const [selectedResourcesOptions, setResourcesOptions] = useState<
 		Option[] | []
 	>([]);
+	const [selectedTagsOptions, setTagsOptions] = useState<Option[] | []>([]);
 
 	useEffect(() => {
 		if (!initComponentRef.current) {
@@ -49,6 +54,11 @@ export const OrderFilterCard = () => {
 	const changeResources = (resources: MultiValue<Option>) => {
 		const resourcesIds = resources.map(resource => resource.value);
 		updateFilters({ appointment__resources: resourcesIds });
+	};
+
+	const changeTags = (tagsOptions: MultiValue<Option>) => {
+		const tags = tagsOptions.map(tag => tag.label);
+		updateFilters({ tags });
 	};
 
 	const changeParticipantsStart = (event: ChangeEvent<HTMLInputElement>) => {
@@ -69,6 +79,7 @@ export const OrderFilterCard = () => {
 
 	const reset = () => {
 		setResourcesOptions([]);
+		setTagsOptions([]);
 		const newFilters: Filter = {
 			dt_start__gte: filters.dt_start__gte,
 			dt_end__lte: filters.dt_end__lte,
@@ -91,8 +102,16 @@ export const OrderFilterCard = () => {
 				);
 				setResourcesOptions(resourcesOptions);
 			}
+
+			if (filters.tags) {
+				const tagsOptions = filters.tags.map(tag => {
+					const value = tagsForOrderMap.get(tag) || tag;
+					return { label: tag, value };
+				});
+				setTagsOptions(tagsOptions);
+			}
 		}
-	}, [filters, resourcesNames]);
+	}, [filters, resourcesNames, tagsForOrderMap]);
 
 	return (
 		<Modal>
@@ -133,6 +152,13 @@ export const OrderFilterCard = () => {
 								/>
 							</SelectTagsContainer>
 						</GuestsAndTagsFilters>
+						<TagsOptionsContanier>
+							<SelectTag
+								options={tagsOptions}
+								value={selectedTagsOptions}
+								onSelect={changeTags}
+							/>
+						</TagsOptionsContanier>
 						<ButtonsContainer>
 							<Flex
 								$justify="center"

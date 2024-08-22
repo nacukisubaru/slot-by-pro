@@ -3,6 +3,7 @@ export {
 	selectTagsForOrder,
 	selectTagsForPersonMap,
 	selectTagsForOrderMap,
+	selectOrderTagsOptions,
 } from './model/selector';
 export { tagsReducer } from './model/tagsSlice';
 export { getTagsForPerson, getTagsForOrder } from './model/tagsThunk';

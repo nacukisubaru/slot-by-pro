@@ -37,3 +37,12 @@ export const selectTagsForOrderMap = createSelector(
 		return map;
 	},
 );
+
+export const selectOrderTagsOptions = createSelector(
+	selectBase,
+	(state: TagsState) => {
+		return state.tagsForOrder.map(tag => {
+			return { label: tag.name, value: tag.color };
+		});
+	},
+);
