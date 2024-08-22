@@ -16,8 +16,8 @@ import {
 	FiltersContainer,
 	GuestsAndTagsFilters,
 	InputTextContainer,
+	MarginBottom,
 	SelectTagsContainer,
-	TagsOptionsContanier,
 } from './styles';
 import { InputText } from 'shared/ui/Inputs/Input';
 import { Flex } from 'shared/ui/flex';
@@ -28,12 +28,17 @@ import { usePaginationFilter } from 'shared/lib/pagination';
 import { Filter } from './types';
 import { MultiValue } from 'react-select';
 import { selectOrderTagsOptions, selectTagsForOrderMap } from 'entities/tags';
+import { CheckboxList, TCheckbox } from 'shared/ui/checkbox';
+import { getPlaces } from 'entities/toolbar/places/model/placesThunk';
+import { selectPlaces } from 'entities/toolbar/places/model/selectors';
 
 export const OrderFilterCard = () => {
 	const dispatch = useAppDispatch();
 	const resourcesOptions: Option[] = useAppSelector(selectResourcesOptions);
 	const tagsOptions = useAppSelector(selectOrderTagsOptions);
 	const tagsForOrderMap = useAppSelector(selectTagsForOrderMap);
+	const places = useAppSelector(selectPlaces);
+
 	const initComponentRef = useRef(false);
 	const { updateFilters, fetchDataWithDispatch, resetFilters } =
 		usePaginationFilter();
@@ -43,6 +48,13 @@ export const OrderFilterCard = () => {
 		Option[] | []
 	>([]);
 	const [selectedTagsOptions, setTagsOptions] = useState<Option[] | []>([]);
+
+	const [selectedStatusCheckbox, setSelectedStatusCheckbox] = useState<
+		TCheckbox | undefined
+	>();
+	const [selectedPlacesCheckbox, setSelectedPlacesCheckbox] = useState<
+		TCheckbox | undefined
+	>();
 
 	useEffect(() => {
 		if (!initComponentRef.current) {
@@ -73,6 +85,20 @@ export const OrderFilterCard = () => {
 		updateFilters(filter);
 	};
 
+	const changeStatusCheckbox = (checkbox: TCheckbox) => {
+		const status = checkbox.id;
+		const filter: Filter = { status };
+		setSelectedStatusCheckbox(checkbox);
+		updateFilters(filter);
+	};
+
+	const changePlacesCheckbox = (checkbox: TCheckbox) => {
+		const place = checkbox.name;
+		const filter: Filter = { place };
+		updateFilters(filter);
+		setSelectedPlacesCheckbox(checkbox);
+	};
+
 	const getOrdersByFilter = () => {
 		fetchDataWithDispatch();
 	};
@@ -80,6 +106,8 @@ export const OrderFilterCard = () => {
 	const reset = () => {
 		setResourcesOptions([]);
 		setTagsOptions([]);
+		setSelectedStatusCheckbox(undefined);
+		setSelectedPlacesCheckbox(undefined);
 		const newFilters: Filter = {
 			dt_start__gte: filters.dt_start__gte,
 			dt_end__lte: filters.dt_end__lte,
@@ -112,6 +140,10 @@ export const OrderFilterCard = () => {
 			}
 		}
 	}, [filters, resourcesNames, tagsForOrderMap]);
+
+	useEffect(() => {
+		dispatch(getPlaces());
+	}, [dispatch]);
 
 	return (
 		<Modal>
@@ -152,13 +184,44 @@ export const OrderFilterCard = () => {
 								/>
 							</SelectTagsContainer>
 						</GuestsAndTagsFilters>
-						<TagsOptionsContanier>
+
+						<MarginBottom>
+							<Flex $justify="space-between">
+								<CheckboxList
+									checkboxes={places}
+									changeCheckbox={changePlacesCheckbox}
+									defaultValue={selectedPlacesCheckbox}
+								/>
+
+								<CheckboxList
+									checkboxes={[
+										{
+											id: 'visit_started',
+											name: 'Подтвержден',
+										},
+										{
+											id: 'visit_ended',
+											name: 'Не подтвержден',
+										},
+										{
+											id: 'waiting_list',
+											name: 'Ожидается',
+										},
+									]}
+									changeCheckbox={changeStatusCheckbox}
+									defaultValue={selectedStatusCheckbox}
+								/>
+							</Flex>
+						</MarginBottom>
+
+						<MarginBottom>
 							<SelectTag
 								options={tagsOptions}
 								value={selectedTagsOptions}
 								onSelect={changeTags}
 							/>
-						</TagsOptionsContanier>
+						</MarginBottom>
+
 						<ButtonsContainer>
 							<Flex
 								$justify="center"

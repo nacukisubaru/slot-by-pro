@@ -23,6 +23,6 @@ export const GuestsAndTagsFilters = styled.div`
 	margin-bottom: 40px;
 `;
 
-export const TagsOptionsContanier = styled.div`
+export const MarginBottom = styled.div`
 	margin-bottom: 40px;
 `;
