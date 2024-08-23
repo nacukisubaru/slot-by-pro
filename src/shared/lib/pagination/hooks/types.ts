@@ -19,6 +19,13 @@ export interface Filters {
 
 export type TUpdateFiltersFunc = (newFilters: Partial<Filters>) => void;
 
+export type TResetFilterParams = {
+	newFilters?: Partial<Filters>;
+	withRequest?: boolean;
+};
+
+export type TResetFiltersFunc = (params: TResetFilterParams) => void;
+
 export interface PaginationHook {
 	isLoading: boolean;
 	error: Error | null;
@@ -26,5 +33,5 @@ export interface PaginationHook {
 	updateFilters: TUpdateFiltersFunc;
 	fetchDataWithDispatch: (filtersParam?: Filters) => void;
 	loadMore: () => void;
-	resetFilters: (newFilters?: Partial<Filters>) => void;
+	resetFilters: TResetFiltersFunc;
 }

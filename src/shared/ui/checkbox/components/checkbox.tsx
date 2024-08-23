@@ -1,10 +1,6 @@
-import { FC, ReactNode, useEffect, useState } from 'react';
-import { CheckboxInput, Label, Wrapper } from './styles';
-interface CheckboxProps {
-	children: ReactNode;
-	onChange?: () => void;
-	isChecked?: boolean;
-}
+import { FC, useEffect, useState } from 'react';
+import { CheckboxInput, Label, Wrapper } from '../styles';
+import { CheckboxProps } from '../types';
 
 export const Checkbox: FC<CheckboxProps> = ({
 	children,
@@ -14,8 +10,8 @@ export const Checkbox: FC<CheckboxProps> = ({
 	const [checked, setChecked] = useState(isChecked);
 
 	const handleChange = () => {
-		onChange?.();
-		setChecked(!isChecked);
+		onChange?.(!checked);
+		setChecked(!checked);
 	};
 
 	useEffect(() => {

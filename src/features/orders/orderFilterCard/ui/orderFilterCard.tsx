@@ -25,12 +25,13 @@ import { Typography } from 'shared/ui/typography';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { usePaginationFilter } from 'shared/lib/pagination';
-import { Filter } from './types';
+
 import { MultiValue } from 'react-select';
 import { selectOrderTagsOptions, selectTagsForOrderMap } from 'entities/tags';
 import { CheckboxList, TCheckbox } from 'shared/ui/checkbox';
 import { getPlaces } from 'entities/toolbar/places/model/placesThunk';
 import { selectPlaces } from 'entities/toolbar/places/model/selectors';
+import { Filter, statusesMap } from 'entities/orders';
 
 export const OrderFilterCard = () => {
 	const dispatch = useAppDispatch();
@@ -50,7 +51,7 @@ export const OrderFilterCard = () => {
 	const [selectedTagsOptions, setTagsOptions] = useState<Option[] | []>([]);
 
 	const [selectedStatusCheckbox, setSelectedStatusCheckbox] = useState<
-		TCheckbox | undefined
+		TCheckbox[] | []
 	>();
 	const [selectedPlacesCheckbox, setSelectedPlacesCheckbox] = useState<
 		TCheckbox | undefined
@@ -65,12 +66,22 @@ export const OrderFilterCard = () => {
 
 	const changeResources = (resources: MultiValue<Option>) => {
 		const resourcesIds = resources.map(resource => resource.value);
-		updateFilters({ appointment__resources: resourcesIds });
+		if (!resourcesIds.length) {
+			delete filters.appointment__resources;
+			resetFilters({ newFilters: filters, withRequest: false });
+		} else {
+			updateFilters({ appointment__resources: resourcesIds });
+		}
 	};
 
 	const changeTags = (tagsOptions: MultiValue<Option>) => {
 		const tags = tagsOptions.map(tag => tag.label);
-		updateFilters({ tags });
+		if (!tags.length) {
+			delete filters.tags;
+			resetFilters({ newFilters: filters, withRequest: false });
+		} else {
+			updateFilters({ tags });
+		}
 	};
 
 	const changeParticipantsStart = (event: ChangeEvent<HTMLInputElement>) => {
@@ -85,18 +96,29 @@ export const OrderFilterCard = () => {
 		updateFilters(filter);
 	};
 
-	const changeStatusCheckbox = (checkbox: TCheckbox) => {
-		const status = checkbox.id;
-		const filter: Filter = { status };
-		setSelectedStatusCheckbox(checkbox);
-		updateFilters(filter);
+	const changeStatusCheckbox = (checkboxes: TCheckbox[] | []) => {
+		if (!checkboxes.length) {
+			delete filters.status;
+			resetFilters({ newFilters: filters, withRequest: false });
+		} else {
+			const status = checkboxes.map(checkbox => checkbox.id);
+			const filter: Filter = { status };
+			setSelectedStatusCheckbox(checkboxes);
+			updateFilters(filter);
+		}
 	};
 
-	const changePlacesCheckbox = (checkbox: TCheckbox) => {
-		const place = checkbox.name;
-		const filter: Filter = { place };
-		updateFilters(filter);
-		setSelectedPlacesCheckbox(checkbox);
+	const changePlacesCheckbox = (checkbox: TCheckbox | null) => {
+		if (checkbox) {
+			const place = checkbox.name;
+			const filter: Filter = { place };
+
+			setSelectedPlacesCheckbox(checkbox);
+			updateFilters(filter);
+		} else {
+			delete filters.place;
+			resetFilters({ newFilters: filters, withRequest: false });
+		}
 	};
 
 	const getOrdersByFilter = () => {
@@ -106,16 +128,17 @@ export const OrderFilterCard = () => {
 	const reset = () => {
 		setResourcesOptions([]);
 		setTagsOptions([]);
-		setSelectedStatusCheckbox(undefined);
+		setSelectedStatusCheckbox([]);
 		setSelectedPlacesCheckbox(undefined);
 		const newFilters: Filter = {
 			dt_start__gte: filters.dt_start__gte,
 			dt_end__lte: filters.dt_end__lte,
 		};
-		resetFilters(newFilters);
+		resetFilters({ newFilters });
 	};
 
 	useEffect(() => {
+		console.log({ filters });
 		if (filters) {
 			if (filters.appointment__resources) {
 				const resourcesOptions = filters.appointment__resources.map(
@@ -129,6 +152,8 @@ export const OrderFilterCard = () => {
 					},
 				);
 				setResourcesOptions(resourcesOptions);
+			} else {
+				setResourcesOptions([]);
 			}
 
 			if (filters.tags) {
@@ -137,6 +162,25 @@ export const OrderFilterCard = () => {
 					return { label: tag, value };
 				});
 				setTagsOptions(tagsOptions);
+			} else {
+				setTagsOptions([]);
+			}
+
+			if (!filters.place) {
+				setSelectedPlacesCheckbox(undefined);
+			}
+
+			if (filters.status) {
+				const statuses = filters.status.map(status => {
+					return {
+						id: status,
+						name: statusesMap.get(status) as string,
+					};
+				});
+
+				setSelectedStatusCheckbox(statuses);
+			} else {
+				setSelectedStatusCheckbox([]);
 			}
 		}
 	}, [filters, resourcesNames, tagsForOrderMap]);
@@ -157,10 +201,7 @@ export const OrderFilterCard = () => {
 									<InputText
 										type="number"
 										onChange={changeParticipantsStart}
-										value={
-											filters.participants_count__gte ||
-											''
-										}
+										value={filters.participants_count__gte}
 									/>
 								</InputTextContainer>
 								<Typography mode={'large'}>—</Typography>
@@ -168,10 +209,7 @@ export const OrderFilterCard = () => {
 									<InputText
 										type="number"
 										onChange={changeParticipantsEnd}
-										value={
-											filters.participants_count__lte ||
-											''
-										}
+										value={filters.participants_count__lte}
 									/>
 								</InputTextContainer>
 							</Flex>
@@ -208,7 +246,8 @@ export const OrderFilterCard = () => {
 											name: 'Ожидается',
 										},
 									]}
-									changeCheckbox={changeStatusCheckbox}
+									multi={true}
+									changeCheckboxes={changeStatusCheckbox}
 									defaultValue={selectedStatusCheckbox}
 								/>
 							</Flex>

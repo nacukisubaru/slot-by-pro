@@ -1,11 +1,10 @@
-import { Filter } from 'features/orders/orderFilterCard/ui/types';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { processFilters } from '../helpers/mapping';
 import { TagCard } from 'shared/ui/cards/tagCard';
-import { useEffect } from 'react';
 import { useAppSelector } from 'shared/lib/store';
 import { selectResourcesNames } from 'entities/hallmap';
 import { TNameMapValue } from '../types';
+import { Filter, statusesMap } from 'entities/orders';
 
 export const OrderFilterTags = () => {
 	const filters = usePaginationFilter().filters as Filter;
@@ -24,22 +23,17 @@ export const OrderFilterTags = () => {
 			'status',
 			{
 				name: 'Статус',
-				namesMap: new Map([
-					['visit_started', 'Подтвержден'],
-					['visit_ended', 'Не подтвержден'],
-					['waiting_list', 'Ожидается'],
-				]),
+				namesMap: statusesMap,
 			},
 		],
 		['place', { name: 'Место' }],
 	]);
 
-	useEffect(() => {
-		console.log({ filters });
-	}, [filters]);
+	const resetFilter = (filterIds: any[]) => () => {
+		filterIds.forEach(filterId => {
+			delete filters[filterId as keyof Filter];
+		});
 
-	const resetFilter = (filterId: any) => () => {
-		delete filters[filterId as keyof Filter];
 		updateFilters(filters);
 	};
 

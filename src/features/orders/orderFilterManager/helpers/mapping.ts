@@ -11,22 +11,44 @@ export function processFilters(
 	nameMap: TNameMap,
 ): ResultObject[] {
 	const result: ResultObject[] = [];
+	const processedKeys = new Set<string>();
 
-	if (filters.participants_count__gte && filters.participants_count__lte) {
-		const name = `${filters.participants_count__gte}-${filters.participants_count__lte}`;
-		const displayName = nameMap.get('participants_count__gte');
-		if (displayName) {
-			result.push({
-				name: `${displayName}: ${name}`,
-				id: ['participants_count__gte', 'participants_count__lte'],
-			});
+	for (const key in filters) {
+		if (key.includes('__gte') || key.includes('__lte')) {
+			const baseKey = key.replace(/__(gte|lte)$/, '');
+
+			if (processedKeys.has(baseKey)) {
+				continue;
+			}
+
+			const gteKey = `${baseKey}__gte`;
+			const lteKey = `${baseKey}__lte`;
+
+			const gteValue = filters[gteKey as keyof Filter];
+			const lteValue = filters[lteKey as keyof Filter];
+
+			if (gteValue !== undefined && lteValue !== undefined) {
+				const displayName = nameMap.get(gteKey);
+
+				if (displayName) {
+					const range = `${gteValue}-${lteValue}`;
+					result.push({
+						name: `${displayName.name}: ${range}`,
+						id: [gteKey, lteKey],
+					});
+				}
+
+				processedKeys.add(baseKey);
+			}
 		}
-		delete filters.participants_count__gte;
-		delete filters.participants_count__lte;
 	}
 
 	for (const key in filters) {
-        const value = filters[key as keyof Filter];
+		if (processedKeys.has(key.replace(/__(gte|lte)$/, ''))) {
+			continue;
+		}
+
+		const value = filters[key as keyof Filter];
 		if (value) {
 			const displayName = nameMap.get(key);
 			if (!displayName) continue;
@@ -34,14 +56,13 @@ export function processFilters(
 			let name = '';
 
 			if (Array.isArray(value)) {
-				console.log(displayName.namesMap);
 				name =
 					value.length > 1
 						? `${displayName.name}: ${value.length}`
 						: `${displayName.name}: ${
 								displayName.namesMap?.get(value[0]) || value[0]
 						  }`;
-			} else if (value) {
+			} else {
 				name = `${displayName.name}: ${
 					displayName.namesMap?.get(value) || value
 				}`;

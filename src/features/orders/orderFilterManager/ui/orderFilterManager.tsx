@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { OrderFilterTags } from './orderFilterTags';
 
 export const OrderFilterManager = () => {
-	const { fetchDataWithDispatch } = usePaginationFilter();
+	const { fetchDataWithDispatch, resetFilters } = usePaginationFilter();
 	const [defaultDatesRange, setDefaultDatesRange] = useState<TDaysRange>();
 	const isCalledSetDateRange = useRef(false);
 
@@ -43,6 +43,10 @@ export const OrderFilterManager = () => {
 		}
 	}, [setDateRange]);
 
+	const resetAllFilters = () => {
+		resetFilters({});
+	};
+
 	return (
 		<FilterPanel>
 			<BasicCard variant={'main'}>
@@ -59,7 +63,9 @@ export const OrderFilterManager = () => {
 							</Flex>
 						</Flex>
 						<MarginLeftAuto>
-							<ButtonText>Сбросить</ButtonText>
+							<ButtonText onClick={resetAllFilters}>
+								Сбросить
+							</ButtonText>
 						</MarginLeftAuto>
 					</Flex>
 				</CardContent>

@@ -1,3 +1,3 @@
-export { Checkbox } from './checkbox';
-export { CheckboxList } from './checkboxList';
+export { Checkbox } from './components/checkbox';
+export { CheckboxList } from './components/checkboxList';
 export type { TCheckbox } from './types';
