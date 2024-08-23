@@ -1,4 +1,4 @@
-import { Filter } from 'features/orders/orderFilterCard/ui/types';
+import { Filter } from 'entities/orders';
 import { TNameMap } from '../types';
 
 interface ResultObject {
