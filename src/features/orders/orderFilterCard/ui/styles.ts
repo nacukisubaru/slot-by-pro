@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const SelectTagsContainer = styled.div`
-	width: 250px;
+	width: 200px;
 `;
 
 export const InputTextContainer = styled.div`

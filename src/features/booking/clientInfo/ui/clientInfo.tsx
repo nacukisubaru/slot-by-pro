@@ -189,6 +189,7 @@ export const ClientInfo = () => {
 					onChange={getPersonsByPhone}
 					autoComplete="off"
 					disabled={person ? true : false}
+					$textIndent="15px"
 				/>
 				{errors.phone && (
 					<Typography colorVariant={'danger'} mode="small">

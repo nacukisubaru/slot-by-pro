@@ -21,7 +21,7 @@ import {
 } from './styles';
 import { InputText } from 'shared/ui/Inputs/Input';
 import { Flex } from 'shared/ui/flex';
-import { Typography } from 'shared/ui/typography';
+import { Typography, withTypographyContainer } from 'shared/ui/typography';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { usePaginationFilter } from 'shared/lib/pagination';
@@ -32,6 +32,8 @@ import { CheckboxList, TCheckbox } from 'shared/ui/checkbox';
 import { getPlaces } from 'entities/toolbar/places/model/placesThunk';
 import { selectPlaces } from 'entities/toolbar/places/model/selectors';
 import { Filter, statusesMap } from 'entities/orders';
+
+const Label = withTypographyContainer(Typography);
 
 export const OrderFilterCard = () => {
 	const dispatch = useAppDispatch();
@@ -196,24 +198,38 @@ export const OrderFilterCard = () => {
 					<OrderFilterCardHeader />
 					<FiltersContainer>
 						<GuestsAndTagsFilters>
-							<Flex $gap="5px" $alignItems="center">
-								<InputTextContainer>
-									<InputText
-										type="number"
-										onChange={changeParticipantsStart}
-										value={filters.participants_count__gte}
-									/>
-								</InputTextContainer>
-								<Typography mode={'large'}>—</Typography>
-								<InputTextContainer>
-									<InputText
-										type="number"
-										onChange={changeParticipantsEnd}
-										value={filters.participants_count__lte}
-									/>
-								</InputTextContainer>
-							</Flex>
+							<div>
+								<Label colorVariant={'main'} isBold={true}>
+									Количество гостей
+								</Label>
+								<Flex $gap="5px" $alignItems="center">
+									<InputTextContainer>
+										<InputText
+											type="number"
+											onChange={changeParticipantsStart}
+											value={
+												filters.participants_count__gte
+											}
+											$textIndent="15px"
+										/>
+									</InputTextContainer>
+									<Typography mode={'large'}>—</Typography>
+									<InputTextContainer>
+										<InputText
+											type="number"
+											onChange={changeParticipantsEnd}
+											value={
+												filters.participants_count__lte
+											}
+											$textIndent="15px"
+										/>
+									</InputTextContainer>
+								</Flex>
+							</div>
 							<SelectTagsContainer>
+								<Label colorVariant={'main'} isBold={true}>
+									Стол
+								</Label>
 								<SelectTag
 									options={resourcesOptions}
 									value={selectedResourcesOptions}
@@ -225,40 +241,55 @@ export const OrderFilterCard = () => {
 
 						<MarginBottom>
 							<Flex $justify="space-between">
-								<CheckboxList
-									checkboxes={places}
-									changeCheckbox={changePlacesCheckbox}
-									defaultValue={selectedPlacesCheckbox}
-								/>
+								<div>
+									<Label colorVariant={'main'} isBold={true}>
+										Зал
+									</Label>
+									<CheckboxList
+										checkboxes={places}
+										changeCheckbox={changePlacesCheckbox}
+										defaultValue={selectedPlacesCheckbox}
+									/>
+								</div>
 
-								<CheckboxList
-									checkboxes={[
-										{
-											id: 'visit_started',
-											name: 'Подтвержден',
-										},
-										{
-											id: 'visit_ended',
-											name: 'Не подтвержден',
-										},
-										{
-											id: 'waiting_list',
-											name: 'Ожидается',
-										},
-									]}
-									multi={true}
-									changeCheckboxes={changeStatusCheckbox}
-									defaultValue={selectedStatusCheckbox}
-								/>
+								<div>
+									<Label colorVariant={'main'} isBold={true}>
+										Статус
+									</Label>
+									<CheckboxList
+										checkboxes={[
+											{
+												id: 'visit_started',
+												name: 'Подтвержден',
+											},
+											{
+												id: 'visit_ended',
+												name: 'Не подтвержден',
+											},
+											{
+												id: 'waiting_list',
+												name: 'Ожидается',
+											},
+										]}
+										multi={true}
+										changeCheckboxes={changeStatusCheckbox}
+										defaultValue={selectedStatusCheckbox}
+									/>
+								</div>
 							</Flex>
 						</MarginBottom>
 
 						<MarginBottom>
-							<SelectTag
-								options={tagsOptions}
-								value={selectedTagsOptions}
-								onSelect={changeTags}
-							/>
+							<div>
+								<Label colorVariant={'main'} isBold={true}>
+									Теги бронирования
+								</Label>
+								<SelectTag
+									options={tagsOptions}
+									value={selectedTagsOptions}
+									onSelect={changeTags}
+								/>
+							</div>
 						</MarginBottom>
 
 						<ButtonsContainer>

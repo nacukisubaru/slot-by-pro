@@ -13,6 +13,7 @@ export interface InputProps {
 	$fontSize?: string;
 	$cursorPointer?: boolean;
 	$borderRadius?: string;
+	$textIndent?: string;
 }
 
 export const sharedStyles = css<InputProps>`
@@ -25,7 +26,7 @@ export const sharedStyles = css<InputProps>`
 	padding: ${props => props.$padding || 'initial'};
 	background: white;
 	color: ${TEXT_COLOR};
-
+	text-indent: ${props => props.$textIndent || 'initial'};
 	font-size: 16px;
 	font-family: Open Sans;
 
