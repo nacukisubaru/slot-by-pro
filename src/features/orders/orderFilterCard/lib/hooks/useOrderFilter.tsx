@@ -12,8 +12,8 @@ import { usePaginationFilter } from 'shared/lib/pagination';
 import { MultiValue } from 'react-select';
 import { selectOrderTagsOptions, selectTagsForOrderMap } from 'entities/tags';
 import { TCheckbox } from 'shared/ui/checkbox';
-import { getPlaces } from 'entities/toolbar/places/model/placesThunk';
-import { selectPlaces } from 'entities/toolbar/places/model/selectors';
+import { getPlaces } from 'entities/toolbar/places';
+import { selectPlaces } from 'entities/toolbar/places';
 import { Filter, statusesMap } from 'entities/orders';
 
 export const useOrderFilter = () => {
@@ -38,8 +38,8 @@ export const useOrderFilter = () => {
 	>([]);
 
 	const [selectedPlacesCheckbox, setSelectedPlacesCheckbox] = useState<
-		TCheckbox | undefined
-	>();
+		TCheckbox[] | []
+	>([]);
 
 	useEffect(() => {
 		if (!initComponentRef.current) {
@@ -100,16 +100,16 @@ export const useOrderFilter = () => {
 		}
 	};
 
-	const changePlacesCheckbox = (checkbox: TCheckbox | null) => {
-		if (checkbox) {
-			const place = checkbox.name;
-			const filter: Filter = { place };
-
-			setSelectedPlacesCheckbox(checkbox);
-			updateFilters(filter);
-		} else {
-			delete filters.place;
+	const changePlacesCheckbox = (checkboxes: TCheckbox[] | []) => {
+		if (!checkboxes.length) {
+			delete filters.places;
 			resetFilters({ newFilters: filters, withRequest: false });
+		} else {
+			const places = checkboxes.map(checkbox => checkbox.id);
+			const filter: Filter = { places };
+
+			setSelectedPlacesCheckbox(checkboxes);
+			updateFilters(filter);
 		}
 	};
 
@@ -121,7 +121,7 @@ export const useOrderFilter = () => {
 		setResourcesOptions([]);
 		setTagsOptions([]);
 		setSelectedStatusCheckbox([]);
-		setSelectedPlacesCheckbox(undefined);
+		setSelectedPlacesCheckbox([]);
 		const newFilters: Filter = {
 			dt_start__gte: filters.dt_start__gte,
 			dt_end__lte: filters.dt_end__lte,
@@ -157,8 +157,8 @@ export const useOrderFilter = () => {
 				setTagsOptions([]);
 			}
 
-			if (!filters.place) {
-				setSelectedPlacesCheckbox(undefined);
+			if (!filters.places) {
+				setSelectedPlacesCheckbox([]);
 			}
 
 			if (filters.status) {

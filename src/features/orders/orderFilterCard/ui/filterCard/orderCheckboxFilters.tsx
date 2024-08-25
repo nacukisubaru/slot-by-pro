@@ -9,8 +9,8 @@ const Label = withTypographyContainer(Typography);
 
 interface OrderCheckboxFiltersProps {
 	places: Place[];
-	changePlacesCheckbox: (checkbox: TCheckbox | null) => void;
-	selectedPlacesCheckbox: TCheckbox | undefined;
+	changePlacesCheckbox: (checkbox: TCheckbox[] | []) => void;
+	selectedPlacesCheckbox: TCheckbox[] | [];
 	changeStatusCheckbox: (checkboxes: TCheckbox[] | []) => void;
 	selectedStatusCheckbox: TCheckbox[] | [];
 }
@@ -30,8 +30,9 @@ export const OrderCheckboxFilters: FC<OrderCheckboxFiltersProps> = ({
 						Зал
 					</Label>
 					<CheckboxList
+						multi={true}
 						checkboxes={places}
-						changeCheckbox={changePlacesCheckbox}
+						changeCheckboxes={changePlacesCheckbox}
 						defaultValue={selectedPlacesCheckbox}
 					/>
 				</div>

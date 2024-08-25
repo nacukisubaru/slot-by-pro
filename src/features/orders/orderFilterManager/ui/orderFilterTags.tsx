@@ -5,16 +5,18 @@ import { useAppSelector } from 'shared/lib/store';
 import { selectResourcesNames } from 'entities/hallmap';
 import { TNameMapValue } from '../types';
 import { Filter, statusesMap } from 'entities/orders';
+import { selectPlacesNames } from 'entities/toolbar/places';
 
 export const OrderFilterTags = () => {
 	const filters = usePaginationFilter().filters as Filter;
 	const { updateFilters } = usePaginationFilter();
 	const resourcesNames = useAppSelector(selectResourcesNames);
+	const placesNames = useAppSelector(selectPlacesNames);
 
 	const nameMap = new Map<string, TNameMapValue>([
 		[
 			'appointment__resources',
-			{ name: 'Ресурсы', namesMap: resourcesNames },
+			{ name: 'Столы ', namesMap: resourcesNames },
 		],
 		['participants_count__gte', { name: 'Гости' }],
 		['participants_count__lte', { name: 'Гости' }],
@@ -26,7 +28,7 @@ export const OrderFilterTags = () => {
 				namesMap: statusesMap,
 			},
 		],
-		['place', { name: 'Место' }],
+		['places', { name: 'Зал', namesMap: placesNames }],
 	]);
 
 	const resetFilter = (filterIds: any[]) => () => {

@@ -21,7 +21,7 @@ export interface Filter {
 	participants_count__lte?: string;
 	tags?: string[];
 	status?: string[];
-	place?: string;
+	places?: string[];
 	dt_start__gte?: string;
 	dt_end__lte?: string;
 	page?: number;

@@ -62,7 +62,6 @@ export function processFilters(
 			if (!displayName) continue;
 
 			let name = '';
-
 			if (Array.isArray(value)) {
 				name =
 					value.length > 1
