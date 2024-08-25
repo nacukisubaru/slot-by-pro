@@ -9,9 +9,13 @@ import { OrderFilterButton } from './orderFilterButton';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { OrderFilterTags } from './orderFilterTags';
+import { Filter } from 'entities/orders';
 
 export const OrderFilterManager = () => {
 	const { fetchDataWithDispatch, resetFilters } = usePaginationFilter();
+
+	const filter = usePaginationFilter().filters as Filter;
+
 	const [defaultDatesRange, setDefaultDatesRange] = useState<TDaysRange>();
 	const isCalledSetDateRange = useRef(false);
 
@@ -44,7 +48,12 @@ export const OrderFilterManager = () => {
 	}, [setDateRange]);
 
 	const resetAllFilters = () => {
-		resetFilters({});
+		const newFilters: Filter = {
+			dt_start__gte: filter.dt_start__gte,
+			dt_end__lte: filter.dt_end__lte,
+		};
+
+		resetFilters({ newFilters, withRequest: true });
 	};
 
 	return (

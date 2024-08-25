@@ -70,12 +70,22 @@ export const useOrderFilter = () => {
 
 	const changeParticipantsStart = (participants_count__gte: string) => {
 		const filter: Filter = { participants_count__gte };
-		updateFilters(filter);
+		if (!participants_count__gte) {
+			delete filters.participants_count__gte;
+			updateFilters(filters);
+		} else {
+			updateFilters(filter);
+		}
 	};
 
 	const changeParticipantsEnd = (participants_count__lte: string) => {
 		const filter: Filter = { participants_count__lte };
-		updateFilters(filter);
+		if (!participants_count__lte) {
+			delete filters.participants_count__lte;
+			updateFilters(filters);
+		} else {
+			updateFilters(filter);
+		}
 	};
 
 	const changeStatusCheckbox = (checkboxes: TCheckbox[] | []) => {

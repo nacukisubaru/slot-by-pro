@@ -8,7 +8,7 @@ interface InputNumberProps {
 
 export const InputNumber: FC<InputNumberProps> = ({
 	onChange,
-	defaultValue = '1',
+	defaultValue = '',
 }) => {
 	const [value, setValue] = useState(defaultValue);
 
