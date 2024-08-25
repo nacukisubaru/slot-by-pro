@@ -15,7 +15,12 @@ export const TagCard: FC<TagCardProps> = ({
 	variant,
 }) => {
 	return (
-		<BasicCard fitContent={true} border={border} isRoundedCorners={true}>
+		<BasicCard
+			fitContent={true}
+			border={border}
+			variant={variant}
+			isRoundedCorners={true}
+		>
 			<TagContainer $variant={variant}>
 				<Typography {...typographyProps} colorVariant={'inherit'}>
 					{name}

@@ -4,7 +4,6 @@ import { HOST } from 'shared/consts/https';
 
 export const InputWrapper = styled.div`
 	position: relative;
-	width: 185px;
 
 	&:after {
 		content: '';

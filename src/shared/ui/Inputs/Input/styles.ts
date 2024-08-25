@@ -22,7 +22,7 @@ export const sharedStyles = css<InputProps>`
 	border: 1px solid white;
 	font-size: ${props => props.$fontSize || '14px'};
 	height: ${props => props.$height || '40px'};
-	width: ${props => props.$width || '96%'};
+	width: ${props => props.$width || '100%'};
 	padding: ${props => props.$padding || 'initial'};
 	background: white;
 	color: ${TEXT_COLOR};

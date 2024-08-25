@@ -29,7 +29,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 
 	return (
 		<Container>
-			<Flex $gap="43px">
+			<Flex $gap="12px" $wrap="wrap">
 				<InputWrapper onClick={openCalendar}>
 					<InputText
 						role="date-input"
@@ -42,6 +42,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 						$padding="0 0 0 31px"
 						$fontSize="15px"
 						$cursorPointer={true}
+						$width="initial"
 						readOnly
 					/>
 				</InputWrapper>
@@ -54,6 +55,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 							'dd MMMM yyyy HH:mm',
 						)}
 						$height="28px"
+						$width="initial"
 						$padding="0 0 0 31px"
 						$fontSize="15px"
 						$cursorPointer={true}

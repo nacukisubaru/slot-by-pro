@@ -14,6 +14,7 @@ export const Input = styled.input`
 	box-sizing: border-box;
 	background: white;
 	color: black;
+	padding-right: 42px;
 
 	&:focus {
 		border-color: ${MAIN_COLOR};

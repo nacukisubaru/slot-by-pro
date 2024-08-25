@@ -39,7 +39,7 @@ export const Cell = styled.div`
 
 export const Rows = styled.div`
 	overflow: auto;
-	height: 92vh;
+	height: 83vh;
 `;
 
 export const Card = styled.div<CardProps>`
