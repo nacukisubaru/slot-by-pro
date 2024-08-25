@@ -61,6 +61,8 @@ export const OrdersTableList = () => {
 				};
 			});
 			setRows(rowsArray);
+		} else {
+			setRows([]);
 		}
 	}, [ordersGroups]);
 

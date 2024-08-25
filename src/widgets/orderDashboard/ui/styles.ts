@@ -22,3 +22,8 @@ export const Container = styled.div`
 export const MarginLeft = styled.div`
 	margin-left: 25px;
 `;
+
+export const TypographyContainer = styled.div`
+	width: 277px;
+	text-align: center;
+`;
