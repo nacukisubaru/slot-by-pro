@@ -40,7 +40,8 @@ export const OrderFilterCard = () => {
 					<OrderFilterCardHeader />
 					<FiltersContainer>
 						<OrderResourcesGuestsFilters
-							filters={filters}
+							guestsCountStart={filters.participants_count__gte}
+							guestsCountEnd={filters.participants_count__lte}
 							resourcesOptions={resourcesOptions}
 							selectedResourcesOptions={selectedResourcesOptions}
 							changeResources={changeResources}

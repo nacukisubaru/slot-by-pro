@@ -5,29 +5,30 @@ import {
 	InputTextContainer,
 	SelectTagsContainer,
 } from '../styles';
-import { InputText } from 'shared/ui/Inputs/Input';
 import { Flex } from 'shared/ui/flex';
 import { Typography, withTypographyContainer } from 'shared/ui/typography';
-import { ChangeEvent, FC } from 'react';
-import { Filter } from 'entities/orders';
+import { FC } from 'react';
 import { Option } from 'shared/types';
 import { MultiValue } from 'react-select';
+import { InputNumber } from 'shared/ui/Inputs/inputNumber';
 
 const Label = withTypographyContainer(Typography);
 
 interface OrderResourcesGuestsFiltersProps {
-	filters: Filter;
+	guestsCountStart?: string;
+	guestsCountEnd?: string;
 	resourcesOptions: Option[];
 	selectedResourcesOptions: Option[] | [];
 	changeResources: (resources: MultiValue<Option>) => void;
-	changeParticipantsStart: (event: ChangeEvent<HTMLInputElement>) => void;
-	changeParticipantsEnd: (event: ChangeEvent<HTMLInputElement>) => void;
+	changeParticipantsStart: (count: string) => void;
+	changeParticipantsEnd: (count: string) => void;
 }
 
 export const OrderResourcesGuestsFilters: FC<
 	OrderResourcesGuestsFiltersProps
 > = ({
-	filters,
+	guestsCountStart,
+	guestsCountEnd,
 	resourcesOptions,
 	selectedResourcesOptions,
 	changeResources,
@@ -42,20 +43,16 @@ export const OrderResourcesGuestsFilters: FC<
 				</Label>
 				<Flex $gap="5px" $alignItems="center">
 					<InputTextContainer>
-						<InputText
-							type="number"
+						<InputNumber
+							defaultValue={guestsCountStart}
 							onChange={changeParticipantsStart}
-							value={filters.participants_count__gte}
-							$textIndent="15px"
 						/>
 					</InputTextContainer>
 					<Typography mode={'large'}>—</Typography>
 					<InputTextContainer>
-						<InputText
-							type="number"
+						<InputNumber
 							onChange={changeParticipantsEnd}
-							value={filters.participants_count__lte}
-							$textIndent="15px"
+							defaultValue={guestsCountEnd}
 						/>
 					</InputTextContainer>
 				</Flex>

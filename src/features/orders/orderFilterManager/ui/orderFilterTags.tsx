@@ -16,8 +16,8 @@ export const OrderFilterTags = () => {
 			'appointment__resources',
 			{ name: 'Ресурсы', namesMap: resourcesNames },
 		],
-		['participants_count__gte', { name: 'Количество участников' }],
-		['participants_count__lte', { name: 'Количество участников' }],
+		['participants_count__gte', { name: 'Гости' }],
+		['participants_count__lte', { name: 'Гости' }],
 		['tags', { name: 'Теги' }],
 		[
 			'status',

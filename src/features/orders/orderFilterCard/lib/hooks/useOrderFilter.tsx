@@ -1,4 +1,4 @@
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
 	getResources,
 	selectResourcesNames,
@@ -17,177 +17,175 @@ import { selectPlaces } from 'entities/toolbar/places/model/selectors';
 import { Filter, statusesMap } from 'entities/orders';
 
 export const useOrderFilter = () => {
-    const dispatch = useAppDispatch();
-    const resourcesOptions: Option[] = useAppSelector(selectResourcesOptions);
-    const tagsOptions = useAppSelector(selectOrderTagsOptions);
-    const tagsForOrderMap = useAppSelector(selectTagsForOrderMap);
-    const places = useAppSelector(selectPlaces);
+	const dispatch = useAppDispatch();
+	const resourcesOptions: Option[] = useAppSelector(selectResourcesOptions);
+	const tagsOptions = useAppSelector(selectOrderTagsOptions);
+	const tagsForOrderMap = useAppSelector(selectTagsForOrderMap);
+	const places = useAppSelector(selectPlaces);
 
-    const initComponentRef = useRef(false);
-    const { updateFilters, fetchDataWithDispatch, resetFilters } =
-        usePaginationFilter();
-    const filters = usePaginationFilter().filters as unknown as Filter;
-    const resourcesNames = useAppSelector(selectResourcesNames);
-    const [selectedResourcesOptions, setResourcesOptions] = useState<
-        Option[] | []
-    >([]);
-    const [selectedTagsOptions, setTagsOptions] = useState<Option[] | []>([]);
+	const initComponentRef = useRef(false);
+	const { updateFilters, fetchDataWithDispatch, resetFilters } =
+		usePaginationFilter();
+	const filters = usePaginationFilter().filters as unknown as Filter;
+	const resourcesNames = useAppSelector(selectResourcesNames);
+	const [selectedResourcesOptions, setResourcesOptions] = useState<
+		Option[] | []
+	>([]);
+	const [selectedTagsOptions, setTagsOptions] = useState<Option[] | []>([]);
 
-    const [selectedStatusCheckbox, setSelectedStatusCheckbox] = useState<
-        TCheckbox[] | []
-    >();
-    
-    const [selectedPlacesCheckbox, setSelectedPlacesCheckbox] = useState<
-        TCheckbox | undefined
-    >();
+	const [selectedStatusCheckbox, setSelectedStatusCheckbox] = useState<
+		TCheckbox[] | []
+	>([]);
 
-    useEffect(() => {
-        if (!initComponentRef.current) {
-            dispatch(getResources());
-            initComponentRef.current = true;
-        }
-    }, [dispatch]);
+	const [selectedPlacesCheckbox, setSelectedPlacesCheckbox] = useState<
+		TCheckbox | undefined
+	>();
 
-    const changeResources = (resources: MultiValue<Option>) => {
-        const resourcesIds = resources.map(resource => resource.value);
-        if (!resourcesIds.length) {
-            delete filters.appointment__resources;
-            resetFilters({ newFilters: filters, withRequest: false });
-        } else {
-            updateFilters({ appointment__resources: resourcesIds });
-        }
-    };
+	useEffect(() => {
+		if (!initComponentRef.current) {
+			dispatch(getResources());
+			initComponentRef.current = true;
+		}
+	}, [dispatch]);
 
-    const changeTags = (tagsOptions: MultiValue<Option>) => {
-        const tags = tagsOptions.map(tag => tag.label);
-        if (!tags.length) {
-            delete filters.tags;
-            resetFilters({ newFilters: filters, withRequest: false });
-        } else {
-            updateFilters({ tags });
-        }
-    };
+	const changeResources = (resources: MultiValue<Option>) => {
+		const resourcesIds = resources.map(resource => resource.value);
+		if (!resourcesIds.length) {
+			delete filters.appointment__resources;
+			resetFilters({ newFilters: filters, withRequest: false });
+		} else {
+			updateFilters({ appointment__resources: resourcesIds });
+		}
+	};
 
-    const changeParticipantsStart = (event: ChangeEvent<HTMLInputElement>) => {
-        const value = event.target.value;
-        const filter: Filter = { participants_count__gte: value };
-        updateFilters(filter);
-    };
+	const changeTags = (tagsOptions: MultiValue<Option>) => {
+		const tags = tagsOptions.map(tag => tag.label);
+		if (!tags.length) {
+			delete filters.tags;
+			resetFilters({ newFilters: filters, withRequest: false });
+		} else {
+			updateFilters({ tags });
+		}
+	};
 
-    const changeParticipantsEnd = (event: ChangeEvent<HTMLInputElement>) => {
-        const value = event.target.value;
-        const filter: Filter = { participants_count__lte: value };
-        updateFilters(filter);
-    };
+	const changeParticipantsStart = (participants_count__gte: string) => {
+		const filter: Filter = { participants_count__gte };
+		updateFilters(filter);
+	};
 
-    const changeStatusCheckbox = (checkboxes: TCheckbox[] | []) => {
-        if (!checkboxes.length) {
-            delete filters.status;
-            resetFilters({ newFilters: filters, withRequest: false });
-        } else {
-            const status = checkboxes.map(checkbox => checkbox.id);
-            const filter: Filter = { status };
-            setSelectedStatusCheckbox(checkboxes);
-            updateFilters(filter);
-        }
-    };
+	const changeParticipantsEnd = (participants_count__lte: string) => {
+		const filter: Filter = { participants_count__lte };
+		updateFilters(filter);
+	};
 
-    const changePlacesCheckbox = (checkbox: TCheckbox | null) => {
-        if (checkbox) {
-            const place = checkbox.name;
-            const filter: Filter = { place };
+	const changeStatusCheckbox = (checkboxes: TCheckbox[] | []) => {
+		if (!checkboxes.length) {
+			delete filters.status;
+			resetFilters({ newFilters: filters, withRequest: false });
+		} else {
+			const status = checkboxes.map(checkbox => checkbox.id);
+			const filter: Filter = { status };
+			setSelectedStatusCheckbox(checkboxes);
+			updateFilters(filter);
+		}
+	};
 
-            setSelectedPlacesCheckbox(checkbox);
-            updateFilters(filter);
-        } else {
-            delete filters.place;
-            resetFilters({ newFilters: filters, withRequest: false });
-        }
-    };
+	const changePlacesCheckbox = (checkbox: TCheckbox | null) => {
+		if (checkbox) {
+			const place = checkbox.name;
+			const filter: Filter = { place };
 
-    const getOrdersByFilter = () => {
-        fetchDataWithDispatch();
-    };
+			setSelectedPlacesCheckbox(checkbox);
+			updateFilters(filter);
+		} else {
+			delete filters.place;
+			resetFilters({ newFilters: filters, withRequest: false });
+		}
+	};
 
-    const reset = () => {
-        setResourcesOptions([]);
-        setTagsOptions([]);
-        setSelectedStatusCheckbox([]);
-        setSelectedPlacesCheckbox(undefined);
-        const newFilters: Filter = {
-            dt_start__gte: filters.dt_start__gte,
-            dt_end__lte: filters.dt_end__lte,
-        };
-        resetFilters({ newFilters });
-    };
+	const getOrdersByFilter = () => {
+		fetchDataWithDispatch();
+	};
 
-    useEffect(() => {
-        if (filters) {
-            if (filters.appointment__resources) {
-                const resourcesOptions = filters.appointment__resources.map(
-                    appointmentResource => {
-                        const resourceName =
-                            resourcesNames.get(appointmentResource);
-                        return {
-                            label: resourceName,
-                            value: appointmentResource,
-                        };
-                    },
-                );
-                setResourcesOptions(resourcesOptions);
-            } else {
-                setResourcesOptions([]);
-            }
+	const reset = () => {
+		setResourcesOptions([]);
+		setTagsOptions([]);
+		setSelectedStatusCheckbox([]);
+		setSelectedPlacesCheckbox(undefined);
+		const newFilters: Filter = {
+			dt_start__gte: filters.dt_start__gte,
+			dt_end__lte: filters.dt_end__lte,
+		};
+		resetFilters({ newFilters });
+	};
 
-            if (filters.tags) {
-                const tagsOptions = filters.tags.map(tag => {
-                    const value = tagsForOrderMap.get(tag) || tag;
-                    return { label: tag, value };
-                });
-                setTagsOptions(tagsOptions);
-            } else {
-                setTagsOptions([]);
-            }
+	useEffect(() => {
+		if (filters) {
+			if (filters.appointment__resources) {
+				const resourcesOptions = filters.appointment__resources.map(
+					appointmentResource => {
+						const resourceName =
+							resourcesNames.get(appointmentResource);
+						return {
+							label: resourceName,
+							value: appointmentResource,
+						};
+					},
+				);
+				setResourcesOptions(resourcesOptions);
+			} else {
+				setResourcesOptions([]);
+			}
 
-            if (!filters.place) {
-                setSelectedPlacesCheckbox(undefined);
-            }
+			if (filters.tags) {
+				const tagsOptions = filters.tags.map(tag => {
+					const value = tagsForOrderMap.get(tag) || tag;
+					return { label: tag, value };
+				});
+				setTagsOptions(tagsOptions);
+			} else {
+				setTagsOptions([]);
+			}
 
-            if (filters.status) {
-                const statuses = filters.status.map(status => {
-                    return {
-                        id: status,
-                        name: statusesMap.get(status) as string,
-                    };
-                });
+			if (!filters.place) {
+				setSelectedPlacesCheckbox(undefined);
+			}
 
-                setSelectedStatusCheckbox(statuses);
-            } else {
-                setSelectedStatusCheckbox([]);
-            }
-        }
-    }, [filters, resourcesNames, tagsForOrderMap]);
+			if (filters.status) {
+				const statuses = filters.status.map(status => {
+					return {
+						id: status,
+						name: statusesMap.get(status) as string,
+					};
+				});
 
-    useEffect(() => {
-        dispatch(getPlaces());
-    }, [dispatch]);
+				setSelectedStatusCheckbox(statuses);
+			} else {
+				setSelectedStatusCheckbox([]);
+			}
+		}
+	}, [filters, resourcesNames, tagsForOrderMap]);
 
-    return {
-        filters,
-        resourcesOptions,
-        tagsOptions,
-        places,
-        selectedResourcesOptions,
-        selectedTagsOptions,
-        selectedStatusCheckbox,
-        selectedPlacesCheckbox,
-        changeResources,
-        changeTags,
-        changeParticipantsStart,
-        changeParticipantsEnd,
-        changeStatusCheckbox,
-        changePlacesCheckbox,
-        getOrdersByFilter,
-        reset
-    };
-}
+	useEffect(() => {
+		dispatch(getPlaces());
+	}, [dispatch]);
+
+	return {
+		filters,
+		resourcesOptions,
+		tagsOptions,
+		places,
+		selectedResourcesOptions,
+		selectedTagsOptions,
+		selectedStatusCheckbox,
+		selectedPlacesCheckbox,
+		changeResources,
+		changeTags,
+		changeParticipantsStart,
+		changeParticipantsEnd,
+		changeStatusCheckbox,
+		changePlacesCheckbox,
+		getOrdersByFilter,
+		reset,
+	};
+};

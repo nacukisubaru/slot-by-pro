@@ -31,7 +31,15 @@ export function processFilters(
 				const displayName = nameMap.get(gteKey);
 
 				if (displayName) {
-					const range = `${gteValue}-${lteValue}`;
+					let range = '';
+					if (gteValue) {
+						range += `от ${gteValue} `;
+					}
+
+					if (lteValue) {
+						range += `до ${lteValue}`;
+					}
+
 					result.push({
 						name: `${displayName.name}: ${range}`,
 						id: [gteKey, lteKey],
@@ -48,7 +56,7 @@ export function processFilters(
 			continue;
 		}
 
-		const value = filters[key as keyof Filter];
+		const value = filters[key as keyof Filter] as string;
 		if (value) {
 			const displayName = nameMap.get(key);
 			if (!displayName) continue;
