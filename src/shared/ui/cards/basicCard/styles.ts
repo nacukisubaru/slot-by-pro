@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components';
 import { CardProps } from './types';
 import {
+	DEFAULT_BG_COLOR,
 	DISABLED_COLOR,
 	INFO_COLOR,
 	MAIN_BG_COLOR,
@@ -20,10 +21,13 @@ export const Card = styled.div<CardProps>`
 			border-radius: 24px;
 		`}
 
+	
+	border: 1px solid ${props => props.$border || DEFAULT_BG_COLOR};
+	box-sizing: border-box;
+
     ${props =>
 		props.$border &&
 		css`
-			border: 1px solid ${props.$border};
 			border-radius: 24px;
 		`}
     

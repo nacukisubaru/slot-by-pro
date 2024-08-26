@@ -13,7 +13,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 	const [time, setTime] = useState('');
 	const [timeRange, setTimeRange] = useState<TimeRange>({
 		from: '00:00',
-		to: '00:00',
+		to: '23:59',
 	});
 
 	const closeCalendar = () => {

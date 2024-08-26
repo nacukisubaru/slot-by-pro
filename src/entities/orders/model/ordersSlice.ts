@@ -151,6 +151,7 @@ export const ordersSlice = createSlice({
 					state.loading = false;
 					state.orders = action.payload.results;
 					state.quantityOrdersByStatus = state.orders.length;
+					state.error = null;
 				},
 			)
 			.addCase(getOrdersByDateTime.rejected, (state, action) => {
@@ -176,6 +177,8 @@ export const ordersSlice = createSlice({
 				} else {
 					state.ordersGroups = groupedOrders;
 				}
+
+				state.error = null;
 			})
 			.addCase(getOrdersByFilter.rejected, (state, action) => {
 				state.loadingOrderGroups = false;
@@ -192,6 +195,7 @@ export const ordersSlice = createSlice({
 					state.loading = false;
 					state.ordersByVisit = action.payload.results;
 					state.orders = action.payload.results;
+					state.error = null;
 				},
 			)
 			.addCase(getOrdersByVisit.rejected, (state, action) => {
@@ -209,6 +213,7 @@ export const ordersSlice = createSlice({
 					state.loading = false;
 					state.ordersDelayed = action.payload;
 					state.quantityDelayedOrders = state.ordersDelayed.length;
+					state.error = null;
 				},
 			)
 			.addCase(getOrdersDelayed.rejected, (state, action) => {
@@ -226,6 +231,7 @@ export const ordersSlice = createSlice({
 				(state, action: PayloadAction<Order>) => {
 					state.loadingDetail = false;
 					state.orderDetail = action.payload;
+					state.error = null;
 				},
 			)
 			.addCase(getOrder.rejected, (state, action) => {

@@ -33,7 +33,7 @@ export const OrderFilterManager = () => {
 	};
 
 	const setDateRange = useCallback(async () => {
-		const [from, to] = getDateRangeFromToday(2, true);
+		const [from, to] = getDateRangeFromToday(true);
 		setDefaultDatesRange({
 			from,
 			to,
@@ -60,7 +60,7 @@ export const OrderFilterManager = () => {
 		<FilterPanel>
 			<BasicCard variant={'main'}>
 				<CardContent>
-					<Flex $alignItems="center" $gap="25px">
+					<Flex $alignItems="center" $gap="50px">
 						<DatePickerRange
 							selectRange={getOrdersByDates}
 							defaultRange={defaultDatesRange}

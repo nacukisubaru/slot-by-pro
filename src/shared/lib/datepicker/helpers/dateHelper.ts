@@ -47,8 +47,8 @@ export const JSDateFromISO = (isoString: string) => {
 };
 
 export const getDateRangeFromToday = (
-	interval: number,
 	offsetByTimezone: boolean = false,
+	interval: number = 0,
 ) => {
 	const today = new Date();
 	let hours = 0;
