@@ -32,7 +32,7 @@ export {
 	getTimeslotByMinutesRange,
 	findTimeslotIndexByMinutesRange,
 	getTimeslotIndexByHours,
-} from './lib/helpers/findTimeslots';
+} from './lib/helpers/find/findTimeslots';
 export type {
 	UpdateTimeslotParams,
 	TimeslotsMap,
@@ -40,8 +40,8 @@ export type {
 	TimeslotMapItem,
 	BookingTime,
 } from './model/types';
-export { scrollToSlot } from './lib/helpers/scroll';
+export { scrollToSlot } from './lib/helpers/scroll/scroll';
 export {
 	isCurrentDateSlotDate,
 	extractBookingTimes,
-} from './lib/helpers/timeslotDate';
+} from './lib/helpers/timeslotDateTIme/timeslotDate';

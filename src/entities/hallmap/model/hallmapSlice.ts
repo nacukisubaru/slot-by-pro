@@ -4,7 +4,7 @@ import {
 	getResourcesFree,
 	getResourcesState,
 } from './hallmapThunk';
-import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
+import { mapResourcesHallmap } from '../lib/helpers/resources/mappingHallmapResources';
 import {
 	HallmapResources,
 	HallmapState,
