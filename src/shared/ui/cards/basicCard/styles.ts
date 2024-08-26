@@ -25,13 +25,13 @@ export const Card = styled.div<CardProps>`
 	border: 1px solid ${props => props.$border || DEFAULT_BG_COLOR};
 	box-sizing: border-box;
 
-    ${props =>
+	${props =>
 		props.$border &&
 		css`
 			border-radius: 24px;
 		`}
-    
-    width: ${props => (props.$fitContent ? 'fit-content' : 'initial')};
+
+	width: ${props => (props.$fitContent ? 'fit-content' : 'initial')};
 	background: ${props => {
 		switch (props.$variant) {
 			case 'main':

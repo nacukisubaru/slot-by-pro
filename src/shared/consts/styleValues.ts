@@ -15,4 +15,4 @@ export const SHADOW_COLOR = '#2D53C84D';
 export const DANGER_LIGHT_HOVER_COLOR = 'rgba(241, 93, 93, 0.1)';
 export const MAIN_LIGHT_HOVER_COLOR = 'rgba(87, 124, 240, 0.1)';
 export const INFO_COLOR = '#B7CFFF';
-export const DEFAULT_BG_COLOR = "#FFFFFF";
+export const DEFAULT_BG_COLOR = '#FFFFFF';

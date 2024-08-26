@@ -34,15 +34,13 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 					<InputText
 						role="date-input"
 						className="date-picker"
-						value={
-							`${formatWithLocale(
-								daysRange?.from,
-								'dd MMMM yyyy HH:mm',
-							)} - ${formatWithLocale(
-								daysRange?.to,
-								'dd MMMM yyyy HH:mm',
-							)}	` 
-						}
+						value={`${formatWithLocale(
+							daysRange?.from,
+							'dd MMMM yyyy HH:mm',
+						)} - ${formatWithLocale(
+							daysRange?.to,
+							'dd MMMM yyyy HH:mm',
+						)}	`}
 						$height="28px"
 						$padding="0 0 0 31px"
 						$fontSize="15px"
