@@ -10,7 +10,12 @@ import { Option } from 'shared/types';
 import { usePaginationFilter } from 'shared/lib/pagination';
 
 import { MultiValue } from 'react-select';
-import { selectOrderTagsOptions, selectTagsForOrderMap } from 'entities/tags';
+import {
+	selectOrderSlugTagsMap,
+	selectOrderTagsOptions,
+	selectOrderTagsSlugNamesMap,
+	selectTagsForOrderMap,
+} from 'entities/tags';
 import { TCheckbox } from 'shared/ui/checkbox';
 import { getPlaces } from 'entities/toolbar/places';
 import { selectPlaces } from 'entities/toolbar/places';
@@ -22,6 +27,8 @@ export const useOrderFilter = () => {
 	const tagsOptions = useAppSelector(selectOrderTagsOptions);
 	const tagsForOrderMap = useAppSelector(selectTagsForOrderMap);
 	const places = useAppSelector(selectPlaces);
+	const tagsSlugMap = useAppSelector(selectOrderTagsSlugNamesMap);
+	const tagsNamesBySlug = useAppSelector(selectOrderSlugTagsMap);
 
 	const initComponentRef = useRef(false);
 	const { updateFilters, fetchDataWithDispatch, resetFilters } =
@@ -59,7 +66,8 @@ export const useOrderFilter = () => {
 	};
 
 	const changeTags = (tagsOptions: MultiValue<Option>) => {
-		const tags = tagsOptions.map(tag => tag.label);
+		const tags = tagsOptions.map(tag => tagsSlugMap.get(tag.label));
+
 		if (!tags.length) {
 			delete filters.tags;
 			resetFilters({ newFilters: filters, withRequest: false });
@@ -149,9 +157,13 @@ export const useOrderFilter = () => {
 
 			if (filters.tags) {
 				const tagsOptions = filters.tags.map(tag => {
-					const value = tagsForOrderMap.get(tag) || tag;
-					return { label: tag, value };
+					const newTag = tagsNamesBySlug.get(tag);
+					return {
+						label: newTag?.name || '',
+						value: newTag?.color || '',
+					};
 				});
+
 				setTagsOptions(tagsOptions);
 			} else {
 				setTagsOptions([]);
@@ -174,7 +186,7 @@ export const useOrderFilter = () => {
 				setSelectedStatusCheckbox([]);
 			}
 		}
-	}, [filters, resourcesNames, tagsForOrderMap]);
+	}, [filters, resourcesNames, tagsForOrderMap, tagsNamesBySlug]);
 
 	useEffect(() => {
 		dispatch(getPlaces());

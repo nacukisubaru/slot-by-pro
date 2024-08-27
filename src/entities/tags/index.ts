@@ -4,6 +4,9 @@ export {
 	selectTagsForPersonMap,
 	selectTagsForOrderMap,
 	selectOrderTagsOptions,
+	selectOrderTagsNames,
+	selectOrderTagsSlugNamesMap,
+	selectOrderSlugTagsMap,
 } from './model/selector';
 export { tagsReducer } from './model/tagsSlice';
 export { getTagsForPerson, getTagsForOrder } from './model/tagsThunk';

@@ -46,3 +46,39 @@ export const selectOrderTagsOptions = createSelector(
 		});
 	},
 );
+
+export const selectOrderTagsNames = createSelector(
+	selectBase,
+	(state: TagsState): Map<string, Tag> => {
+		const map = new Map();
+		state.tagsForOrder.forEach(tag => {
+			map.set(tag.slug, tag.name);
+		});
+
+		return map;
+	},
+);
+
+export const selectOrderSlugTagsMap = createSelector(
+	selectBase,
+	(state: TagsState): Map<string, Tag> => {
+		const map = new Map();
+		state.tagsForOrder.forEach(tag => {
+			map.set(tag.slug, tag);
+		});
+
+		return map;
+	},
+);
+
+export const selectOrderTagsSlugNamesMap = createSelector(
+	selectBase,
+	(state: TagsState) => {
+		const map = new Map();
+		state.tagsForOrder.forEach(tag => {
+			map.set(tag.name, tag.slug);
+		});
+
+		return map;
+	},
+);

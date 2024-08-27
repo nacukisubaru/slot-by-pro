@@ -38,7 +38,7 @@ export const OrderResourcesGuestsFilters: FC<
 	return (
 		<GuestsAndTagsFilters>
 			<div>
-				<Label colorVariant={'main'} isBold={true} whiteSpace='nowrap'>
+				<Label colorVariant={'main'} isBold={true} whiteSpace="nowrap">
 					Количество гостей
 				</Label>
 				<Flex $gap="5px" $alignItems="center">

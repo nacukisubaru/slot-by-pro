@@ -23,6 +23,6 @@ export const CalendarWrapper = styled.div<CalendarWrapper>`
 
 export const GlobalStyle = createGlobalStyle`
 	.rdp {
-		height: 325px;
+		height: 365px;
 	}
 `;
