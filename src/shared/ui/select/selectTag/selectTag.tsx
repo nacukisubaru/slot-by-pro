@@ -8,6 +8,7 @@ interface SelectTagProps {
 	value?: Option[];
 	readonly?: boolean;
 	tagColor?: string;
+	placeholder?: string;
 	onSelect?: (value: MultiValue<Option>) => void;
 }
 
@@ -25,6 +26,7 @@ export const SelectTag: FC<SelectTagProps> = ({
 	value = [],
 	readonly = false,
 	tagColor,
+	placeholder = 'Select',
 	onSelect,
 }) => {
 	const [selectedOption, setSelectedOption] = useState<MultiValue<unknown>>(
@@ -49,6 +51,7 @@ export const SelectTag: FC<SelectTagProps> = ({
 		<Select
 			isMulti
 			name="colors"
+			placeholder={placeholder}
 			options={options}
 			value={selectedOption}
 			onChange={selectOption}

@@ -66,6 +66,7 @@ export const OrderFilterCard = () => {
 									options={tagsOptions}
 									value={selectedTagsOptions}
 									onSelect={changeTags}
+									placeholder='Выберите тэги'
 								/>
 							</div>
 						</MarginBottom>
