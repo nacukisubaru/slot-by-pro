@@ -8,6 +8,7 @@ export const Typography: FC<TypographyProps> = ({
 	isBold = false,
 	truncate = false,
 	colorVariant = 'default',
+	whiteSpace = '',
 }) => {
 	return (
 		<TypographyText
@@ -15,6 +16,7 @@ export const Typography: FC<TypographyProps> = ({
 			$isBold={isBold}
 			$colorVariant={colorVariant}
 			$truncate={truncate}
+			$whiteSpace={whiteSpace}
 		>
 			{children}
 		</TypographyText>

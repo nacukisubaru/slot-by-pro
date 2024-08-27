@@ -98,5 +98,15 @@ export const GlobalStyle = createGlobalStyle`
         background: ${MAIN_COLOR}; 
         border-radius: 10px;
     }
-   
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+
 `;

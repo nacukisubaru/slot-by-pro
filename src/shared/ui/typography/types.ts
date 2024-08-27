@@ -12,6 +12,7 @@ export interface TypographyProps extends ITypography {
 	colorVariant?: TColorVariant;
 	children: ReactNode;
 	truncate?: boolean;
+	whiteSpace?: string;
 }
 
 export interface TypographyTextProps {
@@ -19,6 +20,7 @@ export interface TypographyTextProps {
 	$isBold?: boolean;
 	$colorVariant?: TColorVariant;
 	$truncate?: boolean;
+	$whiteSpace?: string;
 }
 
 export type TMode = 'small' | 'medium' | 'large' | 'h3' | 'h2' | 'h1';

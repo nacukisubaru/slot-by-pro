@@ -24,6 +24,7 @@ export const TypographyText = styled.p<TypographyTextProps>`
 	}};
 
 	font-weight: ${props => (props.$isBold ? '600' : '400')};
+	white-space: ${props => props.$whiteSpace || 'initial'};
 	color: ${props => {
 		switch (props.$colorVariant) {
 			case 'main':
