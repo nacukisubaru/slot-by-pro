@@ -1,6 +1,9 @@
-import { BookingInfo } from 'features/booking/bookingInfo';
-import { ClientFormProvider, ClientInfo } from 'features/booking/clientInfo';
-import { SelectDateTime } from 'features/booking/selectdateTime';
+import { BookingForm } from 'features/booking/bookingForm';
+import {
+	ClientFormProvider,
+	BookingClientForm,
+} from 'features/booking/BookingClientForm';
+import { BookingDateTime } from 'features/booking/bookingDateTime';
 import { BookingSlotsProvider, BookingSlots } from 'features/booking/slots';
 import { Panel } from 'shared/ui/panel';
 import { Content } from './styles';
@@ -17,10 +20,10 @@ export const BookingPanel = () => {
 			<BookingSlotsProvider>
 				<ClientFormProvider>
 					<Content>
-						<SelectDateTime />
+						<BookingDateTime />
 						<BookingSlots />
-						<BookingInfo />
-						<ClientInfo />
+						<BookingForm />
+						<BookingClientForm />
 						<Checkbox>
 							<Typography>Ручное бронирование</Typography>
 						</Checkbox>

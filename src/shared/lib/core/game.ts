@@ -87,6 +87,7 @@ export class Game {
 
 	focusOnTablesByPlace(place: number) {
 		const places = this.findTablesByPlace(place);
+		console.log({ place, places });
 		if (places) {
 			this.focusOnTables(places);
 		}

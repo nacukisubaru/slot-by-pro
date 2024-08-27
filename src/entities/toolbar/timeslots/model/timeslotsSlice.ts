@@ -1,15 +1,15 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { getTimeslots, getBookingTimeslots } from './timeslotsThunk';
-import { mappingTimeslots } from '../lib/helpers/mappingTimeslots';
+import { mappingTimeslots } from '../lib/helpers/mapping/mappingTimeslots';
 import {
 	changeOpenFieldByHour,
 	changeSelectedFieldBySlotTime,
-} from '../lib/helpers/changeFields';
+} from '../lib/helpers/changeFields/changeFields';
 import { BookingSlot, Timeslot, TimeslotMapItem, TimeslotState } from './types';
 import {
 	createTimesOptions,
 	extractBookingTimes,
-} from '../lib/helpers/timeslotDate';
+} from '../lib/helpers/timeslotDateTIme/timeslotDate';
 
 const initialState: TimeslotState = {
 	timeslots: [],
