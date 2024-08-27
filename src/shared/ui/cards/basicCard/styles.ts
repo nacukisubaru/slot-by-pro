@@ -27,7 +27,7 @@ const getVariant = (variant?: string) => {
 		default:
 			return DEFAULT_BG_COLOR;
 	}
-}
+};
 
 export const Card = styled.div<CardProps>`
 	${props =>

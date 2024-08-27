@@ -66,7 +66,7 @@ export const OrderResourcesGuestsFilters: FC<
 					value={selectedResourcesOptions}
 					tagColor={MAIN_COLOR}
 					onSelect={changeResources}
-					placeholder='Выберите столы'
+					placeholder="Выберите столы"
 				/>
 			</SelectTagsContainer>
 		</GuestsAndTagsFilters>

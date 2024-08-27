@@ -1,5 +1,6 @@
 export const statusesMap = new Map([
-	['visit_started', 'Подтвержден'],
-	['visit_ended', 'Не подтвержден'],
-	['waiting_list', 'Ожидается'],
+	['appointed', 'Забронировано'],
+	['visit_started', 'Гости пришли'],
+	['visit_ended', 'Гости ушли'],
+	['cancelled', 'Отменено'],
 ]);

@@ -44,16 +44,20 @@ export const OrderCheckboxFilters: FC<OrderCheckboxFiltersProps> = ({
 					<CheckboxList
 						checkboxes={[
 							{
+								id: 'appointed',
+								name: 'Забронировано',
+							},
+							{
 								id: 'visit_started',
-								name: 'Подтвержден',
+								name: 'Гости пришли',
 							},
 							{
 								id: 'visit_ended',
-								name: 'Не подтвержден',
+								name: 'Гости ушли',
 							},
 							{
-								id: 'waiting_list',
-								name: 'Ожидается',
+								id: 'cancelled',
+								name: 'Отменено',
 							},
 						]}
 						multi={true}
