@@ -89,7 +89,7 @@ export const OrderFilterCard = () => {
 										name: 'Нет',
 									},
 								]}
-								flow="row"
+								flexSetting={{direction: 'row', gap: '10px'}}
 								changeCheckbox={changeConfirmed}
 								defaultValue={selectedConfirmedCheckbox}
 							/>

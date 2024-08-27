@@ -9,7 +9,7 @@ export const CheckboxList: FC<CheckboxListProps> = ({
 	changeCheckboxes,
 	defaultValue,
 	multi = false,
-	flow = 'column',
+	flexSetting = {direction: 'column', gap: 'initial'}
 }) => {
 	const [currentCheckbox, setSelectedCheckbox] = useState<TCheckbox | null>(
 		null,
@@ -57,7 +57,7 @@ export const CheckboxList: FC<CheckboxListProps> = ({
 	}, [defaultValue, multi]);
 
 	return (
-		<Flex $direction={flow}>
+		<Flex $direction={flexSetting.direction} $gap={flexSetting.gap}>
 			{checkboxes.map(checkbox => {
 				return (
 					<Checkbox
