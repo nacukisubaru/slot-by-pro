@@ -1,4 +1,4 @@
-import { DaySelectionMode } from 'react-day-picker';
+import { DaySelectionMode, SelectRangeEventHandler } from 'react-day-picker';
 import { TimeRange } from 'shared/lib/datepicker';
 import { TDay, TDaysRange } from 'shared/types';
 
@@ -14,7 +14,7 @@ export interface CalendarDatePickerProps {
 	selected?: TDay;
 	mode?: DaySelectionMode;
 	onSelect?: (day: TDay) => void;
-	onSelectRange?: (days: TDaysRange) => void;
+	onSelectRange?: SelectRangeEventHandler | undefined;
 	onMonthChange?: (day: TDay) => void;
 	timePicker?: TimePickerProps;
 }

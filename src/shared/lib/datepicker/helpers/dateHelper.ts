@@ -46,15 +46,13 @@ export const JSDateFromISO = (isoString: string) => {
 	return date.toISODate();
 };
 
-export const getDateRangeFromToday = (
-	utc: boolean = false,
-) => {
+export const getDateRangeFromToday = (utc: boolean = false) => {
 	const today = new Date();
 	const dayAfterTomorrow = new Date();
 
 	today.setHours(0, 0, 0, 0);
 	dayAfterTomorrow.setHours(23, 59, 59, 59);
-	
+
 	if (utc) {
 		today.setUTCHours(0, 0, 0, 0);
 		dayAfterTomorrow.setUTCHours(23, 59, 59, 59);

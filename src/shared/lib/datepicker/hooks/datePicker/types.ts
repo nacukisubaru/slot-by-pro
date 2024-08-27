@@ -6,6 +6,6 @@ export interface useDatePickerParams {
 }
 
 export type TimeRange = {
-	from: string | undefined;
-	to?: string | undefined;
+	from?: string;
+	to?: string;
 };

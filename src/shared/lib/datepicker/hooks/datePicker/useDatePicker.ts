@@ -8,7 +8,10 @@ import { TimeRange, useDatePickerParams } from './types';
 
 export const useDatePicker = (params?: useDatePickerParams) => {
 	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
-	const [daysRange, setDaysRange] = useState<DateRange | undefined>();
+	const [daysRange, setDaysRange] = useState<DateRange>({
+		from: new Date(),
+		to: new Date(),
+	});
 	const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
 	const [time, setTime] = useState('');
 	const [timeRange, setTimeRange] = useState<TimeRange>({
@@ -37,7 +40,9 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		selectDay(day);
 	};
 
-	const selectDaysRangeAndCloseCalendar = (daysRange: TDaysRange) => {
+	const selectDaysRangeAndCloseCalendar = (
+		daysRange: TDaysRange | undefined,
+	) => {
 		if (daysRange?.to) {
 			setOpenCalendar(false);
 		}
@@ -56,8 +61,21 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 	};
 
 	const selectDaysRange = (daysRange: TDaysRange) => {
-		setDaysRange(daysRange);
-		params?.selectRange?.(daysRange);
+		if (daysRange?.from && timeRange?.from) {
+			daysRange.from = setTimeToDateObject(
+				timeRange.from,
+				daysRange.from,
+			);
+		}
+
+		if (daysRange?.to && timeRange?.to) {
+			daysRange.to = setTimeToDateObject(timeRange.to, daysRange.to);
+		}
+
+		if (daysRange) {
+			setDaysRange(daysRange);
+			params?.selectRange?.(daysRange);
+		}
 	};
 
 	const modifyTimeInDaysRange = (time: string, isStart: boolean = true) => {
@@ -67,7 +85,8 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		};
 
 		const prepareTimeRange: TimeRange = {
-			from: undefined,
+			from: timeRange.from,
+			to: timeRange.to,
 		};
 
 		if (isStart && daysRange?.from) {
