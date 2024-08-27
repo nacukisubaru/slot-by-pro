@@ -38,6 +38,7 @@ export const useOrderFilter = () => {
 	const [selectedResourcesOptions, setResourcesOptions] = useState<
 		Option[] | []
 	>([]);
+
 	const [selectedTagsOptions, setTagsOptions] = useState<Option[] | []>([]);
 
 	const [selectedStatusCheckbox, setSelectedStatusCheckbox] = useState<
@@ -47,6 +48,9 @@ export const useOrderFilter = () => {
 	const [selectedPlacesCheckbox, setSelectedPlacesCheckbox] = useState<
 		TCheckbox[] | []
 	>([]);
+
+	const [selectedConfirmedCheckbox, setSelectedConfirmedCheckbox] =
+		useState<TCheckbox | null>(null);
 
 	useEffect(() => {
 		if (!initComponentRef.current) {
@@ -117,6 +121,21 @@ export const useOrderFilter = () => {
 			const filter: Filter = { places };
 
 			setSelectedPlacesCheckbox(checkboxes);
+			updateFilters(filter);
+		}
+	};
+
+	const changeConfirmed = (checkbox: TCheckbox | null) => {
+		if (!checkbox) {
+			delete filters.is_confirmed;
+			resetFilters({ newFilters: filters, withRequest: false });
+		} else {
+			const is_confirmed = checkbox.id;
+			const filter: Filter = { is_confirmed };
+			setSelectedConfirmedCheckbox({
+				id: is_confirmed,
+				name: is_confirmed ? 'Да' : 'Нет',
+			});
 			updateFilters(filter);
 		}
 	};
@@ -201,12 +220,14 @@ export const useOrderFilter = () => {
 		selectedTagsOptions,
 		selectedStatusCheckbox,
 		selectedPlacesCheckbox,
+		selectedConfirmedCheckbox,
 		changeResources,
 		changeTags,
 		changeParticipantsStart,
 		changeParticipantsEnd,
 		changeStatusCheckbox,
 		changePlacesCheckbox,
+		changeConfirmed,
 		getOrdersByFilter,
 		reset,
 	};

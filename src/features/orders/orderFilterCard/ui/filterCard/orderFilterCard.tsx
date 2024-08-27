@@ -10,6 +10,7 @@ import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { useOrderFilter } from '../../lib/hooks/useOrderFilter';
 import { OrderCheckboxFilters } from './orderCheckboxFilters';
 import { OrderResourcesGuestsFilters } from './orderResourcesGuestsFilters';
+import { CheckboxList } from 'shared/ui/checkbox';
 
 const Label = withTypographyContainer(Typography);
 
@@ -23,12 +24,14 @@ export const OrderFilterCard = () => {
 		selectedTagsOptions,
 		selectedStatusCheckbox,
 		selectedPlacesCheckbox,
+		selectedConfirmedCheckbox,
 		changeResources,
 		changeTags,
 		changeParticipantsStart,
 		changeParticipantsEnd,
 		changeStatusCheckbox,
 		changePlacesCheckbox,
+		changeConfirmed,
 		getOrdersByFilter,
 		reset,
 	} = useOrderFilter();
@@ -69,6 +72,27 @@ export const OrderFilterCard = () => {
 									placeholder="Выберите тэги"
 								/>
 							</div>
+						</MarginBottom>
+
+						<MarginBottom>
+							<Label colorVariant={'main'} isBold={true}>
+								Подтверждено
+							</Label>
+							<CheckboxList
+								checkboxes={[
+									{
+										id: 'true',
+										name: 'Да',
+									},
+									{
+										id: 'false',
+										name: 'Нет',
+									},
+								]}
+								flow="row"
+								changeCheckbox={changeConfirmed}
+								defaultValue={selectedConfirmedCheckbox}
+							/>
 						</MarginBottom>
 
 						<ButtonsContainer>

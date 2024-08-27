@@ -31,6 +31,16 @@ export const OrderFilterTags = () => {
 			},
 		],
 		['places', { name: 'Зал', namesMap: placesNames }],
+		[
+			'is_confirmed',
+			{
+				name: 'Подтверждено',
+				namesMap: new Map([
+					['true', 'Да'],
+					['false', 'Нет'],
+				]),
+			},
+		],
 	]);
 
 	const resetFilter = (filterIds: any[]) => () => {

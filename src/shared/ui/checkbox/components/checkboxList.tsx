@@ -1,6 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import { Checkbox } from './checkbox';
 import { CheckboxListProps, TCheckbox } from '../types';
+import { Flex } from 'shared/ui/flex';
 
 export const CheckboxList: FC<CheckboxListProps> = ({
 	checkboxes,
@@ -8,6 +9,7 @@ export const CheckboxList: FC<CheckboxListProps> = ({
 	changeCheckboxes,
 	defaultValue,
 	multi = false,
+	flow = 'column',
 }) => {
 	const [currentCheckbox, setSelectedCheckbox] = useState<TCheckbox | null>(
 		null,
@@ -55,7 +57,7 @@ export const CheckboxList: FC<CheckboxListProps> = ({
 	}, [defaultValue, multi]);
 
 	return (
-		<div>
+		<Flex $direction={flow}>
 			{checkboxes.map(checkbox => {
 				return (
 					<Checkbox
@@ -75,6 +77,6 @@ export const CheckboxList: FC<CheckboxListProps> = ({
 					</Checkbox>
 				);
 			})}
-		</div>
+		</Flex>
 	);
 };

@@ -6,8 +6,9 @@ export interface CheckboxListProps {
 	checkboxes: TCheckbox[];
 	changeCheckbox?: (checkbox: TCheckbox | null) => void;
 	changeCheckboxes?: (checkbox: TCheckbox[] | []) => void;
-	defaultValue?: TCheckbox | TCheckbox[];
+	defaultValue?: TCheckbox | TCheckbox[] | null;
 	multi?: boolean;
+	flow?: "row" | "column";
 }
 
 export interface CheckboxProps {

@@ -25,6 +25,7 @@ export interface Filter {
 	dt_start__gte?: string;
 	dt_end__lte?: string;
 	page?: number;
+	is_confirmed?: boolean[] | boolean;
 }
 
 export interface OrdersByStatusParams {
