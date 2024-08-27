@@ -33,7 +33,7 @@ export const OrderFilterManager = () => {
 	};
 
 	const setDateRange = useCallback(async () => {
-		const [from, to] = getDateRangeFromToday(true);
+		const [from, to] = getDateRangeFromToday();
 		setDefaultDatesRange({
 			from,
 			to,

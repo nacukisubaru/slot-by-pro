@@ -67,7 +67,7 @@ export const OrdersTableList = () => {
 	}, [ordersGroups]);
 
 	const getOrdersByCurrentDate = useCallback(async () => {
-		const [today, dayAfterTomorrow] = getDateRangeFromToday();
+		const [today, dayAfterTomorrow] = getDateRangeFromToday(true);
 		fetchDataWithDispatch({
 			dt_start__gte: today.toISOString(),
 			dt_end__lte: dayAfterTomorrow.toISOString(),

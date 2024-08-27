@@ -47,22 +47,18 @@ export const JSDateFromISO = (isoString: string) => {
 };
 
 export const getDateRangeFromToday = (
-	offsetByTimezone: boolean = false,
-	interval: number = 0,
+	utc: boolean = false,
 ) => {
 	const today = new Date();
-	let hours = 0;
+	const dayAfterTomorrow = new Date();
 
-	if (offsetByTimezone) {
-		const timezoneOffsetInHours = -today.getTimezoneOffset() / 60;
-		hours = 24 - timezoneOffsetInHours;
+	today.setHours(0, 0, 0, 0);
+	dayAfterTomorrow.setHours(23, 59, 59, 59);
+	
+	if (utc) {
+		today.setUTCHours(0, 0, 0, 0);
+		dayAfterTomorrow.setUTCHours(23, 59, 59, 59);
 	}
-
-	today.setUTCHours(hours, 0, 0, 0);
-
-	const dayAfterTomorrow = new Date(today);
-	dayAfterTomorrow.setUTCDate(dayAfterTomorrow.getUTCDate() + interval);
-	dayAfterTomorrow.setUTCHours(hours, 0, 0, 0);
 
 	return [today, dayAfterTomorrow];
 };

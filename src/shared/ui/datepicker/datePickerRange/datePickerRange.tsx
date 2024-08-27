@@ -48,22 +48,6 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 						readOnly
 					/>
 				</InputWrapper>
-				{/* <InputWrapper onClick={openCalendar}>
-					<InputText
-						role="date-input"
-						className="date-picker"
-						value={formatWithLocale(
-							daysRange?.to,
-							'dd MMMM yyyy HH:mm',
-						)}
-						$height="28px"
-						$width="initial"
-						$padding="0 0 0 31px"
-						$fontSize="15px"
-						$cursorPointer={true}
-						readOnly
-					/>
-				</InputWrapper> */}
 			</Flex>
 			<MaginLeft>
 				<CalendarDatePicker
