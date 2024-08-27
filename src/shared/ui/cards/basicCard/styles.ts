@@ -8,6 +8,27 @@ import {
 	SECONDARY_BG_COLOR,
 } from 'shared/consts';
 
+const getVariant = (variant?: string) => {
+	if (!variant) {
+		return DEFAULT_BG_COLOR;
+	}
+
+	switch (variant) {
+		case 'main':
+			return SECONDARY_BG_COLOR;
+		case 'secondary':
+			return MAIN_BG_COLOR;
+		case 'disabled':
+			return DISABLED_COLOR;
+		case 'info':
+			return INFO_COLOR;
+		case 'default':
+			return DEFAULT_BG_COLOR;
+		default:
+			return DEFAULT_BG_COLOR;
+	}
+}
+
 export const Card = styled.div<CardProps>`
 	${props =>
 		!props.$show &&
@@ -22,7 +43,7 @@ export const Card = styled.div<CardProps>`
 		`}
 
 	
-	border: 1px solid ${props => props.$border || DEFAULT_BG_COLOR};
+	border: 1px solid ${props => props.$border || getVariant(props.$variant)};
 	box-sizing: border-box;
 
 	${props =>
@@ -32,20 +53,5 @@ export const Card = styled.div<CardProps>`
 		`}
 
 	width: ${props => (props.$fitContent ? 'fit-content' : 'initial')};
-	background: ${props => {
-		switch (props.$variant) {
-			case 'main':
-				return SECONDARY_BG_COLOR;
-			case 'secondary':
-				return MAIN_BG_COLOR;
-			case 'disabled':
-				return DISABLED_COLOR;
-			case 'info':
-				return INFO_COLOR;
-			case 'default':
-				return '#FFFFFF';
-			default:
-				return '#FFFFFF';
-		}
-	}};
+	background: ${props => getVariant(props.$variant)};
 `;

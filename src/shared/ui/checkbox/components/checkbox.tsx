@@ -26,7 +26,7 @@ export const Checkbox: FC<CheckboxProps> = ({
 				onChange={handleChange}
 				checked={checked}
 			/>
-			<Label htmlFor="checkbox">{children}</Label>
+			<Label>{children}</Label>
 		</Wrapper>
 	);
 };
