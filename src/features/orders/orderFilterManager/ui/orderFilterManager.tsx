@@ -71,11 +71,13 @@ export const OrderFilterManager = () => {
 								<OrderFilterTags />
 							</Flex>
 						</Flex>
-						<MarginLeftAuto>
-							<ButtonText onClick={resetAllFilters}>
-								Сбросить
-							</ButtonText>
-						</MarginLeftAuto>
+						{Object.keys(filter).length - 3 > 0 && (
+							<MarginLeftAuto>
+								<ButtonText onClick={resetAllFilters}>
+									Сбросить
+								</ButtonText>
+							</MarginLeftAuto>
+						)}
 					</Flex>
 				</CardContent>
 			</BasicCard>

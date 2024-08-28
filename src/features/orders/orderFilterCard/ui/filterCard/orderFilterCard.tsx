@@ -8,9 +8,10 @@ import { Typography, withTypographyContainer } from 'shared/ui/typography';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { useOrderFilter } from '../../lib/hooks/useOrderFilter';
-import { OrderCheckboxFilters } from './orderCheckboxFilters';
-import { OrderResourcesGuestsFilters } from './orderResourcesGuestsFilters';
+import { OrderCheckboxFilters } from '../filters/orderCheckboxFilters';
+import { OrderResourcesGuestsFilters } from '../filters/orderResourcesGuestsFilters';
 import { CheckboxList } from 'shared/ui/checkbox';
+import { FilterCard } from './styles';
 
 const Label = withTypographyContainer(Typography);
 
@@ -38,7 +39,7 @@ export const OrderFilterCard = () => {
 
 	return (
 		<Modal>
-			<div style={{ width: '595px', height: '573px' }}>
+			<FilterCard>
 				<BasicCard variant={'main'}>
 					<OrderFilterCardHeader />
 					<FiltersContainer>
@@ -89,7 +90,7 @@ export const OrderFilterCard = () => {
 										name: 'Нет',
 									},
 								]}
-								flexSetting={{direction: 'row', gap: '10px'}}
+								flexSetting={{ direction: 'row', gap: '10px' }}
 								changeCheckbox={changeConfirmed}
 								defaultValue={selectedConfirmedCheckbox}
 							/>
@@ -111,7 +112,7 @@ export const OrderFilterCard = () => {
 						</ButtonsContainer>
 					</FiltersContainer>
 				</BasicCard>
-			</div>
+			</FilterCard>
 		</Modal>
 	);
 };

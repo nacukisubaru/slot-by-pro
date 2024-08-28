@@ -9,7 +9,7 @@ export const CheckboxList: FC<CheckboxListProps> = ({
 	changeCheckboxes,
 	defaultValue,
 	multi = false,
-	flexSetting = {direction: 'column', gap: 'initial'}
+	flexSetting = { direction: 'column', gap: 'initial' },
 }) => {
 	const [currentCheckbox, setSelectedCheckbox] = useState<TCheckbox | null>(
 		null,

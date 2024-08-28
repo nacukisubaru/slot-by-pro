@@ -8,7 +8,7 @@ export interface CheckboxListProps {
 	changeCheckboxes?: (checkbox: TCheckbox[] | []) => void;
 	defaultValue?: TCheckbox | TCheckbox[] | null;
 	multi?: boolean;
-	flexSetting?: {gap?: string, direction?: "row" | "column"}
+	flexSetting?: { gap?: string; direction?: 'row' | 'column' };
 }
 
 export interface CheckboxProps {

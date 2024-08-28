@@ -10,7 +10,7 @@ import { selectOrderTagsNames } from 'entities/tags';
 
 export const OrderFilterTags = () => {
 	const filters = usePaginationFilter().filters as Filter;
-	const { updateFilters } = usePaginationFilter();
+	const { resetFilters } = usePaginationFilter();
 	const resourcesNames = useAppSelector(selectResourcesNames);
 	const placesNames = useAppSelector(selectPlacesNames);
 	const tagsNames = useAppSelector(selectOrderTagsNames);
@@ -48,7 +48,7 @@ export const OrderFilterTags = () => {
 			delete filters[filterId as keyof Filter];
 		});
 
-		updateFilters(filters);
+		resetFilters({ newFilters: filters, withRequest: true });
 	};
 
 	return processFilters(filters, nameMap).map(filter => {

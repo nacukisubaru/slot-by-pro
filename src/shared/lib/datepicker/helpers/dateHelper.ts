@@ -54,6 +54,7 @@ export const getDateRangeFromToday = (utc: boolean = false) => {
 	dayAfterTomorrow.setHours(23, 59, 59, 59);
 
 	if (utc) {
+		today.setUTCDate(today.getUTCDate() + 1);
 		today.setUTCHours(0, 0, 0, 0);
 		dayAfterTomorrow.setUTCHours(23, 59, 59, 59);
 	}

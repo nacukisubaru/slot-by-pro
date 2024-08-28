@@ -9,6 +9,8 @@ export const Typography: FC<TypographyProps> = ({
 	truncate = false,
 	colorVariant = 'default',
 	whiteSpace = '',
+	pointer = false,
+	...rest
 }) => {
 	return (
 		<TypographyText
@@ -17,6 +19,8 @@ export const Typography: FC<TypographyProps> = ({
 			$colorVariant={colorVariant}
 			$truncate={truncate}
 			$whiteSpace={whiteSpace}
+			$pointer={pointer}
+			{...rest}
 		>
 			{children}
 		</TypographyText>

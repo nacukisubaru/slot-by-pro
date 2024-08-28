@@ -1,6 +1,7 @@
 import { FC, useEffect, useState } from 'react';
-import { CheckboxInput, Label, Wrapper } from '../styles';
+import { CheckboxInput, Wrapper } from '../styles';
 import { CheckboxProps } from '../types';
+import { Typography } from 'shared/ui/typography';
 
 export const Checkbox: FC<CheckboxProps> = ({
 	children,
@@ -26,7 +27,9 @@ export const Checkbox: FC<CheckboxProps> = ({
 				onChange={handleChange}
 				checked={checked}
 			/>
-			<Label>{children}</Label>
+			<Typography pointer={true} onClick={handleChange}>
+				{children}
+			</Typography>
 		</Wrapper>
 	);
 };

@@ -20,6 +20,7 @@ import { TCheckbox } from 'shared/ui/checkbox';
 import { getPlaces } from 'entities/toolbar/places';
 import { selectPlaces } from 'entities/toolbar/places';
 import { Filter, statusesMap } from 'entities/orders';
+import { useModal } from 'shared/lib/modal';
 
 export const useOrderFilter = () => {
 	const dispatch = useAppDispatch();
@@ -33,6 +34,8 @@ export const useOrderFilter = () => {
 	const initComponentRef = useRef(false);
 	const { updateFilters, fetchDataWithDispatch, resetFilters } =
 		usePaginationFilter();
+	const { closeModal } = useModal();
+
 	const filters = usePaginationFilter().filters as unknown as Filter;
 	const resourcesNames = useAppSelector(selectResourcesNames);
 	const [selectedResourcesOptions, setResourcesOptions] = useState<
@@ -142,6 +145,7 @@ export const useOrderFilter = () => {
 
 	const getOrdersByFilter = () => {
 		fetchDataWithDispatch();
+		closeModal();
 	};
 
 	const reset = () => {
@@ -149,11 +153,13 @@ export const useOrderFilter = () => {
 		setTagsOptions([]);
 		setSelectedStatusCheckbox([]);
 		setSelectedPlacesCheckbox([]);
+		setSelectedConfirmedCheckbox(null);
 		const newFilters: Filter = {
 			dt_start__gte: filters.dt_start__gte,
 			dt_end__lte: filters.dt_end__lte,
 		};
 		resetFilters({ newFilters });
+		closeModal();
 	};
 
 	useEffect(() => {
@@ -203,6 +209,10 @@ export const useOrderFilter = () => {
 				setSelectedStatusCheckbox(statuses);
 			} else {
 				setSelectedStatusCheckbox([]);
+			}
+
+			if (!filters.is_confirmed) {
+				setSelectedConfirmedCheckbox(null);
 			}
 		}
 	}, [filters, resourcesNames, tagsForOrderMap, tagsNamesBySlug]);
