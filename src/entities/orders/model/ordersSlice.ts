@@ -138,6 +138,9 @@ export const ordersSlice = createSlice({
 				notes: '',
 			};
 		},
+		deselectOrderId: state => {
+			state.selectedOrderId = 0;
+		}
 	},
 	extraReducers: builder => {
 		builder
@@ -165,8 +168,14 @@ export const ordersSlice = createSlice({
 			})
 			.addCase(getOrdersByFilter.fulfilled, (state, action) => {
 				state.loadingOrderGroups = false;
+				const results = action.payload.results;
+
+				if (!results.length) {
+					state.ordersGroups = [];
+				} 
+				
 				const groupedOrders = groupOrdersByDate(
-					action.payload.results,
+					results,
 					state,
 				);
 
@@ -174,12 +183,13 @@ export const ordersSlice = createSlice({
 				if (page && page > 1) {
 					state.ordersGroups =
 						state.ordersGroups.concat(groupedOrders);
-				} else {
+				} else if (groupedOrders.length) {
 					state.ordersGroups = groupedOrders;
 				}
 
 				state.error = null;
 			})
+
 			.addCase(getOrdersByFilter.rejected, (state, action) => {
 				state.loadingOrderGroups = false;
 				state.error = action.payload;
@@ -258,4 +268,5 @@ export const {
 	updateBookingId,
 	resetBookingData,
 	resetBookingPerson,
+	deselectOrderId,
 } = ordersSlice.actions;

@@ -43,6 +43,7 @@ export {
 	updateBookingId,
 	resetBookingData,
 	resetBookingPerson,
+	deselectOrderId,
 } from './model/ordersSlice';
 
 export { OrderParticipants } from './ui/ordersTableColumns/orderParticipants/orderParticipants';

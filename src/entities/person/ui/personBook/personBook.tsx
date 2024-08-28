@@ -73,7 +73,6 @@ export const PersonBook = () => {
 					columnCount={3}
 					onClickOnCard={selectPerson}
 					onScrollEnd={loadMore}
-					highlightCardAfterClick={false}
 					isLoading={isLoadingGeneral}
 					isLoadingBottom={isLoading}
 					error={error}

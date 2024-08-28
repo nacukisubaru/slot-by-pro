@@ -17,7 +17,7 @@ export const GridTable: FC<GridTableProps> = ({
 		trackSize: 3,
 	},
 	specificColumnSizes,
-	highlightCardAfterClick = false,
+	selectedRowId = undefined,
 	isLoadingBottom = false,
 	onClickOnCard,
 	onScrollEnd,
@@ -34,7 +34,7 @@ export const GridTable: FC<GridTableProps> = ({
 					columnCount={columnCount}
 					gridSettings={gridSettings}
 					specificColumnSizes={specificColumnSizes}
-					highlightCardAfterClick={highlightCardAfterClick}
+					selectedRowId={selectedRowId}
 					onClickOnCard={onClickOnCard}
 					onScrollEnd={onScrollEnd}
 					error={error}

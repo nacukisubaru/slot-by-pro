@@ -1,4 +1,5 @@
 import {
+	deselectOrderId,
 	OrderParticipants,
 	OrderPerson,
 	OrderResources,
@@ -27,13 +28,17 @@ export const OrdersTableList = () => {
 	const loader = useAppSelector(selectOrdersGroupsLoader);
 	const error = useAppSelector(selectOrdersError);
 	const dispatch = useAppDispatch();
-	const { open } = useOrderInfo();
+	const { open, close, isOpen } = useOrderInfo();
 
 	const { fetchDataWithDispatch, loadMore, isLoading } =
 		usePaginationFilter();
 
 	const [rows, setRows] = useState<GridRows[]>([]);
 	const isCalledGetOrderFunc = useRef(false);
+
+	const [currentRowId, setCurrentRowId] = useState<number | undefined>(
+		undefined,
+	);
 
 	useEffect(() => {
 		if (ordersGroups.length) {
@@ -85,7 +90,23 @@ export const OrdersTableList = () => {
 	const selectOrder = (id: number) => {
 		dispatch(getOrder({ id }));
 		open();
+		setCurrentRowId(id);
 	};
+
+	useEffect(() => {
+		if (!isOpen) {
+			setCurrentRowId(undefined);
+			dispatch(deselectOrderId());
+		}
+	}, [isOpen]);
+
+	useEffect(() => {
+		if (ordersGroups) {
+			setCurrentRowId(undefined);
+			close();
+			dispatch(deselectOrderId());
+		}
+	}, [ordersGroups]);
 
 	return (
 		<GridTable
@@ -95,7 +116,6 @@ export const OrdersTableList = () => {
 				moreSpaceForLastColumn: false,
 				columnSize: 8,
 			}}
-			highlightCardAfterClick={true}
 			onClickOnCard={selectOrder}
 			specificColumnSizes={[
 				{ index: 2, size: 25 },
@@ -103,6 +123,7 @@ export const OrdersTableList = () => {
 				{ index: 4, size: 42 },
 				{ index: 5, size: 82 },
 			]}
+			selectedRowId={currentRowId}
 			onScrollEnd={loadMore}
 			isLoading={loader}
 			isLoadingBottom={isLoading}

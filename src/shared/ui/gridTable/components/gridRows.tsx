@@ -5,7 +5,7 @@ import {
 	NotFound,
 	PreloaderContainer,
 } from '../styles';
-import { FC, Fragment, useState } from 'react';
+import { FC, Fragment } from 'react';
 import { GridRowsProps } from '../types';
 import { withPreloader } from 'shared/ui/spinner';
 import { GridView } from './gridView';
@@ -18,7 +18,7 @@ export const GridRows: FC<GridRowsProps> = ({
 	onClickOnCard,
 	onScrollEnd,
 	columnCount,
-	highlightCardAfterClick,
+	selectedRowId = undefined,
 	isLoadingBottom,
 	gridSettings = {
 		moreSpaceForLastColumn: true,
@@ -27,14 +27,9 @@ export const GridRows: FC<GridRowsProps> = ({
 	},
 	specificColumnSizes,
 }) => {
-	const [currentRowId, setCurrentRowId] = useState<number | undefined>(
-		undefined,
-	);
+
 	const handleClickByRowCard = (id: number) => () => {
 		onClickOnCard?.(id);
-		if (highlightCardAfterClick) {
-			setCurrentRowId(id);
-		}
 	};
 
 	return (
@@ -56,7 +51,7 @@ export const GridRows: FC<GridRowsProps> = ({
 								<Card
 									onClick={handleClickByRowCard(cell.id)}
 									key={rowIndex}
-									$selected={currentRowId === cell.id}
+									$selected={selectedRowId === cell.id}
 								>
 									<GridContainer
 										$columns={

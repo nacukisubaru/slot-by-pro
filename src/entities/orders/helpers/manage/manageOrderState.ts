@@ -14,22 +14,23 @@ export const groupOrdersByDate = (
 			? state.ordersGroups[ordersGroupsLength - 1]
 			: null;
 	const ordersMap = new Map<string, Order[]>();
-
+	
 	ordersList.forEach(order => {
 		const [date] = extractDate(order.dt_start);
 		const formattedTime = formatTime({
 			time: order.dt_start,
 			byUtc: true,
 		}) as FormatTimeObject;
+		
 		const orderDate = formatWithLocale(new Date(date), 'dd MMMM yyyy');
 		const orderTime = formattedTime.time;
 
-		if (lastOrderTable?.date === orderDate) {
+		if (state.ordersGroups.length > 1 && lastOrderTable?.date === orderDate) {
 			const byTime = ordersMap.get(orderTime);
 			if (byTime) {
-				byTime.push(order);
+				byTime.push({...order});
 			} else {
-				ordersMap.set(orderTime, [order]);
+				ordersMap.set(orderTime, [{...order}]);
 			}
 			return;
 		}
@@ -43,17 +44,25 @@ export const groupOrdersByDate = (
 		if (!timeMap.has(orderTime)) {
 			timeMap.set(orderTime, []);
 		}
-
-		timeMap.get(orderTime)!.push(order);
+		
+		timeMap.get(orderTime)!.push({...order});
 	});
-
+	console.log({newOrdersMap})
 	if (lastOrderTable) {
 		lastOrderTable.orders.forEach(orderTable => {
-			const orderByTime = ordersMap.get(orderTable.time);
-			if (orderByTime) {
-				orderTable.ordersList =
-					orderTable.ordersList.concat(orderByTime);
-				ordersMap.delete(orderTable.time);
+			const list = orderTable.ordersList;
+			const ordersByTime = ordersMap.get(orderTable.time);
+			if (ordersByTime) {
+				const filtredOrders = ordersByTime.filter(order => {
+					if (list.includes(order)) {
+						return order;
+					}	
+				});
+				
+				if (filtredOrders.length) {
+					orderTable.ordersList = list.concat(filtredOrders);
+					ordersMap.delete(orderTable.time);
+				}
 			}
 		});
 
@@ -61,7 +70,7 @@ export const groupOrdersByDate = (
 			lastOrderTable.orders.push({ time, ordersList });
 		});
 	}
-
+	
 	newOrdersMap.forEach((timeMap, date) => {
 		newOrdersGroups.push({
 			date,
