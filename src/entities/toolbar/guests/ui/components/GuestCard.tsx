@@ -3,6 +3,7 @@ import { FC, useEffect, useState } from 'react';
 import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 import { formatTime } from 'shared/lib/time';
 import {
+	CardContainer,
 	CardContent,
 	CardInfo,
 	Icon,
@@ -41,37 +42,39 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 	};
 
 	return (
-		<BasicCard>
-			<CardContent>
-				<CardInfo>
-					<div>
-						<Title onClick={selectCardId}>
-							<Truncate>{guestName}</Truncate>
-						</Title>
-						<TimeContent>
-							<Icon>
-								<TimeIcon />
-							</Icon>
-							<TimeText>
-								{visitStart} - {visitEnd}
-							</TimeText>
-							<div>
-								<GuestsIcon />
-							</div>
-							<TimeText>{guestQuantity}</TimeText>
-						</TimeContent>
-					</div>
-					<TablesList>
-						{tables.map(table => {
-							return (
-								<BasicCircleButton key={table}>
-									{table}
-								</BasicCircleButton>
-							);
-						})}
-					</TablesList>
-				</CardInfo>
-			</CardContent>
-		</BasicCard>
+		<CardContainer>
+			<BasicCard>
+				<CardContent>
+					<CardInfo>
+						<div>
+							<Title onClick={selectCardId}>
+								<Truncate>{guestName}</Truncate>
+							</Title>
+							<TimeContent>
+								<Icon>
+									<TimeIcon />
+								</Icon>
+								<TimeText>
+									{visitStart} - {visitEnd}
+								</TimeText>
+								<div>
+									<GuestsIcon />
+								</div>
+								<TimeText>{guestQuantity}</TimeText>
+							</TimeContent>
+						</div>
+						<TablesList>
+							{tables.map(table => {
+								return (
+									<BasicCircleButton key={table}>
+										{table}
+									</BasicCircleButton>
+								);
+							})}
+						</TablesList>
+					</CardInfo>
+				</CardContent>
+			</BasicCard>
+		</CardContainer>
 	);
 };

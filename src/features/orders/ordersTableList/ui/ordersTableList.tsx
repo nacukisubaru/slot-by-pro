@@ -119,7 +119,7 @@ export const OrdersTableList = () => {
 			onClickOnCard={selectOrder}
 			specificColumnSizes={[
 				{ index: 2, size: 25 },
-				{ index: 3, size: 4 },
+				{ index: 3, size: 12 },
 				{ index: 4, size: 42 },
 				{ index: 5, size: 82 },
 			]}

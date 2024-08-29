@@ -52,7 +52,7 @@ export const OrderDetail = () => {
 	}, [isOpen, selectedId, dispatch]);
 
 	return (
-		<Panel isOpen={isOpen}>
+		<Panel isOpen={isOpen} mediaHeight={true}>
 			<TopButtonsContainer>
 				<PenIconButton onClick={openModal} />
 				<CloseIconButton onClick={toggleOpen} />
