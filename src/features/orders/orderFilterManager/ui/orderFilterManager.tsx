@@ -60,7 +60,7 @@ export const OrderFilterManager = () => {
 		<FilterPanel>
 			<BasicCard variant={'main'}>
 				<CardContent>
-					<Flex $alignItems="center" $gap="42px">
+					<Flex $alignItems="center" $gap="42px" $height='35px'>
 						<DatePickerRange
 							selectRange={getOrdersByDates}
 							defaultRange={defaultDatesRange}

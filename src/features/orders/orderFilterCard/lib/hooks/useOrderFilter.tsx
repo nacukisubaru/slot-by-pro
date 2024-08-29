@@ -95,7 +95,7 @@ export const useOrderFilter = () => {
 				Number(participants_count__gte) > participantslte
 			) {
 				filter.participants_count__gte = (
-					participantslte - 1
+					participantslte
 				).toString();
 			}
 			updateFilters(filter);
@@ -114,7 +114,7 @@ export const useOrderFilter = () => {
 				Number(participants_count__lte) < participantsgte
 			) {
 				filter.participants_count__lte = (
-					participantsgte + 1
+					participantsgte
 				).toString();
 			}
 			updateFilters(filter);

@@ -5,7 +5,7 @@ export const SelectTagsContainer = styled.div`
 `;
 
 export const InputTextContainer = styled.div`
-	width: 50px;
+	width: 55px;
 `;
 
 export const FiltersContainer = styled.div`
