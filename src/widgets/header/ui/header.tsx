@@ -7,11 +7,13 @@ import { ProfileButton } from 'shared/ui/buttons/profileButton/profileButton';
 
 import menuTableIcon from 'shared/assets/icons/menu-table-icon-no-active.svg';
 import menuListIcon from 'shared/assets/icons/menu-list-icon-no-active.svg';
-import menuLayersIcon from 'shared/assets/icons/menu-layers-icon-no-active.svg';
 
 import menuTableIconActive from 'shared/assets/icons/menu-table-icon.svg';
 import menuListIconActive from 'shared/assets/icons/menu-list-icon.svg';
-import menuLayersIconActive from 'shared/assets/icons/menu-layers-icon.svg';
+
+import calendarIconActive from 'shared/assets/icons/calendarWhite.svg';
+import calendarIconNotActive from 'shared/assets/icons/calendar.svg';
+
 import { useModal } from 'shared/lib/modal';
 
 export const Header = () => {
@@ -36,9 +38,9 @@ export const Header = () => {
 					link="/bookings"
 				/>
 				<MenuItem
-					iconSrc={menuLayersIcon}
-					iconSrcActive={menuLayersIconActive}
-					link="/applications"
+					iconSrc={calendarIconNotActive}
+					iconSrcActive={calendarIconActive}
+					link="/waiting-list"
 				/>
 			</Menu>
 			<Search />

@@ -1,4 +1,5 @@
 import { PreloaderContainer } from 'app/routers/styles';
+import { WaitingList } from 'pages/waitingList';
 import { lazy, Suspense } from 'react';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { Preloader } from 'shared/ui/spinner';
@@ -62,6 +63,20 @@ export const AppRouter = () => {
 					}
 				>
 					<Applications />
+				</Suspense>
+			),
+		},
+		{
+			path: '/waiting-list',
+			element: (
+				<Suspense
+					fallback={
+						<PreloaderContainer>
+							<Preloader />
+						</PreloaderContainer>
+					}
+				>
+					<WaitingList />
 				</Suspense>
 			),
 		},
