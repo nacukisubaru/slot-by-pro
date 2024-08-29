@@ -8,9 +8,14 @@ interface PanelProps {
 	mediaHeight?: boolean;
 }
 
-export const Panel: FC<PanelProps> = ({ isOpen = true, children, height, mediaHeight = false }) => {
+export const Panel: FC<PanelProps> = ({
+	isOpen = true,
+	children,
+	height,
+	mediaHeight = false,
+}) => {
 	return (
-		<PanelStyles 
+		<PanelStyles
 			$isOpen={isOpen}
 			$height={height}
 			$mediaHeight={mediaHeight}

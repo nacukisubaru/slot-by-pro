@@ -140,7 +140,7 @@ export const ordersSlice = createSlice({
 		},
 		deselectOrderId: state => {
 			state.selectedOrderId = 0;
-		}
+		},
 	},
 	extraReducers: builder => {
 		builder
@@ -173,12 +173,9 @@ export const ordersSlice = createSlice({
 
 				if (!results.length) {
 					state.ordersGroups = [];
-				} 
-				
-				const groupedOrders = groupOrdersByDate(
-					results,
-					state,
-				);
+				}
+
+				const groupedOrders = groupOrdersByDate(results, state);
 
 				const page = action.meta.arg.page;
 				if (page && page > 1) {

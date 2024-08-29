@@ -90,8 +90,13 @@ export const useOrderFilter = () => {
 			delete filters.participants_count__gte;
 			updateFilters(filters);
 		} else {
-			if (participantslte && Number(participants_count__gte) > participantslte) {
-				filter.participants_count__gte = (participantslte - 1).toString();
+			if (
+				participantslte &&
+				Number(participants_count__gte) > participantslte
+			) {
+				filter.participants_count__gte = (
+					participantslte - 1
+				).toString();
 			}
 			updateFilters(filter);
 		}
@@ -104,8 +109,13 @@ export const useOrderFilter = () => {
 			delete filters.participants_count__lte;
 			updateFilters(filters);
 		} else {
-			if (participantsgte && Number(participants_count__lte) < participantsgte) {
-				filter.participants_count__lte = (participantsgte + 1).toString();
+			if (
+				participantsgte &&
+				Number(participants_count__lte) < participantsgte
+			) {
+				filter.participants_count__lte = (
+					participantsgte + 1
+				).toString();
 			}
 			updateFilters(filter);
 		}

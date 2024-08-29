@@ -27,7 +27,6 @@ export const GridRows: FC<GridRowsProps> = ({
 	},
 	specificColumnSizes,
 }) => {
-
 	const handleClickByRowCard = (id: number) => () => {
 		onClickOnCard?.(id);
 	};

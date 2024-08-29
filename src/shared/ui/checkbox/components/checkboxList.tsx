@@ -61,6 +61,7 @@ export const CheckboxList: FC<CheckboxListProps> = ({
 			{checkboxes.map(checkbox => {
 				return (
 					<Checkbox
+						key={checkbox.id}
 						onChange={isChecked => {
 							handleChangeCheckbox(checkbox, isChecked);
 						}}

@@ -54,6 +54,7 @@ export const OrderFilterTags = () => {
 	return processFilters(filters, nameMap).map(filter => {
 		return (
 			<TagCard
+				key={filter.name}
 				name={filter.name}
 				outputCloseButtonVariant={'white'}
 				variant={'main'}

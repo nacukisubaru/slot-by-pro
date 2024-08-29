@@ -27,22 +27,22 @@ export function processFilters(
 			const gteValue = filters[gteKey as keyof Filter];
 			const lteValue = filters[lteKey as keyof Filter];
 
-			if (gteValue !== undefined && lteValue !== undefined) {
-				const displayName = nameMap.get(gteKey);
+			const displayName = nameMap.get(gteKey) || nameMap.get(lteKey);
 
-				if (displayName) {
-					let range = '';
-					if (gteValue) {
-						range += `от ${gteValue} `;
-					}
+			if (displayName) {
+				let range = '';
+				if (gteValue !== undefined) {
+					range += `от ${gteValue} `;
+				}
 
-					if (lteValue) {
-						range += `до ${lteValue}`;
-					}
+				if (lteValue !== undefined) {
+					range += `до ${lteValue}`;
+				}
 
+				if (range.trim()) {
 					result.push({
-						name: `${displayName.name}: ${range}`,
-						id: [gteKey, lteKey],
+						name: `${displayName.name}: ${range.trim()}`,
+						id: [gteKey, lteKey].filter(key => filters[key]),
 					});
 				}
 

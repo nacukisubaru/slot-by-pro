@@ -98,7 +98,7 @@ export const OrdersTableList = () => {
 			setCurrentRowId(undefined);
 			dispatch(deselectOrderId());
 		}
-	}, [isOpen]);
+	}, [isOpen, dispatch]);
 
 	useEffect(() => {
 		if (ordersGroups) {
@@ -106,7 +106,7 @@ export const OrdersTableList = () => {
 			close();
 			dispatch(deselectOrderId());
 		}
-	}, [ordersGroups]);
+	}, [ordersGroups, close, dispatch]);
 
 	return (
 		<GridTable

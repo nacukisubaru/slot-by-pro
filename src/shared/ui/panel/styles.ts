@@ -27,15 +27,17 @@ export const PanelStyles = styled.div<PanelStylesProps>`
 			display: none;
 		`}
 
-	${props => props.$mediaHeight && css`
-		@media screen and (max-height: 700px) {
-			max-height: 100vh;
-			height: 76vh;
-		}
+	${props =>
+		props.$mediaHeight &&
+		css`
+			@media screen and (max-height: 700px) {
+				max-height: 100vh;
+				height: 76vh;
+			}
 
-		@media screen and (max-height: 600px) {
-			max-height: 100vh;
-			height: 70vh;
-		}
-	`}
+			@media screen and (max-height: 600px) {
+				max-height: 100vh;
+				height: 70vh;
+			}
+		`}
 `;
