@@ -85,20 +85,28 @@ export const useOrderFilter = () => {
 
 	const changeParticipantsStart = (participants_count__gte: string) => {
 		const filter: Filter = { participants_count__gte };
+		const participantslte = Number(filters?.participants_count__lte);
 		if (!participants_count__gte) {
 			delete filters.participants_count__gte;
 			updateFilters(filters);
 		} else {
+			if (participantslte && Number(participants_count__gte) > participantslte) {
+				filter.participants_count__gte = (participantslte - 1).toString();
+			}
 			updateFilters(filter);
 		}
 	};
 
 	const changeParticipantsEnd = (participants_count__lte: string) => {
 		const filter: Filter = { participants_count__lte };
+		const participantsgte = Number(filters?.participants_count__gte);
 		if (!participants_count__lte) {
 			delete filters.participants_count__lte;
 			updateFilters(filters);
 		} else {
+			if (participantsgte && Number(participants_count__lte) < participantsgte) {
+				filter.participants_count__lte = (participantsgte + 1).toString();
+			}
 			updateFilters(filter);
 		}
 	};
