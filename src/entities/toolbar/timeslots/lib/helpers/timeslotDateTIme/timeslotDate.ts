@@ -1,4 +1,4 @@
-import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
+import { formatWithLocale } from 'shared/lib/datepicker';
 import { BookingTime, BookingSlot, Timeslot } from '../../../model/types';
 import { formatTime } from 'shared/lib/time';
 import { Option } from 'shared/types';

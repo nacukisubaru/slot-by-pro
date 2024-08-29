@@ -1,7 +1,13 @@
 import { SECONDARY_BG_COLOR } from 'shared/consts';
 import styled, { css } from 'styled-components';
 
-export const PanelStyles = styled.div<{ $isOpen: boolean; $height?: string }>`
+interface PanelStylesProps {
+	$isOpen: boolean;
+	$height?: string;
+	$mediaHeight?: boolean;
+}
+
+export const PanelStyles = styled.div<PanelStylesProps>`
 	background: ${SECONDARY_BG_COLOR};
 	padding: 12px;
 	padding-top: 16px;
@@ -19,5 +25,19 @@ export const PanelStyles = styled.div<{ $isOpen: boolean; $height?: string }>`
 		!props.$isOpen &&
 		css`
 			display: none;
+		`}
+
+	${props =>
+		props.$mediaHeight &&
+		css`
+			@media screen and (max-height: 700px) {
+				max-height: 100vh;
+				height: 76vh;
+			}
+
+			@media screen and (max-height: 600px) {
+				max-height: 100vh;
+				height: 70vh;
+			}
 		`}
 `;

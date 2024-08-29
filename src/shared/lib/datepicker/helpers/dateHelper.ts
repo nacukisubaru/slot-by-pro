@@ -45,3 +45,19 @@ export const JSDateFromISO = (isoString: string) => {
 	const date = DateTime.fromISO(isoString, { zone: 'utc' });
 	return date.toISODate();
 };
+
+export const getDateRangeFromToday = (utc: boolean = false) => {
+	const today = new Date();
+	const dayAfterTomorrow = new Date();
+
+	today.setHours(0, 0, 0, 0);
+	dayAfterTomorrow.setHours(23, 59, 59, 59);
+
+	if (utc) {
+		today.setUTCDate(today.getUTCDate() + 1);
+		today.setUTCHours(0, 0, 0, 0);
+		dayAfterTomorrow.setUTCHours(23, 59, 59, 59);
+	}
+
+	return [today, dayAfterTomorrow];
+};

@@ -8,7 +8,7 @@ export interface HallmapProps {
 	id?: string;
 	containerId?: string;
 	mode?: TMode;
-	order?: Order | null;
+	order: Order | null;
 	sendRequestToGetResources?: boolean;
 }
 

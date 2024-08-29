@@ -6,7 +6,7 @@ interface ButtonOutlined {
 	children: ReactNode;
 	onClick?: () => void;
 	isFullWidth?: boolean;
-	color: TColorText;
+	color?: TColorText;
 }
 
 export const ButtonOutlined: FC<ButtonOutlined> = ({

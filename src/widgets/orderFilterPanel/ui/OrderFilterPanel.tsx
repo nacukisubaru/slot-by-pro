@@ -1,11 +1,12 @@
 import { OrderFilterCard } from 'features/orders/orderFilterCard';
 import { OrderFilterManager } from 'features/orders/orderFilterManager';
+import { ModalProvider } from 'shared/ui/modal';
 
 export const OrderFilterPanel = () => {
 	return (
-		<>
-			<OrderFilterCard></OrderFilterCard>
-			<OrderFilterManager></OrderFilterManager>
-		</>
+		<ModalProvider>
+			<OrderFilterCard />
+			<OrderFilterManager />
+		</ModalProvider>
 	);
 };

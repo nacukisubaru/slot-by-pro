@@ -30,6 +30,6 @@ module.exports = {
 			"varsIgnorePattern": "^_",
 			'argsIgnorePattern': '^_'
 		}],
-
+		"no-mixed-spaces-and-tabs": "off"
 	},
 }

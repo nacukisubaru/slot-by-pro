@@ -3,7 +3,7 @@ import { InView } from 'react-intersection-observer';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 
 interface GridViewProps extends WithPreloaderHOC {
-	onScrollEnd: () => void;
+	onScrollEnd?: () => void;
 }
 
 export const GridView: FC<GridViewProps> = ({ onScrollEnd }) => {

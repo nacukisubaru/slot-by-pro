@@ -1,4 +1,4 @@
-import { useState, ReactNode, FC } from 'react';
+import { useState, ReactNode, FC, useCallback } from 'react';
 import { OrderInfoContext } from './context';
 
 interface OrderInfoProviderProps {
@@ -17,9 +17,9 @@ export const OrderInfoProvider: FC<OrderInfoProviderProps> = ({ children }) => {
 		setIsOpen(true);
 	};
 
-	const close = () => {
+	const close = useCallback(() => {
 		setIsOpen(false);
-	};
+	}, []);
 
 	return (
 		<OrderInfoContext.Provider

@@ -7,7 +7,9 @@ interface SelectTagProps {
 	options: Option[];
 	value?: Option[];
 	readonly?: boolean;
-	onSelect?: (value: MultiValue<unknown>) => void;
+	tagColor?: string;
+	placeholder?: string;
+	onSelect?: (value: MultiValue<Option>) => void;
 }
 
 //TODO поменять типы на нормальные
@@ -23,6 +25,8 @@ export const SelectTag: FC<SelectTagProps> = ({
 	options,
 	value = [],
 	readonly = false,
+	tagColor,
+	placeholder = 'Select',
 	onSelect,
 }) => {
 	const [selectedOption, setSelectedOption] = useState<MultiValue<unknown>>(
@@ -30,26 +34,30 @@ export const SelectTag: FC<SelectTagProps> = ({
 	);
 
 	useEffect(() => {
-		if (value) {
+		if (value.length) {
 			setSelectedOption(value);
+		} else {
+			setSelectedOption([]);
 		}
-	}, [value]);
+	}, [value, setSelectedOption]);
 
 	const selectOption = (value: MultiValue<unknown>) => {
-		setSelectedOption(value);
-		onSelect && onSelect(value);
+		const val = value as MultiValue<Option>;
+		setSelectedOption(val);
+		onSelect && onSelect(val);
 	};
 
 	return (
 		<Select
 			isMulti
 			name="colors"
+			placeholder={placeholder}
 			options={options}
 			value={selectedOption}
 			onChange={selectOption}
 			className="basic-multi-select"
 			classNamePrefix="select"
-			styles={{ ...getColourStyles(readonly) }}
+			styles={{ ...getColourStyles(readonly, tagColor) }}
 			menuPortalTarget={document.body}
 			menuPosition="fixed"
 			components={{

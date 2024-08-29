@@ -5,24 +5,34 @@ export const useOutsideClickClose = (close: () => void, className: string) => {
 		e: MouseEvent,
 		elementClass: string,
 	): boolean => {
-		const element = document.querySelector(
-			`.${elementClass}`,
-		) as HTMLElement | null;
+		const elements = document.getElementsByClassName(elementClass);
 
-		if (element) {
+		if (elements.length === 0) {
+			return false;
+		}
+
+		const { clientX, clientY } = e;
+
+		const existInBoundariesList = [];
+
+		for (let i = 0; i < elements.length; i++) {
+			const element = elements[i] as HTMLElement;
 			const { top, left, bottom, right } =
 				element.getBoundingClientRect();
-			const { clientX, clientY } = e;
 
-			return (
+			existInBoundariesList.push(
 				clientX < left ||
-				clientX > right ||
-				clientY < top ||
-				clientY > bottom
+					clientX > right ||
+					clientY < top ||
+					clientY > bottom,
 			);
 		}
 
-		return false;
+		if (existInBoundariesList.includes(false)) {
+			return false;
+		}
+
+		return true;
 	};
 
 	const closeCalendar = useCallback(

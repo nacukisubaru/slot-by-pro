@@ -34,8 +34,3 @@ export const CheckboxInput = styled.input`
 		font-size: 16px;
 	}
 `;
-
-export const Label = styled.label`
-	font-size: 18px;
-	color: #000000;
-`;

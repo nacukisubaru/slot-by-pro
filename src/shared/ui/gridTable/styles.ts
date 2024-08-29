@@ -1,6 +1,10 @@
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { CardProps, RowContainerProps } from './types';
-import { MAIN_COLOR, SECONDARY_BG_COLOR } from 'shared/consts';
+import {
+	DEFAULT_BG_COLOR,
+	MAIN_COLOR,
+	SECONDARY_BG_COLOR,
+} from 'shared/consts';
 
 export const GridContainer = styled.div<RowContainerProps>`
 	display: grid;
@@ -39,24 +43,21 @@ export const Cell = styled.div`
 
 export const Rows = styled.div`
 	overflow: auto;
-	height: 92vh;
+	height: 83vh;
 `;
 
 export const Card = styled.div<CardProps>`
 	border-radius: 24px;
-	background: #ffffff;
+	background: ${props =>
+		props.$selected ? SECONDARY_BG_COLOR : DEFAULT_BG_COLOR};
+	border: 1px solid
+		${props => (props.$selected ? MAIN_COLOR : DEFAULT_BG_COLOR)};
 	cursor: pointer;
 	padding: 0 16px;
 	margin-bottom: 16px;
+	box-sizing: border-box;
 
-	${props =>
-		props.$selected &&
-		css`
-			background: ${SECONDARY_BG_COLOR};
-			border: 1px solid ${MAIN_COLOR};
-		`}
-
-	@media only screen and (min-device-width : 768px) and (max-device-width : 1024px) {
+	@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
 		width: fit-content;
 	}
 
@@ -68,4 +69,11 @@ export const Card = styled.div<CardProps>`
 export const PreloaderContainer = styled.div`
 	display: flex;
 	justify-content: center;
+`;
+
+export const NotFound = styled.div`
+	display: flex;
+	justify-content: center;
+	height: 500px;
+	align-items: center;
 `;

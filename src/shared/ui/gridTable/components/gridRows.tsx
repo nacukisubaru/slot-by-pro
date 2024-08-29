@@ -1,8 +1,15 @@
-import { Card, Cell, GridContainer, PreloaderContainer } from '../styles';
-import { FC, Fragment, useState } from 'react';
+import {
+	Card,
+	Cell,
+	GridContainer,
+	NotFound,
+	PreloaderContainer,
+} from '../styles';
+import { FC, Fragment } from 'react';
 import { GridRowsProps } from '../types';
 import { withPreloader } from 'shared/ui/spinner';
 import { GridView } from './gridView';
+import { Typography } from 'shared/ui/typography';
 
 const InView = withPreloader(GridView, PreloaderContainer);
 
@@ -11,7 +18,7 @@ export const GridRows: FC<GridRowsProps> = ({
 	onClickOnCard,
 	onScrollEnd,
 	columnCount,
-	highlightCardAfterClick,
+	selectedRowId = undefined,
 	isLoadingBottom,
 	gridSettings = {
 		moreSpaceForLastColumn: true,
@@ -20,20 +27,21 @@ export const GridRows: FC<GridRowsProps> = ({
 	},
 	specificColumnSizes,
 }) => {
-	const [currentRowId, setCurrentRowId] = useState<number | undefined>(
-		undefined,
-	);
 	const handleClickByRowCard = (id: number) => () => {
 		onClickOnCard?.(id);
-		if (highlightCardAfterClick) {
-			setCurrentRowId(id);
-		}
 	};
 
 	return (
 		<>
-			{tableRows.map(tableRow => (
-				<>
+			{!tableRows.length && (
+				<NotFound>
+					<Typography>
+						К сожалению мы не нашли информацию по заданным фильтрам
+					</Typography>
+				</NotFound>
+			)}
+			{tableRows.map((tableRow, tableRowId) => (
+				<Fragment key={tableRowId}>
 					{tableRow.header}
 					{tableRow.rows.map((row, tableRowIndex) => (
 						<Fragment key={tableRowIndex}>
@@ -42,7 +50,7 @@ export const GridRows: FC<GridRowsProps> = ({
 								<Card
 									onClick={handleClickByRowCard(cell.id)}
 									key={rowIndex}
-									$selected={currentRowId === cell.id}
+									$selected={selectedRowId === cell.id}
 								>
 									<GridContainer
 										$columns={
@@ -64,7 +72,7 @@ export const GridRows: FC<GridRowsProps> = ({
 							))}
 						</Fragment>
 					))}
-				</>
+				</Fragment>
 			))}
 
 			<InView

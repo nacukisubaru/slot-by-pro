@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import {
 	getOrder,
-	getOrdersByDatesRange,
+	getOrdersByFilter,
 	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
@@ -138,6 +138,9 @@ export const ordersSlice = createSlice({
 				notes: '',
 			};
 		},
+		deselectOrderId: state => {
+			state.selectedOrderId = 0;
+		},
 	},
 	extraReducers: builder => {
 		builder
@@ -151,6 +154,7 @@ export const ordersSlice = createSlice({
 					state.loading = false;
 					state.orders = action.payload.results;
 					state.quantityOrdersByStatus = state.orders.length;
+					state.error = null;
 				},
 			)
 			.addCase(getOrdersByDateTime.rejected, (state, action) => {
@@ -158,26 +162,33 @@ export const ordersSlice = createSlice({
 				state.error = action.payload;
 			})
 
-			.addCase(getOrdersByDatesRange.pending, state => {
+			.addCase(getOrdersByFilter.pending, state => {
 				state.loading = true;
 				state.orders = [];
+				state.loadingOrderGroups = true;
 			})
-			.addCase(getOrdersByDatesRange.fulfilled, (state, action) => {
+			.addCase(getOrdersByFilter.fulfilled, (state, action) => {
 				state.loadingOrderGroups = false;
-				const groupedOrders = groupOrdersByDate(
-					action.payload.results,
-					state,
-				);
+				const results = action.payload.results;
+
+				if (!results.length) {
+					state.ordersGroups = [];
+				}
+
+				const groupedOrders = groupOrdersByDate(results, state);
 
 				const page = action.meta.arg.page;
 				if (page && page > 1) {
 					state.ordersGroups =
 						state.ordersGroups.concat(groupedOrders);
-				} else {
+				} else if (groupedOrders.length) {
 					state.ordersGroups = groupedOrders;
 				}
+
+				state.error = null;
 			})
-			.addCase(getOrdersByDatesRange.rejected, (state, action) => {
+
+			.addCase(getOrdersByFilter.rejected, (state, action) => {
 				state.loadingOrderGroups = false;
 				state.error = action.payload;
 			})
@@ -192,6 +203,7 @@ export const ordersSlice = createSlice({
 					state.loading = false;
 					state.ordersByVisit = action.payload.results;
 					state.orders = action.payload.results;
+					state.error = null;
 				},
 			)
 			.addCase(getOrdersByVisit.rejected, (state, action) => {
@@ -209,6 +221,7 @@ export const ordersSlice = createSlice({
 					state.loading = false;
 					state.ordersDelayed = action.payload;
 					state.quantityDelayedOrders = state.ordersDelayed.length;
+					state.error = null;
 				},
 			)
 			.addCase(getOrdersDelayed.rejected, (state, action) => {
@@ -226,6 +239,7 @@ export const ordersSlice = createSlice({
 				(state, action: PayloadAction<Order>) => {
 					state.loadingDetail = false;
 					state.orderDetail = action.payload;
+					state.error = null;
 				},
 			)
 			.addCase(getOrder.rejected, (state, action) => {
@@ -252,4 +266,5 @@ export const {
 	updateBookingId,
 	resetBookingData,
 	resetBookingPerson,
+	deselectOrderId,
 } = ordersSlice.actions;

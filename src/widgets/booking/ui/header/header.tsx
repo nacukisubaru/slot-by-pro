@@ -6,7 +6,7 @@ import { Typography } from 'shared/ui/typography';
 import { CardContent, Container } from './styles';
 import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { useModal } from 'shared/lib/modal';
-import { getPersons, selectFilter, usePerson } from 'entities/person';
+import { usePerson } from 'entities/person';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
@@ -15,6 +15,7 @@ import {
 	useOrderInfo,
 } from 'entities/orders';
 import { useEffect, useState } from 'react';
+import { usePaginationFilter } from 'shared/lib/pagination';
 
 export const Header = () => {
 	const { closeModal } = useModal();
@@ -22,9 +23,9 @@ export const Header = () => {
 		usePerson();
 	const { close } = useOrderInfo();
 	const dispatch = useAppDispatch();
-	const filter = useAppSelector(selectFilter);
 	const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
 	const orderDetail = useAppSelector(selectOrderDetail);
+	const { fetchDataWithDispatch } = usePaginationFilter();
 
 	const showHidePersonBookHandler = () => {
 		if (searchMode === 'searchByName') {
@@ -38,7 +39,7 @@ export const Header = () => {
 			setSearchMode('searchByName');
 		}
 
-		dispatch(getPersons({ ...filter, search: '' }));
+		fetchDataWithDispatch({ search: '', page: 1 });
 	};
 
 	const closeBooking = () => {

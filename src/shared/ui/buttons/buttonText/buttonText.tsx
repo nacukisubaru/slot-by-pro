@@ -6,13 +6,13 @@ interface ButtonTextProps {
 	children: ReactNode;
 	onClick?: () => void;
 	isFullWidth?: boolean;
-	color: TColorText;
+	color?: TColorText;
 }
 
 export const ButtonText: FC<ButtonTextProps> = ({
 	children,
 	isFullWidth = false,
-	color,
+	color = 'default',
 	onClick,
 }) => {
 	return (

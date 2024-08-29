@@ -16,7 +16,10 @@ const isOption = (value: unknown): value is Option => {
 	);
 };
 
-export const getColourStyles = (isDisable: boolean = false): StylesConfig => {
+export const getColourStyles = (
+	isDisable: boolean = false,
+	tagColor?: string,
+): StylesConfig => {
 	return {
 		...selectStyles,
 		multiValue: (styles, { data }) => {
@@ -26,7 +29,11 @@ export const getColourStyles = (isDisable: boolean = false): StylesConfig => {
 				borderRadius: '24px',
 			};
 			if (isOption(data)) {
-				style.border = `2px solid ${data.value}`;
+				if (tagColor) {
+					style.border = `2px solid ${tagColor}`;
+				} else {
+					style.border = `2px solid ${data.value}`;
+				}
 			}
 			return style;
 		},

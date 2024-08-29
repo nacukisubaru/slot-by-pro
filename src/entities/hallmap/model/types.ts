@@ -19,6 +19,7 @@ export interface HallmapState extends HallmapResources {
 	hallmapTables: HallmapTable[];
 	resourcesState: ResourcesState[];
 	resourcesFree: ResourcesFree[];
+	resources: Resource[];
 	selectedTables: Table[];
 	conflictedTables: string[];
 	isConflict: boolean;

@@ -43,22 +43,25 @@ export const useCanvasHallmap = ({
 		});
 	}, [getHallmapContainer, id]);
 
-	const updateLayout = useCallback((stage: Stage) => () => {
-		const hallmapContainer = getHallmapContainer();
+	const updateLayout = useCallback(
+		(stage: Stage) => () => {
+			const hallmapContainer = getHallmapContainer();
 
-		let width = window.innerWidth;
-		if (hallmapContainer) {
-			width = hallmapContainer.offsetWidth;
-		}
+			let width = window.innerWidth;
+			if (hallmapContainer) {
+				width = hallmapContainer.offsetWidth;
+			}
 
-		stage.width(width);
-		stage.height(
-			hallmapContainer
-				? hallmapContainer.offsetHeight
-				: window.innerHeight,
-		);
-		stage.batchDraw();
-	}, [getHallmapContainer]);
+			stage.width(width);
+			stage.height(
+				hallmapContainer
+					? hallmapContainer.offsetHeight
+					: window.innerHeight,
+			);
+			stage.batchDraw();
+		},
+		[getHallmapContainer],
+	);
 
 	const setUpdateCanvasHallmapEvents = useCallback(() => {
 		const stage = createStage();

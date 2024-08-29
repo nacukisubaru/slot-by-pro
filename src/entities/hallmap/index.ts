@@ -13,6 +13,8 @@ export {
 	selectHallmapSelectedTables,
 	selectHallmapConflictedTables,
 	selectisConflict,
+	selectResourcesOptions,
+	selectResourcesNames,
 } from './model/selectors';
 export type { HallmapTable } from './model/types';
 export { Hallmap } from './ui/hallmap';
@@ -21,4 +23,5 @@ export {
 	getResourcesFree,
 	getResourcesState,
 	getHallmapResources,
+	getResources,
 } from './model/hallmapThunk';

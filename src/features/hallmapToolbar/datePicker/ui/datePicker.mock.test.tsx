@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import { screen, render, fireEvent } from '@testing-library/react';
 import { it, expect, describe } from 'vitest';
-import { formatDateToDayMonthAndWeek } from 'shared/lib/datepicker/dateHelper';
+import { formatDateToDayMonthAndWeek } from 'shared/lib/datepicker/helpers/dateHelper';
 import { configureStore } from '@reduxjs/toolkit';
 import { authReducer } from 'entities/user/auth';
 import { timeslotsReducer } from 'entities/toolbar/timeslots';

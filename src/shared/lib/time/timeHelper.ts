@@ -210,3 +210,10 @@ export const generateDurationObjects = (
 export const durationObjects = generateDurationObjects('01:00', '05:00', 15);
 
 export const extractDate = (isoString: string) => isoString.split('T');
+
+export const setTimeToDateObject = (time: string, date: Date) => {
+	const [hours, minutes] = time.split(':').map(Number);
+	date.setHours(hours);
+	date.setMinutes(minutes);
+	return date;
+};

@@ -11,7 +11,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { getTimeslots, timeslotsReducer } from 'entities/toolbar/timeslots';
 import { Provider } from 'react-redux';
 import { TimeLine } from './timeLine';
-import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
+import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
 import * as thunkQ from 'shared/api/thunkQuery';
 import * as timeUtils from 'shared/lib/time';
 import {

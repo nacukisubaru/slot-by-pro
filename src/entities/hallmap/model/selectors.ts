@@ -40,3 +40,24 @@ export const selectisConflict = createSelector(
 	selectBase,
 	(state: HallmapState) => state.isConflict,
 );
+
+export const selectResourcesOptions = createSelector(
+	selectBase,
+	(state: HallmapState) => {
+		return state.resources.map(resource => {
+			return { label: resource.name, value: resource.id.toString() };
+		});
+	},
+);
+
+export const selectResourcesNames = createSelector(
+	selectBase,
+	(state: HallmapState) => {
+		const map = new Map();
+		state.resources.forEach(resource => {
+			map.set(resource.id.toString(), resource.name);
+		});
+
+		return map;
+	},
+);

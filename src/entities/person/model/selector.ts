@@ -33,8 +33,3 @@ export const selectPersonError = createSelector(
 	selectPersonBase,
 	(state: PersonState) => state.error,
 );
-
-export const selectFilter = createSelector(
-	selectPersonBase,
-	(state: PersonState) => state.filter,
-);

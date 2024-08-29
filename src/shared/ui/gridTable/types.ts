@@ -8,7 +8,7 @@ export interface GridRowsProps extends WithPreloaderHOC {
 	specificColumnSizes?: ColumnSize[];
 	gridSettings?: GridSetting;
 	columnCount: number;
-	highlightCardAfterClick?: boolean;
+	selectedRowId?: number;
 	isLoadingBottom: boolean;
 }
 

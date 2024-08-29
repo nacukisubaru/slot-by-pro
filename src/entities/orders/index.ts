@@ -9,7 +9,7 @@ export {
 	getOrder,
 	editBooking,
 	toBook,
-	getOrdersByDatesRange,
+	getOrdersByFilter,
 } from './model/ordersThunk';
 export {
 	selectOrders,
@@ -43,6 +43,7 @@ export {
 	updateBookingId,
 	resetBookingData,
 	resetBookingPerson,
+	deselectOrderId,
 } from './model/ordersSlice';
 
 export { OrderParticipants } from './ui/ordersTableColumns/orderParticipants/orderParticipants';
@@ -52,3 +53,5 @@ export { OrderTags } from './ui/ordersTableColumns/orderTags/orderTags';
 export { OrderTime } from './ui/ordersTableColumns/orderTime/orderTime';
 export { OrderNotesMarker } from './ui/ordersTableColumns/orderNotesMarker/orderNotesMarker';
 export { OrderInfo } from './ui/InfoPanel/components/OrderInfo/OrderInfo';
+export type { Filter } from './model/types';
+export { statusesMap } from './helpers/data/map';

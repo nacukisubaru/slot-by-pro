@@ -11,4 +11,5 @@ export {
 	extractDate,
 	getDiffBetweenDates,
 	formatTime,
+	setTimeToDateObject,
 } from './timeHelper';

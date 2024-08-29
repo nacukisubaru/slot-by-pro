@@ -15,10 +15,18 @@ export interface OrdersByDateTimeParams {
 	dt_start: string;
 }
 
-export interface OrdersByDatesRangeParams {
-	dt_start__lte: string;
-	dt_end__lte: string;
+export interface Filter {
+	appointment__resources?: string[];
+	participants_count__gte?: string;
+	participants_count__lte?: string;
+	tags?: string[];
+	status?: string[];
+	places?: string[];
+	dt_start__gte?: string;
+	dt_end__lte?: string;
 	page?: number;
+	is_confirmed?: boolean[] | boolean;
+	[key: string]: any;
 }
 
 export interface OrdersByStatusParams {

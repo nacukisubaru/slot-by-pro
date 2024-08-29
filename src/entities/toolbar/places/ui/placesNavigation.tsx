@@ -8,7 +8,7 @@ import { selectPlaces } from '../model/selectors';
 import { Game } from 'shared/lib/core';
 
 interface PlacesNavigationProps {
-	hallmap: Game | undefined,
+	hallmap: Game | undefined;
 	sendRequestToGetPlaces?: boolean;
 }
 
@@ -20,7 +20,7 @@ export const PlacesNavigation: FC<PlacesNavigationProps> = ({
 	const dispatch = useAppDispatch();
 	const [selectedItem, setSelectedItem] = useState<number>(1);
 	const [isPlacesInit, setPlacesInit] = useState(false);
-	
+
 	useEffect(() => {
 		if (isPlacesInit && sendRequestToGetPlaces) {
 			dispatch(getPlaces());
@@ -34,11 +34,14 @@ export const PlacesNavigation: FC<PlacesNavigationProps> = ({
 		selectTablesByPlace(placeId);
 	};
 
-	const selectTablesByPlace = useCallback((place: number) => {
-		if (hallmap) {
-			hallmap.focusOnTablesByPlace(place);
-		}
-	}, [hallmap]);
+	const selectTablesByPlace = useCallback(
+		(place: number) => {
+			if (hallmap) {
+				hallmap.focusOnTablesByPlace(place);
+			}
+		},
+		[hallmap],
+	);
 
 	useEffect(() => {
 		if (hallmap) {

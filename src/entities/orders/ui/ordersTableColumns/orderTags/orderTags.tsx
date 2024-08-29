@@ -2,7 +2,7 @@ import { selectOrderId } from 'entities/orders';
 import { Order } from 'entities/orders/model/types';
 import { selectTagsForOrderMap } from 'entities/tags';
 import { FC } from 'react';
-import { MAIN_COLOR, SECONDARY_BG_COLOR } from 'shared/consts';
+import { MAIN_COLOR } from 'shared/consts';
 import { useAppSelector } from 'shared/lib/store';
 import { TagCard } from 'shared/ui/cards/tagCard';
 import { Flex } from 'shared/ui/flex';
@@ -25,7 +25,7 @@ export const OrderTags: FC<{ order: Order }> = ({ order }) => {
 								? `+${String(order.tags.length - 3)}`
 								: tag
 						}
-						background={index === 3 ? SECONDARY_BG_COLOR : 'none'}
+						variant={index === 3 ? 'secondary' : 'default'}
 						border={
 							index !== 3
 								? tagsForOrder.get(tag)

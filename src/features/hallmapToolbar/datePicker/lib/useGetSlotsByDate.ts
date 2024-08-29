@@ -1,5 +1,5 @@
 import { getTimeslots } from 'entities/toolbar/timeslots';
-import { formatWithLocale } from 'shared/lib/datepicker/dateHelper';
+import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
 import { useAppDispatch } from 'shared/lib/store';
 
 export const useGetSlotsByDate = () => {

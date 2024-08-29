@@ -21,15 +21,19 @@ export const groupOrdersByDate = (
 			time: order.dt_start,
 			byUtc: true,
 		}) as FormatTimeObject;
+
 		const orderDate = formatWithLocale(new Date(date), 'dd MMMM yyyy');
 		const orderTime = formattedTime.time;
 
-		if (lastOrderTable?.date === orderDate) {
+		if (
+			state.ordersGroups.length > 1 &&
+			lastOrderTable?.date === orderDate
+		) {
 			const byTime = ordersMap.get(orderTime);
 			if (byTime) {
-				byTime.push(order);
+				byTime.push({ ...order });
 			} else {
-				ordersMap.set(orderTime, [order]);
+				ordersMap.set(orderTime, [{ ...order }]);
 			}
 			return;
 		}
@@ -44,17 +48,24 @@ export const groupOrdersByDate = (
 			timeMap.set(orderTime, []);
 		}
 
-		timeMap.get(orderTime)!.push(order);
+		timeMap.get(orderTime)!.push({ ...order });
 	});
 
 	if (lastOrderTable) {
 		lastOrderTable.orders.forEach(orderTable => {
-			const orderByTime = ordersMap.get(orderTable.time);
-			if (orderByTime) {
-				console.log({ orderByTime });
-				orderTable.ordersList =
-					orderTable.ordersList.concat(orderByTime);
-				ordersMap.delete(orderTable.time);
+			const list = orderTable.ordersList;
+			const ordersByTime = ordersMap.get(orderTable.time);
+			if (ordersByTime) {
+				const filtredOrders = ordersByTime.filter(order => {
+					if (list.includes(order)) {
+						return order;
+					}
+				});
+
+				if (filtredOrders.length) {
+					orderTable.ordersList = list.concat(filtredOrders);
+					ordersMap.delete(orderTable.time);
+				}
 			}
 		});
 

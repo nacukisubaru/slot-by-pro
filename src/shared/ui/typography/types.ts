@@ -1,3 +1,4 @@
+import React from 'react';
 import { ReactNode } from 'react';
 
 export interface ITypography {
@@ -6,12 +7,16 @@ export interface ITypography {
 	truncate?: boolean;
 }
 
-export interface TypographyProps extends ITypography {
+export interface TypographyProps
+	extends ITypography,
+		React.HTMLAttributes<HTMLDivElement> {
 	mode?: TMode;
 	isBold?: boolean;
 	colorVariant?: TColorVariant;
 	children: ReactNode;
 	truncate?: boolean;
+	whiteSpace?: string;
+	pointer?: boolean;
 }
 
 export interface TypographyTextProps {
@@ -19,7 +24,9 @@ export interface TypographyTextProps {
 	$isBold?: boolean;
 	$colorVariant?: TColorVariant;
 	$truncate?: boolean;
+	$whiteSpace?: string;
+	$pointer?: boolean;
 }
 
 export type TMode = 'small' | 'medium' | 'large' | 'h3' | 'h2' | 'h1';
-export type TColorVariant = 'white' | 'main' | 'danger' | 'default';
+export type TColorVariant = 'white' | 'main' | 'danger' | 'default' | 'inherit';

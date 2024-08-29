@@ -12,6 +12,7 @@ export interface DatePickerInputProps {
 
 export interface DatePickerRangeProps {
 	selectRange?: (dateRange: TDaysRange) => void;
+	defaultRange?: TDaysRange;
 }
 
 export type TDay = Date | undefined;

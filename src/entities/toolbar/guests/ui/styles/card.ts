@@ -13,8 +13,11 @@ export const CardContent = styled.div<CardContentProps>`
 		css`
 			padding-bottom: 0;
 		`}
-	margin-bottom: 16px;
 	color: black;
+`;
+
+export const CardContainer = styled.div`
+	margin-bottom: 16px;
 `;
 
 export const CardInfo = styled.div`
