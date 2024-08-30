@@ -63,6 +63,7 @@ export { OrderTime } from './ui/ordersTableColumns/orderTime/orderTime';
 export { OrderNotesMarker } from './ui/ordersTableColumns/orderNotesMarker/orderNotesMarker';
 export { OrderInfo } from './ui/InfoPanel/components/OrderInfo/OrderInfo';
 export { OrderGridTable } from './ui/orderGridTable/orderGridTable';
+export { OrderVisitDate } from './ui/ordersTableColumns/orderVisitDate/orderVisitDate';
 
 // types
 export type { Filter } from './model/types';

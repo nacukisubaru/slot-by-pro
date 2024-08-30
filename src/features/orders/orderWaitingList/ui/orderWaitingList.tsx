@@ -4,6 +4,7 @@ import {
 	OrderPerson,
 	OrderTags,
 	OrderTime,
+	OrderVisitDate,
 	selectOrders,
 	selectOrdersError,
 	selectOrdersLoader,
@@ -11,7 +12,6 @@ import {
 import { useEffect, useState } from 'react';
 import { useAppSelector } from 'shared/lib/store';
 import { GridRows } from 'shared/ui/gridTable';
-import { Typography } from 'shared/ui/typography';
 
 export const OrderWaitingList = () => {
 	const [rows, setRows] = useState<GridRows[]>([]);
@@ -27,7 +27,7 @@ export const OrderWaitingList = () => {
 				fields: [
 					<OrderPerson person={order.person} />,
 					<OrderTime order={order} />,
-					<Typography>{order.dt_start}</Typography>,
+					<OrderVisitDate order={order} />,
 					<OrderTags order={order} />,
 					<OrderNotesMarker order={order} />,
 				],
@@ -45,12 +45,6 @@ export const OrderWaitingList = () => {
 				moreSpaceForLastColumn: false,
 				columnSize: 8,
 			}}
-			// specificColumnSizes={[
-			//     { index: 2, size: 25 },
-			//     { index: 3, size: 12 },
-			//     { index: 4, size: 42 },
-			//     { index: 5, size: 82 },
-			// ]}
 			isLoading={loader}
 			error={error}
 		/>
