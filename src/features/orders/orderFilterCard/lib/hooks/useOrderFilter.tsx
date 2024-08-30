@@ -94,9 +94,7 @@ export const useOrderFilter = () => {
 				participantslte &&
 				Number(participants_count__gte) > participantslte
 			) {
-				filter.participants_count__gte = (
-					participantslte
-				).toString();
+				filter.participants_count__gte = participantslte.toString();
 			}
 			updateFilters(filter);
 		}
@@ -113,9 +111,7 @@ export const useOrderFilter = () => {
 				participantsgte &&
 				Number(participants_count__lte) < participantsgte
 			) {
-				filter.participants_count__lte = (
-					participantsgte
-				).toString();
+				filter.participants_count__lte = participantsgte.toString();
 			}
 			updateFilters(filter);
 		}

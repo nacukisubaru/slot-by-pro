@@ -18,6 +18,7 @@ import {
 	selectOrderLoader,
 	selectOrdersError,
 	toStartVisitForOrder,
+	toWaitingList,
 	useOrderInfo,
 } from 'entities/orders';
 import {
@@ -41,6 +42,10 @@ export const OrderDetail = () => {
 		if (selectedId) {
 			await dispatch(toStartVisitForOrder({ id: selectedId }));
 		}
+	};
+
+	const dispatchToWaitingList = () => {
+		dispatch(toWaitingList({ id: selectedId }));
 	};
 
 	useEffect(() => {
@@ -75,7 +80,9 @@ export const OrderDetail = () => {
 				</ButtonContainer>
 				<Flex $justify="space-between">
 					<ButtonText color="danger">Отменить бронь</ButtonText>
-					<ButtonText color="main">В лист ожидания</ButtonText>
+					<ButtonText color="main" onClick={dispatchToWaitingList}>
+						В лист ожидания
+					</ButtonText>
 				</Flex>
 			</ButtonsContainer>
 		</Panel>

@@ -1,17 +1,19 @@
-import { OrdersTableList } from 'features/orders/ordersTableList';
 import { OrderDetail } from 'features/orders/orderDetail';
 import { Container, MarginLeft, TypographyContainer } from './styles';
 import { useOrderInfo } from 'entities/orders';
 import { Typography } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
+import { FC, ReactNode } from 'react';
 
-export const OrderDashboard = () => {
+interface OrderDashboardProps {
+	children: ReactNode;
+}
+
+export const OrderDashboard: FC<OrderDashboardProps> = ({ children }) => {
 	const { isOpen } = useOrderInfo();
 	return (
 		<Container>
-			<MarginLeft>
-				<OrdersTableList />
-			</MarginLeft>
+			<MarginLeft>{children}</MarginLeft>
 			<OrderDetail />
 			{!isOpen && (
 				<Flex $justify="center" $alignItems="center">

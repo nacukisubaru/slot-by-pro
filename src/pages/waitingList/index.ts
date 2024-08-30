@@ -1,1 +1,1 @@
-export { WaitingList } from "./ui/waitingList";
+export { WaitingList } from './ui/waitingList';

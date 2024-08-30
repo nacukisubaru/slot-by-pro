@@ -40,12 +40,22 @@ export const OrderFilterManager = () => {
 		});
 	}, []);
 
+	const getOrdersByCurrentDate = useCallback(async () => {
+		const [today, dayAfterTomorrow] = getDateRangeFromToday(true);
+		fetchDataWithDispatch({
+			dt_start__gte: today.toISOString(),
+			dt_end__lte: dayAfterTomorrow.toISOString(),
+			page: 1,
+		});
+	}, [fetchDataWithDispatch]);
+
 	useEffect(() => {
 		if (!isCalledSetDateRange.current) {
 			setDateRange();
+			getOrdersByCurrentDate();
 			isCalledSetDateRange.current = true;
 		}
-	}, [setDateRange]);
+	}, [setDateRange, getOrdersByCurrentDate]);
 
 	const resetAllFilters = () => {
 		const newFilters: Filter = {
@@ -60,7 +70,7 @@ export const OrderFilterManager = () => {
 		<FilterPanel>
 			<BasicCard variant={'main'}>
 				<CardContent>
-					<Flex $alignItems="center" $gap="42px" $height='35px'>
+					<Flex $alignItems="center" $gap="42px" $height="35px">
 						<DatePickerRange
 							selectRange={getOrdersByDates}
 							defaultRange={defaultDatesRange}

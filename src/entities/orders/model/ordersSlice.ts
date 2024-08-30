@@ -5,6 +5,7 @@ import {
 	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
+	getWaitingOrders,
 } from './ordersThunk';
 import { Order, OrdersResponce, OrdersState } from './types';
 import { groupOrdersByDate } from '../helpers/manage/manageOrderState';
@@ -189,6 +190,33 @@ export const ordersSlice = createSlice({
 			})
 
 			.addCase(getOrdersByFilter.rejected, (state, action) => {
+				state.loadingOrderGroups = false;
+				state.error = action.payload;
+			})
+
+			.addCase(getWaitingOrders.pending, state => {
+				state.loading = true;
+				state.orders = [];
+			})
+			.addCase(getWaitingOrders.fulfilled, (state, action) => {
+				state.loading = false;
+				const results = action.payload.results;
+
+				if (!results.length) {
+					state.orders = [];
+				}
+
+				const page = action.meta.arg.page;
+				if (page && page > 1) {
+					state.orders = state.orders.concat(results);
+				} else if (results.length) {
+					state.orders = results;
+				}
+
+				state.error = null;
+			})
+
+			.addCase(getWaitingOrders.rejected, (state, action) => {
 				state.loadingOrderGroups = false;
 				state.error = action.payload;
 			})

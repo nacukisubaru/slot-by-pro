@@ -11,6 +11,8 @@ type Status =
 	| 'canceled'
 	| 'in_progress';
 
+type SortBy = 'dt_start';
+
 export interface OrdersByDateTimeParams {
 	dt_start: string;
 }
@@ -20,12 +22,13 @@ export interface Filter {
 	participants_count__gte?: string;
 	participants_count__lte?: string;
 	tags?: string[];
-	status?: string[];
+	status?: Status[];
 	places?: string[];
 	dt_start__gte?: string;
 	dt_end__lte?: string;
 	page?: number;
 	is_confirmed?: boolean[] | boolean;
+	ordering?: SortBy;
 	[key: string]: any;
 }
 
