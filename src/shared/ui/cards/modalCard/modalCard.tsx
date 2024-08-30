@@ -1,0 +1,41 @@
+import { Modal } from 'shared/ui/modal';
+import { BasicCard } from '../basicCard';
+import { CardContainer, HeaderWrapper } from './styles';
+import { useModal } from 'shared/lib/modal';
+import { Flex } from 'shared/ui/flex';
+import { Typography } from 'shared/ui/typography';
+import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
+import { FC, ReactNode } from 'react';
+
+interface ModalCardProps {
+	children: ReactNode;
+	headerContent: ReactNode;
+}
+
+export const ModalCard: FC<ModalCardProps> = ({ children, headerContent }) => {
+	const { closeModal } = useModal();
+
+	return (
+		<Modal>
+			<CardContainer>
+				<BasicCard variant={'main'}>
+					<HeaderWrapper>
+						<Flex $justify="space-between">
+							<Typography
+								mode={'h2'}
+								isBold={true}
+								colorVariant={'main'}
+							>
+								{headerContent}
+							</Typography>
+							<CloseIconButton
+								onClick={closeModal}
+							></CloseIconButton>
+						</Flex>
+					</HeaderWrapper>
+					{children}
+				</BasicCard>
+			</CardContainer>
+		</Modal>
+	);
+};

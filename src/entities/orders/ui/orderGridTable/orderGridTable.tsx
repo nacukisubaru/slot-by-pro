@@ -14,7 +14,7 @@ export const OrderGridTable: FC<
 > = props => {
 	const dispatch = useAppDispatch();
 	const { loadMore, isLoading } = usePaginationFilter();
-	const { open, isOpen } = useOrderInfo();
+	const { open, close, isOpen } = useOrderInfo();
 
 	const [currentRowId, setCurrentRowId] = useState<number | undefined>(
 		undefined,
@@ -39,7 +39,7 @@ export const OrderGridTable: FC<
 			close();
 			dispatch(deselectOrderId());
 		}
-	}, [props.tableRows, dispatch]);
+	}, [props.tableRows, dispatch, close]);
 
 	return (
 		<GridTable

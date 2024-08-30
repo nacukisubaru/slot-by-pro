@@ -1,6 +1,3 @@
-import { BasicCard } from 'shared/ui/cards/basicCard';
-import { Modal } from 'shared/ui/modal';
-import { OrderFilterCardHeader } from '../header/orderFilterCardHeader';
 import { SelectTag } from 'shared/ui/select/selectTag';
 import { ButtonsContainer, FiltersContainer, MarginBottom } from '../styles';
 import { Flex } from 'shared/ui/flex';
@@ -11,7 +8,7 @@ import { useOrderFilter } from '../../lib/hooks/useOrderFilter';
 import { OrderCheckboxFilters } from '../filters/orderCheckboxFilters';
 import { OrderResourcesGuestsFilters } from '../filters/orderResourcesGuestsFilters';
 import { CheckboxList } from 'shared/ui/checkbox';
-import { FilterCard } from './styles';
+import { ModalCard } from 'shared/ui/cards/modalCard';
 
 const Label = withTypographyContainer(Typography);
 
@@ -38,81 +35,72 @@ export const OrderFilterCard = () => {
 	} = useOrderFilter();
 
 	return (
-		<Modal>
-			<FilterCard>
-				<BasicCard variant={'main'}>
-					<OrderFilterCardHeader />
-					<FiltersContainer>
-						<OrderResourcesGuestsFilters
-							guestsCountStart={filters.participants_count__gte}
-							guestsCountEnd={filters.participants_count__lte}
-							resourcesOptions={resourcesOptions}
-							selectedResourcesOptions={selectedResourcesOptions}
-							changeResources={changeResources}
-							changeParticipantsStart={changeParticipantsStart}
-							changeParticipantsEnd={changeParticipantsEnd}
+		<ModalCard headerContent={'Фильтры'}>
+			<FiltersContainer>
+				<OrderResourcesGuestsFilters
+					guestsCountStart={filters.participants_count__gte}
+					guestsCountEnd={filters.participants_count__lte}
+					resourcesOptions={resourcesOptions}
+					selectedResourcesOptions={selectedResourcesOptions}
+					changeResources={changeResources}
+					changeParticipantsStart={changeParticipantsStart}
+					changeParticipantsEnd={changeParticipantsEnd}
+				/>
+
+				<OrderCheckboxFilters
+					places={places}
+					changePlacesCheckbox={changePlacesCheckbox}
+					selectedPlacesCheckbox={selectedPlacesCheckbox}
+					changeStatusCheckbox={changeStatusCheckbox}
+					selectedStatusCheckbox={selectedStatusCheckbox}
+				/>
+
+				<MarginBottom>
+					<div>
+						<Label colorVariant={'main'} isBold={true}>
+							Теги бронирования
+						</Label>
+						<SelectTag
+							options={tagsOptions}
+							value={selectedTagsOptions}
+							onSelect={changeTags}
+							placeholder="Выберите тэги"
 						/>
+					</div>
+				</MarginBottom>
 
-						<OrderCheckboxFilters
-							places={places}
-							changePlacesCheckbox={changePlacesCheckbox}
-							selectedPlacesCheckbox={selectedPlacesCheckbox}
-							changeStatusCheckbox={changeStatusCheckbox}
-							selectedStatusCheckbox={selectedStatusCheckbox}
-						/>
+				<MarginBottom>
+					<Label colorVariant={'main'} isBold={true}>
+						Подтверждено
+					</Label>
+					<CheckboxList
+						checkboxes={[
+							{
+								id: 'true',
+								name: 'Да',
+							},
+							{
+								id: 'false',
+								name: 'Нет',
+							},
+						]}
+						flexSetting={{ direction: 'row', gap: '10px' }}
+						changeCheckbox={changeConfirmed}
+						defaultValue={selectedConfirmedCheckbox}
+					/>
+				</MarginBottom>
 
-						<MarginBottom>
-							<div>
-								<Label colorVariant={'main'} isBold={true}>
-									Теги бронирования
-								</Label>
-								<SelectTag
-									options={tagsOptions}
-									value={selectedTagsOptions}
-									onSelect={changeTags}
-									placeholder="Выберите тэги"
-								/>
-							</div>
-						</MarginBottom>
-
-						<MarginBottom>
-							<Label colorVariant={'main'} isBold={true}>
-								Подтверждено
-							</Label>
-							<CheckboxList
-								checkboxes={[
-									{
-										id: 'true',
-										name: 'Да',
-									},
-									{
-										id: 'false',
-										name: 'Нет',
-									},
-								]}
-								flexSetting={{ direction: 'row', gap: '10px' }}
-								changeCheckbox={changeConfirmed}
-								defaultValue={selectedConfirmedCheckbox}
-							/>
-						</MarginBottom>
-
-						<ButtonsContainer>
-							<Flex
-								$justify="center"
-								$direction="column"
-								$gap="10px"
-							>
-								<ButtonContained onClick={getOrdersByFilter}>
-									Применить
-								</ButtonContained>
-								<ButtonOutlined onClick={reset}>
-									Сбросить
-								</ButtonOutlined>
-							</Flex>
-						</ButtonsContainer>
-					</FiltersContainer>
-				</BasicCard>
-			</FilterCard>
-		</Modal>
+				<ButtonsContainer>
+					<Flex $justify="center" $direction="column" $gap="10px">
+						<ButtonContained onClick={getOrdersByFilter}>
+							Применить
+						</ButtonContained>
+						<ButtonOutlined onClick={reset}>
+							Сбросить
+						</ButtonOutlined>
+					</Flex>
+				</ButtonsContainer>
+			</FiltersContainer>
+		</ModalCard>
 	);
 };
