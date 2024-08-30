@@ -15,9 +15,12 @@ import calendarIconActive from 'shared/assets/icons/calendarWhite.svg';
 import calendarIconNotActive from 'shared/assets/icons/calendar.svg';
 
 import { useModal } from 'shared/lib/modal';
+import { useAppSelector } from 'shared/lib/store';
+import { selectOrders } from 'entities/orders';
 
 export const Header = () => {
 	const { openModal } = useModal();
+	const orders = useAppSelector(selectOrders);
 
 	return (
 		<Wrapper>
@@ -41,6 +44,7 @@ export const Header = () => {
 					iconSrc={calendarIconNotActive}
 					iconSrcActive={calendarIconActive}
 					link="/waiting-list"
+					counter={orders.length}
 				/>
 			</Menu>
 			<Search />
