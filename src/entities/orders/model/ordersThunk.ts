@@ -106,6 +106,20 @@ export const toStartVisitForOrder = createAsyncThunk<
 	});
 });
 
+export const toEndVisitOrder = createAsyncThunk<
+	OrdersResponce,
+	{ id: number }
+>('toEndVisitOrder', async (params, { rejectWithValue }) => {
+	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+		return true;
+	}
+	return await thunkAxiosRequest({
+		method: 'post',
+		path: `/api/v1/orders/${params.id}/status/end_visit`,
+		rejectWithValue,
+	});
+});
+
 export const toWaitingList = createAsyncThunk<OrdersResponce, { id: number }>(
 	'toWaitingList',
 	async (params, { rejectWithValue }) => {

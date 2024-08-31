@@ -15,6 +15,7 @@ type SortBy = 'dt_start';
 
 export interface OrdersByDateTimeParams {
 	dt_start: string;
+	status: Status;
 }
 
 export interface Filter {
@@ -108,6 +109,6 @@ export type Order = {
 	prepayment_method: string;
 	has_preorder: boolean;
 	notes: string;
-	status: 'new' | 'confirmed' | 'cancelled';
+	status: Status;
 	tags: string[];
 };

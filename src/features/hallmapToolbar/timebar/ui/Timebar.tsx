@@ -102,7 +102,7 @@ export const Timebar: FC = () => {
 
 	const getOrderByDate = useCallback(
 		(timeslot: TimeslotMapItem) => {
-			dispatch(getOrdersByDateTime({ dt_start: timeslot.dt_start }));
+			dispatch(getOrdersByDateTime({ dt_start: timeslot.dt_start, status: 'appointed' }));
 		},
 		[dispatch],
 	);

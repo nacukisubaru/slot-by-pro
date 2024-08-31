@@ -14,6 +14,7 @@ export {
 	getOrdersByFilter,
 	getWaitingOrders,
 	toWaitingList,
+	toEndVisitOrder,
 } from './model/ordersThunk';
 
 // selectors

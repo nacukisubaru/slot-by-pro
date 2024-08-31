@@ -17,6 +17,7 @@ import {
 	selectOrderDetail,
 	selectOrderLoader,
 	selectOrdersError,
+	toEndVisitOrder,
 	toStartVisitForOrder,
 	toWaitingList,
 	useOrderInfo,
@@ -38,9 +39,15 @@ export const OrderDetail = () => {
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
 
-	const accomodateGuests = async () => {
+	const accomodateGuest = async () => {
 		if (selectedId) {
 			await dispatch(toStartVisitForOrder({ id: selectedId }));
+		}
+	};
+
+	const seeOffGuest = async () => {
+		if (selectedId) {
+			await dispatch(toEndVisitOrder({ id: selectedId }));
 		}
 	};
 
@@ -71,18 +78,35 @@ export const OrderDetail = () => {
 
 			<ButtonsContainer>
 				<ButtonContainer>
-					<ButtonContained
-						isFullWidth={true}
-						onClick={accomodateGuests}
-					>
-						Гости пришли
-					</ButtonContained>
+					{orderDetail?.status === "visit_started" ? (
+						<ButtonContained
+							isFullWidth={true}
+							onClick={seeOffGuest}
+						>
+							Гости ушли
+						</ButtonContained>
+					) : (
+						<ButtonContained
+							isFullWidth={true}
+							onClick={accomodateGuest}
+						>
+							Гости пришли
+						</ButtonContained>
+					)}
+
 				</ButtonContainer>
 				<Flex $justify="space-between">
-					<ButtonText color="danger">Отменить бронь</ButtonText>
-					<ButtonText color="main" onClick={dispatchToWaitingList}>
-						В лист ожидания
+					<ButtonText
+						color="danger"
+						isFullWidth={orderDetail?.status === 'waiting_list'}
+					>
+						Отменить бронь
 					</ButtonText>
+					{orderDetail?.status !== 'waiting_list' && (
+						<ButtonText color="main" onClick={dispatchToWaitingList}>
+							В лист ожидания
+						</ButtonText>
+					)}
 				</Flex>
 			</ButtonsContainer>
 		</Panel>
