@@ -23,11 +23,14 @@ import { Filter, statusesMap } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 
 interface UseOrderFilterParams {
-	useResources?: boolean,
-	usePlaces?: boolean
-} 
+	useResources?: boolean;
+	usePlaces?: boolean;
+}
 
-export const useOrderFilter = ({ useResources = true, usePlaces = true }: UseOrderFilterParams) => {
+export const useOrderFilter = ({
+	useResources = true,
+	usePlaces = true,
+}: UseOrderFilterParams) => {
 	const dispatch = useAppDispatch();
 	const resourcesOptions: Option[] = useAppSelector(selectResourcesOptions);
 	const tagsOptions = useAppSelector(selectOrderTagsOptions);
@@ -92,9 +95,7 @@ export const useOrderFilter = ({ useResources = true, usePlaces = true }: UseOrd
 				participantslte &&
 				Number(participants_count__gte) > participantslte
 			) {
-				filter.participants_count__gte = (
-					participantslte
-				).toString();
+				filter.participants_count__gte = participantslte.toString();
 			}
 			updateFilters(filter);
 		}
@@ -111,9 +112,7 @@ export const useOrderFilter = ({ useResources = true, usePlaces = true }: UseOrd
 				participantsgte &&
 				Number(participants_count__lte) < participantsgte
 			) {
-				filter.participants_count__lte = (
-					participantsgte
-				).toString();
+				filter.participants_count__lte = participantsgte.toString();
 			}
 			updateFilters(filter);
 		}
@@ -178,7 +177,6 @@ export const useOrderFilter = ({ useResources = true, usePlaces = true }: UseOrd
 		closeModal();
 	};
 
-	
 	useEffect(() => {
 		if (!initComponentRef.current && useResources) {
 			dispatch(getResources());
@@ -221,7 +219,7 @@ export const useOrderFilter = ({ useResources = true, usePlaces = true }: UseOrd
 			if (!filters.places) {
 				setSelectedPlacesCheckbox([]);
 			}
-			
+
 			if (filters.status) {
 				const statuses = filters.status.map(status => {
 					return {

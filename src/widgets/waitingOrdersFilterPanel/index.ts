@@ -1,1 +1,1 @@
-export { WaitingOrdersFilterPanel } from "./ui/waitingOrdersFilterPanel";
+export { WaitingOrdersFilterPanel } from './ui/waitingOrdersFilterPanel';

@@ -1,12 +1,11 @@
-import { Flex } from "shared/ui/flex";
-import { Typography, withTypographyContainer } from "shared/ui/typography";
-import { InputTextContainer, MarginBottom } from "../styles";
-import { InputNumber } from "shared/ui/Inputs/inputNumber";
-import { FC } from "react";
-import { OrderGuestsFilterProps } from "../types";
+import { Flex } from 'shared/ui/flex';
+import { Typography, withTypographyContainer } from 'shared/ui/typography';
+import { InputTextContainer, MarginBottom } from '../styles';
+import { InputNumber } from 'shared/ui/Inputs/inputNumber';
+import { FC } from 'react';
+import { OrderGuestsFilterProps } from '../types';
 
 const Label = withTypographyContainer(Typography);
-
 
 export const OrderGuestsFilter: FC<OrderGuestsFilterProps> = ({
 	guestsCountStart,
@@ -36,4 +35,4 @@ export const OrderGuestsFilter: FC<OrderGuestsFilterProps> = ({
 			</Flex>
 		</MarginBottom>
 	);
-}
+};

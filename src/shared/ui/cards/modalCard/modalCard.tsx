@@ -33,9 +33,7 @@ export const ModalCard: FC<ModalCardProps> = ({ children, headerContent }) => {
 							></CloseIconButton>
 						</Flex>
 					</HeaderWrapper>
-                    <ContentContainer>
-					    {children}
-                    </ContentContainer>
+					<ContentContainer>{children}</ContentContainer>
 				</BasicCard>
 			</CardContainer>
 		</Modal>

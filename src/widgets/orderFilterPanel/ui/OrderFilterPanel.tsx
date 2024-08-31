@@ -3,14 +3,17 @@ import { ModalProvider } from 'shared/ui/modal';
 import { SelectTag } from 'shared/ui/select/selectTag';
 import { Typography, withTypographyContainer } from 'shared/ui/typography';
 import { CheckboxList } from 'shared/ui/checkbox';
-import { OrderCheckboxFilters, OrderResourcesGuestsFilters, useOrderFilter } from 'entities/orders';
+import {
+	OrderCheckboxFilters,
+	OrderResourcesGuestsFilters,
+	useOrderFilter,
+} from 'entities/orders';
 import { FilterCard } from 'shared/ui/pagination';
 import { MarginBottom } from './styles';
 
 const Label = withTypographyContainer(Typography);
 
 export const OrderFilterPanel = () => {
-
 	const {
 		filters,
 		resourcesOptions,
