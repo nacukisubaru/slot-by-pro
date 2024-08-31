@@ -4,7 +4,7 @@ import { OrderWaitingList } from 'features/orders/orderWaitingList';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
 import { DashboardContainer } from 'widgets/dashboardContainer';
 import { OrderDashboard } from 'widgets/orderDashboard';
-import { OrderFilterPanel } from 'widgets/orderFilterPanel';
+import { WaitingOrdersFilterPanel } from 'widgets/waitingOrdersFilterPanel';
 
 export const WaitingList = () => {
 	return (
@@ -12,7 +12,7 @@ export const WaitingList = () => {
 			<PaginationFilterProvider
 				fetchData={getWaitingOrders as AsyncThunk<any, any, any>}
 			>
-				<OrderFilterPanel />
+				<WaitingOrdersFilterPanel />
 				<OrderDashboard>
 					<OrderWaitingList />
 				</OrderDashboard>

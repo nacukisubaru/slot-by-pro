@@ -1,19 +1,11 @@
 import { MarginBottom } from '../styles';
 import { Flex } from 'shared/ui/flex';
 import { Typography, withTypographyContainer } from 'shared/ui/typography';
-import { CheckboxList, TCheckbox } from 'shared/ui/checkbox';
+import { CheckboxList } from 'shared/ui/checkbox';
 import { FC } from 'react';
-import { Place } from 'entities/toolbar/places';
+import { OrderCheckboxFiltersProps } from '../types';
 
 const Label = withTypographyContainer(Typography);
-
-interface OrderCheckboxFiltersProps {
-	places: Place[];
-	selectedPlacesCheckbox: TCheckbox[] | [];
-	selectedStatusCheckbox: TCheckbox[] | [];
-	changePlacesCheckbox: (checkbox: TCheckbox[] | []) => void;
-	changeStatusCheckbox: (checkboxes: TCheckbox[] | []) => void;
-}
 
 export const OrderCheckboxFilters: FC<OrderCheckboxFiltersProps> = ({
 	places,

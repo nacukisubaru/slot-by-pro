@@ -22,7 +22,12 @@ import { selectPlaces } from 'entities/toolbar/places';
 import { Filter, statusesMap } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 
-export const useOrderFilter = () => {
+interface UseOrderFilterParams {
+	useResources?: boolean,
+	usePlaces?: boolean
+} 
+
+export const useOrderFilter = ({ useResources = true, usePlaces = true }: UseOrderFilterParams) => {
 	const dispatch = useAppDispatch();
 	const resourcesOptions: Option[] = useAppSelector(selectResourcesOptions);
 	const tagsOptions = useAppSelector(selectOrderTagsOptions);
@@ -54,13 +59,6 @@ export const useOrderFilter = () => {
 
 	const [selectedConfirmedCheckbox, setSelectedConfirmedCheckbox] =
 		useState<TCheckbox | null>(null);
-
-	useEffect(() => {
-		if (!initComponentRef.current) {
-			dispatch(getResources());
-			initComponentRef.current = true;
-		}
-	}, [dispatch]);
 
 	const changeResources = (resources: MultiValue<Option>) => {
 		const resourcesIds = resources.map(resource => resource.value);
@@ -94,7 +92,9 @@ export const useOrderFilter = () => {
 				participantslte &&
 				Number(participants_count__gte) > participantslte
 			) {
-				filter.participants_count__gte = participantslte.toString();
+				filter.participants_count__gte = (
+					participantslte
+				).toString();
 			}
 			updateFilters(filter);
 		}
@@ -111,7 +111,9 @@ export const useOrderFilter = () => {
 				participantsgte &&
 				Number(participants_count__lte) < participantsgte
 			) {
-				filter.participants_count__lte = participantsgte.toString();
+				filter.participants_count__lte = (
+					participantsgte
+				).toString();
 			}
 			updateFilters(filter);
 		}
@@ -176,6 +178,14 @@ export const useOrderFilter = () => {
 		closeModal();
 	};
 
+	
+	useEffect(() => {
+		if (!initComponentRef.current && useResources) {
+			dispatch(getResources());
+			initComponentRef.current = true;
+		}
+	}, [dispatch, useResources]);
+
 	useEffect(() => {
 		if (filters) {
 			if (filters.appointment__resources) {
@@ -211,7 +221,7 @@ export const useOrderFilter = () => {
 			if (!filters.places) {
 				setSelectedPlacesCheckbox([]);
 			}
-
+			
 			if (filters.status) {
 				const statuses = filters.status.map(status => {
 					return {
@@ -232,8 +242,10 @@ export const useOrderFilter = () => {
 	}, [filters, resourcesNames, tagsForOrderMap, tagsNamesBySlug]);
 
 	useEffect(() => {
-		dispatch(getPlaces());
-	}, [dispatch]);
+		if (usePlaces) {
+			dispatch(getPlaces());
+		}
+	}, [dispatch, usePlaces]);
 
 	return {
 		filters,

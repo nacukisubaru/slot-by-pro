@@ -64,6 +64,9 @@ export { OrderNotesMarker } from './ui/ordersTableColumns/orderNotesMarker/order
 export { OrderInfo } from './ui/InfoPanel/components/OrderInfo/OrderInfo';
 export { OrderGridTable } from './ui/orderGridTable/orderGridTable';
 export { OrderVisitDate } from './ui/ordersTableColumns/orderVisitDate/orderVisitDate';
+export { OrderTagsFilter } from './ui/orderFilters/components/orderTagsFilter';
+export { OrderResourcesGuestsFilters } from './ui/orderFilters/components/orderResourcesGuestsFilters';
+export { OrderCheckboxFilters } from './ui/orderFilters/components/orderCheckboxFilters';
 
 // types
 export type { Filter } from './model/types';
@@ -71,3 +74,6 @@ export type { Order } from './model/types';
 
 // data
 export { statusesMap } from './helpers/data/map';
+
+//hooks
+export { useOrderFilter } from './lib/filter/useOrderFilter';

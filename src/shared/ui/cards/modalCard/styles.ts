@@ -11,3 +11,9 @@ export const HeaderWrapper = styled.div`
 	height: 40px;
 	padding: 16px;
 `;
+
+export const ContentContainer = styled.div`
+	margin-right: 80px;
+	margin-left: 80px;
+	padding: 16px;
+`;
