@@ -48,12 +48,14 @@ export const Footer = () => {
 		if (order?.id) {
 			dispatch(toWaitingList({ id: order?.id }));
 			const [start, end] = getDateRangeFromToday();
-			dispatch(getWaitingOrders({
-				dt_start__gte: start.toISOString(),
-				dt_end__lte: end.toISOString()
-			}))
+			dispatch(
+				getWaitingOrders({
+					dt_start__gte: start.toISOString(),
+					dt_end__lte: end.toISOString(),
+				}),
+			);
 		}
-	}
+	};
 
 	useEffect(() => {
 		if (isConflict || !currentActive || !selectedResources.length) {
@@ -78,7 +80,9 @@ export const Footer = () => {
 			<ButtonOutlined
 				color={'main'}
 				onClick={addToWaitingList}
-				hideButton={pathname === "/waiting-list" && order ? true : false}
+				hideButton={
+					pathname === '/waiting-list' && order ? true : false
+				}
 			>
 				В лист ожидания
 			</ButtonOutlined>

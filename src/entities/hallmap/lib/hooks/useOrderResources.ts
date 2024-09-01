@@ -6,9 +6,7 @@ export const useOrderResources = (order: Order | null | undefined) => {
 	const getResourcesIdsFormOrder = useCallback(() => {
 		const resources = order?.appointment?.resources;
 		if (resources) {
-			const resourcesIds = resources.map(
-				resource => resource.id,
-			);
+			const resourcesIds = resources.map(resource => resource.id);
 			return resourcesIds;
 		}
 

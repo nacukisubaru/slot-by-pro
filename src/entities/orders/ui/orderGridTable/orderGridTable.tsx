@@ -1,5 +1,4 @@
 import { deselectOrderId, useOrderInfo } from 'entities/orders';
-import { getOrder } from 'entities/orders/model/ordersThunk';
 import { FC, useEffect, useState } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { useAppDispatch } from 'shared/lib/store';
@@ -21,7 +20,6 @@ export const OrderGridTable: FC<
 	);
 
 	const selectOrder = (id: number) => {
-		dispatch(getOrder({ id }));
 		open();
 		setCurrentRowId(id);
 		setSelectedId(id);

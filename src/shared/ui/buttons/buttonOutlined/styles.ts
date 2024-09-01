@@ -5,7 +5,7 @@ import styled, { css } from 'styled-components';
 interface Button {
 	$isFullWidth?: boolean;
 	$color?: TColorText;
-	$hide?: boolean
+	$hide?: boolean;
 }
 
 export const Button = styled.button<Button>`
@@ -31,7 +31,9 @@ export const Button = styled.button<Button>`
 		border-color: ${MAIN_COLOR};
 	}
 
-	${props => props.$hide && css`
-		display: none;
-	`}
+	${props =>
+		props.$hide &&
+		css`
+			display: none;
+		`}
 `;

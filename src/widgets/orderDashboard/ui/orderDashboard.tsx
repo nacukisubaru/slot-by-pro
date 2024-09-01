@@ -11,7 +11,7 @@ import { useAppDispatch } from 'shared/lib/store';
 
 interface OrderDashboardProps {
 	children: ReactNode;
-	goToBooking?: boolean
+	goToBooking?: boolean;
 }
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
@@ -23,15 +23,20 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
-		dispatch(getTimeslots({
-			date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
-		}));
-	}, [])
+		dispatch(
+			getTimeslots({
+				date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
+			}),
+		);
+	}, [dispatch]);
 
 	return (
 		<Container>
 			<MarginLeft>{children}</MarginLeft>
-			<OrderDetail goToBookingBtn={goToBooking} fetchData={fetchDataWithDispatch} />
+			<OrderDetail
+				goToBookingBtn={goToBooking}
+				fetchData={fetchDataWithDispatch}
+			/>
 			{!isOpen && (
 				<Flex $justify="center" $alignItems="center">
 					<TypographyContainer>

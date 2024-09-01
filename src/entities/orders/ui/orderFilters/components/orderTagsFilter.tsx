@@ -1,7 +1,7 @@
 import { Typography, withTypographyContainer } from 'shared/ui/typography';
 import { MarginBottom } from '../styles';
 import { SelectTag } from 'shared/ui/select/selectTag';
-import { FC, useEffect } from 'react';
+import { FC } from 'react';
 
 const Label = withTypographyContainer(Typography);
 
@@ -16,9 +16,6 @@ export const OrderTagsFilter: FC<OrderTagsFilterProps> = ({
 	selectedTagsOptions,
 	changeTags,
 }) => {
-	useEffect(() => {
-		console.log({ tagsOptions });
-	}, [tagsOptions]);
 	return (
 		<MarginBottom>
 			<div>

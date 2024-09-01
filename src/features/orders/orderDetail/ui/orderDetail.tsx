@@ -16,15 +16,13 @@ import {
 	selectOrdersError,
 	useOrderInfo,
 } from 'entities/orders';
-import {
-	TopButtonsContainer,
-} from './styles';
+import { TopButtonsContainer } from './styles';
 import { OrderDetailButtons } from './orderDetailButtons';
 import { OrderDetailProps } from './types';
 
 export const OrderDetail: FC<OrderDetailProps> = ({
 	goToBookingBtn = false,
-	fetchData
+	fetchData,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
@@ -57,8 +55,8 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 				error={error}
 			/>
 
-			<OrderDetailButtons 
-				order={orderDetail} 
+			<OrderDetailButtons
+				order={orderDetail}
 				goToBookingBtn={goToBookingBtn}
 				fetchData={fetchData}
 			/>

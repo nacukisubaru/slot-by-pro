@@ -115,7 +115,9 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 			if (openedTimeslots) {
 				const dt_start = openedTimeslots[0].dt_start;
 				if (dt_start) {
-					dispatch(getOrdersByDateTime({ dt_start, status: 'appointed' }));
+					dispatch(
+						getOrdersByDateTime({ dt_start, status: 'appointed' }),
+					);
 				}
 			}
 		},

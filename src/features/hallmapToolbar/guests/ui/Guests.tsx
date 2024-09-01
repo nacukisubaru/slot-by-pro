@@ -52,7 +52,9 @@ export const Guests = () => {
 		if (timeslot) {
 			const dt_start = timeslot.dt_start;
 			if (dt_start) {
-				dispatch(getOrdersByDateTime({ dt_start, status: 'appointed' }));
+				dispatch(
+					getOrdersByDateTime({ dt_start, status: 'appointed' }),
+				);
 			}
 		}
 	};

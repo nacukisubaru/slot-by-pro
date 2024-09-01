@@ -7,7 +7,7 @@ interface ButtonOutlined {
 	onClick?: () => void;
 	isFullWidth?: boolean;
 	color?: TColorText;
-	hideButton?: boolean
+	hideButton?: boolean;
 }
 
 export const ButtonOutlined: FC<ButtonOutlined> = ({
