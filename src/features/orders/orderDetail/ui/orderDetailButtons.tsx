@@ -6,7 +6,6 @@ import { ButtonText } from 'shared/ui/buttons/buttonText';
 import {
     getOrdersByDateTime,
     getWaitingOrders,
-    Order,
     toCancelBooking,
     toEndVisitOrder,
     toStartVisitForOrder,
@@ -20,6 +19,7 @@ import {
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { OrderDetailButtonsProps } from './types';
+import { useModal } from 'shared/lib/modal';
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
     order,
@@ -30,6 +30,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
     const dispatch = useAppDispatch();
     const { selectedId, close } = useOrderInfo();
     const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+    const {openModal} = useModal();
 
     useEffect(() => {
         if (order?.status === "visit_started") {
@@ -82,7 +83,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
     };
 
     const toBooking = () => {
-
+        openModal();
     }
 
     const cancelBook = () => {

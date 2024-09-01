@@ -23,28 +23,28 @@ export const useOrderOptions = (timesOption: Option, timeslotDate: string) => {
 
 	useEffect(() => {
 		if (orderDetail) {
-			const dateTime = orderDetail.appointment;
+			const dateTime = orderDetail.dt_start;
 			const formattedTime = formatTime({
-				time: dateTime.dt_start,
+				time: dateTime,
 				byUtc: true,
 			});
-			setDateOption(dateTime.dt_start);
+			setDateOption(dateTime);
 
 			if (formattedTime) {
 				setTimeOption({
 					label: formattedTime.time,
 					value: formattedTime.time,
 				});
-				dispatch(updateBookingDate({ date: dateTime.dt_start }));
+				dispatch(updateBookingDate({ date: dateTime }));
 			}
 
-			const guests = orderDetail.appointment.participants_count;
+			const guests = orderDetail.participants_count;
 			setGuestsOption({
 				label: guests.toString(),
 				value: guests.toString(),
 			});
 
-			const duration = orderDetail.appointment.duration;
+			const duration = orderDetail.duration;
 			const durationTime = minutesToTime(duration);
 			setDurationOption({ value: durationTime, label: durationTime });
 		}

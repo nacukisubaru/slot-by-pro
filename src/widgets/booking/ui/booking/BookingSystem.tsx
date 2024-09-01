@@ -4,9 +4,11 @@ import { ResourcesPanel } from 'features/booking/resourcesPanel';
 import { getPersons, PersonBook, usePerson } from 'entities/person';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
 import { HallmapManager } from 'features/hallmapManager';
+import { useLocation } from 'react-router-dom';
 
 export const BookingSystem = () => {
 	const { isOpenPersonBook } = usePerson();
+	const { pathname } = useLocation();
 	return (
 		<PaginationFilterProvider fetchData={getPersons}>
 			<PersonBook />
@@ -16,7 +18,7 @@ export const BookingSystem = () => {
 					hallmapId="hallmap-modal"
 					hallmapContainerId="hallmap-modal-container"
 					mode="select"
-					sendRequestToGetResources={false}
+					sendRequestToGetResources={pathname !== '/'}
 				/>
 			</FlexContainer>
 			<BookingPanel />
