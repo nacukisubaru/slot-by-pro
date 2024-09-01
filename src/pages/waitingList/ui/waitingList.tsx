@@ -13,7 +13,7 @@ export const WaitingList = () => {
 				fetchData={getWaitingOrders as AsyncThunk<any, any, any>}
 			>
 				<WaitingOrdersFilterPanel />
-				<OrderDashboard>
+				<OrderDashboard goToBooking={true}>
 					<OrderWaitingList />
 				</OrderDashboard>
 			</PaginationFilterProvider>

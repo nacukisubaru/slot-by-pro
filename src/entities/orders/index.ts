@@ -15,6 +15,7 @@ export {
 	getWaitingOrders,
 	toWaitingList,
 	toEndVisitOrder,
+	toCancelBooking,
 } from './model/ordersThunk';
 
 // selectors
@@ -32,6 +33,8 @@ export {
 	selectOrderLoader,
 	selectOrdersGroupsLoader,
 	selectOrderId,
+	selectWaitingOrders,
+	selectLoaderWaitingOrders,
 } from './model/selectors';
 export { ordersReducer } from './model/ordersSlice';
 

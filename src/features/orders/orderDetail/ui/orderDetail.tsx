@@ -1,6 +1,4 @@
-import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { Flex } from 'shared/ui/flex';
-import { useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -9,7 +7,6 @@ import { withPreloader } from 'shared/ui/spinner';
 
 import { Panel } from 'shared/ui/panel';
 import { useModal } from 'shared/lib/modal';
-import { ButtonText } from 'shared/ui/buttons/buttonText';
 import {
 	getOrder,
 	OrderInfo,
@@ -17,18 +14,18 @@ import {
 	selectOrderDetail,
 	selectOrderLoader,
 	selectOrdersError,
-	toEndVisitOrder,
-	toStartVisitForOrder,
-	toWaitingList,
 	useOrderInfo,
 } from 'entities/orders';
 import {
-	ButtonContainer,
-	ButtonsContainer,
 	TopButtonsContainer,
 } from './styles';
+import { OrderDetailButtons } from './orderDetailButtons';
+import { OrderDetailProps } from './types';
 
-export const OrderDetail = () => {
+export const OrderDetail: FC<OrderDetailProps> = ({
+	goToBookingBtn = false,
+	fetchData
+}) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
 
@@ -38,22 +35,6 @@ export const OrderDetail = () => {
 
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
-
-	const accomodateGuest = async () => {
-		if (selectedId) {
-			await dispatch(toStartVisitForOrder({ id: selectedId }));
-		}
-	};
-
-	const seeOffGuest = async () => {
-		if (selectedId) {
-			await dispatch(toEndVisitOrder({ id: selectedId }));
-		}
-	};
-
-	const dispatchToWaitingList = () => {
-		dispatch(toWaitingList({ id: selectedId }));
-	};
 
 	useEffect(() => {
 		if (isOpen && selectedId) {
@@ -76,39 +57,11 @@ export const OrderDetail = () => {
 				error={error}
 			/>
 
-			<ButtonsContainer>
-				<ButtonContainer>
-					{orderDetail?.status === "visit_started" ? (
-						<ButtonContained
-							isFullWidth={true}
-							onClick={seeOffGuest}
-						>
-							Гости ушли
-						</ButtonContained>
-					) : (
-						<ButtonContained
-							isFullWidth={true}
-							onClick={accomodateGuest}
-						>
-							Гости пришли
-						</ButtonContained>
-					)}
-
-				</ButtonContainer>
-				<Flex $justify="space-between">
-					<ButtonText
-						color="danger"
-						isFullWidth={orderDetail?.status === 'waiting_list'}
-					>
-						Отменить бронь
-					</ButtonText>
-					{orderDetail?.status !== 'waiting_list' && (
-						<ButtonText color="main" onClick={dispatchToWaitingList}>
-							В лист ожидания
-						</ButtonText>
-					)}
-				</Flex>
-			</ButtonsContainer>
+			<OrderDetailButtons 
+				order={orderDetail} 
+				goToBookingBtn={goToBookingBtn}
+				fetchData={fetchData}
+			/>
 		</Panel>
 	);
 };

@@ -5,9 +5,8 @@ import {
 	OrderTags,
 	OrderTime,
 	OrderVisitDate,
-	selectOrders,
-	selectOrdersError,
-	selectOrdersLoader,
+	selectLoaderWaitingOrders,
+	selectWaitingOrders,
 } from 'entities/orders';
 import { useEffect, useState } from 'react';
 import { useAppSelector } from 'shared/lib/store';
@@ -16,9 +15,8 @@ import { GridRows } from 'shared/ui/gridTable';
 export const OrderWaitingList = () => {
 	const [rows, setRows] = useState<GridRows[]>([]);
 
-	const orders = useAppSelector(selectOrders);
-	const loader = useAppSelector(selectOrdersLoader);
-	const error = useAppSelector(selectOrdersError);
+	const orders = useAppSelector(selectWaitingOrders);
+	const loader = useAppSelector(selectLoaderWaitingOrders);
 
 	useEffect(() => {
 		const ordersMap = orders.map(order => {
@@ -46,7 +44,7 @@ export const OrderWaitingList = () => {
 				columnSize: 8,
 			}}
 			isLoading={loader}
-			error={error}
+			error={null}
 		/>
 	);
 };

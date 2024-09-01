@@ -16,11 +16,11 @@ import calendarIconNotActive from 'shared/assets/icons/calendar.svg';
 
 import { useModal } from 'shared/lib/modal';
 import { useAppSelector } from 'shared/lib/store';
-import { selectOrders } from 'entities/orders';
+import { selectWaitingOrders } from 'entities/orders';
 
 export const Header = () => {
 	const { openModal } = useModal();
-	const orders = useAppSelector(selectOrders);
+	const orders = useAppSelector(selectWaitingOrders);
 
 	return (
 		<Wrapper>

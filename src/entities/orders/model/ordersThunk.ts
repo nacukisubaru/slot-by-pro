@@ -120,6 +120,20 @@ export const toEndVisitOrder = createAsyncThunk<
 	});
 });
 
+export const toCancelBooking = createAsyncThunk<
+	OrdersResponce,
+	{ id: number }
+>('toCancelBooking', async (params, { rejectWithValue }) => {
+	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+		return true;
+	}
+	return await thunkAxiosRequest({
+		method: 'post',
+		path: `/api/v1/orders/${params.id}/status/cancel`,
+		rejectWithValue,
+	});
+});
+
 export const toWaitingList = createAsyncThunk<OrdersResponce, { id: number }>(
 	'toWaitingList',
 	async (params, { rejectWithValue }) => {

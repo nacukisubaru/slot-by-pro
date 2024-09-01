@@ -12,6 +12,7 @@ import { groupOrdersByDate } from '../helpers/manage/manageOrderState';
 
 const initialState: OrdersState = {
 	orders: [],
+	waitingOrders: [],
 	ordersGroups: [],
 	orderDetail: null,
 	ordersDelayed: [],
@@ -36,6 +37,7 @@ const initialState: OrdersState = {
 	loading: true,
 	loadingOrderGroups: true,
 	loadingDetail: true,
+	loadingWaitingOrders: true,
 	error: null,
 };
 
@@ -195,29 +197,29 @@ export const ordersSlice = createSlice({
 			})
 
 			.addCase(getWaitingOrders.pending, state => {
-				state.loading = true;
-				state.orders = [];
+				state.loadingWaitingOrders = true;
+				state.waitingOrders = [];
 			})
 			.addCase(getWaitingOrders.fulfilled, (state, action) => {
-				state.loading = false;
+				state.loadingWaitingOrders = false;
 				const results = action.payload.results;
 
 				if (!results.length) {
-					state.orders = [];
+					state.waitingOrders = [];
 				}
 
 				const page = action.meta.arg.page;
 				if (page && page > 1) {
-					state.orders = state.orders.concat(results);
+					state.waitingOrders = state.waitingOrders.concat(results);
 				} else if (results.length) {
-					state.orders = results;
+					state.waitingOrders = results;
 				}
 
 				state.error = null;
 			})
 
 			.addCase(getWaitingOrders.rejected, (state, action) => {
-				state.loadingOrderGroups = false;
+				state.loadingWaitingOrders = false;
 				state.error = action.payload;
 			})
 
