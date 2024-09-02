@@ -38,7 +38,6 @@ export const useCanvasGame = ({
 
 	const createGame = useCallback(
 		(stage: Stage, tables: HallmapTable[]) => {
-			console.log('create game');
 			setHallmapInit(true);
 
 			const game = new Game({ stage, tables });

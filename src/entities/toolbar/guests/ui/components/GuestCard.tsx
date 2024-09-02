@@ -64,7 +64,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 							</TimeContent>
 						</div>
 						<TablesList>
-							{tables.map(table => {
+							{tables?.map(table => {
 								return (
 									<BasicCircleButton key={table}>
 										{table}

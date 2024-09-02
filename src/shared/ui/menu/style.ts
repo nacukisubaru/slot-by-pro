@@ -15,3 +15,13 @@ export const MenuListWrapper = styled.div`
 	padding: 7px;
 	height: 851px;
 `;
+
+export const CircleButtonContainer = styled.div`
+	position: absolute;
+	right: -6px;
+	bottom: -12px;
+`;
+
+export const Counter = styled.div`
+	position: relative;
+`;

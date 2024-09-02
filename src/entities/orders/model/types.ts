@@ -11,8 +11,11 @@ type Status =
 	| 'canceled'
 	| 'in_progress';
 
+type SortBy = 'dt_start';
+
 export interface OrdersByDateTimeParams {
 	dt_start: string;
+	status: Status;
 }
 
 export interface Filter {
@@ -20,12 +23,13 @@ export interface Filter {
 	participants_count__gte?: string;
 	participants_count__lte?: string;
 	tags?: string[];
-	status?: string[];
+	status?: Status[];
 	places?: string[];
 	dt_start__gte?: string;
 	dt_end__lte?: string;
 	page?: number;
 	is_confirmed?: boolean[] | boolean;
+	ordering?: SortBy;
 	[key: string]: any;
 }
 
@@ -47,6 +51,7 @@ export interface OrderGroup {
 
 export interface OrdersState {
 	orders: Order[];
+	waitingOrders: Order[];
 	ordersGroups: OrderGroup[];
 	orderDetail: Order | null;
 	ordersDelayed: Order[];
@@ -58,6 +63,7 @@ export interface OrdersState {
 	loading: boolean;
 	loadingDetail: boolean;
 	loadingOrderGroups: boolean;
+	loadingWaitingOrders: boolean;
 	error: unknown | null;
 }
 
@@ -105,6 +111,6 @@ export type Order = {
 	prepayment_method: string;
 	has_preorder: boolean;
 	notes: string;
-	status: 'new' | 'confirmed' | 'cancelled';
+	status: Status;
 	tags: string[];
 };

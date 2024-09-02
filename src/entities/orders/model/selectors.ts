@@ -70,3 +70,13 @@ export const selectOrderId = createSelector(
 	selectBase,
 	(state: OrdersState) => state.selectedOrderId,
 );
+
+export const selectWaitingOrders = createSelector(
+	selectBase,
+	(state: OrdersState) => state.waitingOrders,
+);
+
+export const selectLoaderWaitingOrders = createSelector(
+	selectBase,
+	(state: OrdersState) => state.loadingWaitingOrders,
+);

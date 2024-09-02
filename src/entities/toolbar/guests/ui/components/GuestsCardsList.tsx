@@ -21,7 +21,7 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 								visitEnd: order.appointment?.dt_end,
 							}}
 							guestQuantity={order.participants_count}
-							tables={order.appointment.resources.map(
+							tables={order?.appointment?.resources.map(
 								resource => resource.name,
 							)}
 							select={select}

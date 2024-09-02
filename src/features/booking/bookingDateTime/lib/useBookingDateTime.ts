@@ -35,7 +35,7 @@ export const useBookingDateTime = () => {
 
 	useEffect(() => {
 		if (order) {
-			const date = order.appointment.dt_start;
+			const date = order.dt_start;
 			const formattedTime = formatTime({ time: date, byUtc: true });
 			if (formattedTime) {
 				setTimeString(formattedTime.time);

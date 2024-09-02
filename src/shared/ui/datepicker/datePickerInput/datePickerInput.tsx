@@ -21,13 +21,13 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
 	return (
 		<Container>
 			<Container>
-				<Input $width="165px" $height="50px" $borderRadius="50px" />
+				<Input $width="100%" $height="50px" $borderRadius="50px" />
 				<Flex
 					$alignItems="center"
 					$justify="space-between"
 					$position="absolute"
 					$top="1px"
-					$width="165px"
+					$width="174px"
 					$height="50px"
 				>
 					<ArrowLeftIconButton onClick={leftControlClick} />

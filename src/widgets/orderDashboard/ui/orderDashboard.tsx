@@ -1,18 +1,42 @@
-import { OrdersTableList } from 'features/orders/ordersTableList';
 import { OrderDetail } from 'features/orders/orderDetail';
 import { Container, MarginLeft, TypographyContainer } from './styles';
 import { useOrderInfo } from 'entities/orders';
 import { Typography } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
+import { FC, ReactNode, useEffect } from 'react';
+import { usePaginationFilter } from 'shared/lib/pagination';
+import { getTimeslots } from 'entities/toolbar/timeslots';
+import { formatWithLocale } from 'shared/lib/datepicker';
+import { useAppDispatch } from 'shared/lib/store';
 
-export const OrderDashboard = () => {
+interface OrderDashboardProps {
+	children: ReactNode;
+	goToBooking?: boolean;
+}
+
+export const OrderDashboard: FC<OrderDashboardProps> = ({
+	children,
+	goToBooking = false,
+}) => {
 	const { isOpen } = useOrderInfo();
+	const { fetchDataWithDispatch } = usePaginationFilter();
+	const dispatch = useAppDispatch();
+
+	useEffect(() => {
+		dispatch(
+			getTimeslots({
+				date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
+			}),
+		);
+	}, [dispatch]);
+
 	return (
 		<Container>
-			<MarginLeft>
-				<OrdersTableList />
-			</MarginLeft>
-			<OrderDetail />
+			<MarginLeft>{children}</MarginLeft>
+			<OrderDetail
+				goToBookingBtn={goToBooking}
+				fetchData={fetchDataWithDispatch}
+			/>
 			{!isOpen && (
 				<Flex $justify="center" $alignItems="center">
 					<TypographyContainer>

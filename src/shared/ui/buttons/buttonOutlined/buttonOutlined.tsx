@@ -7,6 +7,7 @@ interface ButtonOutlined {
 	onClick?: () => void;
 	isFullWidth?: boolean;
 	color?: TColorText;
+	hideButton?: boolean;
 }
 
 export const ButtonOutlined: FC<ButtonOutlined> = ({
@@ -14,12 +15,14 @@ export const ButtonOutlined: FC<ButtonOutlined> = ({
 	isFullWidth = false,
 	color,
 	onClick,
+	hideButton = false,
 }) => {
 	return (
 		<Button
 			role="button-outlined"
 			$isFullWidth={isFullWidth}
 			$color={color}
+			$hide={hideButton}
 			onClick={onClick}
 		>
 			{children}

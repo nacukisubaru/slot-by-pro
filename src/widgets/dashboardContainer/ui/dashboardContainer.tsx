@@ -1,16 +1,18 @@
 import { Header } from 'widgets/header';
-import { FC, ReactNode, useEffect, useRef } from 'react';
+import { FC, ReactNode, useCallback, useEffect, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { authorize } from 'entities/user/auth';
 import { ModalProvider } from 'shared/ui/modal';
 import { Booking } from 'widgets/booking';
-import { OrderInfoProvider } from 'entities/orders';
+import { getWaitingOrders, OrderInfoProvider } from 'entities/orders';
 import {
 	getTagsForOrder,
 	getTagsForPerson,
 	selectTagsForOrder,
 	selectTagsForPerson,
 } from 'entities/tags';
+import { getDateRangeFromToday } from 'shared/lib/datepicker';
+import { useLocation } from 'react-router-dom';
 
 interface DashboardContainer {
 	children: ReactNode;
@@ -20,9 +22,11 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
 	const dispatch = useAppDispatch();
 	const tagsForOrder = useAppSelector(selectTagsForOrder);
 	const tagsForPerson = useAppSelector(selectTagsForPerson);
+	const { pathname } = useLocation();
 
 	const prevTagsForOrder = useRef<typeof tagsForOrder | null>(null);
 	const prevTagsForPerson = useRef<typeof tagsForPerson | null>(null);
+	const isWaitingListCalled = useRef(false);
 
 	useEffect(() => {
 		if (!localStorage.getItem('access')) {
@@ -51,6 +55,26 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
 		tagsForOrder,
 		tagsForPerson,
 	]);
+
+	const getOrdersByCurrentDate = useCallback(async () => {
+		if (pathname !== '/waiting-list') {
+			const [today, dayAfterTomorrow] = getDateRangeFromToday(true);
+			dispatch(
+				getWaitingOrders({
+					dt_start__gte: today.toISOString(),
+					dt_end__lte: dayAfterTomorrow.toISOString(),
+					page: 1,
+				}),
+			);
+		}
+	}, [pathname, dispatch]);
+
+	useEffect(() => {
+		if (!isWaitingListCalled.current) {
+			getOrdersByCurrentDate();
+			isWaitingListCalled.current = true;
+		}
+	}, [getOrdersByCurrentDate]);
 
 	return (
 		<ModalProvider>

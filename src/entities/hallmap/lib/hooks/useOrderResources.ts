@@ -4,11 +4,10 @@ import { Game } from 'shared/lib/core';
 
 export const useOrderResources = (order: Order | null | undefined) => {
 	const getResourcesIdsFormOrder = useCallback(() => {
-		if (order?.appointment?.resources) {
-			const resources = order.appointment.resources.map(
-				resource => resource.id,
-			);
-			return resources;
+		const resources = order?.appointment?.resources;
+		if (resources) {
+			const resourcesIds = resources.map(resource => resource.id);
+			return resourcesIds;
 		}
 
 		return [];

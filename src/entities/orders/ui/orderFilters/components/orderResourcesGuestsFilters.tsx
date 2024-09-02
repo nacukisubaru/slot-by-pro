@@ -8,21 +8,10 @@ import {
 import { Flex } from 'shared/ui/flex';
 import { Typography, withTypographyContainer } from 'shared/ui/typography';
 import { FC } from 'react';
-import { Option } from 'shared/types';
-import { MultiValue } from 'react-select';
 import { InputNumber } from 'shared/ui/Inputs/inputNumber';
+import { OrderResourcesGuestsFiltersProps } from '../types';
 
 const Label = withTypographyContainer(Typography);
-
-interface OrderResourcesGuestsFiltersProps {
-	guestsCountStart?: string;
-	guestsCountEnd?: string;
-	resourcesOptions: Option[];
-	selectedResourcesOptions: Option[] | [];
-	changeResources: (resources: MultiValue<Option>) => void;
-	changeParticipantsStart: (count: string) => void;
-	changeParticipantsEnd: (count: string) => void;
-}
 
 export const OrderResourcesGuestsFilters: FC<
 	OrderResourcesGuestsFiltersProps

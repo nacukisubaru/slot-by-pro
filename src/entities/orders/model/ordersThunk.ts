@@ -106,6 +106,48 @@ export const toStartVisitForOrder = createAsyncThunk<
 	});
 });
 
+export const toEndVisitOrder = createAsyncThunk<OrdersResponce, { id: number }>(
+	'toEndVisitOrder',
+	async (params, { rejectWithValue }) => {
+		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+			return true;
+		}
+		return await thunkAxiosRequest({
+			method: 'post',
+			path: `/api/v1/orders/${params.id}/status/end_visit`,
+			rejectWithValue,
+		});
+	},
+);
+
+export const toCancelBooking = createAsyncThunk<OrdersResponce, { id: number }>(
+	'toCancelBooking',
+	async (params, { rejectWithValue }) => {
+		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+			return true;
+		}
+		return await thunkAxiosRequest({
+			method: 'post',
+			path: `/api/v1/orders/${params.id}/status/cancel`,
+			rejectWithValue,
+		});
+	},
+);
+
+export const toWaitingList = createAsyncThunk<OrdersResponce, { id: number }>(
+	'toWaitingList',
+	async (params, { rejectWithValue }) => {
+		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+			return true;
+		}
+		return await thunkAxiosRequest({
+			method: 'post',
+			path: `/api/v1/orders/${params.id}/status/to_waiting_list`,
+			rejectWithValue,
+		});
+	},
+);
+
 export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
 	'toBook',
 	async (params, { rejectWithValue }) => {
@@ -136,6 +178,27 @@ export const editBooking = createAsyncThunk<OrdersResponce, OrderBookingData>(
 			method: 'put',
 			rejectWithValue,
 			headers: { 'X-Idempotency-Key': crypto.randomUUID() },
+		});
+	},
+);
+
+export const getWaitingOrders = createAsyncThunk<OrdersResponce, Filter>(
+	'waitingOrders',
+	async (params, { rejectWithValue }) => {
+		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+			return true;
+		}
+
+		const filterParams: Filter = {
+			...params,
+			status: ['waiting_list'],
+			ordering: 'dt_start',
+		};
+
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders`,
+			params: filterParams,
+			rejectWithValue,
 		});
 	},
 );

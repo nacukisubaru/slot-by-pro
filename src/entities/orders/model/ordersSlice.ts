@@ -5,12 +5,14 @@ import {
 	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
+	getWaitingOrders,
 } from './ordersThunk';
 import { Order, OrdersResponce, OrdersState } from './types';
 import { groupOrdersByDate } from '../helpers/manage/manageOrderState';
 
 const initialState: OrdersState = {
 	orders: [],
+	waitingOrders: [],
 	ordersGroups: [],
 	orderDetail: null,
 	ordersDelayed: [],
@@ -35,6 +37,7 @@ const initialState: OrdersState = {
 	loading: true,
 	loadingOrderGroups: true,
 	loadingDetail: true,
+	loadingWaitingOrders: true,
 	error: null,
 };
 
@@ -190,6 +193,33 @@ export const ordersSlice = createSlice({
 
 			.addCase(getOrdersByFilter.rejected, (state, action) => {
 				state.loadingOrderGroups = false;
+				state.error = action.payload;
+			})
+
+			.addCase(getWaitingOrders.pending, state => {
+				state.loadingWaitingOrders = true;
+				state.waitingOrders = [];
+			})
+			.addCase(getWaitingOrders.fulfilled, (state, action) => {
+				state.loadingWaitingOrders = false;
+				const results = action.payload.results;
+
+				if (!results.length) {
+					state.waitingOrders = [];
+				}
+
+				const page = action.meta.arg.page;
+				if (page && page > 1) {
+					state.waitingOrders = state.waitingOrders.concat(results);
+				} else if (results.length) {
+					state.waitingOrders = results;
+				}
+
+				state.error = null;
+			})
+
+			.addCase(getWaitingOrders.rejected, (state, action) => {
+				state.loadingWaitingOrders = false;
 				state.error = action.payload;
 			})
 

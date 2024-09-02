@@ -19,7 +19,7 @@ export const GlobalStyle = createGlobalStyle`
         margin: 0;
         background: ${MAIN_BG_COLOR};
         color: black;
-        overflow: hidden; 
+        overflow: hidden;
     }
 
     .rdp {

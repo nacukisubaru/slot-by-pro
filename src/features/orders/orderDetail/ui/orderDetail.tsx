@@ -1,6 +1,4 @@
-import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { Flex } from 'shared/ui/flex';
-import { useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -9,7 +7,6 @@ import { withPreloader } from 'shared/ui/spinner';
 
 import { Panel } from 'shared/ui/panel';
 import { useModal } from 'shared/lib/modal';
-import { ButtonText } from 'shared/ui/buttons/buttonText';
 import {
 	getOrder,
 	OrderInfo,
@@ -17,16 +14,16 @@ import {
 	selectOrderDetail,
 	selectOrderLoader,
 	selectOrdersError,
-	toStartVisitForOrder,
 	useOrderInfo,
 } from 'entities/orders';
-import {
-	ButtonContainer,
-	ButtonsContainer,
-	TopButtonsContainer,
-} from './styles';
+import { TopButtonsContainer } from './styles';
+import { OrderDetailButtons } from './orderDetailButtons';
+import { OrderDetailProps } from './types';
 
-export const OrderDetail = () => {
+export const OrderDetail: FC<OrderDetailProps> = ({
+	goToBookingBtn = false,
+	fetchData,
+}) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
 
@@ -36,12 +33,6 @@ export const OrderDetail = () => {
 
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
-
-	const accomodateGuests = async () => {
-		if (selectedId) {
-			await dispatch(toStartVisitForOrder({ id: selectedId }));
-		}
-	};
 
 	useEffect(() => {
 		if (isOpen && selectedId) {
@@ -64,20 +55,11 @@ export const OrderDetail = () => {
 				error={error}
 			/>
 
-			<ButtonsContainer>
-				<ButtonContainer>
-					<ButtonContained
-						isFullWidth={true}
-						onClick={accomodateGuests}
-					>
-						Гости пришли
-					</ButtonContained>
-				</ButtonContainer>
-				<Flex $justify="space-between">
-					<ButtonText color="danger">Отменить бронь</ButtonText>
-					<ButtonText color="main">В лист ожидания</ButtonText>
-				</Flex>
-			</ButtonsContainer>
+			<OrderDetailButtons
+				order={orderDetail}
+				goToBookingBtn={goToBookingBtn}
+				fetchData={fetchData}
+			/>
 		</Panel>
 	);
 };
