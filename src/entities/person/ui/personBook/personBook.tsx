@@ -15,6 +15,7 @@ import { GridRows } from 'shared/ui/gridTable/types';
 import { Truncate } from 'shared/ui/truncate';
 import { Typography } from 'shared/ui/typography';
 import { usePaginationFilter } from 'shared/lib/pagination';
+import { PaginationHook } from 'shared/lib/pagination/hooks/types';
 
 export const PersonBook = () => {
 	const persons = useAppSelector(selectPersons);
@@ -23,7 +24,7 @@ export const PersonBook = () => {
 	const error = useAppSelector(selectPersonError);
 	const { setPerson, setOpenPersonBook, isOpenPersonBook } = usePerson();
 
-	const { loadMore, isLoading } = usePaginationFilter();
+	const { loadMore, isLoading } = usePaginationFilter() as PaginationHook;
 
 	const [rows, setRows] = useState<GridRows[]>([]);
 	const [headers] = useState([

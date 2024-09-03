@@ -15,13 +15,14 @@ import {
 	toWaitingList,
 	updateBookingId,
 } from 'entities/orders';
-import { useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useBookingSlots } from 'features/booking/slots';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { useLocation } from 'react-router-dom';
+import { BookingProps } from '../types';
 
-export const Footer = () => {
+export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking }) => {
 	const isConflict = useAppSelector(selectisConflict);
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const { currentActive } = useBookingSlots();
@@ -33,13 +34,26 @@ export const Footer = () => {
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const { pathname } = useLocation();
 
+	const getWaitingOrdersList = () => {
+		const [start, end] = getDateRangeFromToday();
+		dispatch(
+			getWaitingOrders({
+				dt_start__gte: start.toISOString(),
+				dt_end__lte: end.toISOString(),
+			}),
+		);
+	};
+
 	const book = async () => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
 		if (isValid) {
 			if (isNewBooking) {
-				dispatch(toBook(bookingData));
+				await dispatch(toBook(bookingData));
 			} else {
-				dispatch(editBooking(bookingData));
+				await dispatch(editBooking(bookingData));
+			}
+			if (pathname === '/waiting-list') {
+				fetchDataAfterBooking?.();
 			}
 		}
 	};
@@ -47,13 +61,7 @@ export const Footer = () => {
 	const addToWaitingList = () => {
 		if (order?.id) {
 			dispatch(toWaitingList({ id: order?.id }));
-			const [start, end] = getDateRangeFromToday();
-			dispatch(
-				getWaitingOrders({
-					dt_start__gte: start.toISOString(),
-					dt_end__lte: end.toISOString(),
-				}),
-			);
+			getWaitingOrdersList();
 		}
 	};
 

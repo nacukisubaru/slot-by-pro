@@ -6,6 +6,7 @@ import { Flex } from 'shared/ui/flex';
 import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { FC, ReactNode } from 'react';
 import { ButtonsContainer } from './styles';
+import { PaginationHook } from 'shared/lib/pagination/hooks/types';
 
 interface OrderFilterCardProps {
 	reset: () => void;
@@ -13,7 +14,7 @@ interface OrderFilterCardProps {
 }
 
 export const FilterCard: FC<OrderFilterCardProps> = ({ children, reset }) => {
-	const { fetchDataWithDispatch } = usePaginationFilter();
+	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
 	const { closeModal } = useModal();
 
 	const getByFilter = () => {

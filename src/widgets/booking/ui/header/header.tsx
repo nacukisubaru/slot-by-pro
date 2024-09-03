@@ -16,6 +16,7 @@ import {
 } from 'entities/orders';
 import { useEffect, useState } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
+import { PaginationHook } from 'shared/lib/pagination/hooks/types';
 
 export const Header = () => {
 	const { closeModal } = useModal();
@@ -25,7 +26,7 @@ export const Header = () => {
 	const dispatch = useAppDispatch();
 	const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
 	const orderDetail = useAppSelector(selectOrderDetail);
-	const { fetchDataWithDispatch } = usePaginationFilter();
+	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
 
 	const showHidePersonBookHandler = () => {
 		if (searchMode === 'searchByName') {

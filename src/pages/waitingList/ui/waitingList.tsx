@@ -1,3 +1,4 @@
+
 import { AsyncThunk } from '@reduxjs/toolkit';
 import { getWaitingOrders } from 'entities/orders';
 import { OrderWaitingList } from 'features/orders/orderWaitingList';
@@ -8,15 +9,15 @@ import { WaitingOrdersFilterPanel } from 'widgets/waitingOrdersFilterPanel';
 
 export const WaitingList = () => {
 	return (
-		<DashboardContainer>
-			<PaginationFilterProvider
-				fetchData={getWaitingOrders as AsyncThunk<any, any, any>}
-			>
+		<PaginationFilterProvider
+			fetchData={getWaitingOrders as AsyncThunk<any, any, any>}
+		>
+			<DashboardContainer usePaginationFetchInBooking={true}>
 				<WaitingOrdersFilterPanel />
 				<OrderDashboard goToBooking={true}>
 					<OrderWaitingList />
 				</OrderDashboard>
-			</PaginationFilterProvider>
-		</DashboardContainer>
+			</DashboardContainer>
+		</PaginationFilterProvider>
 	);
 };

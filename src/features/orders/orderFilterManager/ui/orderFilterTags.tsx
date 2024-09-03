@@ -7,10 +7,11 @@ import { TNameMapValue } from '../types';
 import { Filter, statusesMap } from 'entities/orders';
 import { selectPlacesNames } from 'entities/toolbar/places';
 import { selectOrderTagsNames } from 'entities/tags';
+import { PaginationHook } from 'shared/lib/pagination/hooks/types';
 
 export const OrderFilterTags = () => {
-	const filters = usePaginationFilter().filters as Filter;
-	const { resetFilters } = usePaginationFilter();
+	const filters = usePaginationFilter()?.filters as Filter;
+	const { resetFilters } = usePaginationFilter() as PaginationHook;
 	const resourcesNames = useAppSelector(selectResourcesNames);
 	const placesNames = useAppSelector(selectPlacesNames);
 	const tagsNames = useAppSelector(selectOrderTagsNames);

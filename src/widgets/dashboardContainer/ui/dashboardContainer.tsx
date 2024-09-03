@@ -13,12 +13,17 @@ import {
 } from 'entities/tags';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { useLocation } from 'react-router-dom';
+import { usePaginationFilter } from 'shared/lib/pagination';
 
 interface DashboardContainer {
 	children: ReactNode;
+	usePaginationFetchInBooking?: boolean;
 }
 
-export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
+export const DashboardContainer: FC<DashboardContainer> = ({
+	children,
+	usePaginationFetchInBooking = false,
+}) => {
 	const dispatch = useAppDispatch();
 	const tagsForOrder = useAppSelector(selectTagsForOrder);
 	const tagsForPerson = useAppSelector(selectTagsForPerson);
@@ -27,6 +32,8 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
 	const prevTagsForOrder = useRef<typeof tagsForOrder | null>(null);
 	const prevTagsForPerson = useRef<typeof tagsForPerson | null>(null);
 	const isWaitingListCalled = useRef(false);
+
+	const paginationFilter = usePaginationFilter();
 
 	useEffect(() => {
 		if (!localStorage.getItem('access')) {
@@ -81,7 +88,13 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
 			<Header />
 			<OrderInfoProvider>
 				{children}
-				<Booking />
+				<Booking
+					fetchDataAfterBooking={
+						usePaginationFetchInBooking
+							? paginationFilter?.fetchDataWithDispatch
+							: undefined
+					}
+				/>
 			</OrderInfoProvider>
 		</ModalProvider>
 	);

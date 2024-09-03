@@ -10,11 +10,12 @@ import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { OrderFilterTags } from './orderFilterTags';
 import { Filter } from 'entities/orders';
+import { PaginationHook } from 'shared/lib/pagination/hooks/types';
 
 export const OrderFilterManager = () => {
-	const { fetchDataWithDispatch, resetFilters } = usePaginationFilter();
+	const { fetchDataWithDispatch, resetFilters } = usePaginationFilter() as PaginationHook;
 
-	const filter = usePaginationFilter().filters as Filter;
+	const filter = usePaginationFilter()?.filters as Filter;
 
 	const [defaultDatesRange, setDefaultDatesRange] = useState<TDaysRange>();
 	const isCalledSetDateRange = useRef(false);

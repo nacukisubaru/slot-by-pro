@@ -8,6 +8,7 @@ import { usePaginationFilter } from 'shared/lib/pagination';
 import { getTimeslots } from 'entities/toolbar/timeslots';
 import { formatWithLocale } from 'shared/lib/datepicker';
 import { useAppDispatch } from 'shared/lib/store';
+import { PaginationHook } from 'shared/lib/pagination/hooks/types';
 
 interface OrderDashboardProps {
 	children: ReactNode;
@@ -19,7 +20,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	goToBooking = false,
 }) => {
 	const { isOpen } = useOrderInfo();
-	const { fetchDataWithDispatch } = usePaginationFilter();
+	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
