@@ -1,4 +1,3 @@
-
 import { AsyncThunk } from '@reduxjs/toolkit';
 import { getWaitingOrders } from 'entities/orders';
 import { OrderWaitingList } from 'features/orders/orderWaitingList';

@@ -15,7 +15,8 @@ interface PersonBookHeaderProps {}
 export const PersonBookHeader: FC<PersonBookHeaderProps> = () => {
 	const { setOpenPersonBook, setSearchMode, searchMode, isOpenPersonBook } =
 		usePerson();
-	const { fetchDataWithDispatch, filters } = usePaginationFilter() as PaginationHook;
+	const { fetchDataWithDispatch, filters } =
+		usePaginationFilter() as PaginationHook;
 	const [isResetSearch, resetSearchInput] = useState(false);
 
 	const closePersonBook = () => {

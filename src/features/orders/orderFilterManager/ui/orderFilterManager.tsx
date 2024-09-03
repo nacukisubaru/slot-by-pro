@@ -13,7 +13,8 @@ import { Filter } from 'entities/orders';
 import { PaginationHook } from 'shared/lib/pagination/hooks/types';
 
 export const OrderFilterManager = () => {
-	const { fetchDataWithDispatch, resetFilters } = usePaginationFilter() as PaginationHook;
+	const { fetchDataWithDispatch, resetFilters } =
+		usePaginationFilter() as PaginationHook;
 
 	const filter = usePaginationFilter()?.filters as Filter;
 

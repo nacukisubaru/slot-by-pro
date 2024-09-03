@@ -44,7 +44,8 @@ export const BookingClientForm = () => {
 	const dispatch = useAppDispatch();
 	const { person, searchMode, setOpenPersonBook, setSearchMode, setPerson } =
 		usePerson();
-	const { fetchDataWithDispatch, filters } = usePaginationFilter() as PaginationHook;
+	const { fetchDataWithDispatch, filters } =
+		usePaginationFilter() as PaginationHook;
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const persons = useAppSelector(selectPersons);
 	const orderDetail = useAppSelector(selectOrderDetail);

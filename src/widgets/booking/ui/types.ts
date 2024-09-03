@@ -1,5 +1,5 @@
-import { Filters } from "shared/lib/pagination";
+import { Filters } from 'shared/lib/pagination';
 
 export interface BookingProps {
-    fetchDataAfterBooking?: (filtersParam?: Filters) => void;
+	fetchDataAfterBooking?: (filtersParam?: Filters) => void;
 }
