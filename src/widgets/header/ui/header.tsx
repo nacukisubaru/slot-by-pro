@@ -14,6 +14,9 @@ import menuListIconActive from 'shared/assets/icons/menu-list-icon.svg';
 import calendarIconActive from 'shared/assets/icons/calendarWhite.svg';
 import calendarIconNotActive from 'shared/assets/icons/calendar.svg';
 
+import contactMainIcon from 'shared/assets/icons/contact-main.svg';
+import contactIcon from 'shared/assets/icons/contact.svg';
+
 import { useModal } from 'shared/lib/modal';
 import { useAppSelector } from 'shared/lib/store';
 import { selectWaitingOrders } from 'entities/orders';
@@ -45,6 +48,11 @@ export const Header = () => {
 					iconSrcActive={calendarIconActive}
 					link="/waiting-list"
 					counter={orders.length}
+				/>
+				<MenuItem
+					iconSrc={contactMainIcon}
+					iconSrcActive={contactIcon}
+					link="/contact-book"
 				/>
 			</Menu>
 			<Search />

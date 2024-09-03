@@ -1,0 +1,64 @@
+import {
+	OrderPerson,
+} from 'entities/orders';
+import { PersonLastVisit, PersonNotesMarker, selectPersons } from 'entities/person';
+import { getPerson } from 'entities/person/model/personThunk';
+import { selectPersonListLoader } from 'entities/person/model/selector';
+import { Tags } from 'entities/tags';
+import { useEffect, useState } from 'react';
+import { PaginationHook, usePaginationFilter } from 'shared/lib/pagination';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import { GridRows, GridTable } from 'shared/ui/gridTable';
+
+export const PersonTableList = () => {
+	const [rows, setRows] = useState<GridRows[]>([]);
+	const [currentRowId, setCurrentRowId] = useState<number | undefined>(
+		undefined,
+	);
+	const { isLoading } = usePaginationFilter() as PaginationHook;
+
+	const persons = useAppSelector(selectPersons);
+	const loader = useAppSelector(selectPersonListLoader);
+	const dispatch = useAppDispatch();
+
+	useEffect(() => {
+		const personsMap = persons.map(person => {
+			return {
+				id: person.id,
+				fields: [
+					<OrderPerson person={person} textBold={true} />,
+					<PersonLastVisit person={person} />,
+					<Tags
+						tags={person.tags}
+						tagsFor={'person'}
+						currentEntityId={person.id}
+					/>,
+					<PersonNotesMarker person={person} />
+				],
+			};
+		});
+
+		setRows([{ rows: [{ cells: personsMap }] }]);
+	}, [persons]);
+
+	const selectPerson = (id: number) => {
+		setCurrentRowId(id);
+		dispatch(getPerson({ id }));
+	}
+
+	return (
+		<GridTable
+			tableRows={rows}
+			columnCount={4}
+			gridSettings={{
+				moreSpaceForLastColumn: false,
+				columnSize: 8,
+			}}
+			isLoading={loader}
+			error={null}
+			isLoadingBottom={isLoading}
+			onClickOnCard={selectPerson}
+			selectedRowId={currentRowId}
+		/>
+	);
+};

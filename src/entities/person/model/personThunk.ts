@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { thunkAxiosRequest } from 'shared/api';
-import { PersonParams, PersonResponse } from './types';
+import { Person, PersonParams, PersonResponse } from './types';
 import { data } from './data';
 
 export const getPersons = createAsyncThunk<PersonResponse, PersonParams>(
@@ -22,6 +22,21 @@ export const getPersons = createAsyncThunk<PersonResponse, PersonParams>(
 
 		return await thunkAxiosRequest({
 			path: `/api/v1/persons`,
+			params,
+			rejectWithValue,
+		});
+	},
+	{
+		getPendingMeta: params => params,
+	},
+);
+
+export const getPerson = createAsyncThunk<Person, {id: number}>(
+	'getPerson',
+	async (params, { rejectWithValue }) => {
+
+		return await thunkAxiosRequest({
+			path: `/api/v1/persons/${params.id}`,
 			params,
 			rejectWithValue,
 		});

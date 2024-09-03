@@ -33,3 +33,13 @@ export const selectPersonError = createSelector(
 	selectPersonBase,
 	(state: PersonState) => state.error,
 );
+
+export const selectPersonId = createSelector(
+	selectPersonBase,
+	(state: PersonState) => state.selectedPersonId,
+);
+
+export const selectPerson = createSelector(
+	selectPersonBase,
+	(state: PersonState) => state.selectedPerson,
+);

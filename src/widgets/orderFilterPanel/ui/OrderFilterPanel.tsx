@@ -1,4 +1,3 @@
-import { OrderFilterManager } from 'features/orders/orderFilterManager';
 import { ModalProvider } from 'shared/ui/modal';
 import { SelectTag } from 'shared/ui/select/selectTag';
 import { Typography, withTypographyContainer } from 'shared/ui/typography';

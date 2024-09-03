@@ -1,9 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { PersonState } from './types';
-import { getPersons } from './personThunk';
+import { getPerson, getPersons } from './personThunk';
 
 const initialState: PersonState = {
 	persons: [],
+	selectedPerson: null,
+	selectedPersonId: 0,
 	loading: false,
 	error: null,
 };
@@ -26,11 +28,23 @@ const personSlice = createSlice({
 				} else {
 					state.persons = persons;
 				}
-
+				
 				state.loading = false;
 			})
 			.addCase(getPersons.rejected, (state, action) => {
 				state.loading = false;
+				state.error = action.payload;
+			})
+
+			.addCase(getPerson.pending, (state, action) => {
+				state.error = null;
+				state.selectedPersonId = action.meta.arg.id;
+			})
+			.addCase(getPerson.fulfilled, (state, action) => {
+				const person = action.payload;
+				state.selectedPerson = person;
+			})
+			.addCase(getPerson.rejected, (state, action) => {
 				state.error = action.payload;
 			});
 	},

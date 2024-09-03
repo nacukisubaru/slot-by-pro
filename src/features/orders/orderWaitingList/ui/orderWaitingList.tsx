@@ -2,12 +2,12 @@ import {
 	OrderGridTable,
 	OrderNotesMarker,
 	OrderPerson,
-	OrderTags,
 	OrderTime,
 	OrderVisitDate,
 	selectLoaderWaitingOrders,
 	selectWaitingOrders,
 } from 'entities/orders';
+import { Tags } from 'entities/tags';
 import { useEffect, useState } from 'react';
 import { useAppSelector } from 'shared/lib/store';
 import { GridRows } from 'shared/ui/gridTable';
@@ -26,7 +26,11 @@ export const OrderWaitingList = () => {
 					<OrderPerson person={order.person} />,
 					<OrderTime order={order} />,
 					<OrderVisitDate order={order} />,
-					<OrderTags order={order} />,
+					<Tags 
+						tags={order.tags} 
+						tagsFor={'order'} 
+						currentEntityId={order.id} 
+					/>,
 					<OrderNotesMarker order={order} />,
 				],
 			};

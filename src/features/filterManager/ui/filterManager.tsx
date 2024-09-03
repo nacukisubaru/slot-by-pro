@@ -107,7 +107,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
                                 <FilterTags names={filterTagsNames} />
                             </Flex>
                         </Flex>
-                        {Object.keys(filter).length - 3 > 0 && (
+                        {Object.keys(filter).length - (dateFilter ?  3 : 1) > 0 && (
                             <MarginLeftAuto>
                                 <ButtonText onClick={resetAllFilters}>
                                     Сбросить

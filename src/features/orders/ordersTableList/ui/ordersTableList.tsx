@@ -3,7 +3,6 @@ import {
 	OrderParticipants,
 	OrderPerson,
 	OrderResources,
-	OrderTags,
 	OrderTime,
 } from 'entities/orders';
 import {
@@ -17,6 +16,7 @@ import { GridRows } from 'shared/ui/gridTable/types';
 import { OrderTimeHeader } from './headers/orderTimeHeader/orderTimeHeader';
 import { OrderDateHeader } from './headers/orderDateHeader/orderDateHeader';
 import { OrderNotesMarker } from 'entities/orders';
+import { Tags } from 'entities/tags';
 
 export const OrdersTableList = () => {
 	const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -41,7 +41,11 @@ export const OrdersTableList = () => {
 										<OrderTime order={order} />,
 										<OrderParticipants order={order} />,
 										<OrderResources order={order} />,
-										<OrderTags order={order} />,
+										<Tags 
+											tags={order.tags} 
+											tagsFor={'order'} 
+											currentEntityId={order.id} 
+										/>,
 										<OrderNotesMarker order={order} />,
 									],
 								};

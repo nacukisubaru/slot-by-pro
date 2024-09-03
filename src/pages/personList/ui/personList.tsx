@@ -1,14 +1,20 @@
+import { getPersons } from "entities/person";
+import { PersonTableList } from "features/personTableList";
 import { PaginationFilterProvider } from "shared/ui/pagination";
 import { DashboardContainer } from "widgets/dashboardContainer";
-import { PersonFilterPanel } from "widgets/personFilterPanel/ui/personFilterPanel";
+import { PersonFilterPanel } from "widgets/personFilterPanel";
+import { Margin } from "./styles";
 
 export const PersonList = () => {
     return (
         <DashboardContainer>
             <PaginationFilterProvider
-                //fetchData={getWaitingOrders as AsyncThunk<any, any, any>}
+                fetchData={getPersons}
             >
                 <PersonFilterPanel />
+                <Margin>
+                    <PersonTableList />
+                </Margin>
             </PaginationFilterProvider>
         </DashboardContainer>
     );
