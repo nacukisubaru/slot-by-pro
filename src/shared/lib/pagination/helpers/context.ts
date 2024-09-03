@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import { PaginationHook } from '../hooks/types';
+import { PaginationHook } from '../types';
 
 export const PaginationFilterContext = createContext<
 	PaginationHook | undefined

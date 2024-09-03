@@ -15,7 +15,7 @@ import { GridRows } from 'shared/ui/gridTable/types';
 import { Truncate } from 'shared/ui/truncate';
 import { Typography } from 'shared/ui/typography';
 import { usePaginationFilter } from 'shared/lib/pagination';
-import { PaginationHook } from 'shared/lib/pagination/hooks/types';
+import { PaginationHook } from 'shared/lib/pagination';
 
 export const PersonBook = () => {
 	const persons = useAppSelector(selectPersons);

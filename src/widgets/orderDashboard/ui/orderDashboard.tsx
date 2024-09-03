@@ -8,7 +8,7 @@ import { usePaginationFilter } from 'shared/lib/pagination';
 import { getTimeslots } from 'entities/toolbar/timeslots';
 import { formatWithLocale } from 'shared/lib/datepicker';
 import { useAppDispatch } from 'shared/lib/store';
-import { PaginationHook } from 'shared/lib/pagination/hooks/types';
+import { PaginationHook } from 'shared/lib/pagination';
 
 interface OrderDashboardProps {
 	children: ReactNode;

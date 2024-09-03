@@ -5,12 +5,13 @@ import { TDaysRange } from 'shared/types';
 import { formatISODate, getDateRangeFromToday } from 'shared/lib/datepicker';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { Flex } from 'shared/ui/flex';
-import { OrderFilterButton } from './orderFilterButton';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { OrderFilterTags } from './orderFilterTags';
 import { Filter } from 'entities/orders';
-import { PaginationHook } from 'shared/lib/pagination/hooks/types';
+
+import { FilterButton } from 'shared/ui/pagination';
+import { PaginationHook } from 'shared/lib/pagination';
 
 export const OrderFilterManager = () => {
 	const { fetchDataWithDispatch, resetFilters } =
@@ -78,7 +79,7 @@ export const OrderFilterManager = () => {
 							defaultRange={defaultDatesRange}
 						/>
 						<Flex $gap="8px" $alignItems="center">
-							<OrderFilterButton />
+							<FilterButton countExcludeFilters={3} />
 							<Flex $wrap="wrap" $gap="5px">
 								<OrderFilterTags />
 							</Flex>

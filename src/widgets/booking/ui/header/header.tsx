@@ -16,7 +16,7 @@ import {
 } from 'entities/orders';
 import { useEffect, useState } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
-import { PaginationHook } from 'shared/lib/pagination/hooks/types';
+import { PaginationHook } from 'shared/lib/pagination';
 
 export const Header = () => {
 	const { closeModal } = useModal();

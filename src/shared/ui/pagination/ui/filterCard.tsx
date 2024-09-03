@@ -6,7 +6,7 @@ import { Flex } from 'shared/ui/flex';
 import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { FC, ReactNode } from 'react';
 import { ButtonsContainer } from './styles';
-import { PaginationHook } from 'shared/lib/pagination/hooks/types';
+import { PaginationHook } from 'shared/lib/pagination';
 
 interface OrderFilterCardProps {
 	reset: () => void;

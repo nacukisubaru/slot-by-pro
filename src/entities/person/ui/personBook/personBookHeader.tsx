@@ -8,7 +8,7 @@ import { SearchContainer } from './styles';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { Typography } from 'shared/ui/typography';
 import { usePaginationFilter } from 'shared/lib/pagination';
-import { PaginationHook } from 'shared/lib/pagination/hooks/types';
+import { PaginationHook } from 'shared/lib/pagination';
 
 interface PersonBookHeaderProps {}
 

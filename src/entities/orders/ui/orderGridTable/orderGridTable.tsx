@@ -1,7 +1,7 @@
 import { deselectOrderId, useOrderInfo } from 'entities/orders';
 import { FC, useEffect, useState } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
-import { PaginationHook } from 'shared/lib/pagination/hooks/types';
+import { PaginationHook } from 'shared/lib/pagination';
 import { useAppDispatch } from 'shared/lib/store';
 import { GridTable } from 'shared/ui/gridTable';
 import { GridTableProps } from 'shared/ui/gridTable/types';

@@ -21,7 +21,7 @@ import { getPlaces } from 'entities/toolbar/places';
 import { selectPlaces } from 'entities/toolbar/places';
 import { Filter, statusesMap } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
-import { PaginationHook } from 'shared/lib/pagination/hooks/types';
+import { PaginationHook } from 'shared/lib/pagination';
 
 interface UseOrderFilterParams {
 	useResources?: boolean;

@@ -47,11 +47,32 @@ export const selectOrderTagsOptions = createSelector(
 	},
 );
 
+export const selectPersonTagsOptions = createSelector(
+	selectBase,
+	(state: TagsState) => {
+		return state.tagsForPerson.map(tag => {
+			return { label: tag.name, value: tag.color };
+		});
+	},
+);
+
 export const selectOrderTagsNames = createSelector(
 	selectBase,
 	(state: TagsState): Map<string, Tag> => {
 		const map = new Map();
 		state.tagsForOrder.forEach(tag => {
+			map.set(tag.slug, tag.name);
+		});
+
+		return map;
+	},
+);
+
+export const selectPersonTagsNames = createSelector(
+	selectBase,
+	(state: TagsState): Map<string, Tag> => {
+		const map = new Map();
+		state.tagsForPerson.forEach(tag => {
 			map.set(tag.slug, tag.name);
 		});
 
@@ -71,11 +92,36 @@ export const selectOrderSlugTagsMap = createSelector(
 	},
 );
 
+export const selectPersonSlugTagsMap = createSelector(
+	selectBase,
+	(state: TagsState): Map<string, Tag> => {
+		const map = new Map();
+		state.tagsForPerson.forEach(tag => {
+			map.set(tag.slug, tag);
+		});
+
+		return map;
+	},
+);
+
 export const selectOrderTagsSlugNamesMap = createSelector(
 	selectBase,
 	(state: TagsState) => {
 		const map = new Map();
 		state.tagsForOrder.forEach(tag => {
+			map.set(tag.name, tag.slug);
+		});
+
+		return map;
+	},
+);
+
+
+export const selectPersonTagsSlugNamesMap = createSelector(
+	selectBase,
+	(state: TagsState) => {
+		const map = new Map();
+		state.tagsForPerson.forEach(tag => {
 			map.set(tag.name, tag.slug);
 		});
 
