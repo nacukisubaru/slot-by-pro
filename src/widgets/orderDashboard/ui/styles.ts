@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const Container = styled.div`
 	display: grid;
@@ -19,8 +19,12 @@ export const Container = styled.div`
 	column-gap: 10px;
 `;
 
-export const MarginLeft = styled.div`
-	margin-left: 25px;
+export const MarginLeft = styled.div<{ $left?: boolean }>`
+	${props =>
+		props.$left &&
+		css`
+			margin-left: 25px;
+		`};
 `;
 
 export const TypographyContainer = styled.div`

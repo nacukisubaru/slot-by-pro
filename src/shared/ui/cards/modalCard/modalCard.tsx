@@ -10,13 +10,18 @@ import { FC, ReactNode } from 'react';
 interface ModalCardProps {
 	children: ReactNode;
 	headerContent: ReactNode;
-	styles?: { height: string; width: string };
+	styles?: {
+		height: string;
+		width: string;
+	};
+	indentsCard?: boolean;
 }
 
 export const ModalCard: FC<ModalCardProps> = ({
 	children,
 	headerContent,
 	styles,
+	indentsCard = true,
 }) => {
 	const { closeModal } = useModal();
 
@@ -38,7 +43,9 @@ export const ModalCard: FC<ModalCardProps> = ({
 							></CloseIconButton>
 						</Flex>
 					</HeaderWrapper>
-					<ContentContainer>{children}</ContentContainer>
+					<ContentContainer $margins={indentsCard}>
+						{children}
+					</ContentContainer>
 				</BasicCard>
 			</CardContainer>
 		</Modal>

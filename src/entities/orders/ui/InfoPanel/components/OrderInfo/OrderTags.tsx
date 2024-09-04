@@ -10,18 +10,20 @@ const Title = withTypographyContainer(Typography);
 interface OrderTagsProps {
 	tags: string[];
 	forOrder?: boolean;
+	title?: string;
 }
 
 export const OrderTags: FC<OrderTagsProps> = ({
 	tags = [],
 	forOrder = false,
+	title = 'Теги',
 }) => {
 	const tagsForOrder = useAppSelector(selectTagsForOrderMap);
 	const tagsForPerson = useAppSelector(selectTagsForPersonMap);
 
 	return (
 		<>
-			<Title mode="small">Теги</Title>
+			<Title mode="small">{title}</Title>
 			<Flex $wrap="wrap" $gap="6px" $margin="0 0 10px 0">
 				{tags.map(tag => {
 					let tagColor: string | undefined = '';

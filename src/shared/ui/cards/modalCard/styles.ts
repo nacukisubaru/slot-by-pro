@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 interface CardContainerProps {
 	$width?: string;
@@ -17,8 +17,17 @@ export const HeaderWrapper = styled.div`
 	padding: 16px;
 `;
 
-export const ContentContainer = styled.div`
-	margin-right: 80px;
-	margin-left: 80px;
+interface ContentContainerProps {
+	$margins?: boolean;
+}
+
+export const ContentContainer = styled.div<ContentContainerProps>`
+	${props =>
+		props.$margins &&
+		css`
+			margin-right: 80px;
+			margin-left: 80px;
+		`};
+
 	padding: 16px;
 `;

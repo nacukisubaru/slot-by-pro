@@ -13,11 +13,13 @@ import { PaginationHook } from 'shared/lib/pagination';
 interface OrderDashboardProps {
 	children: ReactNode;
 	goToBooking?: boolean;
+	marginLeft?: boolean;
 }
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
 	children,
 	goToBooking = false,
+	marginLeft = true,
 }) => {
 	const { isOpen } = useOrderInfo();
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
@@ -33,7 +35,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 
 	return (
 		<Container>
-			<MarginLeft>{children}</MarginLeft>
+			<MarginLeft $left={marginLeft}>{children}</MarginLeft>
 			<OrderDetail
 				goToBookingBtn={goToBooking}
 				fetchData={fetchDataWithDispatch}
