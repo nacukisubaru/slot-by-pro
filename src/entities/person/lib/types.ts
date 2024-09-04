@@ -13,5 +13,5 @@ export interface PersonContextType {
 export type TSearchMode = 'searchByPhone' | 'searchByName';
 
 export type Filter = {
-	tags: string[];
+	tags?: string[];
 };

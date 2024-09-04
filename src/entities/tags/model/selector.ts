@@ -58,7 +58,7 @@ export const selectPersonTagsOptions = createSelector(
 
 export const selectOrderTagsNames = createSelector(
 	selectBase,
-	(state: TagsState): Map<string, Tag> => {
+	(state: TagsState): Map<string, string> => {
 		const map = new Map();
 		state.tagsForOrder.forEach(tag => {
 			map.set(tag.slug, tag.name);
@@ -70,7 +70,7 @@ export const selectOrderTagsNames = createSelector(
 
 export const selectPersonTagsNames = createSelector(
 	selectBase,
-	(state: TagsState): Map<string, Tag> => {
+	(state: TagsState): Map<string, string> => {
 		const map = new Map();
 		state.tagsForPerson.forEach(tag => {
 			map.set(tag.slug, tag.name);
