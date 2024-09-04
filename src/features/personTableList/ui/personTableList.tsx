@@ -8,6 +8,7 @@ import { getPerson } from 'entities/person/model/personThunk';
 import { selectPersonListLoader } from 'entities/person/model/selector';
 import { Tags } from 'entities/tags';
 import { useEffect, useState } from 'react';
+import { useModal } from 'shared/lib/modal';
 import { PaginationHook, usePaginationFilter } from 'shared/lib/pagination';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { GridRows, GridTable } from 'shared/ui/gridTable';
@@ -18,6 +19,7 @@ export const PersonTableList = () => {
 		undefined,
 	);
 	const { isLoading } = usePaginationFilter() as PaginationHook;
+	const { openModal } = useModal();
 
 	const persons = useAppSelector(selectPersons);
 	const loader = useAppSelector(selectPersonListLoader);
@@ -43,9 +45,10 @@ export const PersonTableList = () => {
 		setRows([{ rows: [{ cells: personsMap }] }]);
 	}, [persons]);
 
-	const selectPerson = (id: number) => {
+	const selectPerson = async (id: number) => {
 		setCurrentRowId(id);
-		dispatch(getPerson({ id }));
+		await dispatch(getPerson({ id }));
+		openModal();
 	};
 
 	return (

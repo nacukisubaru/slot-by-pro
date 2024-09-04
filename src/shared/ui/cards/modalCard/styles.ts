@@ -1,8 +1,13 @@
 import styled from 'styled-components';
 
-export const CardContainer = styled.div`
-	width: 595px;
-	height: 573px;
+interface CardContainerProps {
+	$width?: string;
+	$height?: string;
+}
+
+export const CardContainer = styled.div<CardContainerProps>`
+	width: ${props => props.$width || '595px'};
+	height: ${props => props.$height || '573px'};
 `;
 
 export const HeaderWrapper = styled.div`

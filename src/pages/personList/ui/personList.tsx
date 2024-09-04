@@ -4,6 +4,8 @@ import { PaginationFilterProvider } from 'shared/ui/pagination';
 import { DashboardContainer } from 'widgets/dashboardContainer';
 import { PersonFilterPanel } from 'widgets/personFilterPanel';
 import { Margin } from './styles';
+import { PersonModalCard } from 'widgets/personModalCard';
+import { ModalProvider } from 'shared/ui/modal';
 
 export const PersonList = () => {
 	return (
@@ -11,7 +13,10 @@ export const PersonList = () => {
 			<PaginationFilterProvider fetchData={getPersons}>
 				<PersonFilterPanel />
 				<Margin>
-					<PersonTableList />
+					<ModalProvider>
+						<PersonTableList />
+						<PersonModalCard />
+					</ModalProvider>
 				</Margin>
 			</PaginationFilterProvider>
 		</DashboardContainer>

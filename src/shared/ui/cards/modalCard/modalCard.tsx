@@ -10,14 +10,19 @@ import { FC, ReactNode } from 'react';
 interface ModalCardProps {
 	children: ReactNode;
 	headerContent: ReactNode;
+	styles?: { height: string; width: string };
 }
 
-export const ModalCard: FC<ModalCardProps> = ({ children, headerContent }) => {
+export const ModalCard: FC<ModalCardProps> = ({
+	children,
+	headerContent,
+	styles,
+}) => {
 	const { closeModal } = useModal();
 
 	return (
 		<Modal>
-			<CardContainer>
+			<CardContainer $width={styles?.width} $height={styles?.height}>
 				<BasicCard variant={'main'}>
 					<HeaderWrapper>
 						<Flex $justify="space-between">

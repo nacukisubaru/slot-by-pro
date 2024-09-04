@@ -75,7 +75,12 @@ export const FilterManager: FC<FilterManagerProps> = ({
 
 			isCalledSetDateRange.current = true;
 		}
-	}, [setDateRange, getOrdersByCurrentDate, fetchDataWithDispatch, dateFilter]);
+	}, [
+		setDateRange,
+		getOrdersByCurrentDate,
+		fetchDataWithDispatch,
+		dateFilter,
+	]);
 
 	const resetAllFilters = () => {
 		let newFilters: Filter = {};
