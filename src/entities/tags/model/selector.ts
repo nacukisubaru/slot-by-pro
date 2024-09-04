@@ -116,7 +116,6 @@ export const selectOrderTagsSlugNamesMap = createSelector(
 	},
 );
 
-
 export const selectPersonTagsSlugNamesMap = createSelector(
 	selectBase,
 	(state: TagsState) => {

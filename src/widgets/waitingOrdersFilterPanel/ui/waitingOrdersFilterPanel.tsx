@@ -48,12 +48,12 @@ export const WaitingOrdersFilterPanel = () => {
 					changeTags={changeTags}
 				/>
 			</FilterCard>
-			<FilterManager 
+			<FilterManager
 				dateFilter={{
 					start: 'dt_start__gte',
-					end: 'dt_end__lte'
+					end: 'dt_end__lte',
 				}}
-				filterTagsNames={namesMap} 
+				filterTagsNames={namesMap}
 			/>
 		</ModalProvider>
 	);

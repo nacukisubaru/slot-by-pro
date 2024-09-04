@@ -41,10 +41,10 @@ export const OrdersTableList = () => {
 										<OrderTime order={order} />,
 										<OrderParticipants order={order} />,
 										<OrderResources order={order} />,
-										<Tags 
-											tags={order.tags} 
-											tagsFor={'order'} 
-											currentEntityId={order.id} 
+										<Tags
+											tags={order.tags}
+											tagsFor={'order'}
+											currentEntityId={order.id}
 										/>,
 										<OrderNotesMarker order={order} />,
 									],

@@ -9,14 +9,14 @@ interface OrderTagsFilterProps {
 	tagsOptions: any;
 	selectedTagsOptions: any;
 	changeTags: any;
-    label: string;
+	label: string;
 }
 
 export const SelectTags: FC<OrderTagsFilterProps> = ({
 	tagsOptions,
 	selectedTagsOptions,
 	changeTags,
-    label = 'Теги бронирования'
+	label = 'Теги бронирования',
 }) => {
 	return (
 		<MarginBottom>

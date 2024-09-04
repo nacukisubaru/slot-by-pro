@@ -26,10 +26,10 @@ export const OrderWaitingList = () => {
 					<OrderPerson person={order.person} />,
 					<OrderTime order={order} />,
 					<OrderVisitDate order={order} />,
-					<Tags 
-						tags={order.tags} 
-						tagsFor={'order'} 
-						currentEntityId={order.id} 
+					<Tags
+						tags={order.tags}
+						tagsFor={'order'}
+						currentEntityId={order.id}
 					/>,
 					<OrderNotesMarker order={order} />,
 				],

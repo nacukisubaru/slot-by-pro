@@ -28,7 +28,7 @@ const personSlice = createSlice({
 				} else {
 					state.persons = persons;
 				}
-				
+
 				state.loading = false;
 			})
 			.addCase(getPersons.rejected, (state, action) => {

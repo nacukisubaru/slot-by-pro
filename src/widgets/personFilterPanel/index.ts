@@ -1,1 +1,1 @@
-export { PersonFilterPanel } from "./ui/personFilterPanel";
+export { PersonFilterPanel } from './ui/personFilterPanel';

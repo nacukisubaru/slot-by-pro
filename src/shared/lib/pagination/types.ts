@@ -1,4 +1,3 @@
-
 export interface ResultObject {
 	name: string;
 	id: string[];

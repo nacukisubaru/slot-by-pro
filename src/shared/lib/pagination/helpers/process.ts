@@ -1,4 +1,3 @@
-
 import { Filters, ResultObject, TNameMap } from '../types';
 
 export function processFilters(

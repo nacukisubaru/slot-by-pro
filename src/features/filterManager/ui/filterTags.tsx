@@ -4,14 +4,13 @@ import { PaginationHook, TNameMapValue } from 'shared/lib/pagination';
 import { FC } from 'react';
 
 interface FilterTagsProps {
-    names: Map<string, TNameMapValue>;
+	names: Map<string, TNameMapValue>;
 }
 
-export const FilterTags: FC<FilterTagsProps> = ({
-    names
-}) => {
+export const FilterTags: FC<FilterTagsProps> = ({ names }) => {
 	const filters = usePaginationFilter()?.filters as Filters;
-	const { resetFilters, processFilters } = usePaginationFilter() as PaginationHook;
+	const { resetFilters, processFilters } =
+		usePaginationFilter() as PaginationHook;
 
 	const resetFilter = (filterIds: any[]) => () => {
 		filterIds.forEach(filterId => {

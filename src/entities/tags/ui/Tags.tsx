@@ -8,12 +8,16 @@ import { TagCard } from 'shared/ui/cards/tagCard';
 import { Flex } from 'shared/ui/flex';
 
 interface TagsProps {
-	tags: string[],
-	tagsFor: "person" | "order",
-	currentEntityId: number
+	tags: string[];
+	tagsFor: 'person' | 'order';
+	currentEntityId: number;
 }
 
-export const Tags: FC<TagsProps> = ({ tags, tagsFor = "order", currentEntityId }) => {
+export const Tags: FC<TagsProps> = ({
+	tags,
+	tagsFor = 'order',
+	currentEntityId,
+}) => {
 	const tagsForOrder = useAppSelector(selectTagsForOrderMap);
 	const tagsForPerson = useAppSelector(selectTagsForPersonMap);
 
@@ -24,7 +28,7 @@ export const Tags: FC<TagsProps> = ({ tags, tagsFor = "order", currentEntityId }
 	const [tagsMap, setTagsMap] = useState<Map<string, string> | undefined>();
 
 	useEffect(() => {
-		if (tagsFor === "order") {
+		if (tagsFor === 'order') {
 			setTagsMap(tagsForOrder);
 		} else {
 			setTagsMap(tagsForPerson);
@@ -32,13 +36,13 @@ export const Tags: FC<TagsProps> = ({ tags, tagsFor = "order", currentEntityId }
 	}, [tagsFor]);
 
 	useEffect(() => {
-		if (tagsFor === "person") {
+		if (tagsFor === 'person') {
 			setSelectedId(selectedPersonId);
 		}
 	}, [selectedPersonId, tagsFor]);
 
 	useEffect(() => {
-		if (tagsFor === "order") {
+		if (tagsFor === 'order') {
 			setSelectedId(selectedOrderId);
 		}
 	}, [selectedOrderId, tagsFor]);
@@ -52,11 +56,7 @@ export const Tags: FC<TagsProps> = ({ tags, tagsFor = "order", currentEntityId }
 				return (
 					<TagCard
 						key={tag}
-						name={
-							index === 3
-								? `+${String(tags.length - 3)}`
-								: tag
-						}
+						name={index === 3 ? `+${String(tags.length - 3)}` : tag}
 						variant={index === 3 ? 'secondary' : 'default'}
 						border={
 							index !== 3
@@ -68,7 +68,8 @@ export const Tags: FC<TagsProps> = ({ tags, tagsFor = "order", currentEntityId }
 						outputCloseButton={false}
 						typographyProps={{
 							colorVariant:
-								index === 3 && selectedEntityId !== currentEntityId
+								index === 3 &&
+								selectedEntityId !== currentEntityId
 									? 'main'
 									: 'default',
 							isBold: index === 3,

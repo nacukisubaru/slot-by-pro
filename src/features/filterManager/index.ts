@@ -1,1 +1,1 @@
-export { FilterManager } from "./ui/filterManager";
+export { FilterManager } from './ui/filterManager';

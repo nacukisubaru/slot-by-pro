@@ -1,1 +1,1 @@
-export { SelectTags } from "./selectTags";
+export { SelectTags } from './selectTags';

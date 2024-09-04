@@ -1,7 +1,9 @@
+import { OrderPerson } from 'entities/orders';
 import {
-	OrderPerson,
-} from 'entities/orders';
-import { PersonLastVisit, PersonNotesMarker, selectPersons } from 'entities/person';
+	PersonLastVisit,
+	PersonNotesMarker,
+	selectPersons,
+} from 'entities/person';
 import { getPerson } from 'entities/person/model/personThunk';
 import { selectPersonListLoader } from 'entities/person/model/selector';
 import { Tags } from 'entities/tags';
@@ -33,7 +35,7 @@ export const PersonTableList = () => {
 						tagsFor={'person'}
 						currentEntityId={person.id}
 					/>,
-					<PersonNotesMarker person={person} />
+					<PersonNotesMarker person={person} />,
 				],
 			};
 		});
@@ -44,7 +46,7 @@ export const PersonTableList = () => {
 	const selectPerson = (id: number) => {
 		setCurrentRowId(id);
 		dispatch(getPerson({ id }));
-	}
+	};
 
 	return (
 		<GridTable

@@ -23,7 +23,7 @@ export const OrderFilterPanel = () => {
 	const resourcesNames = useAppSelector(selectResourcesNames);
 	const placesNames = useAppSelector(selectPlacesNames);
 	const tagsNames = useAppSelector(selectOrderTagsNames);
-	
+
 	const {
 		filters,
 		resourcesOptions,
@@ -129,12 +129,12 @@ export const OrderFilterPanel = () => {
 				</MarginBottom>
 			</FilterCard>
 
-			<FilterManager 
+			<FilterManager
 				dateFilter={{
 					start: 'dt_start__gte',
-					end: 'dt_end__lte'
-				}} 
-				filterTagsNames={nameMap}				
+					end: 'dt_end__lte',
+				}}
+				filterTagsNames={nameMap}
 			/>
 		</ModalProvider>
 	);
