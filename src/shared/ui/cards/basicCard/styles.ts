@@ -52,6 +52,8 @@ export const Card = styled.div<CardProps>`
 			border-radius: 24px;
 		`}
 
+	padding: ${props => props.$padding || 'initial'};
+
 	width: ${props => (props.$fitContent ? 'fit-content' : 'initial')};
 	background: ${props => getVariant(props.$variant)};
 `;

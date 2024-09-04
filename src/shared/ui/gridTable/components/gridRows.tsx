@@ -25,6 +25,10 @@ export const GridRows: FC<GridRowsProps> = ({
 		columnSize: 1,
 		trackSize: 3,
 	},
+	gridStyles = {
+		rowsHeight: '',
+		rowCardColor: '',
+	},
 	specificColumnSizes,
 }) => {
 	const handleClickByRowCard = (id: number) => () => {
@@ -51,6 +55,7 @@ export const GridRows: FC<GridRowsProps> = ({
 									onClick={handleClickByRowCard(cell.id)}
 									key={rowIndex}
 									$selected={selectedRowId === cell.id}
+									$bgColor={gridStyles.rowCardColor}
 								>
 									<GridContainer
 										$columns={

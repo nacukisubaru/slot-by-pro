@@ -16,6 +16,10 @@ export const GridTable: FC<GridTableProps> = ({
 		columnSize: 1,
 		trackSize: 3,
 	},
+	gridStyles = {
+		rowsHeight: '',
+		rowCardColor: '',
+	},
 	specificColumnSizes,
 	selectedRowId = undefined,
 	isLoadingBottom = false,
@@ -25,7 +29,7 @@ export const GridTable: FC<GridTableProps> = ({
 }) => {
 	return (
 		<Container>
-			<Rows>
+			<Rows $rowsHeight={gridStyles.rowsHeight}>
 				{headers && <TableHeader headers={headers} />}
 				<GridRowsWithLoader
 					isLoading={isLoading}
@@ -33,6 +37,7 @@ export const GridTable: FC<GridTableProps> = ({
 					tableRows={tableRows}
 					columnCount={columnCount}
 					gridSettings={gridSettings}
+					gridStyles={gridStyles}
 					specificColumnSizes={specificColumnSizes}
 					selectedRowId={selectedRowId}
 					onClickOnCard={onClickOnCard}

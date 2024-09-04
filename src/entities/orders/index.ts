@@ -16,6 +16,7 @@ export {
 	toWaitingList,
 	toEndVisitOrder,
 	toCancelBooking,
+	getOrdersByPerson,
 } from './model/ordersThunk';
 
 // selectors
@@ -70,6 +71,7 @@ export { OrderVisitDate } from './ui/ordersTableColumns/orderVisitDate/orderVisi
 export { OrderTagsFilter } from './ui/orderFilters/components/orderTagsFilter';
 export { OrderResourcesGuestsFilters } from './ui/orderFilters/components/orderResourcesGuestsFilters';
 export { OrderCheckboxFilters } from './ui/orderFilters/components/orderCheckboxFilters';
+export { OrderStatus } from './ui/ordersTableColumns/orderStatus/orderStatus';
 
 // types
 export type { Filter } from './model/types';

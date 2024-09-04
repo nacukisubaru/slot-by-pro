@@ -202,3 +202,20 @@ export const getWaitingOrders = createAsyncThunk<OrdersResponce, Filter>(
 		});
 	},
 );
+
+export const getOrdersByPerson = createAsyncThunk<
+	OrdersResponce,
+	{ personId: number }
+>(
+	'getOrdersByPerson',
+	async (params, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders`,
+			params,
+			rejectWithValue,
+		});
+	},
+	{
+		getPendingMeta: params => params,
+	},
+);

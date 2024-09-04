@@ -17,7 +17,7 @@ export const TagCard: FC<TagCardProps> = ({
 	return (
 		<BasicCard
 			fitContent={true}
-			border={border}
+			styles={{ border }}
 			variant={variant}
 			isRoundedCorners={true}
 		>

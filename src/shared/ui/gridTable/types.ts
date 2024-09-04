@@ -7,6 +7,7 @@ export interface GridRowsProps extends WithPreloaderHOC {
 	onScrollEnd?: () => void;
 	specificColumnSizes?: ColumnSize[];
 	gridSettings?: GridSetting;
+	gridStyles?: GridStyles;
 	columnCount: number;
 	selectedRowId?: number;
 	isLoadingBottom: boolean;
@@ -17,8 +18,13 @@ export interface GridTableProps extends GridRowsProps {
 	isLoading: boolean;
 }
 
+interface GridStyles {
+	rowsHeight?: string;
+	rowCardColor?: string;
+}
+
 interface GridSetting {
-	moreSpaceForLastColumn: boolean;
+	moreSpaceForLastColumn?: boolean;
 	columnSize: number;
 	trackSize?: number;
 }
@@ -57,4 +63,5 @@ export interface TableHeaderProps {
 
 export interface CardProps {
 	$selected: boolean;
+	$bgColor?: string;
 }

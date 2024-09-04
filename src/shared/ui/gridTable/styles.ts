@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { CardProps, RowContainerProps } from './types';
 import {
 	DEFAULT_BG_COLOR,
@@ -41,9 +41,9 @@ export const Cell = styled.div`
 	cursor: pointer;
 `;
 
-export const Rows = styled.div`
+export const Rows = styled.div<{ $rowsHeight?: string }>`
 	overflow: auto;
-	height: 83vh;
+	height: ${props => props.$rowsHeight || '83vh'};
 `;
 
 export const Card = styled.div<CardProps>`
@@ -56,6 +56,12 @@ export const Card = styled.div<CardProps>`
 	padding: 0 16px;
 	margin-bottom: 16px;
 	box-sizing: border-box;
+
+	${props =>
+		props.$bgColor &&
+		css`
+			background: ${props.$bgColor};
+		`};
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
 		width: fit-content;

@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components';
 import { TypographyTextProps } from './types';
 import { FULL_SLOT, MAIN_TEXT_COLOR, TEXT_COLOR } from 'shared/consts';
+import { HOST } from 'shared/consts/https';
 
 export const TypographyText = styled.p<TypographyTextProps>`
 	font-family: Open Sans;
@@ -52,6 +53,15 @@ export const TypographyText = styled.p<TypographyTextProps>`
 			overflow: hidden;
 			text-overflow: ellipsis;
 		`}
+
+	${props =>
+		props.$icon &&
+		css`
+			&:before {
+				content: url(${HOST + props.$icon});
+				margin-right: 5px;
+			}
+		`};
 
 	user-select: none;
 	-webkit-user-select: none;

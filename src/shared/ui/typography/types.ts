@@ -17,6 +17,7 @@ export interface TypographyProps
 	truncate?: boolean;
 	whiteSpace?: string;
 	pointer?: boolean;
+	icon?: string;
 }
 
 export interface TypographyTextProps {
@@ -26,6 +27,7 @@ export interface TypographyTextProps {
 	$truncate?: boolean;
 	$whiteSpace?: string;
 	$pointer?: boolean;
+	$icon?: string;
 }
 
 export type TMode = 'small' | 'medium' | 'large' | 'h3' | 'h2' | 'h1';
