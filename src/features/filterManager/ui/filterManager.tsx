@@ -62,7 +62,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
 				page: 1,
 			});
 		}
-	}, [fetchDataWithDispatch]);
+	}, [fetchDataWithDispatch, dateFilter]);
 
 	useEffect(() => {
 		if (!isCalledSetDateRange.current) {
@@ -75,7 +75,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
 
 			isCalledSetDateRange.current = true;
 		}
-	}, [setDateRange, getOrdersByCurrentDate, dateFilter]);
+	}, [setDateRange, getOrdersByCurrentDate, fetchDataWithDispatch, dateFilter]);
 
 	const resetAllFilters = () => {
 		let newFilters: Filter = {};

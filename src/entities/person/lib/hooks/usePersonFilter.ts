@@ -53,7 +53,7 @@ export const usePersonFilter = () => {
 				setTagsOptions([]);
 			}
 		}
-	}, [filters]);
+	}, [filters, tagsSlugsMap]);
 
 	return {
 		filters,

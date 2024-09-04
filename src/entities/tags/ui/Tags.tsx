@@ -33,7 +33,7 @@ export const Tags: FC<TagsProps> = ({
 		} else {
 			setTagsMap(tagsForPerson);
 		}
-	}, [tagsFor]);
+	}, [tagsFor, tagsForOrder, tagsForPerson]);
 
 	useEffect(() => {
 		if (tagsFor === 'person') {
