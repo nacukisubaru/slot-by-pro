@@ -94,7 +94,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
         <FilterPanel>
             <BasicCard variant={'main'}>
                 <CardContent>
-                    <Flex $alignItems="center" $gap="42px" $height="35px">
+                    <Flex $alignItems="center" $gap="42px" $minHeight='40px'>
                         {dateFilter?.start && dateFilter?.end && (
                             <DatePickerRange
                                 selectRange={getOrdersByDates}
