@@ -6,7 +6,7 @@ import { OrderTags } from 'entities/orders/ui/InfoPanel/components/OrderInfo/Ord
 import { OrderDashboard } from 'widgets/orderDashboard';
 import { PersonVisitOrders } from 'features/orders/personVisitOrders';
 import { useEffect } from 'react';
-import { getOrdersByPerson } from 'entities/orders';
+import { getOrdersByPerson, OrderPersonNotes } from 'entities/orders';
 
 export const PersonModalCard = () => {
 	const person = useAppSelector(selectPerson);
@@ -32,7 +32,14 @@ export const PersonModalCard = () => {
 						title="Теги к карточке гостя"
 					/>
 				)}
+
 				<PersonVisitOrders title="История визитов" />
+
+				<OrderPersonNotes
+					person={person}
+					variant={'default'}
+					title="Комментарий к карточке гостя"
+				/>
 			</OrderDashboard>
 		</ModalCard>
 	);

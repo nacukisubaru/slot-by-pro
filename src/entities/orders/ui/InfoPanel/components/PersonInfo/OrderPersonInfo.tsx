@@ -2,7 +2,8 @@ import { BasicCard } from 'shared/ui/cards/basicCard';
 import { Typography, withTypographyContainer } from 'shared/ui/typography';
 import { FC } from 'react';
 import { OrderPersonInfoProps } from '../../types/props';
-import { AdditionalContent, Content, SubContent } from './styles';
+import { Content, SubContent } from './styles';
+import { OrderPersonNotes } from './OrderPersonNotes';
 
 const EnhancedTypography = withTypographyContainer(Typography);
 
@@ -26,18 +27,7 @@ export const OrderPersonInfo: FC<OrderPersonInfoProps> = ({ person }) => {
 					</EnhancedTypography>
 				</SubContent>
 
-				{person.notes && (
-					<>
-						<EnhancedTypography mode="small">
-							Комментарий из карточки гостя
-						</EnhancedTypography>
-						<BasicCard variant="main">
-							<AdditionalContent>
-								<Typography>{person.notes}</Typography>
-							</AdditionalContent>
-						</BasicCard>
-					</>
-				)}
+				<OrderPersonNotes person={person} variant={'main'} />
 			</Content>
 		</BasicCard>
 	);

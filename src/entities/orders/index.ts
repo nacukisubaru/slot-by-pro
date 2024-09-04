@@ -72,6 +72,7 @@ export { OrderTagsFilter } from './ui/orderFilters/components/orderTagsFilter';
 export { OrderResourcesGuestsFilters } from './ui/orderFilters/components/orderResourcesGuestsFilters';
 export { OrderCheckboxFilters } from './ui/orderFilters/components/orderCheckboxFilters';
 export { OrderStatus } from './ui/ordersTableColumns/orderStatus/orderStatus';
+export { OrderPersonNotes } from './ui/InfoPanel/components/PersonInfo/OrderPersonNotes';
 
 // types
 export type { Filter } from './model/types';
