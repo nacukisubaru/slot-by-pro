@@ -8,13 +8,15 @@ import { SearchContainer } from './styles';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { Typography } from 'shared/ui/typography';
 import { usePaginationFilter } from 'shared/lib/pagination';
+import { PaginationHook } from 'shared/lib/pagination';
 
 interface PersonBookHeaderProps {}
 
 export const PersonBookHeader: FC<PersonBookHeaderProps> = () => {
 	const { setOpenPersonBook, setSearchMode, searchMode, isOpenPersonBook } =
 		usePerson();
-	const { fetchDataWithDispatch, filters } = usePaginationFilter();
+	const { fetchDataWithDispatch, filters } =
+		usePaginationFilter() as PaginationHook;
 	const [isResetSearch, resetSearchInput] = useState(false);
 
 	const closePersonBook = () => {

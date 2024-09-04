@@ -28,7 +28,7 @@ import { PersonData } from 'entities/person';
 import { useClientForm } from '../lib/hooks/useClientForm';
 import { FormValues } from '../types';
 import { Typography } from 'shared/ui/typography';
-import { usePaginationFilter } from 'shared/lib/pagination';
+import { usePaginationFilter, PaginationHook } from 'shared/lib/pagination';
 
 export const BookingClientForm = () => {
 	const {
@@ -43,7 +43,8 @@ export const BookingClientForm = () => {
 	const dispatch = useAppDispatch();
 	const { person, searchMode, setOpenPersonBook, setSearchMode, setPerson } =
 		usePerson();
-	const { fetchDataWithDispatch, filters } = usePaginationFilter();
+	const { fetchDataWithDispatch, filters } =
+		usePaginationFilter() as PaginationHook;
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const persons = useAppSelector(selectPersons);
 	const orderDetail = useAppSelector(selectOrderDetail);

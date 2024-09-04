@@ -1,12 +1,7 @@
 import { useContext } from 'react';
 import { PaginationFilterContext } from '../helpers/context';
+import { PaginationHook } from '../types';
 
-export const usePaginationFilter = () => {
-	const context = useContext(PaginationFilterContext);
-	if (!context) {
-		throw new Error(
-			'usePaginationFilter must be used within an PaginationFilterProvider',
-		);
-	}
-	return context;
+export const usePaginationFilter = (): PaginationHook | undefined => {
+	return useContext(PaginationFilterContext);
 };

@@ -1,6 +1,7 @@
 import { deselectOrderId, useOrderInfo } from 'entities/orders';
 import { FC, useEffect, useState } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
+import { PaginationHook } from 'shared/lib/pagination';
 import { useAppDispatch } from 'shared/lib/store';
 import { GridTable } from 'shared/ui/gridTable';
 import { GridTableProps } from 'shared/ui/gridTable/types';
@@ -12,7 +13,7 @@ export const OrderGridTable: FC<
 	>
 > = props => {
 	const dispatch = useAppDispatch();
-	const { loadMore, isLoading } = usePaginationFilter();
+	const { loadMore, isLoading } = usePaginationFilter() as PaginationHook;
 	const { open, close, setSelectedId, isOpen } = useOrderInfo();
 
 	const [currentRowId, setCurrentRowId] = useState<number | undefined>(

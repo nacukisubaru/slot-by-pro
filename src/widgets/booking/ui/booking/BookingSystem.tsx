@@ -5,10 +5,13 @@ import { getPersons, PersonBook, usePerson } from 'entities/person';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
 import { HallmapManager } from 'features/hallmapManager';
 import { useLocation } from 'react-router-dom';
+import { FC } from 'react';
+import { BookingProps } from '../types';
 
-export const BookingSystem = () => {
+export const BookingSystem: FC<BookingProps> = props => {
 	const { isOpenPersonBook } = usePerson();
 	const { pathname } = useLocation();
+
 	return (
 		<PaginationFilterProvider fetchData={getPersons}>
 			<PersonBook />
@@ -21,7 +24,7 @@ export const BookingSystem = () => {
 					sendRequestToGetResources={pathname !== '/'}
 				/>
 			</FlexContainer>
-			<BookingPanel />
+			<BookingPanel {...props} />
 		</PaginationFilterProvider>
 	);
 };

@@ -1,13 +1,7 @@
-import { Filter } from 'entities/orders';
-import { TNameMap } from '../types';
-
-interface ResultObject {
-	name: string;
-	id: string[];
-}
+import { Filters, ResultObject, TNameMap } from '../types';
 
 export function processFilters(
-	filters: Filter,
+	filters: Filters,
 	nameMap: TNameMap,
 ): ResultObject[] {
 	const result: ResultObject[] = [];
@@ -24,8 +18,8 @@ export function processFilters(
 			const gteKey = `${baseKey}__gte`;
 			const lteKey = `${baseKey}__lte`;
 
-			const gteValue = filters[gteKey as keyof Filter];
-			const lteValue = filters[lteKey as keyof Filter];
+			const gteValue = filters[gteKey as keyof Filters];
+			const lteValue = filters[lteKey as keyof Filters];
 
 			const displayName = nameMap.get(gteKey) || nameMap.get(lteKey);
 
@@ -56,7 +50,7 @@ export function processFilters(
 			continue;
 		}
 
-		const value = filters[key as keyof Filter] as string;
+		const value = filters[key as keyof Filters] as string;
 		if (value) {
 			const displayName = nameMap.get(key);
 			if (!displayName) continue;

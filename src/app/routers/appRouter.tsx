@@ -1,4 +1,5 @@
 import { PreloaderContainer } from 'app/routers/styles';
+import { PersonList } from 'pages/personList';
 import { WaitingList } from 'pages/waitingList';
 import { lazy, Suspense } from 'react';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
@@ -77,6 +78,20 @@ export const AppRouter = () => {
 					}
 				>
 					<WaitingList />
+				</Suspense>
+			),
+		},
+		{
+			path: '/contact-book',
+			element: (
+				<Suspense
+					fallback={
+						<PreloaderContainer>
+							<Preloader />
+						</PreloaderContainer>
+					}
+				>
+					<PersonList />
 				</Suspense>
 			),
 		},

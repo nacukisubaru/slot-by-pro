@@ -2,7 +2,8 @@ import { useCallback, useState } from 'react';
 import { useAppDispatch } from 'shared/lib/store';
 import { getPageFromNext } from '../helpers/pageHelper';
 import { AsyncThunkAction } from '@reduxjs/toolkit';
-import { Filters, PaginationHook, TResetFilterParams } from './types';
+import { Filters, PaginationHook, TResetFilterParams } from '../types';
+import { processFilters } from '../helpers/process';
 
 export function usePagination(
 	fetchData: (filters: Filters) => AsyncThunkAction<any, any, any>,
@@ -79,5 +80,6 @@ export function usePagination(
 		fetchDataWithDispatch,
 		loadMore,
 		resetFilters,
+		processFilters,
 	};
 }

@@ -62,7 +62,6 @@ export {
 export { OrderParticipants } from './ui/ordersTableColumns/orderParticipants/orderParticipants';
 export { OrderPerson } from './ui/ordersTableColumns/orderPerson/orderPerson';
 export { OrderResources } from './ui/ordersTableColumns/orderResources/orderResources';
-export { OrderTags } from './ui/ordersTableColumns/orderTags/orderTags';
 export { OrderTime } from './ui/ordersTableColumns/orderTime/orderTime';
 export { OrderNotesMarker } from './ui/ordersTableColumns/orderNotesMarker/orderNotesMarker';
 export { OrderInfo } from './ui/InfoPanel/components/OrderInfo/OrderInfo';

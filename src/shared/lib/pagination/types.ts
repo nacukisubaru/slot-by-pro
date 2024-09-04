@@ -1,3 +1,8 @@
+export interface ResultObject {
+	name: string;
+	id: string[];
+}
+
 export interface FetchResponse {
 	payload: Payload;
 }
@@ -34,4 +39,9 @@ export interface PaginationHook {
 	fetchDataWithDispatch: (filtersParam?: Filters) => void;
 	loadMore: () => void;
 	resetFilters: TResetFiltersFunc;
+	processFilters: (filters: Filters, nameMap: TNameMap) => ResultObject[];
 }
+
+export type TNameMapValue = { name: string; namesMap?: Map<string, string> };
+
+export type TNameMap = Map<string, TNameMapValue>;

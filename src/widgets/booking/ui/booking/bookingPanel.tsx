@@ -12,8 +12,10 @@ import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
 import { Checkbox } from 'shared/ui/checkbox';
 import { Typography } from 'shared/ui/typography';
+import { FC } from 'react';
+import { BookingProps } from '../types';
 
-export const BookingPanel = () => {
+export const BookingPanel: FC<BookingProps> = props => {
 	return (
 		<Panel height={'97vh'}>
 			<Header />
@@ -28,7 +30,7 @@ export const BookingPanel = () => {
 							<Typography>Ручное бронирование</Typography>
 						</Checkbox>
 					</Content>
-					<Footer />
+					<Footer {...props} />
 				</ClientFormProvider>
 			</BookingSlotsProvider>
 		</Panel>

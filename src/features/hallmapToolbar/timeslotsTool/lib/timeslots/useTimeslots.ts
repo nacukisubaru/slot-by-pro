@@ -53,7 +53,10 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		if (!timeslotItem[0].is_open) {
 			dispatch(openSlots({ hours }));
 			dispatch(
-				getOrdersByDateTime({ dt_start: timeslotItem[0].dt_start, status: 'appointed' }),
+				getOrdersByDateTime({
+					dt_start: timeslotItem[0].dt_start,
+					status: 'appointed',
+				}),
 			);
 		}
 	};

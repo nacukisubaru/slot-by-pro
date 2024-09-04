@@ -15,6 +15,7 @@ interface Flex {
 	$cursor?: string;
 	$color?: string;
 	$wrap?: string;
+	$minHeight?: string;
 }
 
 export const Flex = styled.div<Flex>`
@@ -32,4 +33,5 @@ export const Flex = styled.div<Flex>`
 	bottom: ${props => props.$bottom || 'initial'};
 	position: ${props => props.$position || 'initial'};
 	cursor: ${props => props.$cursor || 'initial'};
+	min-height: ${props => props.$minHeight || 'initial'};
 `;

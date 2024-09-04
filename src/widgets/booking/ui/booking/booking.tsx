@@ -1,16 +1,18 @@
 import { Modal } from 'shared/ui/modal';
 import { BasicCard } from 'shared/ui/cards/basicCard';
 import { GridContainer } from './styles';
-import { BookingSystem } from './BookingSystem';
 import { PersonBookProvider } from 'entities/person';
+import { FC } from 'react';
+import { BookingSystem } from './BookingSystem';
+import { BookingProps } from '../types';
 
-export const Booking = () => {
+export const Booking: FC<BookingProps> = props => {
 	return (
 		<Modal>
 			<BasicCard isRoundedCorners={false} variant={'secondary'}>
 				<GridContainer>
 					<PersonBookProvider>
-						<BookingSystem />
+						<BookingSystem {...props} />
 					</PersonBookProvider>
 				</GridContainer>
 			</BasicCard>
