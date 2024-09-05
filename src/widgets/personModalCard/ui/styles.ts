@@ -7,3 +7,8 @@ export const MarginRightAuto = styled.div`
 export const MarginBottom = styled.div`
 	margin-bottom: 32px;
 `;
+
+export const Content = styled.div`
+	overflow-y: auto;
+	height: 85vh;
+`;

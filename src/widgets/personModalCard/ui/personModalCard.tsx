@@ -14,7 +14,7 @@ import { getOrdersByPerson, OrderPersonNotes } from 'entities/orders';
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
-import { MarginBottom } from './styles';
+import { Content, MarginBottom } from './styles';
 import { useModal } from 'shared/lib/modal';
 
 interface PersonModalCardProps {
@@ -45,7 +45,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 	return (
 		<ModalCard
 			headerContent={<PersonModalHeader person={person} />}
-			styles={{ width: '828px', height: '889px' }}
+			styles={{ width: '828px', height: '910px' }}
 			indentsCard={false}
 			onClose={onCloseModal}
 		>
@@ -55,40 +55,42 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 				includePenButtonInOrderDetail={false}
 				maxHeightOrderDetail={'80vh'}
 			>
-				<MarginBottom>
-					<PersonFieldsRowInfo person={person} />
-				</MarginBottom>
+				<Content>
+					<MarginBottom>
+						<PersonFieldsRowInfo person={person} />
+					</MarginBottom>
 
-				<MarginBottom>
-					{person && person.tags.length > 0 && (
-						<OrderTags
-							tags={person.tags}
-							forOrder={false}
-							title="Теги к карточке гостя"
+					<MarginBottom>
+						{person && person.tags.length > 0 && (
+							<OrderTags
+								tags={person.tags}
+								forOrder={false}
+								title="Теги к карточке гостя"
+							/>
+						)}
+					</MarginBottom>
+
+					<MarginBottom>
+						<PersonVisitOrders title="История визитов" />
+					</MarginBottom>
+
+					<MarginBottom>
+						<OrderPersonNotes
+							person={person}
+							variant={'default'}
+							title="Комментарий к карточке гостя"
 						/>
-					)}
-				</MarginBottom>
+					</MarginBottom>
 
-				<MarginBottom>
-					<PersonVisitOrders title="История визитов" />
-				</MarginBottom>
-
-				<MarginBottom>
-					<OrderPersonNotes
-						person={person}
-						variant={'default'}
-						title="Комментарий к карточке гостя"
-					/>
-				</MarginBottom>
-
-				<div>
-					<Flex $justify="center" $direction="column" $gap="10px">
-						<ButtonContained onClick={book}>
-							Забронировать
-						</ButtonContained>
-						<ButtonText color={'danger'} onClick={onCloseModal}>Отменить</ButtonText>
-					</Flex>
-				</div>
+					<div>
+						<Flex $justify="center" $direction="column" $gap="10px">
+							<ButtonContained onClick={book}>
+								Забронировать
+							</ButtonContained>
+							<ButtonText color={'danger'} onClick={onCloseModal}>Отменить</ButtonText>
+						</Flex>
+					</div>
+				</Content>
 			</OrderDashboard>
 		</ModalCard>
 	);
