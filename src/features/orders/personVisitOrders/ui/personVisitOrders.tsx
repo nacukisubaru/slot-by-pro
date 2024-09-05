@@ -53,6 +53,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 					gridStyles={{
 						rowsHeight: '300px',
 						rowCardColor: SECONDARY_BG_COLOR,
+						rowPadding: '5px',
 					}}
 				/>
 			</BasicCard>

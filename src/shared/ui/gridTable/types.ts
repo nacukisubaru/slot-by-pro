@@ -21,6 +21,7 @@ export interface GridTableProps extends GridRowsProps {
 interface GridStyles {
 	rowsHeight?: string;
 	rowCardColor?: string;
+	rowPadding?: string;
 }
 
 interface GridSetting {
@@ -54,6 +55,7 @@ export interface RowContainerProps {
 	$columnSize: number;
 	$trackSize?: number;
 	$specificColumnSizes?: ColumnSize[];
+	$padding?: string;
 }
 
 export interface TableHeaderProps {

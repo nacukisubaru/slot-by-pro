@@ -19,6 +19,7 @@ export const GridTable: FC<GridTableProps> = ({
 	gridStyles = {
 		rowsHeight: '',
 		rowCardColor: '',
+		rowPadding: '',
 	},
 	specificColumnSizes,
 	selectedRowId = undefined,
