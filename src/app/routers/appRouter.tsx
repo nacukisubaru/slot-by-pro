@@ -1,5 +1,5 @@
 import { PreloaderContainer } from 'app/routers/styles';
-import { PersonList } from 'pages/personList';
+import { ContactBook } from 'pages/contactBook/ui/contactBook';
 import { WaitingList } from 'pages/waitingList';
 import { lazy, Suspense } from 'react';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
@@ -91,7 +91,7 @@ export const AppRouter = () => {
 						</PreloaderContainer>
 					}
 				>
-					<PersonList />
+					<ContactBook />
 				</Suspense>
 			),
 		},

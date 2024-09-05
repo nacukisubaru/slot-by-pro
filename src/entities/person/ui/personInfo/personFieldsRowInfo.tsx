@@ -10,13 +10,15 @@ export const PersonFieldsRowInfo: FC<{ person?: Person | null }> = ({
 		<Flex $gap="8px">
 			{person && (
 				<>
-					<InfoFieldCard
-						title="Телефон"
-						variant={'default'}
-						styles={{ padding: '8px 25px' }}
-					>
-						{person.phone}
-					</InfoFieldCard>
+					{person.phone && (
+						<InfoFieldCard
+							title="Телефон"
+							variant={'default'}
+							styles={{ padding: '8px 25px' }}
+						>
+							{person.phone}
+						</InfoFieldCard>
+					)}
 					<InfoFieldCard
 						title="Кол-во визитов"
 						variant={'default'}

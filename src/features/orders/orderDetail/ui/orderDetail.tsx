@@ -24,6 +24,8 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	goToBookingBtn = false,
 	fetchData,
 	includeButtons = true,
+	maxHeightPanel = '',
+	includePenButton = true,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
@@ -44,9 +46,9 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	}, [isOpen, selectedId, dispatch]);
 
 	return (
-		<Panel isOpen={isOpen} mediaHeight={true}>
+		<Panel isOpen={isOpen} mediaHeight={true} maxHeight={maxHeightPanel}>
 			<TopButtonsContainer>
-				<PenIconButton onClick={openModal} />
+				{includePenButton && <PenIconButton onClick={openModal} />}
 				<CloseIconButton onClick={toggleOpen} />
 			</TopButtonsContainer>
 

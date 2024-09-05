@@ -15,6 +15,8 @@ interface OrderDashboardProps {
 	goToBooking?: boolean;
 	marginLeft?: boolean;
 	includeOrderDetailButtons?: boolean;
+	maxHeightOrderDetail?: string;
+	includePenButtonInOrderDetail?: boolean;
 }
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
@@ -22,6 +24,8 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	goToBooking = false,
 	marginLeft = true,
 	includeOrderDetailButtons = true,
+	includePenButtonInOrderDetail = true,
+	maxHeightOrderDetail = '',
 }) => {
 	const { isOpen } = useOrderInfo();
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
@@ -42,6 +46,8 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 				goToBookingBtn={goToBooking}
 				fetchData={fetchDataWithDispatch}
 				includeButtons={includeOrderDetailButtons}
+				maxHeightPanel={maxHeightOrderDetail}
+				includePenButton={includePenButtonInOrderDetail}
 			/>
 			{!isOpen && (
 				<Flex $justify="center" $alignItems="center">

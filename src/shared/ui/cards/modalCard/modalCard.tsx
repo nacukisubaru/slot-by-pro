@@ -15,6 +15,7 @@ interface ModalCardProps {
 		width: string;
 	};
 	indentsCard?: boolean;
+	onClose?: () => void;
 }
 
 export const ModalCard: FC<ModalCardProps> = ({
@@ -22,8 +23,14 @@ export const ModalCard: FC<ModalCardProps> = ({
 	headerContent,
 	styles,
 	indentsCard = true,
+	onClose,
 }) => {
 	const { closeModal } = useModal();
+
+	const handleClose = () => {
+		closeModal();
+		onClose && onClose();
+	};
 
 	return (
 		<Modal>
@@ -39,7 +46,7 @@ export const ModalCard: FC<ModalCardProps> = ({
 								{headerContent}
 							</Typography>
 							<CloseIconButton
-								onClick={closeModal}
+								onClick={handleClose}
 							></CloseIconButton>
 						</Flex>
 					</HeaderWrapper>

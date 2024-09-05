@@ -5,6 +5,7 @@ interface PanelStylesProps {
 	$isOpen: boolean;
 	$height?: string;
 	$mediaHeight?: boolean;
+	$maxHeight?: string;
 }
 
 export const PanelStyles = styled.div<PanelStylesProps>`
@@ -14,6 +15,7 @@ export const PanelStyles = styled.div<PanelStylesProps>`
 	z-index: 0;
 	display: flex;
 	flex-direction: column;
+	max-height: ${props => props.$maxHeight || 'initial'};
 
 	${props =>
 		props.$height &&

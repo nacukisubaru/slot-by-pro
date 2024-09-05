@@ -13,7 +13,12 @@ const initialState: PersonState = {
 const personSlice = createSlice({
 	name: 'person',
 	initialState,
-	reducers: {},
+	reducers: {
+		resetPersonDetail: state => {
+			state.selectedPerson = null;
+			state.selectedPersonId = 0;
+		},
+	},
 	extraReducers: builder => {
 		builder
 			.addCase(getPersons.pending, state => {
@@ -51,3 +56,4 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
+export const { resetPersonDetail } = personSlice.actions;

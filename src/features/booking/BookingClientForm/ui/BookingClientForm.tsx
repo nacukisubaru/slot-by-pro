@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { usePerson } from 'entities/person';
 import { unmaskPhone } from 'shared/lib/string';
 import { useDebounceCallback } from 'shared/lib/debounce';
-import { selectPersons } from 'entities/person/model/selector';
+import { selectPerson, selectPersons } from 'entities/person/model/selector';
 import { Input, InputText } from 'shared/ui/Inputs/Input';
 import { Textarea } from 'shared/ui/Inputs/textarea';
 import {
@@ -48,6 +48,7 @@ export const BookingClientForm = () => {
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const persons = useAppSelector(selectPersons);
 	const orderDetail = useAppSelector(selectOrderDetail);
+	const personDetail = useAppSelector(selectPerson);
 
 	useEffect(() => {
 		if (person) {
@@ -125,7 +126,6 @@ export const BookingClientForm = () => {
 
 	useEffect(() => {
 		if (orderDetail) {
-			const id = orderDetail.person.id;
 			const personId = orderDetail.person.id;
 			const name = orderDetail.person.name || ' ';
 			const phone = orderDetail.person.phone || ' ';
@@ -140,25 +140,15 @@ export const BookingClientForm = () => {
 				tags,
 			};
 
-			if (name) {
-				dispatch(updateBookingPersonName({ name }));
-			}
-
-			if (phone) {
-				dispatch(updateBookingPersonPhone({ phone }));
-			}
-
-			if (notes) {
-				dispatch(updateBookingPersonNotes({ notes }));
-			}
-
-			if (id) {
-				dispatch(updateBookingPersonId({ id }));
-			}
-
 			setPerson(personData);
 		}
 	}, [orderDetail, dispatch, setPerson]);
+
+	useEffect(() => {
+		if (personDetail) {
+			setPerson(personDetail);
+		}
+	}, [personDetail, setPerson]);
 
 	return (
 		<form>

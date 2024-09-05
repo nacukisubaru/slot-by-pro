@@ -8,3 +8,4 @@ export type { Person, PersonData } from './model/types';
 export { PersonLastVisit } from './ui/personFilters/personLastVisit';
 export { PersonNotesMarker } from './ui/personFilters/PersonNotesMarker';
 export { PersonFieldsRowInfo } from './ui/personInfo/personFieldsRowInfo';
+export { resetPersonDetail } from './model/personSlice';

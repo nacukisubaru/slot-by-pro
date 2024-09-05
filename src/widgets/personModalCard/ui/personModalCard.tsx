@@ -1,20 +1,30 @@
-import { PersonFieldsRowInfo, selectPerson } from 'entities/person';
+import {
+	PersonFieldsRowInfo,
+	resetPersonDetail,
+	selectPerson,
+} from 'entities/person';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
 import { OrderTags } from 'entities/orders/ui/InfoPanel/components/OrderInfo/OrderTags';
 import { OrderDashboard } from 'widgets/orderDashboard';
 import { PersonVisitOrders } from 'features/orders/personVisitOrders';
-import { useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { getOrdersByPerson, OrderPersonNotes } from 'entities/orders';
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { MarginBottom } from './styles';
+import { useModal } from 'shared/lib/modal';
 
-export const PersonModalCard = () => {
+interface PersonModalCardProps {
+	toBook: () => void;
+}
+
+export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 	const person = useAppSelector(selectPerson);
 	const dispatch = useAppDispatch();
+	const { closeModal } = useModal();
 
 	useEffect(() => {
 		if (person) {
@@ -22,22 +32,34 @@ export const PersonModalCard = () => {
 		}
 	}, [person, dispatch]);
 
+	const book = () => {
+		closeModal();
+		toBook();
+	};
+
+	const onCloseModal = () => {
+		dispatch(resetPersonDetail());
+	};
+
 	return (
 		<ModalCard
 			headerContent={<PersonModalHeader person={person} />}
 			styles={{ width: '828px', height: '889px' }}
 			indentsCard={false}
+			onClose={onCloseModal}
 		>
 			<OrderDashboard
 				marginLeft={false}
 				includeOrderDetailButtons={false}
+				includePenButtonInOrderDetail={false}
+				maxHeightOrderDetail={'80vh'}
 			>
 				<MarginBottom>
 					<PersonFieldsRowInfo person={person} />
 				</MarginBottom>
 
 				<MarginBottom>
-					{person && person.tags && (
+					{person && person.tags.length > 0 && (
 						<OrderTags
 							tags={person.tags}
 							forOrder={false}
@@ -60,7 +82,7 @@ export const PersonModalCard = () => {
 
 				<div>
 					<Flex $justify="center" $direction="column" $gap="10px">
-						<ButtonContained onClick={() => {}}>
+						<ButtonContained onClick={book}>
 							Забронировать
 						</ButtonContained>
 						<ButtonText color={'danger'}>Отменить</ButtonText>
