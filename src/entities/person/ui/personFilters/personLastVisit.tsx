@@ -10,17 +10,17 @@ interface PersonLastVisitProps {
 export const PersonLastVisit: FC<PersonLastVisitProps> = ({ person }) => {
 	return (
 		<>
-			{person.dt_created && (
+			{person.dt_last_visit ? (
 				<>
 					<Typography>Последний визит</Typography>
 					<Typography isBold={true}>
 						{formatWithLocale(
-							new Date(person.dt_created),
+							new Date(person.dt_last_visit),
 							'dd.MM.yyyy',
 						)}
 					</Typography>
 				</>
-			)}
+			): <Typography>Не приходил</Typography>}
 		</>
 	);
 };

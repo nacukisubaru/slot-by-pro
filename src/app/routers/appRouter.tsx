@@ -1,5 +1,5 @@
 import { PreloaderContainer } from 'app/routers/styles';
-import { ContactBook } from 'pages/contactBook/ui/contactBook';
+import { ContactBook } from 'pages/contactBook';
 import { WaitingList } from 'pages/waitingList';
 import { lazy, Suspense } from 'react';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';

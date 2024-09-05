@@ -1,1 +1,1 @@
-export { PersonList } from './ui/personList';
+export { ContactBook } from './ui/contactBook';

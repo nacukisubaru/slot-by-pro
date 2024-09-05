@@ -9,6 +9,7 @@ export interface Person {
 	notes: string;
 	visits: number;
 	cancelled: number;
+	dt_last_visit: string;
 }
 
 export interface PersonData {
