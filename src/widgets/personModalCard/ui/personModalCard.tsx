@@ -28,7 +28,10 @@ export const PersonModalCard = () => {
 			styles={{ width: '828px', height: '889px' }}
 			indentsCard={false}
 		>
-			<OrderDashboard marginLeft={false}>
+			<OrderDashboard
+				marginLeft={false}
+				includeOrderDetailButtons={false}
+			>
 				<MarginBottom>
 					<PersonFieldsRowInfo person={person} />
 				</MarginBottom>
@@ -57,7 +60,7 @@ export const PersonModalCard = () => {
 
 				<div>
 					<Flex $justify="center" $direction="column" $gap="10px">
-						<ButtonContained onClick={() => { }}>
+						<ButtonContained onClick={() => {}}>
 							Забронировать
 						</ButtonContained>
 						<ButtonText color={'danger'}>Отменить</ButtonText>

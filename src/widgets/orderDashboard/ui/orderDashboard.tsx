@@ -14,12 +14,14 @@ interface OrderDashboardProps {
 	children: ReactNode;
 	goToBooking?: boolean;
 	marginLeft?: boolean;
+	includeOrderDetailButtons?: boolean;
 }
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
 	children,
 	goToBooking = false,
 	marginLeft = true,
+	includeOrderDetailButtons = true,
 }) => {
 	const { isOpen } = useOrderInfo();
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
@@ -39,6 +41,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 			<OrderDetail
 				goToBookingBtn={goToBooking}
 				fetchData={fetchDataWithDispatch}
+				includeButtons={includeOrderDetailButtons}
 			/>
 			{!isOpen && (
 				<Flex $justify="center" $alignItems="center">

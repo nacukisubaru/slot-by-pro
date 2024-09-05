@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { IconButton } from '../iconButton';
-import { DEFAULT_BG_COLOR, MAIN_COLOR } from 'shared/consts';
+import { MAIN_COLOR } from 'shared/consts';
 import penIcon from 'assets/icons/pen-icon.svg';
 import penWhiteIcon from 'assets/icons/pen-white-icon.svg';
 
@@ -19,7 +19,7 @@ export const PenIconButton: FC<PenIconButtonProps> = ({
 			iconSrc={backgroundMain ? penWhiteIcon : penIcon}
 			onClick={onClick}
 			styles={{
-				background: backgroundMain ? MAIN_COLOR : DEFAULT_BG_COLOR,
+				background: backgroundMain ? MAIN_COLOR : 'transparent',
 			}}
 		/>
 	);
