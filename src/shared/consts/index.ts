@@ -17,4 +17,5 @@ export {
 	DISABLED_INPUT_COLOR,
 	INFO_COLOR,
 	DEFAULT_BG_COLOR,
+	SUCCESS_COLOR,
 } from './styleValues';

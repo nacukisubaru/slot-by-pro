@@ -1,7 +1,8 @@
 import styled, { css } from 'styled-components';
 import { TypographyTextProps } from './types';
-import { FULL_SLOT, MAIN_TEXT_COLOR, TEXT_COLOR } from 'shared/consts';
+import { FULL_SLOT, MAIN_TEXT_COLOR, SUCCESS_COLOR, TEXT_COLOR } from 'shared/consts';
 import { HOST } from 'shared/consts/https';
+import { NEUTRAL_COLOR } from 'shared/consts/styleValues';
 
 export const TypographyText = styled.p<TypographyTextProps>`
 	font-family: Open Sans;
@@ -33,6 +34,10 @@ export const TypographyText = styled.p<TypographyTextProps>`
 				return MAIN_TEXT_COLOR;
 			case 'danger':
 				return FULL_SLOT;
+			case 'neutral':
+				return NEUTRAL_COLOR;
+			case 'success':
+				return SUCCESS_COLOR;
 			case 'white':
 				return 'white';
 			case 'inherit':

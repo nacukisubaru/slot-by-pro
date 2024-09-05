@@ -38,6 +38,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 	};
 
 	const onCloseModal = () => {
+		closeModal();
 		dispatch(resetPersonDetail());
 	};
 
@@ -85,7 +86,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 						<ButtonContained onClick={book}>
 							Забронировать
 						</ButtonContained>
-						<ButtonText color={'danger'}>Отменить</ButtonText>
+						<ButtonText color={'danger'} onClick={onCloseModal}>Отменить</ButtonText>
 					</Flex>
 				</div>
 			</OrderDashboard>

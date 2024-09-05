@@ -1,7 +1,28 @@
 import { Order, statusesMap } from 'entities/orders';
-import { FC } from 'react';
-import { Typography } from 'shared/ui/typography';
+import { FC, useEffect, useState } from 'react';
+import { TColorVariant, Typography } from 'shared/ui/typography';
 
 export const OrderStatus: FC<{ order: Order }> = ({ order }) => {
-	return <Typography>{statusesMap.get(order.status)}</Typography>;
+	const [colorText, setColorText] = useState<TColorVariant>('neutral');
+
+	useEffect(() => {
+		if (order) {
+			switch (order.status) {
+				case "visit_ended":
+					setColorText("success");
+					break;
+				case "visit_started":
+					setColorText("success");
+					break;
+				case "canceled":
+					setColorText("danger");
+					break;
+				default:
+					setColorText("neutral");
+					break;
+			}
+		}
+	}, [order]);
+
+	return <Typography colorVariant={colorText}>{statusesMap.get(order.status)}</Typography>;
 };
