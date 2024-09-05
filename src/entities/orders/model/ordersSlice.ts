@@ -28,6 +28,8 @@ const initialState: OrdersState = {
 			name: '',
 			phone: '',
 			notes: '',
+			visits: 0,
+			cancelled: 0
 		},
 		resources: [],
 		tags: [],
@@ -129,6 +131,8 @@ export const ordersSlice = createSlice({
 					name: '',
 					phone: '',
 					notes: '',
+					visits: 0,
+					cancelled: 0
 				},
 				resources: [],
 				tags: [],
@@ -140,6 +144,8 @@ export const ordersSlice = createSlice({
 				name: '',
 				phone: '',
 				notes: '',
+				visits: 0,
+				cancelled: 0
 			};
 		},
 		deselectOrderId: state => {

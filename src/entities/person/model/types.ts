@@ -7,6 +7,8 @@ export interface Person {
 	phone: string;
 	email: string;
 	notes: string;
+	visits: number;
+	cancelled: number;
 }
 
 export interface PersonData {

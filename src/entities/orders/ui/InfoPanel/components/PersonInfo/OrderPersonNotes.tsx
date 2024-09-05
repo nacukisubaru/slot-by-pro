@@ -1,10 +1,7 @@
-import { BasicCard, TVariant } from 'shared/ui/cards/basicCard';
-import { Typography, withTypographyContainer } from 'shared/ui/typography';
-import { AdditionalContent } from './styles';
+import { TVariant } from 'shared/ui/cards/basicCard';
 import { FC } from 'react';
 import { Person } from 'entities/person';
-
-const EnhancedTypography = withTypographyContainer(Typography);
+import { InfoFieldCard } from 'shared/ui/cards/infoFieldCard';
 
 interface OrderPersonNotesProps {
 	person?: Person | null;
@@ -21,14 +18,9 @@ export const OrderPersonNotes: FC<OrderPersonNotesProps> = ({
 		<>
 			{person?.notes && (
 				<>
-					<EnhancedTypography mode="small">
-						{title}
-					</EnhancedTypography>
-					<BasicCard variant={variant}>
-						<AdditionalContent>
-							<Typography>{person.notes}</Typography>
-						</AdditionalContent>
-					</BasicCard>
+					<InfoFieldCard variant={variant} title={title}>
+						{person.notes}
+					</InfoFieldCard>
 				</>
 			)}
 		</>

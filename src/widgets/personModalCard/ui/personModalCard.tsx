@@ -1,4 +1,4 @@
-import { selectPerson } from 'entities/person';
+import { PersonFieldsRowInfo, selectPerson } from 'entities/person';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
@@ -24,6 +24,7 @@ export const PersonModalCard = () => {
 			styles={{ width: '828px', height: '889px' }}
 			indentsCard={false}
 		>
+			<PersonFieldsRowInfo person={person} />
 			<OrderDashboard marginLeft={false}>
 				{person && person.tags && (
 					<OrderTags
