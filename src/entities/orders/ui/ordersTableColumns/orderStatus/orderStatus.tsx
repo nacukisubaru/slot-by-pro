@@ -8,21 +8,25 @@ export const OrderStatus: FC<{ order: Order }> = ({ order }) => {
 	useEffect(() => {
 		if (order) {
 			switch (order.status) {
-				case "visit_ended":
-					setColorText("success");
+				case 'visit_ended':
+					setColorText('success');
 					break;
-				case "visit_started":
-					setColorText("success");
+				case 'visit_started':
+					setColorText('success');
 					break;
-				case "canceled":
-					setColorText("danger");
+				case 'canceled':
+					setColorText('danger');
 					break;
 				default:
-					setColorText("neutral");
+					setColorText('neutral');
 					break;
 			}
 		}
 	}, [order]);
 
-	return <Typography colorVariant={colorText}>{statusesMap.get(order.status)}</Typography>;
+	return (
+		<Typography colorVariant={colorText}>
+			{statusesMap.get(order.status)}
+		</Typography>
+	);
 };

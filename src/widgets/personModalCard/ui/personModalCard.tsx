@@ -14,7 +14,7 @@ import { getOrdersByPerson, OrderPersonNotes } from 'entities/orders';
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
-import { Content, MarginBottom } from './styles';
+import { Content, MarginBottom, MarginTopAuto } from './styles';
 import { useModal } from 'shared/lib/modal';
 
 interface PersonModalCardProps {
@@ -45,7 +45,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 	return (
 		<ModalCard
 			headerContent={<PersonModalHeader person={person} />}
-			styles={{ width: '828px', height: '910px' }}
+			styles={{ width: '828px' }}
 			indentsCard={false}
 			onClose={onCloseModal}
 		>
@@ -82,14 +82,16 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 						/>
 					</MarginBottom>
 
-					<div>
+					<MarginTopAuto>
 						<Flex $justify="center" $direction="column" $gap="10px">
 							<ButtonContained onClick={book}>
 								Забронировать
 							</ButtonContained>
-							<ButtonText color={'danger'} onClick={onCloseModal}>Отменить</ButtonText>
+							<ButtonText color={'danger'} onClick={onCloseModal}>
+								Отменить
+							</ButtonText>
 						</Flex>
-					</div>
+					</MarginTopAuto>
 				</Content>
 			</OrderDashboard>
 		</ModalCard>

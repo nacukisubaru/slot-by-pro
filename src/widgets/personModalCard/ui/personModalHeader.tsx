@@ -1,10 +1,11 @@
 import { Person } from 'entities/person';
 import { FC } from 'react';
-import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { PersonButton } from 'shared/ui/buttons/iconButtons/personButton';
 import { Flex } from 'shared/ui/flex';
 import { Typography } from 'shared/ui/typography';
 import { MarginRightAuto } from './styles';
+import { ModalProvider } from 'shared/ui/modal';
+import { PersonModalEdit } from './personModalEdit';
 
 interface PersonModalHeaderProps {
 	person: Person | null;
@@ -21,7 +22,9 @@ export const PersonModalHeader: FC<PersonModalHeaderProps> = ({ person }) => {
 							{person?.name}
 						</Typography>
 					</MarginRightAuto>
-					<PenIconButton onClick={() => {}} backgroundMain={true} />
+					<ModalProvider>
+						<PersonModalEdit />
+					</ModalProvider>
 				</Flex>
 			)}
 		</>

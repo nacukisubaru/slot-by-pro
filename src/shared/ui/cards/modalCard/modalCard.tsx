@@ -3,7 +3,7 @@ import { BasicCard } from '../basicCard';
 import { CardContainer, ContentContainer, HeaderWrapper } from './styles';
 import { useModal } from 'shared/lib/modal';
 import { Flex } from 'shared/ui/flex';
-import { Typography } from 'shared/ui/typography';
+import { TMode, Typography } from 'shared/ui/typography';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { FC, ReactNode } from 'react';
 
@@ -11,8 +11,10 @@ interface ModalCardProps {
 	children: ReactNode;
 	headerContent: ReactNode;
 	styles?: {
-		height: string;
-		width: string;
+		height?: string;
+		width?: string;
+		fontSize?: TMode;
+		isBold?: boolean;
 	};
 	indentsCard?: boolean;
 	onClose?: () => void;
@@ -21,7 +23,12 @@ interface ModalCardProps {
 export const ModalCard: FC<ModalCardProps> = ({
 	children,
 	headerContent,
-	styles,
+	styles = {
+		width: '595px',
+		height: '565px',
+		fontSize: 'h2',
+		isBold: true,
+	},
 	indentsCard = true,
 	onClose,
 }) => {
@@ -37,10 +44,10 @@ export const ModalCard: FC<ModalCardProps> = ({
 			<CardContainer $width={styles?.width} $height={styles?.height}>
 				<BasicCard variant={'main'}>
 					<HeaderWrapper>
-						<Flex $justify="space-between">
+						<Flex $justify="space-between" $alignItems="center">
 							<Typography
-								mode={'h2'}
-								isBold={true}
+								mode={styles.fontSize}
+								isBold={styles.isBold}
 								colorVariant={'main'}
 							>
 								{headerContent}

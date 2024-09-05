@@ -12,6 +12,11 @@ export interface Person {
 	dt_last_visit: string;
 }
 
+export interface UpdatePersonParams {
+	id: number;
+	body: PersonData;
+}
+
 export interface PersonData {
 	id?: number;
 	name: string;

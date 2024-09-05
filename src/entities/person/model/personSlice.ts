@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { PersonState } from './types';
-import { getPerson, getPersons } from './personThunk';
+import { getPerson, getPersons, updatePerson } from './personThunk';
 
 const initialState: PersonState = {
 	persons: [],
@@ -50,6 +50,17 @@ const personSlice = createSlice({
 				state.selectedPerson = person;
 			})
 			.addCase(getPerson.rejected, (state, action) => {
+				state.error = action.payload;
+			})
+
+			.addCase(updatePerson.pending, state => {
+				state.error = null;
+			})
+			.addCase(updatePerson.fulfilled, (state, action) => {
+				const person = action.payload;
+				state.selectedPerson = person;
+			})
+			.addCase(updatePerson.rejected, (state, action) => {
 				state.error = action.payload;
 			});
 	},

@@ -7,7 +7,7 @@ interface CardContainerProps {
 
 export const CardContainer = styled.div<CardContainerProps>`
 	width: ${props => props.$width || '595px'};
-	height: ${props => props.$height || '573px'};
+	height: ${props => props.$height || 'initial'};
 `;
 
 export const HeaderWrapper = styled.div`

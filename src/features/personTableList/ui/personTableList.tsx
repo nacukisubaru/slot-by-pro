@@ -4,8 +4,8 @@ import {
 	PersonNotesMarker,
 	selectPersons,
 } from 'entities/person';
-import { getPerson } from 'entities/person/model/personThunk';
-import { selectPersonListLoader } from 'entities/person/model/selector';
+import { getPerson } from 'entities/person';
+import { selectPersonListLoader } from 'entities/person';
 import { Tags } from 'entities/tags';
 import { useEffect, useState } from 'react';
 import { useModal } from 'shared/lib/modal';
@@ -57,8 +57,12 @@ export const PersonTableList = () => {
 			columnCount={4}
 			gridSettings={{
 				moreSpaceForLastColumn: false,
-				columnSize: 8,
+				columnSize: 2,
 			}}
+			specificColumnSizes={[
+				{ index: 2, size: 5 },
+				{ index: 3, size: 16 },
+			]}
 			isLoading={loader}
 			error={null}
 			isLoadingBottom={isLoading}

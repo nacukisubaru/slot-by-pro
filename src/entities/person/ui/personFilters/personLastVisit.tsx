@@ -20,7 +20,9 @@ export const PersonLastVisit: FC<PersonLastVisitProps> = ({ person }) => {
 						)}
 					</Typography>
 				</>
-			): <Typography>Не приходил</Typography>}
+			) : (
+				<Typography>Не приходил</Typography>
+			)}
 		</>
 	);
 };

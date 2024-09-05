@@ -1,6 +1,11 @@
 import styled, { css } from 'styled-components';
 import { TypographyTextProps } from './types';
-import { FULL_SLOT, MAIN_TEXT_COLOR, SUCCESS_COLOR, TEXT_COLOR } from 'shared/consts';
+import {
+	FULL_SLOT,
+	MAIN_TEXT_COLOR,
+	SUCCESS_COLOR,
+	TEXT_COLOR,
+} from 'shared/consts';
 import { HOST } from 'shared/consts/https';
 import { NEUTRAL_COLOR } from 'shared/consts/styleValues';
 
