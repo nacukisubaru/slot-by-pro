@@ -25,7 +25,7 @@ export const GridContainer = styled.div<RowContainerProps>`
 
 		return columnSizes.join(' ');
 	}};
-	gap: 25px;
+	gap: 20px;
 	padding: ${props => props.$padding || '16px 12px'};
 `;
 

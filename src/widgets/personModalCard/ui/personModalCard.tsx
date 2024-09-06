@@ -28,7 +28,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 
 	useEffect(() => {
 		if (person) {
-			dispatch(getOrdersByPerson({ personId: person.id }));
+			dispatch(getOrdersByPerson({ person: person.id }));
 		}
 	}, [person, dispatch]);
 

@@ -53,9 +53,7 @@ export function usePagination(
 	);
 
 	const loadMore = () => {
-		if (!nextPage || nextPage === prevNextPage
-			
-		) {
+		if (!nextPage || nextPage === prevNextPage) {
 			return;
 		}
 

@@ -205,7 +205,7 @@ export const getWaitingOrders = createAsyncThunk<OrdersResponce, Filter>(
 
 export const getOrdersByPerson = createAsyncThunk<
 	OrdersResponce,
-	{ personId: number }
+	{ person: number }
 >(
 	'getOrdersByPerson',
 	async (params, { rejectWithValue }) => {
