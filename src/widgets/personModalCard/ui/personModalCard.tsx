@@ -61,7 +61,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 					</MarginBottom>
 
 					<MarginBottom>
-						{person && person.tags.length > 0 && (
+						{person && person?.tags?.length > 0 && (
 							<OrderTags
 								tags={person.tags}
 								forOrder={false}

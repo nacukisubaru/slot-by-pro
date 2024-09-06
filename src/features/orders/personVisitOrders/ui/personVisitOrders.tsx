@@ -44,12 +44,15 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 				<OrderGridTable
 					isLoading={false}
 					tableRows={rows}
-					columnCount={3}
+					columnCount={2}
 					error={undefined}
 					gridSettings={{
-						columnSize: 3,
+						columnSize: 4,
 						trackSize: 3,
 					}}
+					specificColumnSizes={[
+						{ index: 3, size: 3 }
+					]}
 					gridStyles={{
 						rowsHeight: '300px',
 						rowCardColor: SECONDARY_BG_COLOR,

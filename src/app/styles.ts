@@ -83,20 +83,9 @@ export const GlobalStyle = createGlobalStyle`
         }
     }
 
-    ::-webkit-scrollbar {
-        width: 5px;
-        height: 5px;
-    }
-
-    /* Track */
-    ::-webkit-scrollbar-track {
-        border-radius: 10px;
-    }
-    
-    /* Handle */
-    ::-webkit-scrollbar-thumb {
-        background: ${MAIN_COLOR}; 
-        border-radius: 10px;
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: ${MAIN_COLOR} #f1f1f1;
     }
 
     input[type="number"]::-webkit-outer-spin-button,
@@ -108,5 +97,4 @@ export const GlobalStyle = createGlobalStyle`
     input[type="number"] {
         -moz-appearance: textfield;
     }
-
 `;

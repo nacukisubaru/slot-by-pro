@@ -41,7 +41,6 @@ export const getPerson = createAsyncThunk<Person, { id: number }>(
 	async (params, { rejectWithValue }) => {
 		return await thunkAxiosRequest({
 			path: `/api/v1/persons/${params.id}`,
-			params,
 			rejectWithValue,
 		});
 	},

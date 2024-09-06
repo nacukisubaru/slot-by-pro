@@ -4,5 +4,5 @@ import { TextareaField } from './styles';
 export const Textarea = (
 	props: TextareaHTMLAttributes<HTMLTextAreaElement>,
 ) => {
-	return <TextareaField {...props} autoComplete="off" />;
+	return <TextareaField {...props} autoComplete="off" $width="97%" />;
 };

@@ -27,7 +27,6 @@ export const GridContainer = styled.div<RowContainerProps>`
 	}};
 	gap: 25px;
 	padding: ${props => props.$padding || '16px 12px'};
-	min-width: 600px;
 `;
 
 export const Container = styled.div``;

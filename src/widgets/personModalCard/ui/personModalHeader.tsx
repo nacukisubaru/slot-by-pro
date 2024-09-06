@@ -6,6 +6,7 @@ import { Typography } from 'shared/ui/typography';
 import { MarginRightAuto } from './styles';
 import { ModalProvider } from 'shared/ui/modal';
 import { PersonModalEdit } from './personModalEdit';
+import { Truncate } from 'shared/ui/truncate';
 
 interface PersonModalHeaderProps {
 	person: Person | null;
@@ -15,13 +16,15 @@ export const PersonModalHeader: FC<PersonModalHeaderProps> = ({ person }) => {
 	return (
 		<>
 			{person && (
-				<Flex $width="450px" $gap="15px" $alignItems="center">
+				<Flex $width='450px' $gap="15px" $alignItems="center">
 					<PersonButton />
-					<MarginRightAuto>
-						<Typography isBold={true} mode={'h2'}>
-							{person?.name}
-						</Typography>
-					</MarginRightAuto>
+					<Truncate>
+						<MarginRightAuto>
+							<Typography isBold={true} truncate={true} mode={'h2'}>
+								{person?.name}
+							</Typography>
+						</MarginRightAuto>
+					</Truncate>
 					<ModalProvider>
 						<PersonModalEdit />
 					</ModalProvider>

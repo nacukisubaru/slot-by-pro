@@ -2,6 +2,7 @@ import styled from 'styled-components';
 
 export const MarginRightAuto = styled.div`
 	margin-right: auto;
+	width: 27vw;
 `;
 
 export const MarginBottom = styled.div`
