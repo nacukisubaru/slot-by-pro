@@ -13,7 +13,11 @@ export const WaitingList = () => {
 		>
 			<DashboardContainer usePaginationFetchInBooking={true}>
 				<WaitingOrdersFilterPanel />
-				<OrderDashboard goToBooking={true}>
+				<OrderDashboard 
+					goToBooking={true}
+					placeholder="Нажмите на карточку, которая вас интересует,
+					чтобы вы смогли увидеть более полную информацию о бронировании"
+				>
 					<OrderWaitingList />
 				</OrderDashboard>
 			</DashboardContainer>

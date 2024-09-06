@@ -32,7 +32,11 @@ export const PersonTableList = () => {
 			return {
 				id: person.id,
 				fields: [
-					<OrderPerson person={person} textBold={true} />,
+					<OrderPerson
+						person={person}
+						textBold={true}
+						width="25vw"
+					/>,
 					<PersonLastVisit person={person} />,
 					<Tags
 						tags={person.tags}
@@ -62,6 +66,7 @@ export const PersonTableList = () => {
 				columnSize: 2,
 			}}
 			specificColumnSizes={[
+				{ index: 1, size: 10 },
 				{ index: 2, size: 5 },
 				{ index: 3, size: 16 },
 			]}

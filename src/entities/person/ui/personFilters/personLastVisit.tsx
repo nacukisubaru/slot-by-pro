@@ -10,7 +10,7 @@ interface PersonLastVisitProps {
 export const PersonLastVisit: FC<PersonLastVisitProps> = ({ person }) => {
 	return (
 		<>
-			{person.dt_last_visit ? (
+			{person.dt_last_visit && (
 				<>
 					<Typography>Последний визит</Typography>
 					<Typography isBold={true}>
@@ -20,8 +20,6 @@ export const PersonLastVisit: FC<PersonLastVisitProps> = ({ person }) => {
 						)}
 					</Typography>
 				</>
-			) : (
-				<Typography>Не приходил</Typography>
 			)}
 		</>
 	);

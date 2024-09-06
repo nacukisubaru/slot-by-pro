@@ -28,6 +28,8 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 			includeOrderDetailButtons={false}
 			includePenButtonInOrderDetail={false}
 			maxHeightOrderDetail={'80vh'}
+			placeholder="Нажмите на визит который вас интересует, 
+			чтобы вы смогли увидеть полную информацию"
 		>
 			<Content>
 				<MarginBottom>
@@ -39,27 +41,27 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 						<OrderTags
 							tags={person.tags}
 							forOrder={false}
-							title="Теги к карточке гостя"
+							title="Теги"
 						/>
 					)}
-				</MarginBottom>
-
-				<MarginBottom>
-					<PersonVisitOrders title="История визитов" />
 				</MarginBottom>
 
 				<MarginBottom>
 					<OrderPersonNotes
 						person={person}
 						variant={'default'}
-						title="Комментарий к карточке гостя"
+						title="Комментарий"
 					/>
+				</MarginBottom>
+
+				<MarginBottom>
+					<PersonVisitOrders title="История визитов" />
 				</MarginBottom>
 
 				<ButtonsContainer>
 					<Flex $justify="center" $direction="column" $gap="10px">
 						<ButtonContained onClick={book}>
-							Забронировать
+							Новое бронирование
 						</ButtonContained>
 						<ButtonText color={'danger'} onClick={onCloseModal}>
 							Отменить

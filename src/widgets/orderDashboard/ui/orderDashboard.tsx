@@ -14,6 +14,7 @@ interface OrderDashboardProps {
 	includeOrderDetailButtons?: boolean;
 	maxHeightOrderDetail?: string;
 	includePenButtonInOrderDetail?: boolean;
+	placeholder?: string;
 }
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
@@ -23,6 +24,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	includeOrderDetailButtons = true,
 	includePenButtonInOrderDetail = true,
 	maxHeightOrderDetail = '',
+	placeholder = '',
 }) => {
 	const { isOpen } = useOrderInfo();
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
@@ -41,9 +43,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 				<Flex $justify="center" $alignItems="center">
 					<TypographyContainer>
 						<Typography colorVariant={'main'}>
-							Нажмите на карточку, которая вас интересует, чтобы
-							вы смогли увидеть более полную информацию о
-							бронировании
+							{placeholder}
 						</Typography>
 					</TypographyContainer>
 				</Flex>

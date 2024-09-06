@@ -1,5 +1,6 @@
 import { Person } from 'entities/person/model/types';
 import { FC } from 'react';
+import { formatPhoneNumber } from 'shared/lib/string';
 import { InfoFieldCard } from 'shared/ui/cards/infoFieldCard';
 import { Flex } from 'shared/ui/flex';
 
@@ -16,7 +17,7 @@ export const PersonFieldsRowInfo: FC<{ person?: Person | null }> = ({
 							variant={'default'}
 							styles={{ padding: '8px 25px' }}
 						>
-							{person.phone}
+							{formatPhoneNumber(person.phone)}
 						</InfoFieldCard>
 					)}
 					<InfoFieldCard
