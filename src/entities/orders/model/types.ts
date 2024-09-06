@@ -76,6 +76,7 @@ export interface OrderBookingData {
 	person: OrderBookingPerson;
 	resources: number[];
 	tags: string[];
+	bypass: boolean;
 }
 interface OrderBookingPerson
 	extends Omit<Person, 'id' | 'email' | 'uid' | 'dt_created'> {

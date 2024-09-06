@@ -14,8 +14,15 @@ import { Checkbox } from 'shared/ui/checkbox';
 import { Typography } from 'shared/ui/typography';
 import { FC } from 'react';
 import { BookingProps } from '../types';
+import { updateByPass } from 'entities/orders';
+import { useAppDispatch } from 'shared/lib/store';
 
 export const BookingPanel: FC<BookingProps> = props => {
+	const dispatch = useAppDispatch();
+	const handleBookingChange = (isChecked: boolean) => {
+		dispatch(updateByPass({ isByPass: isChecked }));
+	};
+
 	return (
 		<Panel height={'97vh'}>
 			<Header />
@@ -26,7 +33,7 @@ export const BookingPanel: FC<BookingProps> = props => {
 						<BookingSlots />
 						<BookingForm />
 						<BookingClientForm />
-						<Checkbox>
+						<Checkbox onChange={handleBookingChange}>
 							<Typography>Ручное бронирование</Typography>
 						</Checkbox>
 					</Content>

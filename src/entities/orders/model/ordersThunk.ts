@@ -158,7 +158,7 @@ export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
 		return await thunkAxiosRequest({
 			method: 'post',
 			path: `/api/v1/orders/book`,
-			params: { ...params, bypass: false },
+			params: { ...params },
 			rejectWithValue,
 			headers: { 'X-Idempotency-Key': crypto.randomUUID() },
 		});

@@ -57,6 +57,7 @@ export {
 	resetBookingData,
 	resetBookingPerson,
 	deselectOrderId,
+	updateByPass,
 } from './model/ordersSlice';
 
 // ui

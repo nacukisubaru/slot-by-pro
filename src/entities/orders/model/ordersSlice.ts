@@ -34,6 +34,7 @@ const initialState: OrdersState = {
 		},
 		resources: [],
 		tags: [],
+		bypass: false,
 	},
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
@@ -118,6 +119,10 @@ export const ordersSlice = createSlice({
 			state.orderBookingData.person.id = action.payload.id;
 		},
 
+		updateByPass: (state, action: PayloadAction<{ isByPass: boolean }>) => {
+			state.orderBookingData.bypass = action.payload.isByPass;
+		},
+
 		resetOrderDetail: state => {
 			state.orderDetail = null;
 		},
@@ -138,6 +143,7 @@ export const ordersSlice = createSlice({
 				},
 				resources: [],
 				tags: [],
+				bypass: false,
 			};
 		},
 		resetBookingPerson: state => {
@@ -323,4 +329,5 @@ export const {
 	resetBookingData,
 	resetBookingPerson,
 	deselectOrderId,
+	updateByPass,
 } = ordersSlice.actions;
