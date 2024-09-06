@@ -11,9 +11,8 @@ export const MarginBottom = styled.div`
 
 export const Content = styled.div`
 	overflow-y: auto;
-	height: 85vh;
+	max-height: 85vh;
 `;
 
-export const MarginTopAuto = styled.div`
-	margin-top: auto;
+export const ButtonsContainer = styled.div`
 `;

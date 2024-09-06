@@ -8,7 +8,7 @@ import { OrderPersonNotes } from 'entities/orders';
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
-import { Content, MarginBottom, MarginTopAuto } from './styles';
+import { ButtonsContainer, Content, MarginBottom } from './styles';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 
 interface PersonModalCardContentProps extends WithPreloaderHOC {
@@ -56,7 +56,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 					/>
 				</MarginBottom>
 
-				<MarginTopAuto>
+				<ButtonsContainer>
 					<Flex $justify="center" $direction="column" $gap="10px">
 						<ButtonContained onClick={book}>
 							Забронировать
@@ -65,7 +65,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 							Отменить
 						</ButtonText>
 					</Flex>
-				</MarginTopAuto>
+				</ButtonsContainer>
 			</Content>
 		</OrderDashboard>
 	);

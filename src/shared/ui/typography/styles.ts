@@ -70,6 +70,7 @@ export const TypographyText = styled.p<TypographyTextProps>`
 			&:before {
 				content: url(${HOST + props.$icon});
 				margin-right: 5px;
+				vertical-align: middle;
 			}
 		`};
 
