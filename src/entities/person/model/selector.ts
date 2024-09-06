@@ -43,3 +43,8 @@ export const selectPerson = createSelector(
 	selectPersonBase,
 	(state: PersonState) => state.selectedPerson,
 );
+
+export const selectPersonLoader = createSelector(
+	selectPersonBase,
+	(state: PersonState) => state.isLoadingPerson,
+);

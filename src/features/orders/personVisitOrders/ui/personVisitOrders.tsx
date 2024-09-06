@@ -42,7 +42,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 			{title && <Title mode="small">{title}</Title>}
 			<BasicCard styles={{ padding: '10px 16px' }}>
 				<OrderGridTable
-					isLoading={false}
+					isLoading={!rows.length}
 					tableRows={rows}
 					columnCount={2}
 					error={undefined}
@@ -50,9 +50,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 						columnSize: 4,
 						trackSize: 3,
 					}}
-					specificColumnSizes={[
-						{ index: 3, size: 3 }
-					]}
+					specificColumnSizes={[{ index: 3, size: 3 }]}
 					gridStyles={{
 						rowsHeight: '300px',
 						rowCardColor: SECONDARY_BG_COLOR,

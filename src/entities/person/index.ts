@@ -11,3 +11,4 @@ export { PersonFieldsRowInfo } from './ui/personInfo/personFieldsRowInfo';
 export { resetPersonDetail } from './model/personSlice';
 export { PersonForm } from './ui/personForm/personForm';
 export { selectPersonListLoader } from './model/selector';
+export { selectPersonLoader } from './model/selector';

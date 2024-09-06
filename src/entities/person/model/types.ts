@@ -29,6 +29,7 @@ export interface PersonState {
 	persons: Person[];
 	selectedPerson: Person | null;
 	selectedPersonId: number;
+	isLoadingPerson: boolean;
 	loading: boolean;
 	error: unknown | null;
 }

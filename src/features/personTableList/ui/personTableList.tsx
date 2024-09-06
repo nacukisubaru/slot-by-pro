@@ -47,7 +47,7 @@ export const PersonTableList = () => {
 
 	const selectPerson = async (id: number) => {
 		setCurrentRowId(id);
-		await dispatch(getPerson({ id }));
+		dispatch(getPerson({ id }));
 		openModal();
 	};
 

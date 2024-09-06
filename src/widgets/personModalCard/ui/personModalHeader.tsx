@@ -16,11 +16,15 @@ export const PersonModalHeader: FC<PersonModalHeaderProps> = ({ person }) => {
 	return (
 		<>
 			{person && (
-				<Flex $width='450px' $gap="15px" $alignItems="center">
+				<Flex $width="450px" $gap="15px" $alignItems="center">
 					<PersonButton />
 					<Truncate>
 						<MarginRightAuto>
-							<Typography isBold={true} truncate={true} mode={'h2'}>
+							<Typography
+								isBold={true}
+								truncate={true}
+								mode={'h2'}
+							>
 								{person?.name}
 							</Typography>
 						</MarginRightAuto>
