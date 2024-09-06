@@ -14,13 +14,17 @@ import { Person } from 'entities/person';
 
 interface OrderInfoProps extends WithPreloaderHOC {
 	order: Order | null;
+	includeContactInfo?: boolean;
 }
 
 //TODO расскоментировать когда появится возможность прикрутить апи и редизайн
 //const EnhancedTypography = withTypographyContainer(Typography);
 const Title = withTypographyContainer(Typography, '16px');
 
-export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
+export const OrderInfo: FC<OrderInfoProps> = ({ 
+	order,
+	includeContactInfo = true, 
+}) => {
 	const [appointment, setAppointment] = useState<Appointment | null>(null);
 	const [notes, setNotes] = useState<string>('');
 	const [person, setPerson] = useState<Person | null>(null);
@@ -60,7 +64,7 @@ export const OrderInfo: FC<OrderInfoProps> = ({ order }) => {
 				</>
 			)}
 
-			{person && (
+			{person && includeContactInfo && (
 				<>
 					<div>
 						<Title mode="large" colorVariant={'main'}>

@@ -15,6 +15,7 @@ interface OrderDashboardProps {
 	maxHeightOrderDetail?: string;
 	includePenButtonInOrderDetail?: boolean;
 	placeholder?: string;
+	includeContactInfo?: boolean;
 }
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
@@ -25,6 +26,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	includePenButtonInOrderDetail = true,
 	maxHeightOrderDetail = '',
 	placeholder = '',
+	includeContactInfo = true,
 }) => {
 	const { isOpen } = useOrderInfo();
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
@@ -38,6 +40,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 				includeButtons={includeOrderDetailButtons}
 				maxHeightPanel={maxHeightOrderDetail}
 				includePenButton={includePenButtonInOrderDetail}
+				includeContactInfo={includeContactInfo}
 			/>
 			{!isOpen && (
 				<Flex $justify="center" $alignItems="center">

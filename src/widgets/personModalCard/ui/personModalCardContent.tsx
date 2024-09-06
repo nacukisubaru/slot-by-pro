@@ -27,6 +27,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 			marginLeft={false}
 			includeOrderDetailButtons={false}
 			includePenButtonInOrderDetail={false}
+			includeContactInfo={false}
 			maxHeightOrderDetail={'80vh'}
 			placeholder="Нажмите на визит который вас интересует, 
 			чтобы вы смогли увидеть полную информацию"

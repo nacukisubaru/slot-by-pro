@@ -26,6 +26,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	includeButtons = true,
 	maxHeightPanel = '',
 	includePenButton = true,
+	includeContactInfo = true,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
@@ -54,6 +55,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 
 			<OrderInfoWithLoader
 				order={orderDetail}
+				includeContactInfo={includeContactInfo}
 				isLoading={isLoading}
 				error={error}
 			/>
