@@ -3,6 +3,7 @@ import {
 	PersonLastVisit,
 	PersonNotesMarker,
 	selectPersons,
+	selectPersonsError,
 } from 'entities/person';
 import { getPerson } from 'entities/person';
 import { selectPersonListLoader } from 'entities/person';
@@ -23,6 +24,7 @@ export const PersonTableList = () => {
 
 	const persons = useAppSelector(selectPersons);
 	const loader = useAppSelector(selectPersonListLoader);
+	const error = useAppSelector(selectPersonsError);
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
@@ -64,7 +66,7 @@ export const PersonTableList = () => {
 				{ index: 3, size: 16 },
 			]}
 			isLoading={loader}
-			error={null}
+			error={error}
 			isLoadingBottom={isLoading}
 			onClickOnCard={selectPerson}
 			selectedRowId={currentRowId}

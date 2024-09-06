@@ -3,11 +3,8 @@ import { Container, MarginLeft, TypographyContainer } from './styles';
 import { useOrderInfo } from 'entities/orders';
 import { Typography } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
-import { FC, ReactNode, useEffect } from 'react';
+import { FC, ReactNode } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
-import { getTimeslots } from 'entities/toolbar/timeslots';
-import { formatWithLocale } from 'shared/lib/datepicker';
-import { useAppDispatch } from 'shared/lib/store';
 import { PaginationHook } from 'shared/lib/pagination';
 
 interface OrderDashboardProps {
@@ -29,15 +26,6 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 }) => {
 	const { isOpen } = useOrderInfo();
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
-	const dispatch = useAppDispatch();
-
-	useEffect(() => {
-		dispatch(
-			getTimeslots({
-				date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
-			}),
-		);
-	}, [dispatch]);
 
 	return (
 		<Container>

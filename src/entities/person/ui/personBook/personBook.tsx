@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAppSelector } from 'shared/lib/store';
 import {
-	selectPersonError,
+	selectPersonsError,
 	selectPersonListLoader,
 	selectPersons,
 	selectPersonsMap,
@@ -21,7 +21,7 @@ export const PersonBook = () => {
 	const persons = useAppSelector(selectPersons);
 	const personsMap = useAppSelector(selectPersonsMap);
 	const isLoadingGeneral = useAppSelector(selectPersonListLoader);
-	const error = useAppSelector(selectPersonError);
+	const error = useAppSelector(selectPersonsError);
 	const { setPerson, setOpenPersonBook, isOpenPersonBook } = usePerson();
 
 	const { loadMore, isLoading } = usePaginationFilter() as PaginationHook;

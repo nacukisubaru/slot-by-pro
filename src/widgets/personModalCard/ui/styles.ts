@@ -14,5 +14,4 @@ export const Content = styled.div`
 	max-height: 85vh;
 `;
 
-export const ButtonsContainer = styled.div`
-`;
+export const ButtonsContainer = styled.div``;

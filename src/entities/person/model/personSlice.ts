@@ -9,6 +9,7 @@ const initialState: PersonState = {
 	loading: false,
 	isLoadingPerson: false,
 	error: null,
+	errorPerson: null,
 };
 
 const personSlice = createSlice({
@@ -43,7 +44,7 @@ const personSlice = createSlice({
 			})
 
 			.addCase(getPerson.pending, (state, action) => {
-				state.error = null;
+				state.errorPerson = null;
 				state.isLoadingPerson = true;
 				state.selectedPersonId = action.meta.arg.id;
 			})
@@ -54,7 +55,7 @@ const personSlice = createSlice({
 			})
 			.addCase(getPerson.rejected, (state, action) => {
 				state.isLoadingPerson = false;
-				state.error = action.payload;
+				state.errorPerson = action.payload;
 			})
 
 			.addCase(updatePerson.pending, state => {

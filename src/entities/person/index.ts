@@ -1,4 +1,10 @@
-export { selectPersons, selectPersonId, selectPerson } from './model/selector';
+export {
+	selectPersons,
+	selectPersonId,
+	selectPerson,
+	selectPersonsError,
+	selectPersonError,
+} from './model/selector';
 export { PersonBookProvider } from './ui/personBook/personBookProvider';
 export { personReducer } from './model/personSlice';
 export { PersonBook } from './ui/personBook/personBook';

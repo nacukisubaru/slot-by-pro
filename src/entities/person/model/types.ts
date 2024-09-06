@@ -32,6 +32,7 @@ export interface PersonState {
 	isLoadingPerson: boolean;
 	loading: boolean;
 	error: unknown | null;
+	errorPerson: unknown | null;
 }
 
 export interface PersonParams {

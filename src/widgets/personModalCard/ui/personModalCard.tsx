@@ -1,6 +1,7 @@
 import {
 	resetPersonDetail,
 	selectPerson,
+	selectPersonError,
 	selectPersonLoader,
 } from 'entities/person';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -16,9 +17,11 @@ interface PersonModalCardProps {
 	toBook: () => void;
 }
 const PersonModalContent = withPreloader(PersonModalCardContent);
+
 export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
+	const personError = useAppSelector(selectPersonError);
 
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
@@ -51,7 +54,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 				person={person}
 				book={book}
 				onCloseModal={onCloseModal}
-				error={null}
+				error={personError}
 			/>
 		</ModalCard>
 	);
