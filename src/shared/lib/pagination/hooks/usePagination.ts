@@ -10,7 +10,9 @@ export function usePagination(
 ): PaginationHook {
 	const dispatch = useAppDispatch();
 	const [filters, setFilters] = useState<Filters>({ page: 1 });
-	const [isExistNextPage, nextPageExist] = useState(true);
+	const [nextPage, setNextPage] = useState(0);
+	const [prevNextPage, setPrevNextPage] = useState(0);
+
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [error, setError] = useState<Error | null>(null);
 
@@ -35,9 +37,9 @@ export function usePagination(
 						...prevFilters,
 						page: nextPage,
 					}));
-					nextPageExist(true);
+					setNextPage(nextPage);
 				} else {
-					nextPageExist(false);
+					setNextPage(0);
 				}
 
 				setError(null);
@@ -51,10 +53,13 @@ export function usePagination(
 	);
 
 	const loadMore = () => {
-		if (!isExistNextPage) {
+		if (!nextPage || nextPage === prevNextPage
+			
+		) {
 			return;
 		}
 
+		setPrevNextPage(nextPage);
 		fetchDataWithDispatch();
 	};
 
