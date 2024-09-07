@@ -31,6 +31,7 @@ export const GridRows: FC<GridRowsProps> = ({
 		rowPadding: '',
 	},
 	specificColumnSizes,
+	notFoundText = 'К сожалению мы не нашли информацию по заданным фильтрам',
 }) => {
 	const handleClickByRowCard = (id: number) => () => {
 		onClickOnCard?.(id);
@@ -40,9 +41,7 @@ export const GridRows: FC<GridRowsProps> = ({
 		<>
 			{!tableRows.length && (
 				<NotFound>
-					<Typography>
-						К сожалению мы не нашли информацию по заданным фильтрам
-					</Typography>
+					<Typography>{notFoundText}</Typography>
 				</NotFound>
 			)}
 			{tableRows.map((tableRow, tableRowId) => (

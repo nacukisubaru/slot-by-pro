@@ -19,24 +19,26 @@ export const OrderWaitingList = () => {
 	const loader = useAppSelector(selectLoaderWaitingOrders);
 
 	useEffect(() => {
-		const ordersMap = orders.map(order => {
-			return {
-				id: order.id,
-				fields: [
-					<OrderPerson person={order.person} />,
-					<OrderTime order={order} />,
-					<OrderVisitDate order={order} />,
-					<Tags
-						tags={order.tags}
-						tagsFor={'order'}
-						currentEntityId={order.id}
-					/>,
-					<OrderNotesMarker order={order} />,
-				],
-			};
-		});
+		if (orders.length) {
+			const ordersMap = orders.map(order => {
+				return {
+					id: order.id,
+					fields: [
+						<OrderPerson person={order.person} />,
+						<OrderTime order={order} />,
+						<OrderVisitDate order={order} />,
+						<Tags
+							tags={order.tags}
+							tagsFor={'order'}
+							currentEntityId={order.id}
+						/>,
+						<OrderNotesMarker order={order} />,
+					],
+				};
+			});
 
-		setRows([{ rows: [{ cells: ordersMap }] }]);
+			setRows([{ rows: [{ cells: ordersMap }] }]);
+		}
 	}, [orders]);
 
 	return (

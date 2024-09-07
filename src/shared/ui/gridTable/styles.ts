@@ -76,9 +76,10 @@ export const PreloaderContainer = styled.div`
 	justify-content: center;
 `;
 
-export const NotFound = styled.div`
+export const NotFound = styled.span`
 	display: flex;
 	justify-content: center;
-	height: 500px;
+	height: 100%;
 	align-items: center;
+	text-align: center;
 `;

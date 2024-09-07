@@ -11,6 +11,7 @@ export interface GridRowsProps extends WithPreloaderHOC {
 	columnCount: number;
 	selectedRowId?: number;
 	isLoadingBottom: boolean;
+	notFoundText?: string;
 }
 
 export interface GridTableProps extends GridRowsProps {

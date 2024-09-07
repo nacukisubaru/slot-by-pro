@@ -37,7 +37,9 @@ export const PersonForm = () => {
 	const person = useAppSelector(selectPerson);
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
-	const [selectedTags, setSelectedTags] = useState<string[] | []>([]);
+	const [selectedTags, setSelectedTags] = useState<string[] | []>(
+		person?.tags || [],
+	);
 
 	const onSubmit: SubmitHandler<FieldValues> = data => {
 		if (person) {
@@ -52,6 +54,7 @@ export const PersonForm = () => {
 					},
 				}),
 			);
+			closeModal();
 		}
 	};
 

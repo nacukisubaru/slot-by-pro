@@ -27,6 +27,7 @@ export const GridTable: FC<GridTableProps> = ({
 	onClickOnCard,
 	onScrollEnd,
 	columnCount,
+	notFoundText = 'К сожалению мы не нашли информацию по заданным фильтрам',
 }) => {
 	return (
 		<Container>
@@ -44,6 +45,7 @@ export const GridTable: FC<GridTableProps> = ({
 					onClickOnCard={onClickOnCard}
 					onScrollEnd={onScrollEnd}
 					error={error}
+					notFoundText={notFoundText}
 				/>
 			</Rows>
 		</Container>

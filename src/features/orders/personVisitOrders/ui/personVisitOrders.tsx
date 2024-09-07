@@ -4,6 +4,7 @@ import {
 	OrderTime,
 	OrderVisitDate,
 	selectOrders,
+	selectOrdersLoader,
 } from 'entities/orders';
 import { FC, Fragment, useEffect, useState } from 'react';
 import { SECONDARY_BG_COLOR } from 'shared/consts';
@@ -20,21 +21,27 @@ interface PersonVisitOrdersProps {
 
 export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 	const orders = useAppSelector(selectOrders);
+	const loader = useAppSelector(selectOrdersLoader);
 	const [rows, setRows] = useState<GridRows[]>([]);
 
 	useEffect(() => {
-		const ordersMap = orders.map(order => {
-			return {
-				id: order.id,
-				fields: [
-					<OrderVisitDate order={order} includeCalendarIcon={true} />,
-					<OrderTime order={order} />,
-					<OrderStatus order={order} />,
-				],
-			};
-		});
+		if (orders.length) {
+			const ordersMap = orders.map(order => {
+				return {
+					id: order.id,
+					fields: [
+						<OrderVisitDate
+							order={order}
+							includeCalendarIcon={true}
+						/>,
+						<OrderTime order={order} />,
+						<OrderStatus order={order} />,
+					],
+				};
+			});
 
-		setRows([{ rows: [{ cells: ordersMap }] }]);
+			setRows([{ rows: [{ cells: ordersMap }] }]);
+		}
 	}, [orders]);
 
 	return (
@@ -42,7 +49,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 			{title && <Title mode="small">{title}</Title>}
 			<BasicCard styles={{ padding: '10px 16px' }}>
 				<OrderGridTable
-					isLoading={!rows.length}
+					isLoading={loader}
 					tableRows={rows}
 					columnCount={3}
 					error={undefined}
@@ -55,6 +62,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 						rowCardColor: SECONDARY_BG_COLOR,
 						rowPadding: '5px',
 					}}
+					notFoundText="Визиты не найдены"
 				/>
 			</BasicCard>
 		</Fragment>
