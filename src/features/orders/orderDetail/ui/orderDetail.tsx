@@ -27,6 +27,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	maxHeightPanel = '',
 	includePenButton = true,
 	includeContactInfo = true,
+	includeCloseButton = true,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
@@ -50,7 +51,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		<Panel isOpen={isOpen} mediaHeight={true} maxHeight={maxHeightPanel}>
 			<TopButtonsContainer>
 				{includePenButton && <PenIconButton onClick={openModal} />}
-				<CloseIconButton onClick={toggleOpen} />
+				{includeCloseButton && <CloseIconButton onClick={toggleOpen} />}
 			</TopButtonsContainer>
 
 			<OrderInfoWithLoader

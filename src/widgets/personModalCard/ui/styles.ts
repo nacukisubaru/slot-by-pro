@@ -15,3 +15,5 @@ export const Content = styled.div`
 `;
 
 export const ButtonsContainer = styled.div``;
+
+export const ButtonContainer = styled.div``;

@@ -16,6 +16,7 @@ interface OrderDashboardProps {
 	includePenButtonInOrderDetail?: boolean;
 	placeholder?: string;
 	includeContactInfo?: boolean;
+	includeCloseButtonInOrderDetail?: boolean;
 }
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
@@ -24,6 +25,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	marginLeft = true,
 	includeOrderDetailButtons = true,
 	includePenButtonInOrderDetail = true,
+	includeCloseButtonInOrderDetail = true,
 	maxHeightOrderDetail = '',
 	placeholder = '',
 	includeContactInfo = true,
@@ -41,6 +43,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 				maxHeightPanel={maxHeightOrderDetail}
 				includePenButton={includePenButtonInOrderDetail}
 				includeContactInfo={includeContactInfo}
+				includeCloseButton={includeCloseButtonInOrderDetail}
 			/>
 			{!isOpen && (
 				<Flex $justify="center" $alignItems="center">

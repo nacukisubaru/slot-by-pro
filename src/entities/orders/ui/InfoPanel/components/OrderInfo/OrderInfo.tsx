@@ -21,9 +21,9 @@ interface OrderInfoProps extends WithPreloaderHOC {
 //const EnhancedTypography = withTypographyContainer(Typography);
 const Title = withTypographyContainer(Typography, '16px');
 
-export const OrderInfo: FC<OrderInfoProps> = ({ 
+export const OrderInfo: FC<OrderInfoProps> = ({
 	order,
-	includeContactInfo = true, 
+	includeContactInfo = true,
 }) => {
 	const [appointment, setAppointment] = useState<Appointment | null>(null);
 	const [notes, setNotes] = useState<string>('');

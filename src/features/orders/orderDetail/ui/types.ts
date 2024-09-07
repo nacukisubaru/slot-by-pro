@@ -8,6 +8,7 @@ export interface OrderDetailProps {
 	maxHeightPanel?: string;
 	includePenButton?: boolean;
 	includeContactInfo?: boolean;
+	includeCloseButton?: boolean;
 }
 
 export interface OrderDetailButtonsProps {

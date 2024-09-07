@@ -8,20 +8,21 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
 import { FC, useEffect } from 'react';
-import { getOrdersByPerson } from 'entities/orders';
+import { getOrdersByPerson, selectOrderDetail } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { withPreloader } from 'shared/ui/spinner';
 import { PersonModalCardContent } from './personModalCardContent';
+import { OrderDashboard } from 'widgets/orderDashboard';
+import { Booking } from 'widgets/booking';
+import { ModalProvider } from 'shared/ui/modal';
 
-interface PersonModalCardProps {
-	toBook: () => void;
-}
 const PersonModalContent = withPreloader(PersonModalCardContent);
 
-export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
+export const PersonModalCard = () => {
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
 	const personError = useAppSelector(selectPersonError);
+	const order = useAppSelector(selectOrderDetail);
 
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
@@ -31,11 +32,6 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 			dispatch(getOrdersByPerson({ person: person.id }));
 		}
 	}, [person, dispatch]);
-
-	const book = () => {
-		closeModal();
-		toBook();
-	};
 
 	const onCloseModal = () => {
 		closeModal();
@@ -49,13 +45,28 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({ toBook }) => {
 			indentsCard={false}
 			onClose={onCloseModal}
 		>
-			<PersonModalContent
-				isLoading={isLoading}
-				person={person}
-				book={book}
-				onCloseModal={onCloseModal}
-				error={personError}
-			/>
+			<ModalProvider>
+				<Booking />
+				<OrderDashboard
+					marginLeft={false}
+					includeOrderDetailButtons={false}
+					includePenButtonInOrderDetail={
+						order && order?.status === 'appointed' ? true : false
+					}
+					includeCloseButtonInOrderDetail={false}
+					includeContactInfo={false}
+					maxHeightOrderDetail={'80vh'}
+					placeholder="Нажмите на визит который вас интересует, 
+					чтобы вы смогли увидеть полную информацию"
+				>
+					<PersonModalContent
+						isLoading={isLoading}
+						person={person}
+						onCloseModal={onCloseModal}
+						error={personError}
+					/>
+				</OrderDashboard>
+			</ModalProvider>
 		</ModalCard>
 	);
 };
