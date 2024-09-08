@@ -1,6 +1,5 @@
 import { Person } from 'entities/person';
 import { FC } from 'react';
-import { PersonButton } from 'shared/ui/buttons/iconButtons/personButton';
 import { Flex } from 'shared/ui/flex';
 import { Typography } from 'shared/ui/typography';
 import { ButtonContainer, MarginRightAuto } from './styles';
@@ -18,7 +17,9 @@ export const PersonModalHeader: FC<PersonModalHeaderProps> = ({ person }) => {
 			{person && (
 				<Flex $width="450px" $gap="15px" $alignItems="center">
 					<ButtonContainer>
-						<PersonButton />
+						<ModalProvider>
+							<PersonModalEdit />
+						</ModalProvider>
 					</ButtonContainer>
 
 					<Truncate>
@@ -32,12 +33,6 @@ export const PersonModalHeader: FC<PersonModalHeaderProps> = ({ person }) => {
 							</Typography>
 						</MarginRightAuto>
 					</Truncate>
-
-					<ButtonContainer>
-						<ModalProvider>
-							<PersonModalEdit />
-						</ModalProvider>
-					</ButtonContainer>
 				</Flex>
 			)}
 		</>

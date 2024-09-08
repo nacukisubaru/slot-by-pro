@@ -12,8 +12,8 @@ export const PersonLastVisit: FC<PersonLastVisitProps> = ({ person }) => {
 		<>
 			{person.dt_last_visit && (
 				<>
-					<Typography>Последний визит</Typography>
-					<Typography isBold={true}>
+					<Typography pointer={true}>Последний визит</Typography>
+					<Typography isBold={true} pointer={true}>
 						{formatWithLocale(
 							new Date(person.dt_last_visit),
 							'dd.MM.yyyy',

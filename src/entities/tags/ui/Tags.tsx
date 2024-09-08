@@ -73,6 +73,7 @@ export const Tags: FC<TagsProps> = ({
 									? 'main'
 									: 'default',
 							isBold: index === 3,
+							pointer: true,
 						}}
 					/>
 				);

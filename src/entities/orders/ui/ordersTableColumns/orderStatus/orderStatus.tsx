@@ -25,7 +25,7 @@ export const OrderStatus: FC<{ order: Order }> = ({ order }) => {
 	}, [order]);
 
 	return (
-		<Typography colorVariant={colorText}>
+		<Typography colorVariant={colorText} pointer={true}>
 			{statusesMap.get(order.status)}
 		</Typography>
 	);

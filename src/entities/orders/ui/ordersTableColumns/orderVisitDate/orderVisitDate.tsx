@@ -14,7 +14,14 @@ export const OrderVisitDate: FC<OrderVisitDateProps> = ({
 	includeCalendarIcon = false,
 }) => {
 	return (
-		<Typography icon={includeCalendarIcon ? calendarIcon : undefined}>
+		<Typography
+			icon={
+				includeCalendarIcon
+					? { src: calendarIcon, size: 'small' }
+					: undefined
+			}
+			pointer={true}
+		>
 			{formatWithLocale(new Date(order.dt_start), 'dd.MM.yyyy')}
 		</Typography>
 	);

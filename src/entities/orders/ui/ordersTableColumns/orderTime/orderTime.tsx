@@ -1,10 +1,8 @@
 import { Order } from 'entities/orders/model/types';
 import { FC, useEffect, useState } from 'react';
 import { formatTime } from 'shared/lib/time';
-import { Flex } from 'shared/ui/flex';
-import { TimeIcon } from 'shared/ui/icons/time';
-import { AlignSelf } from './styles';
 import { Typography } from 'shared/ui/typography';
+import timeIcon from 'assets/icons/time-icon.svg';
 
 export const OrderTime: FC<{ order: Order }> = ({ order }) => {
 	const [time, setTime] = useState('');
@@ -18,11 +16,8 @@ export const OrderTime: FC<{ order: Order }> = ({ order }) => {
 	}, [order]);
 
 	return (
-		<Flex $gap="5px" $cursor="pointer">
-			<TimeIcon />
-			<AlignSelf>
-				<Typography>{time}</Typography>
-			</AlignSelf>
-		</Flex>
+		<Typography icon={{ src: timeIcon, align: 'center' }} pointer={true}>
+			{time}
+		</Typography>
 	);
 };

@@ -37,6 +37,7 @@ export const OrderResources: FC<{
 									? 'main'
 									: 'default',
 							isBold: index === 3,
+							pointer: true,
 						}}
 					/>
 				);

@@ -1,6 +1,8 @@
 import { FC } from 'react';
 import { TypographyProps } from './types';
 import { TypographyText } from './styles';
+import { Flex } from '../flex';
+import { Img } from '../imgStyledComponent';
 
 export const Typography: FC<TypographyProps> = ({
 	children,
@@ -10,10 +12,12 @@ export const Typography: FC<TypographyProps> = ({
 	colorVariant = 'default',
 	whiteSpace = '',
 	pointer = false,
-	icon = '',
+	icon = {
+		src: '',
+	},
 	...rest
 }) => {
-	return (
+	const content = (
 		<TypographyText
 			$mode={mode}
 			$isBold={isBold}
@@ -21,10 +25,18 @@ export const Typography: FC<TypographyProps> = ({
 			$truncate={truncate}
 			$whiteSpace={whiteSpace}
 			$pointer={pointer}
-			$icon={icon}
 			{...rest}
 		>
 			{children}
 		</TypographyText>
+	);
+
+	return icon.src ? (
+		<Flex $alignItems={icon.align} $gap="5px" $cursor="pointer">
+			<Img src={icon.src} $size={icon.size} />
+			{content}
+		</Flex>
+	) : (
+		content
 	);
 };

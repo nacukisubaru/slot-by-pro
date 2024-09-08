@@ -21,11 +21,19 @@ export const OrderPerson: FC<OrderPersonProps> = ({
 		<Flex $direction="column" $cursor="pointer">
 			<Truncate>
 				<NameContainer $width={width}>
-					<Typography truncate={true} isBold={textBold}>
+					<Typography
+						truncate={true}
+						isBold={textBold}
+						pointer={true}
+					>
 						{person.name}
 					</Typography>
 					{person.phone && (
-						<Typography truncate={true} isBold={textBold}>
+						<Typography
+							truncate={true}
+							isBold={textBold}
+							pointer={true}
+						>
 							{formatPhoneNumber(person.phone)}
 						</Typography>
 					)}

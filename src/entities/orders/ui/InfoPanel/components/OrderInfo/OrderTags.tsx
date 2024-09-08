@@ -11,6 +11,7 @@ interface OrderTagsProps {
 	tags: string[];
 	forOrder?: boolean;
 	title?: string;
+	textTagPointer?: boolean;
 }
 
 export const OrderTags: FC<OrderTagsProps> = ({

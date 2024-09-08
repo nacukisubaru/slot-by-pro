@@ -6,7 +6,6 @@ import {
 	SUCCESS_COLOR,
 	TEXT_COLOR,
 } from 'shared/consts';
-import { HOST } from 'shared/consts/https';
 import { NEUTRAL_COLOR } from 'shared/consts/styleValues';
 
 export const TypographyText = styled.p<TypographyTextProps>`
@@ -63,16 +62,6 @@ export const TypographyText = styled.p<TypographyTextProps>`
 			overflow: hidden;
 			text-overflow: ellipsis;
 		`}
-
-	${props =>
-		props.$icon &&
-		css`
-			&:before {
-				content: url(${HOST + props.$icon});
-				margin-right: 5px;
-				vertical-align: middle;
-			}
-		`};
 
 	user-select: none;
 	-webkit-user-select: none;

@@ -78,6 +78,7 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
 			value={values}
 			readonly={readonly}
 			onSelect={select}
+			placeholder="Выберете теги"
 		/>
 	);
 };

@@ -5,19 +5,22 @@ export interface ITypography {
 	isBold?: boolean;
 	colorVariant?: TColorVariant;
 	truncate?: boolean;
+	icon?: Icon;
+	pointer?: boolean;
+	whiteSpace?: string;
+	mode?: TMode;
+}
+
+interface Icon {
+	src: string;
+	size?: 'small' | 'medium' | 'large';
+	align?: string;
 }
 
 export interface TypographyProps
 	extends ITypography,
 		React.HTMLAttributes<HTMLDivElement> {
-	mode?: TMode;
-	isBold?: boolean;
-	colorVariant?: TColorVariant;
 	children: ReactNode;
-	truncate?: boolean;
-	whiteSpace?: string;
-	pointer?: boolean;
-	icon?: string;
 }
 
 export interface TypographyTextProps {

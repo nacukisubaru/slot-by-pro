@@ -40,6 +40,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 						tags={person.tags}
 						forOrder={false}
 						title="Теги"
+						textTagPointer={true}
 					/>
 				)}
 			</MarginBottom>
