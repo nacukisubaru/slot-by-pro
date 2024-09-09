@@ -6,7 +6,7 @@ import { OrderPersonNotes, resetOrderDetail } from 'entities/orders';
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
-import { ButtonsContainer, Content, MarginBottom } from './styles';
+import { ButtonsContainer, Container, Content, MarginBottom } from './styles';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 import { useModal } from 'shared/lib/modal';
 import { useAppDispatch } from 'shared/lib/store';
@@ -29,34 +29,35 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 	};
 
 	return (
-		<Content>
-			<MarginBottom>
-				<PersonFieldsRowInfo person={person} />
-			</MarginBottom>
+		<>
+			<Content>
+				<Container>
+					<PersonFieldsRowInfo person={person} />
+				</Container>
 
-			<MarginBottom>
-				<OrderTags
-					tags={person?.tags || []}
-					forOrder={false}
-					title="Теги"
-					textTagPointer={true}
-					outputDashInsteadTags={true}
-				/>
-			</MarginBottom>
+				<Container>
+					<OrderTags
+						tags={person?.tags || []}
+						forOrder={false}
+						title="Теги"
+						textTagPointer={true}
+						outputDashInsteadTags={true}
+					/>
+				</Container>
 
-			<MarginBottom>
-				<OrderPersonNotes
-					person={person}
-					variant={'default'}
-					title="Комментарий"
-					outputDashInsteadNotes={true}
-				/>
-			</MarginBottom>
+				<Container>
+					<OrderPersonNotes
+						person={person}
+						variant={'default'}
+						title="Комментарий"
+						outputDashInsteadNotes={true}
+					/>
+				</Container>
 
-			<MarginBottom>
-				<PersonVisitOrders title="История визитов" />
-			</MarginBottom>
-
+				<MarginBottom>
+					<PersonVisitOrders title="История визитов" />
+				</MarginBottom>
+			</Content>
 			<ButtonsContainer>
 				<Flex $justify="center" $direction="column" $gap="10px">
 					<ButtonContained onClick={openBook}>
@@ -67,6 +68,6 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 					</ButtonText>
 				</Flex>
 			</ButtonsContainer>
-		</Content>
+		</>
 	);
 };

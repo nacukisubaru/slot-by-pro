@@ -1,11 +1,6 @@
 import styled from 'styled-components';
 
-export const Content = styled.div`
-	padding: 12px;
-	margin-bottom: 10px;
-`;
-
-export const SubContent = styled.div`
+export const MarginBottom = styled.div`
 	margin-bottom: 16px;
 `;
 

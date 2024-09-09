@@ -12,6 +12,7 @@ interface InfoFieldCardProps {
 	styles?: {
 		textAlign?: string;
 		padding?: string;
+		paddingCard?: string;
 	};
 }
 
@@ -22,12 +23,16 @@ export const InfoFieldCard: FC<InfoFieldCardProps> = ({
 	styles = {
 		textAlign: '',
 		padding: '',
+		paddingCard: '',
 	},
 }) => {
 	return (
 		<div>
 			<EnhancedTypography mode="small">{title}</EnhancedTypography>
-			<BasicCard variant={variant}>
+			<BasicCard
+				variant={variant}
+				styles={{ padding: styles?.paddingCard }}
+			>
 				<TextContainer
 					$padding={styles.padding}
 					$textAlign={styles.textAlign}

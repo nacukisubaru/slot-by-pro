@@ -65,17 +65,9 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 			)}
 
 			{person && includeContactInfo && (
-				<>
-					<div>
-						<Title mode="large" colorVariant={'main'}>
-							Контактная информация
-						</Title>
-						<OrderPersonInfo person={person} />
-					</div>
-					{person.tags && person.tags.length > 0 && (
-						<OrderTags tags={person.tags} forOrder={false} />
-					)}
-				</>
+				<div>
+					<OrderPersonInfo person={person} />
+				</div>
 			)}
 
 			{/* 

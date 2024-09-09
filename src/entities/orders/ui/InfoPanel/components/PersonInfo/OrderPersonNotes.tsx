@@ -8,6 +8,7 @@ interface OrderPersonNotesProps {
 	variant?: TVariant;
 	title?: string;
 	outputDashInsteadNotes?: boolean;
+	padding?: string;
 }
 
 export const OrderPersonNotes: FC<OrderPersonNotesProps> = ({
@@ -15,13 +16,18 @@ export const OrderPersonNotes: FC<OrderPersonNotesProps> = ({
 	variant = 'main',
 	title = 'Комментарий из карточки гостя',
 	outputDashInsteadNotes = false,
+	padding = '8px 16px',
 }) => {
 	return (
 		<>
 			{!outputDashInsteadNotes && !person?.notes ? (
 				<></>
 			) : (
-				<InfoFieldCard variant={variant} title={title}>
+				<InfoFieldCard
+					variant={variant}
+					title={title}
+					styles={{ padding }}
+				>
 					{person?.notes}
 				</InfoFieldCard>
 			)}

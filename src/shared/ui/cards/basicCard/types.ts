@@ -1,6 +1,12 @@
 import { ReactNode } from 'react';
 
-export type TVariant = 'main' | 'secondary' | 'disabled' | 'default' | 'info';
+export type TVariant =
+	| 'main'
+	| 'secondary'
+	| 'disabled'
+	| 'default'
+	| 'info'
+	| 'transparent';
 
 export interface CardProps {
 	$variant?: TVariant;
