@@ -74,7 +74,8 @@ export { OrderResourcesGuestsFilters } from './ui/orderFilters/components/orderR
 export { OrderCheckboxFilters } from './ui/orderFilters/components/orderCheckboxFilters';
 export { OrderStatus } from './ui/ordersTableColumns/orderStatus/orderStatus';
 export { OrderPersonNotes } from './ui/InfoPanel/components/PersonInfo/OrderPersonNotes';
-
+export { OrderPersonInfoCard } from './ui/InfoPanel/components/PersonInfo/OrderPersonInfoCard';
+export { OrderPersonInfoContent } from './ui/InfoPanel/components/PersonInfo/OrderPersonInfoContent';
 // types
 export type { Filter, Order, Appointment } from './model/types';
 

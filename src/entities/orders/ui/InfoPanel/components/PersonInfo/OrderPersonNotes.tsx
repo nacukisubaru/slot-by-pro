@@ -1,10 +1,10 @@
 import { TVariant } from 'shared/ui/cards/basicCard';
 import { FC } from 'react';
-import { Person } from 'entities/person';
+import { PersonData } from 'entities/person';
 import { InfoFieldCard } from 'shared/ui/cards/infoFieldCard';
 
 interface OrderPersonNotesProps {
-	person?: Person | null;
+	person?: PersonData | null;
 	variant?: TVariant;
 	title?: string;
 	outputDashInsteadNotes?: boolean;

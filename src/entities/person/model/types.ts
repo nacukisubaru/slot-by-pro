@@ -1,12 +1,16 @@
-export interface Person {
-	id: number;
-	tags: string[];
-	uid?: string;
-	dt_created?: string;
+export interface PersonData {
+	id?: number;
 	name: string;
 	phone: string;
-	email: string;
 	notes: string;
+	tags: string[];
+}
+
+export interface Person extends PersonData {
+	id: number;
+	uid?: string;
+	dt_created?: string;
+	email: string;
 	visits: number;
 	cancelled: number;
 	dt_last_visit: string;
@@ -15,14 +19,6 @@ export interface Person {
 export interface UpdatePersonParams {
 	id: number;
 	body: PersonData;
-}
-
-export interface PersonData {
-	id?: number;
-	name: string;
-	phone: string;
-	notes: string;
-	tags: string[];
 }
 
 export interface PersonState {

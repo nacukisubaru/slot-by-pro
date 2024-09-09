@@ -35,9 +35,11 @@ export const Card: FC<CardProps> = ({
 					>
 						{headerContent}
 					</Typography>
-					{buttons.map(button => {
-						return button;
-					})}
+					<Flex $alignItems="center">
+						{buttons.map(button => {
+							return button;
+						})}
+					</Flex>
 				</Flex>
 			</HeaderWrapper>
 			<ContentContainer $margins={indentsCard} $padding={styles.padding}>
