@@ -7,6 +7,14 @@ export interface Person {
 	phone: string;
 	email: string;
 	notes: string;
+	visits: number;
+	cancelled: number;
+	dt_last_visit: string;
+}
+
+export interface UpdatePersonParams {
+	id: number;
+	body: PersonData;
 }
 
 export interface PersonData {
@@ -21,8 +29,10 @@ export interface PersonState {
 	persons: Person[];
 	selectedPerson: Person | null;
 	selectedPersonId: number;
+	isLoadingPerson: boolean;
 	loading: boolean;
 	error: unknown | null;
+	errorPerson: unknown | null;
 }
 
 export interface PersonParams {

@@ -5,4 +5,5 @@ export const Container = styled.div`
 	flex-direction: column;
 	margin-top: auto;
 	gap: 7px;
+	margin-top: 15px;
 `;

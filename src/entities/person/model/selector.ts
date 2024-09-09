@@ -29,7 +29,7 @@ export const selectPersonListLoader = createSelector(
 	(state: PersonState) => state.loading,
 );
 
-export const selectPersonError = createSelector(
+export const selectPersonsError = createSelector(
 	selectPersonBase,
 	(state: PersonState) => state.error,
 );
@@ -42,4 +42,14 @@ export const selectPersonId = createSelector(
 export const selectPerson = createSelector(
 	selectPersonBase,
 	(state: PersonState) => state.selectedPerson,
+);
+
+export const selectPersonLoader = createSelector(
+	selectPersonBase,
+	(state: PersonState) => state.isLoadingPerson,
+);
+
+export const selectPersonError = createSelector(
+	selectPersonBase,
+	(state: PersonState) => state.errorPerson,
 );

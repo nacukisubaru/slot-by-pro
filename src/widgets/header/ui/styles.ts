@@ -15,3 +15,5 @@ export const Wrapper = styled.div`
 		gap: 15px;
 	}
 `;
+
+export const Column = styled.div``;

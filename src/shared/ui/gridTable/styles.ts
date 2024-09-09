@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { CardProps, RowContainerProps } from './types';
 import {
 	DEFAULT_BG_COLOR,
@@ -25,9 +25,8 @@ export const GridContainer = styled.div<RowContainerProps>`
 
 		return columnSizes.join(' ');
 	}};
-	gap: 25px;
-	padding: 16px 12px;
-	min-width: 600px;
+	gap: 20px;
+	padding: ${props => props.$padding || '16px 12px'};
 `;
 
 export const Container = styled.div``;
@@ -41,9 +40,9 @@ export const Cell = styled.div`
 	cursor: pointer;
 `;
 
-export const Rows = styled.div`
+export const Rows = styled.div<{ $rowsHeight?: string }>`
 	overflow: auto;
-	height: 83vh;
+	height: ${props => props.$rowsHeight || '83vh'};
 `;
 
 export const Card = styled.div<CardProps>`
@@ -56,6 +55,12 @@ export const Card = styled.div<CardProps>`
 	padding: 0 16px;
 	margin-bottom: 16px;
 	box-sizing: border-box;
+
+	${props =>
+		props.$bgColor &&
+		css`
+			background: ${props.$bgColor};
+		`};
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
 		width: fit-content;
@@ -71,9 +76,10 @@ export const PreloaderContainer = styled.div`
 	justify-content: center;
 `;
 
-export const NotFound = styled.div`
+export const NotFound = styled.span`
 	display: flex;
 	justify-content: center;
-	height: 500px;
+	height: 100%;
 	align-items: center;
+	text-align: center;
 `;

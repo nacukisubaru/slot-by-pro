@@ -1,0 +1,40 @@
+import { Typography, withTypographyContainer } from 'shared/ui/typography';
+import { BasicCard, TVariant } from '../basicCard';
+import { TextContainer } from './styles';
+import { FC, ReactNode } from 'react';
+
+const EnhancedTypography = withTypographyContainer(Typography);
+
+interface InfoFieldCardProps {
+	variant?: TVariant;
+	title?: string;
+	children?: ReactNode;
+	styles?: {
+		textAlign?: string;
+		padding?: string;
+	};
+}
+
+export const InfoFieldCard: FC<InfoFieldCardProps> = ({
+	variant = 'main',
+	title = '',
+	children,
+	styles = {
+		textAlign: '',
+		padding: '',
+	},
+}) => {
+	return (
+		<div>
+			<EnhancedTypography mode="small">{title}</EnhancedTypography>
+			<BasicCard variant={variant}>
+				<TextContainer
+					$padding={styles.padding}
+					$textAlign={styles.textAlign}
+				>
+					<Typography>{children || '—'}</Typography>
+				</TextContainer>
+			</BasicCard>
+		</div>
+	);
+};

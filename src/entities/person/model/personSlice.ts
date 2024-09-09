@@ -1,19 +1,26 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { PersonState } from './types';
-import { getPerson, getPersons } from './personThunk';
+import { getPerson, getPersons, updatePerson } from './personThunk';
 
 const initialState: PersonState = {
 	persons: [],
 	selectedPerson: null,
 	selectedPersonId: 0,
 	loading: false,
+	isLoadingPerson: false,
 	error: null,
+	errorPerson: null,
 };
 
 const personSlice = createSlice({
 	name: 'person',
 	initialState,
-	reducers: {},
+	reducers: {
+		resetPersonDetail: state => {
+			state.selectedPerson = null;
+			state.selectedPersonId = 0;
+		},
+	},
 	extraReducers: builder => {
 		builder
 			.addCase(getPersons.pending, state => {
@@ -37,17 +44,37 @@ const personSlice = createSlice({
 			})
 
 			.addCase(getPerson.pending, (state, action) => {
-				state.error = null;
+				state.errorPerson = null;
+				state.isLoadingPerson = true;
 				state.selectedPersonId = action.meta.arg.id;
 			})
 			.addCase(getPerson.fulfilled, (state, action) => {
+				state.isLoadingPerson = false;
 				const person = action.payload;
 				state.selectedPerson = person;
 			})
 			.addCase(getPerson.rejected, (state, action) => {
+				state.isLoadingPerson = false;
+				state.errorPerson = action.payload;
+			})
+
+			.addCase(updatePerson.pending, state => {
+				state.error = null;
+			})
+			.addCase(updatePerson.fulfilled, (state, action) => {
+				const updatedPerson = action.payload;
+				state.selectedPerson = updatedPerson;
+				state.persons.forEach((person, key) => {
+					if (person.id === updatedPerson.id) {
+						state.persons[key] = updatedPerson;
+					}
+				});
+			})
+			.addCase(updatePerson.rejected, (state, action) => {
 				state.error = action.payload;
 			});
 	},
 });
 
 export const personReducer = personSlice.reducer;
+export const { resetPersonDetail } = personSlice.actions;

@@ -1,4 +1,4 @@
-import { Appointment } from 'entities/orders/model/types';
+import { Appointment } from 'entities/orders';
 import { Person } from 'entities/person';
 
 export interface OrderReservationInfoProps {

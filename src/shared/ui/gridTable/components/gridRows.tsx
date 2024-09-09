@@ -25,7 +25,13 @@ export const GridRows: FC<GridRowsProps> = ({
 		columnSize: 1,
 		trackSize: 3,
 	},
+	gridStyles = {
+		rowsHeight: '',
+		rowCardColor: '',
+		rowPadding: '',
+	},
 	specificColumnSizes,
+	notFoundText = 'К сожалению мы не нашли информацию по заданным фильтрам',
 }) => {
 	const handleClickByRowCard = (id: number) => () => {
 		onClickOnCard?.(id);
@@ -35,9 +41,7 @@ export const GridRows: FC<GridRowsProps> = ({
 		<>
 			{!tableRows.length && (
 				<NotFound>
-					<Typography>
-						К сожалению мы не нашли информацию по заданным фильтрам
-					</Typography>
+					<Typography>{notFoundText}</Typography>
 				</NotFound>
 			)}
 			{tableRows.map((tableRow, tableRowId) => (
@@ -51,6 +55,7 @@ export const GridRows: FC<GridRowsProps> = ({
 									onClick={handleClickByRowCard(cell.id)}
 									key={rowIndex}
 									$selected={selectedRowId === cell.id}
+									$bgColor={gridStyles.rowCardColor}
 								>
 									<GridContainer
 										$columns={
@@ -63,6 +68,7 @@ export const GridRows: FC<GridRowsProps> = ({
 										$specificColumnSizes={
 											specificColumnSizes
 										}
+										$padding={gridStyles.rowPadding}
 									>
 										{cell.fields.map((cell, cellIndex) => (
 											<Cell key={cellIndex}>{cell}</Cell>

@@ -1,8 +1,8 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const Container = styled.div`
 	display: grid;
-	grid-template-columns: minmax(50px, auto) minmax(50px, 435px);
+	grid-template-columns: minmax(440px, auto) minmax(50px, 435px);
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 768px) {
 		grid-template-columns: minmax(50px, auto) minmax(50px, 250px);
@@ -19,8 +19,12 @@ export const Container = styled.div`
 	column-gap: 10px;
 `;
 
-export const MarginLeft = styled.div`
-	margin-left: 25px;
+export const MarginLeft = styled.div<{ $left?: boolean }>`
+	${props =>
+		props.$left &&
+		css`
+			margin-left: 25px;
+		`};
 `;
 
 export const TypographyContainer = styled.div`

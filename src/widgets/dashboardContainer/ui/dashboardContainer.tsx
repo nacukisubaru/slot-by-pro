@@ -15,14 +15,19 @@ import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { useLocation } from 'react-router-dom';
 import { usePaginationFilter } from 'shared/lib/pagination';
 
+import { getTimeslots } from 'entities/toolbar/timeslots';
+import { formatWithLocale } from 'shared/lib/datepicker';
+
 interface DashboardContainer {
 	children: ReactNode;
 	usePaginationFetchInBooking?: boolean;
+	fetchTimeslotsOnInit?: boolean;
 }
 
 export const DashboardContainer: FC<DashboardContainer> = ({
 	children,
 	usePaginationFetchInBooking = false,
+	fetchTimeslotsOnInit = true,
 }) => {
 	const dispatch = useAppDispatch();
 	const tagsForOrder = useAppSelector(selectTagsForOrder);
@@ -32,8 +37,22 @@ export const DashboardContainer: FC<DashboardContainer> = ({
 	const prevTagsForOrder = useRef<typeof tagsForOrder | null>(null);
 	const prevTagsForPerson = useRef<typeof tagsForPerson | null>(null);
 	const isWaitingListCalled = useRef(false);
+	const isCalledFetchTimeslots = useRef(false);
 
 	const paginationFilter = usePaginationFilter();
+
+	const getOrdersByCurrentDate = useCallback(async () => {
+		if (pathname !== '/waiting-list') {
+			const [today, dayAfterTomorrow] = getDateRangeFromToday(true);
+			dispatch(
+				getWaitingOrders({
+					dt_start__gte: today.toISOString(),
+					dt_end__lte: dayAfterTomorrow.toISOString(),
+					page: 1,
+				}),
+			);
+		}
+	}, [pathname, dispatch]);
 
 	useEffect(() => {
 		if (!localStorage.getItem('access')) {
@@ -63,18 +82,16 @@ export const DashboardContainer: FC<DashboardContainer> = ({
 		tagsForPerson,
 	]);
 
-	const getOrdersByCurrentDate = useCallback(async () => {
-		if (pathname !== '/waiting-list') {
-			const [today, dayAfterTomorrow] = getDateRangeFromToday(true);
+	useEffect(() => {
+		if (fetchTimeslotsOnInit && !isCalledFetchTimeslots.current) {
 			dispatch(
-				getWaitingOrders({
-					dt_start__gte: today.toISOString(),
-					dt_end__lte: dayAfterTomorrow.toISOString(),
-					page: 1,
+				getTimeslots({
+					date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
 				}),
 			);
+			isCalledFetchTimeslots.current = true;
 		}
-	}, [pathname, dispatch]);
+	}, [dispatch, fetchTimeslotsOnInit, isCalledFetchTimeslots]);
 
 	useEffect(() => {
 		if (!isWaitingListCalled.current) {

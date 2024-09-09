@@ -41,4 +41,8 @@ export const Button = styled.button<Button>`
 		css`
 			background-color: ${DISABLED_COLOR};
 		`};
+
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
 `;

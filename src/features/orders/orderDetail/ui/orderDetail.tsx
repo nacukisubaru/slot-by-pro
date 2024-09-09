@@ -23,6 +23,11 @@ import { OrderDetailProps } from './types';
 export const OrderDetail: FC<OrderDetailProps> = ({
 	goToBookingBtn = false,
 	fetchData,
+	includeButtons = true,
+	maxHeightPanel = '',
+	includePenButton = true,
+	includeContactInfo = true,
+	includeCloseButton = true,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
@@ -43,23 +48,26 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	}, [isOpen, selectedId, dispatch]);
 
 	return (
-		<Panel isOpen={isOpen} mediaHeight={true}>
+		<Panel isOpen={isOpen} mediaHeight={true} maxHeight={maxHeightPanel}>
 			<TopButtonsContainer>
-				<PenIconButton onClick={openModal} />
-				<CloseIconButton onClick={toggleOpen} />
+				{includePenButton && <PenIconButton onClick={openModal} />}
+				{includeCloseButton && <CloseIconButton onClick={toggleOpen} />}
 			</TopButtonsContainer>
 
 			<OrderInfoWithLoader
 				order={orderDetail}
+				includeContactInfo={includeContactInfo}
 				isLoading={isLoading}
 				error={error}
 			/>
 
-			<OrderDetailButtons
-				order={orderDetail}
-				goToBookingBtn={goToBookingBtn}
-				fetchData={fetchData}
-			/>
+			{includeButtons && (
+				<OrderDetailButtons
+					order={orderDetail}
+					goToBookingBtn={goToBookingBtn}
+					fetchData={fetchData}
+				/>
+			)}
 		</Panel>
 	);
 };

@@ -6,6 +6,7 @@ interface PanelProps {
 	children: ReactNode;
 	height?: string;
 	mediaHeight?: boolean;
+	maxHeight?: string;
 }
 
 export const Panel: FC<PanelProps> = ({
@@ -13,12 +14,14 @@ export const Panel: FC<PanelProps> = ({
 	children,
 	height,
 	mediaHeight = false,
+	maxHeight = '',
 }) => {
 	return (
 		<PanelStyles
 			$isOpen={isOpen}
 			$height={height}
 			$mediaHeight={mediaHeight}
+			$maxHeight={maxHeight}
 		>
 			{children}
 		</PanelStyles>

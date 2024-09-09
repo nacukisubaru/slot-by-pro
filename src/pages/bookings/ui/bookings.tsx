@@ -14,7 +14,10 @@ export const Bookings = () => {
 				fetchData={getOrdersByFilter as AsyncThunk<any, any, any>}
 			>
 				<OrderFilterPanel />
-				<OrderDashboard>
+				<OrderDashboard
+					placeholder="Нажмите на карточку, которая вас интересует, 
+					чтобы вы смогли увидеть более полную информацию о бронировании"
+				>
 					<OrdersTableList />
 				</OrderDashboard>
 			</PaginationFilterProvider>

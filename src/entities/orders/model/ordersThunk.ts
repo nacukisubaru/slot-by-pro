@@ -158,7 +158,7 @@ export const toBook = createAsyncThunk<OrdersResponce, OrderBookingData>(
 		return await thunkAxiosRequest({
 			method: 'post',
 			path: `/api/v1/orders/book`,
-			params: { ...params, bypass: false },
+			params: { ...params },
 			rejectWithValue,
 			headers: { 'X-Idempotency-Key': crypto.randomUUID() },
 		});
@@ -200,5 +200,22 @@ export const getWaitingOrders = createAsyncThunk<OrdersResponce, Filter>(
 			params: filterParams,
 			rejectWithValue,
 		});
+	},
+);
+
+export const getOrdersByPerson = createAsyncThunk<
+	OrdersResponce,
+	{ person: number }
+>(
+	'getOrdersByPerson',
+	async (params, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders`,
+			params,
+			rejectWithValue,
+		});
+	},
+	{
+		getPendingMeta: params => params,
 	},
 );

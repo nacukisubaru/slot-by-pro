@@ -6,6 +6,7 @@ import {
 	getOrdersByVisit,
 	getOrdersDelayed,
 	getWaitingOrders,
+	getOrdersByPerson,
 } from './ordersThunk';
 import { Order, OrdersResponce, OrdersState } from './types';
 import { groupOrdersByDate } from '../helpers/manage/manageOrderState';
@@ -27,9 +28,13 @@ const initialState: OrdersState = {
 			name: '',
 			phone: '',
 			notes: '',
+			visits: 0,
+			cancelled: 0,
+			dt_last_visit: '',
 		},
 		resources: [],
 		tags: [],
+		bypass: false,
 	},
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
@@ -114,6 +119,10 @@ export const ordersSlice = createSlice({
 			state.orderBookingData.person.id = action.payload.id;
 		},
 
+		updateByPass: (state, action: PayloadAction<{ isByPass: boolean }>) => {
+			state.orderBookingData.bypass = action.payload.isByPass;
+		},
+
 		resetOrderDetail: state => {
 			state.orderDetail = null;
 		},
@@ -128,9 +137,13 @@ export const ordersSlice = createSlice({
 					name: '',
 					phone: '',
 					notes: '',
+					visits: 0,
+					cancelled: 0,
+					dt_last_visit: '',
 				},
 				resources: [],
 				tags: [],
+				bypass: false,
 			};
 		},
 		resetBookingPerson: state => {
@@ -139,6 +152,9 @@ export const ordersSlice = createSlice({
 				name: '',
 				phone: '',
 				notes: '',
+				visits: 0,
+				cancelled: 0,
+				dt_last_visit: '',
 			};
 		},
 		deselectOrderId: state => {
@@ -275,6 +291,22 @@ export const ordersSlice = createSlice({
 			.addCase(getOrder.rejected, (state, action) => {
 				state.loadingDetail = false;
 				state.error = action.payload;
+			})
+
+			.addCase(getOrdersByPerson.pending, state => {
+				state.orders = [];
+				state.loading = true;
+			})
+			.addCase(getOrdersByPerson.fulfilled, (state, action) => {
+				const results = action.payload.results;
+				state.orders = results;
+				state.error = null;
+				state.loading = false;
+			})
+
+			.addCase(getOrdersByPerson.rejected, (state, action) => {
+				state.error = action.payload;
+				state.loading = false;
 			});
 	},
 });
@@ -297,4 +329,5 @@ export const {
 	resetBookingData,
 	resetBookingPerson,
 	deselectOrderId,
+	updateByPass,
 } = ordersSlice.actions;

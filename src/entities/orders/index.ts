@@ -16,6 +16,7 @@ export {
 	toWaitingList,
 	toEndVisitOrder,
 	toCancelBooking,
+	getOrdersByPerson,
 } from './model/ordersThunk';
 
 // selectors
@@ -56,6 +57,7 @@ export {
 	resetBookingData,
 	resetBookingPerson,
 	deselectOrderId,
+	updateByPass,
 } from './model/ordersSlice';
 
 // ui
@@ -70,10 +72,11 @@ export { OrderVisitDate } from './ui/ordersTableColumns/orderVisitDate/orderVisi
 export { OrderTagsFilter } from './ui/orderFilters/components/orderTagsFilter';
 export { OrderResourcesGuestsFilters } from './ui/orderFilters/components/orderResourcesGuestsFilters';
 export { OrderCheckboxFilters } from './ui/orderFilters/components/orderCheckboxFilters';
+export { OrderStatus } from './ui/ordersTableColumns/orderStatus/orderStatus';
+export { OrderPersonNotes } from './ui/InfoPanel/components/PersonInfo/OrderPersonNotes';
 
 // types
-export type { Filter } from './model/types';
-export type { Order } from './model/types';
+export type { Filter, Order, Appointment } from './model/types';
 
 // data
 export { statusesMap } from './helpers/data/map';
