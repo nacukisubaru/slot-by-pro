@@ -38,6 +38,8 @@ export const OrderWaitingList = () => {
 			});
 
 			setRows([{ rows: [{ cells: ordersMap }] }]);
+		} else {
+			setRows([]);
 		}
 	}, [orders]);
 

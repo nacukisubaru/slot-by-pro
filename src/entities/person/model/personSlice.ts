@@ -62,8 +62,13 @@ const personSlice = createSlice({
 				state.error = null;
 			})
 			.addCase(updatePerson.fulfilled, (state, action) => {
-				const person = action.payload;
-				state.selectedPerson = person;
+				const updatedPerson = action.payload;
+				state.selectedPerson = updatedPerson;
+				state.persons.forEach((person, key) => {
+					if (person.id === updatedPerson.id) {
+						state.persons[key] = updatedPerson;
+					}
+				});
 			})
 			.addCase(updatePerson.rejected, (state, action) => {
 				state.error = action.payload;

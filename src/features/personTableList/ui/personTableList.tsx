@@ -28,27 +28,31 @@ export const PersonTableList = () => {
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
-		const personsMap = persons.map(person => {
-			return {
-				id: person.id,
-				fields: [
-					<OrderPerson
-						person={person}
-						textBold={true}
-						width="25vw"
-					/>,
-					<PersonLastVisit person={person} />,
-					<Tags
-						tags={person.tags}
-						tagsFor={'person'}
-						currentEntityId={person.id}
-					/>,
-					<PersonNotesMarker person={person} />,
-				],
-			};
-		});
+		if (persons.length) {
+			const personsMap = persons.map(person => {
+				return {
+					id: person.id,
+					fields: [
+						<OrderPerson
+							person={person}
+							textBold={true}
+							width="25vw"
+						/>,
+						<PersonLastVisit person={person} />,
+						<Tags
+							tags={person.tags}
+							tagsFor={'person'}
+							currentEntityId={person.id}
+						/>,
+						<PersonNotesMarker person={person} />,
+					],
+				};
+			});
 
-		setRows([{ rows: [{ cells: personsMap }] }]);
+			setRows([{ rows: [{ cells: personsMap }] }]);
+		} else {
+			setRows([]);
+		}
 	}, [persons]);
 
 	const selectPerson = async (id: number) => {
