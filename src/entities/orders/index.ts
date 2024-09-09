@@ -76,8 +76,7 @@ export { OrderStatus } from './ui/ordersTableColumns/orderStatus/orderStatus';
 export { OrderPersonNotes } from './ui/InfoPanel/components/PersonInfo/OrderPersonNotes';
 
 // types
-export type { Filter } from './model/types';
-export type { Order } from './model/types';
+export type { Filter, Order, Appointment } from './model/types';
 
 // data
 export { statusesMap } from './helpers/data/map';
