@@ -7,21 +7,23 @@ interface OrderPersonNotesProps {
 	person?: Person | null;
 	variant?: TVariant;
 	title?: string;
+	outputDashInsteadNotes?: boolean;
 }
 
 export const OrderPersonNotes: FC<OrderPersonNotesProps> = ({
 	person,
 	variant = 'main',
 	title = 'Комментарий из карточки гостя',
+	outputDashInsteadNotes = false,
 }) => {
 	return (
 		<>
-			{person?.notes && (
-				<>
-					<InfoFieldCard variant={variant} title={title}>
-						{person.notes}
-					</InfoFieldCard>
-				</>
+			{!outputDashInsteadNotes && !person?.notes ? (
+				<></>
+			) : (
+				<InfoFieldCard variant={variant} title={title}>
+					{person?.notes}
+				</InfoFieldCard>
 			)}
 		</>
 	);

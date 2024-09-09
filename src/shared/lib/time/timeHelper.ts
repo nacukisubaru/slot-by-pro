@@ -83,14 +83,14 @@ export const getDiffBetweenDates = (timestampOne: Date, timestampTwo: Date) => {
 };
 
 export const formatDuration = (dateString: string, durationMinutes: number) => {
-	let date = new Date(dateString);
-    let initialMinutes = date.getMinutes();
-    
-    date.setMinutes(initialMinutes + durationMinutes);
+	const date = new Date(dateString);
+	const initialMinutes = date.getMinutes();
 
-    let totalMinutes = durationMinutes;
-    let hours = Math.floor(totalMinutes / 60);
-    let minutes = totalMinutes % 60;
+	date.setMinutes(initialMinutes + durationMinutes);
+
+	const totalMinutes = durationMinutes;
+	const hours = Math.floor(totalMinutes / 60);
+	const minutes = totalMinutes % 60;
 
 	if (hours === 0) {
 		return `${minutes} ${pluralize(minutes, 'минута', 'минуты', 'минут')}`;

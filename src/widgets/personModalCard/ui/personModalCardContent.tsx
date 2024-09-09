@@ -35,14 +35,13 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 			</MarginBottom>
 
 			<MarginBottom>
-				{person && person?.tags?.length > 0 && (
-					<OrderTags
-						tags={person.tags}
-						forOrder={false}
-						title="Теги"
-						textTagPointer={true}
-					/>
-				)}
+				<OrderTags
+					tags={person?.tags || []}
+					forOrder={false}
+					title="Теги"
+					textTagPointer={true}
+					outputDashInsteadTags={true}
+				/>
 			</MarginBottom>
 
 			<MarginBottom>
@@ -50,6 +49,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 					person={person}
 					variant={'default'}
 					title="Комментарий"
+					outputDashInsteadNotes={true}
 				/>
 			</MarginBottom>
 

@@ -8,7 +8,7 @@ const EnhancedTypography = withTypographyContainer(Typography);
 interface InfoFieldCardProps {
 	variant?: TVariant;
 	title?: string;
-	children: ReactNode;
+	children?: ReactNode;
 	styles?: {
 		textAlign?: string;
 		padding?: string;
@@ -32,7 +32,7 @@ export const InfoFieldCard: FC<InfoFieldCardProps> = ({
 					$padding={styles.padding}
 					$textAlign={styles.textAlign}
 				>
-					<Typography>{children}</Typography>
+					<Typography>{children || '—'}</Typography>
 				</TextContainer>
 			</BasicCard>
 		</div>

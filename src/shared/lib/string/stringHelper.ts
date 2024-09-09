@@ -11,6 +11,10 @@ export const unmaskPhone = (maskedPhone: string): string => {
 };
 
 export const formatPhoneNumber = (phoneNumber: string) => {
+	if (!phoneNumber) {
+		return false;
+	}
+
 	phoneNumber = phoneNumber.replace(/\D/g, '');
 	const formattedPhoneNumber = phoneNumber.replace(
 		/(\d{1})(\d{3})(\d{3})(\d{2})(\d{2})/,
