@@ -45,7 +45,7 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({
 									</EnhancedTypography>
 									<TextCard>
 										{formatDuration(
-											appointment.dt_visit_start,
+											appointment.dt_start,
 											appointment.duration,
 										)}
 									</TextCard>

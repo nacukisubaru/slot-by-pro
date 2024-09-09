@@ -1,7 +1,7 @@
 import { Search } from 'features/searchTables';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { Logo } from 'shared/ui/logo';
-import { Wrapper } from './styles';
+import { Column, Wrapper } from './styles';
 import { Menu, MenuItem } from 'shared/ui/menu';
 import { ProfileButton } from 'shared/ui/buttons/profileButton/profileButton';
 
@@ -27,40 +27,49 @@ export const Header = () => {
 
 	return (
 		<Wrapper>
-			<Logo />
-			<Menu>
-				<MenuItem
-					iconSrc={menuTableIcon}
-					iconSrcActive={menuTableIconActive}
-					link="/"
-				/>
-				<MenuItem
-					iconSrc={menuListIcon}
-					iconSrcActive={menuListIconActive}
-					iconButtonStyles={{
-						iconHeight: '17px',
-						paddingButton: '9px 6px',
-					}}
-					link="/bookings"
-				/>
-				<MenuItem
-					iconSrc={calendarIconNotActive}
-					iconSrcActive={calendarIconActive}
-					link="/waiting-list"
-					counter={orders.length}
-				/>
-				<MenuItem
-					iconSrc={contactMainIcon}
-					iconSrcActive={contactIcon}
-					link="/contact-book"
-				/>
-			</Menu>
-			<Search />
+			<Column>
+				<Logo />
+			</Column>
 
-			<ButtonContained onClick={openModal} padding="8px 30px">
-				Забронировать
-			</ButtonContained>
-			<ProfileButton>A</ProfileButton>
+			<Column>
+				<Menu>
+					<MenuItem
+						iconSrc={menuTableIcon}
+						iconSrcActive={menuTableIconActive}
+						link="/"
+					/>
+					<MenuItem
+						iconSrc={menuListIcon}
+						iconSrcActive={menuListIconActive}
+						iconButtonStyles={{
+							iconHeight: '17px',
+							paddingButton: '9px 6px',
+						}}
+						link="/bookings"
+					/>
+					<MenuItem
+						iconSrc={calendarIconNotActive}
+						iconSrcActive={calendarIconActive}
+						link="/waiting-list"
+						counter={orders.length}
+					/>
+					<MenuItem
+						iconSrc={contactMainIcon}
+						iconSrcActive={contactIcon}
+						link="/contact-book"
+					/>
+				</Menu>
+			</Column>
+			<Search />
+			<Column>
+				<ButtonContained onClick={openModal} padding="8px 30px">
+					Забронировать
+				</ButtonContained>
+			</Column>
+
+			<Column>
+				<ProfileButton>A</ProfileButton>
+			</Column>
 		</Wrapper>
 	);
 };

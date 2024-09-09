@@ -8,6 +8,10 @@ interface CardContainerProps {
 export const CardContainer = styled.div<CardContainerProps>`
 	width: ${props => props.$width || '595px'};
 	height: ${props => props.$height || 'initial'};
+
+	@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (-webkit-min-device-pixel-ratio: 2) and (orientation: portrait) {
+		width: 725px;
+	}
 `;
 
 export const HeaderWrapper = styled.div`

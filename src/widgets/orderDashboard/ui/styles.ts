@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 
 export const Container = styled.div`
 	display: grid;
-	grid-template-columns: minmax(250px, auto) minmax(50px, 435px);
+	grid-template-columns: minmax(440px, auto) minmax(50px, 435px);
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 768px) {
 		grid-template-columns: minmax(50px, auto) minmax(50px, 250px);

@@ -86,8 +86,8 @@ export const formatDuration = (dateString: string, durationMinutes: number) => {
 	const date = new Date(dateString);
 	const endDate = new Date(date.getTime() + durationMinutes * 60000);
 
-	const hours = endDate.getUTCHours() - date.getUTCHours();
-	const minutes = endDate.getUTCMinutes() - date.getUTCMinutes();
+	const hours = endDate.getHours() - date.getHours();
+	const minutes = endDate.getMinutes() - date.getMinutes();
 
 	if (hours === 0) {
 		return `${minutes} ${pluralize(minutes, 'минута', 'минуты', 'минут')}`;

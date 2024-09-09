@@ -31,6 +31,10 @@ export const Button = styled.button<Button>`
 			background-color: ${MAIN_COLOR};
 			border: none;
 		`};
+
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
 `;
 
 export const Image = styled.img<Image>`
