@@ -7,18 +7,25 @@ import {
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
-import { useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { getOrdersByPerson, selectOrderDetail } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { withPreloader } from 'shared/ui/spinner';
 import { PersonModalCardContent } from './personModalCardContent';
 import { OrderDashboard } from 'widgets/orderDashboard';
-import { Booking } from 'widgets/booking';
 import { ModalProvider } from 'shared/ui/modal';
 
 const PersonModalContent = withPreloader(PersonModalCardContent);
 
-export const PersonModalCard = () => {
+interface PersonModalCardProps {
+	hideBookingBtn?: boolean;
+	resetPersonAfterClose?: boolean;
+}
+
+export const PersonModalCard: FC<PersonModalCardProps> = ({
+	hideBookingBtn = false,
+	resetPersonAfterClose = true,
+}) => {
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
 	const personError = useAppSelector(selectPersonError);
@@ -35,7 +42,9 @@ export const PersonModalCard = () => {
 
 	const onCloseModal = () => {
 		closeModal();
-		dispatch(resetPersonDetail());
+		if (resetPersonAfterClose) {
+			dispatch(resetPersonDetail());
+		}
 	};
 
 	return (
@@ -46,7 +55,6 @@ export const PersonModalCard = () => {
 			onClose={onCloseModal}
 		>
 			<ModalProvider>
-				<Booking />
 				<OrderDashboard
 					marginLeft={false}
 					includeOrderDetailButtons={false}
@@ -57,13 +65,16 @@ export const PersonModalCard = () => {
 					includeContactInfo={false}
 					maxHeightOrderDetail={'80vh'}
 					placeholder="Нажмите на визит который вас интересует, 
-					чтобы вы смогли увидеть полную информацию"
+						чтобы вы смогли увидеть полную информацию"
+					orderIsVisit={true}
+					fetchDataAfterBooking={false}
 				>
 					<PersonModalContent
 						isLoading={isLoading}
 						person={person}
 						onCloseModal={onCloseModal}
 						error={personError}
+						hideBookingBtn={hideBookingBtn}
 					/>
 				</OrderDashboard>
 			</ModalProvider>

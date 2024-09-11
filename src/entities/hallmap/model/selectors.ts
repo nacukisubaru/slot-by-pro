@@ -54,7 +54,7 @@ export const selectResourcesNames = createSelector(
 	selectBase,
 	(state: HallmapState) => {
 		const map = new Map();
-		state.resources.forEach(resource => {
+		state?.resources?.forEach(resource => {
 			map.set(resource.id.toString(), resource.name);
 		});
 

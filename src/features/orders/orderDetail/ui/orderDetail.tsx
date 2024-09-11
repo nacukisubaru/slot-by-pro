@@ -9,11 +9,14 @@ import { Panel } from 'shared/ui/panel';
 import { useModal } from 'shared/lib/modal';
 import {
 	getOrder,
+	getOrderVisit,
 	OrderInfo,
 	resetOrderDetail,
 	selectOrderDetail,
 	selectOrderLoader,
 	selectOrdersError,
+	selectOrderVisit,
+	selectOrderVisitLoader,
 	useOrderInfo,
 } from 'entities/orders';
 import { TopButtonsContainer } from './styles';
@@ -28,12 +31,16 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	includePenButton = true,
 	includeContactInfo = true,
 	includeCloseButton = true,
+	orderIsVisit = false,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
 
 	const orderDetail = useAppSelector(selectOrderDetail);
+	const orderVisit = useAppSelector(selectOrderVisit);
+
 	const isLoading = useAppSelector(selectOrderLoader);
+	const isLoadingVisit = useAppSelector(selectOrderVisitLoader);
 	const error = useAppSelector(selectOrdersError);
 
 	const dispatch = useAppDispatch();
@@ -41,11 +48,15 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 
 	useEffect(() => {
 		if (isOpen && selectedId) {
-			dispatch(getOrder({ id: selectedId }));
+			if (orderIsVisit) {
+				dispatch(getOrderVisit({ id: selectedId }));
+			} else {
+				dispatch(getOrder({ id: selectedId }));
+			}
 		} else {
 			dispatch(resetOrderDetail());
 		}
-	}, [isOpen, selectedId, dispatch]);
+	}, [isOpen, selectedId, orderIsVisit, dispatch]);
 
 	return (
 		<Panel isOpen={isOpen} mediaHeight={true} maxHeight={maxHeightPanel}>
@@ -55,15 +66,15 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 			</TopButtonsContainer>
 
 			<OrderInfoWithLoader
-				order={orderDetail}
+				order={orderIsVisit ? orderVisit : orderDetail}
 				includeContactInfo={includeContactInfo}
-				isLoading={isLoading}
+				isLoading={orderIsVisit ? isLoadingVisit : isLoading}
 				error={error}
 			/>
 
 			{includeButtons && (
 				<OrderDetailButtons
-					order={orderDetail}
+					order={orderIsVisit ? orderVisit : orderDetail}
 					goToBookingBtn={goToBookingBtn}
 					fetchData={fetchData}
 				/>

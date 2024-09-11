@@ -1,11 +1,11 @@
 import { OrderDetail } from 'features/orders/orderDetail';
-import { Container, MarginLeft, TypographyContainer } from './styles';
-import { useOrderInfo } from 'entities/orders';
-import { Typography } from 'shared/ui/typography';
-import { Flex } from 'shared/ui/flex';
+import { Container, MarginLeft } from './styles';
+import { OrderInfoProvider } from 'entities/orders';
 import { FC, ReactNode } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
+import { Booking } from 'widgets/booking';
+import { OrderPlaceHolder } from './orderPlaceHolder';
 
 interface OrderDashboardProps {
 	children: ReactNode;
@@ -17,6 +17,8 @@ interface OrderDashboardProps {
 	placeholder?: string;
 	includeContactInfo?: boolean;
 	includeCloseButtonInOrderDetail?: boolean;
+	orderIsVisit?: boolean;
+	fetchDataAfterBooking?: boolean;
 }
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
@@ -29,31 +31,33 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	maxHeightOrderDetail = '',
 	placeholder = '',
 	includeContactInfo = true,
+	orderIsVisit = false,
+	fetchDataAfterBooking = true,
 }) => {
-	const { isOpen } = useOrderInfo();
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
-
 	return (
-		<Container>
-			<MarginLeft $left={marginLeft}>{children}</MarginLeft>
-			<OrderDetail
-				goToBookingBtn={goToBooking}
-				fetchData={fetchDataWithDispatch}
-				includeButtons={includeOrderDetailButtons}
-				maxHeightPanel={maxHeightOrderDetail}
-				includePenButton={includePenButtonInOrderDetail}
-				includeContactInfo={includeContactInfo}
-				includeCloseButton={includeCloseButtonInOrderDetail}
-			/>
-			{!isOpen && (
-				<Flex $justify="center" $alignItems="center">
-					<TypographyContainer>
-						<Typography colorVariant={'main'}>
-							{placeholder}
-						</Typography>
-					</TypographyContainer>
-				</Flex>
-			)}
-		</Container>
+		<OrderInfoProvider>
+			<Container>
+				<Booking
+					fetchDataAfterBooking={
+						fetchDataAfterBooking
+							? fetchDataWithDispatch
+							: undefined
+					}
+				/>
+				<MarginLeft $left={marginLeft}>{children}</MarginLeft>
+				<OrderDetail
+					goToBookingBtn={goToBooking}
+					fetchData={fetchDataWithDispatch}
+					includeButtons={includeOrderDetailButtons}
+					maxHeightPanel={maxHeightOrderDetail}
+					includePenButton={includePenButtonInOrderDetail}
+					includeContactInfo={includeContactInfo}
+					includeCloseButton={includeCloseButtonInOrderDetail}
+					orderIsVisit={orderIsVisit}
+				/>
+				<OrderPlaceHolder placeholder={placeholder} />
+			</Container>
+		</OrderInfoProvider>
 	);
 };

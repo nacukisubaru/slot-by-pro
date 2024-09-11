@@ -9,6 +9,7 @@ export interface OrderDetailProps {
 	includePenButton?: boolean;
 	includeContactInfo?: boolean;
 	includeCloseButton?: boolean;
+	orderIsVisit?: boolean;
 }
 
 export interface OrderDetailButtonsProps {

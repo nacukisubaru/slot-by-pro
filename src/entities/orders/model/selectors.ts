@@ -80,3 +80,13 @@ export const selectLoaderWaitingOrders = createSelector(
 	selectBase,
 	(state: OrdersState) => state.loadingWaitingOrders,
 );
+
+export const selectOrderVisit = createSelector(
+	selectBase,
+	(state: OrdersState) => state.orderVisit,
+);
+
+export const selectOrderVisitLoader = createSelector(
+	selectBase,
+	(state: OrdersState) => state.loadingOrderVisit,
+);

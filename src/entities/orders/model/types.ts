@@ -56,6 +56,7 @@ export interface OrdersState {
 	orderDetail: Order | null;
 	ordersDelayed: Order[];
 	ordersByVisit: Order[];
+	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
@@ -64,6 +65,7 @@ export interface OrdersState {
 	loadingDetail: boolean;
 	loadingOrderGroups: boolean;
 	loadingWaitingOrders: boolean;
+	loadingOrderVisit: boolean;
 	error: unknown | null;
 }
 

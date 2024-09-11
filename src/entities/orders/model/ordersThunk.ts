@@ -92,6 +92,16 @@ export const getOrder = createAsyncThunk<Order, { id: number }>(
 	},
 );
 
+export const getOrderVisit = createAsyncThunk<Order, { id: number }>(
+	'getOrderVisit',
+	async (params, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders/${params.id}`,
+			rejectWithValue,
+		});
+	},
+);
+
 export const toStartVisitForOrder = createAsyncThunk<
 	OrdersResponce,
 	{ id: number }

@@ -7,16 +7,19 @@ import penWhiteIcon from 'assets/icons/pen-white-icon.svg';
 interface PenIconButtonProps {
 	onClick: () => void;
 	backgroundMain?: boolean;
+	hide?: boolean;
 }
 
 export const PenIconButton: FC<PenIconButtonProps> = ({
 	onClick,
 	backgroundMain = false,
+	hide = false,
 }) => {
 	return (
 		<IconButton
 			role="pen-button"
 			iconSrc={backgroundMain ? penWhiteIcon : penIcon}
+			hide={hide}
 			onClick={onClick}
 			styles={{
 				background: backgroundMain ? MAIN_COLOR : 'transparent',

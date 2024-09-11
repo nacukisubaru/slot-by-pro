@@ -1,7 +1,7 @@
 import { Person, PersonFieldsRowInfo } from 'entities/person';
 import { OrderTags } from 'entities/orders/ui/InfoPanel/components/OrderInfo/OrderTags';
 import { PersonVisitOrders } from 'features/orders/personVisitOrders';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { OrderPersonNotes, resetOrderDetail } from 'entities/orders';
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -13,11 +13,13 @@ import { useAppDispatch } from 'shared/lib/store';
 
 interface PersonModalCardContentProps extends WithPreloaderHOC {
 	person: Person | null;
+	hideBookingBtn?: boolean;
 	onCloseModal: () => void;
 }
 
 export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 	person,
+	hideBookingBtn = false,
 	onCloseModal,
 }) => {
 	const { openModal } = useModal();
@@ -27,6 +29,9 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 		await dispatch(resetOrderDetail());
 		openModal();
 	};
+	useEffect(() => {
+		console.log({ person });
+	}, [person]);
 
 	return (
 		<>
@@ -60,11 +65,13 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 			</Content>
 			<ButtonsContainer>
 				<Flex $justify="center" $direction="column" $gap="10px">
-					<ButtonContained onClick={openBook}>
-						Новое бронирование
-					</ButtonContained>
+					{!hideBookingBtn && (
+						<ButtonContained onClick={openBook}>
+							Новое бронирование
+						</ButtonContained>
+					)}
 					<ButtonText color={'danger'} onClick={onCloseModal}>
-						Отменить
+						Закрыть
 					</ButtonText>
 				</Flex>
 			</ButtonsContainer>

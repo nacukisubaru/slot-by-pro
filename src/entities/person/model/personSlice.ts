@@ -1,5 +1,5 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { PersonState } from './types';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { Person, PersonState } from './types';
 import { getPerson, getPersons, updatePerson } from './personThunk';
 
 const initialState: PersonState = {
@@ -19,6 +19,9 @@ const personSlice = createSlice({
 		resetPersonDetail: state => {
 			state.selectedPerson = null;
 			state.selectedPersonId = 0;
+		},
+		setSelectedPerson: (state, action: PayloadAction<Person>) => {
+			state.selectedPerson = action.payload;
 		},
 	},
 	extraReducers: builder => {
@@ -77,4 +80,4 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
-export const { resetPersonDetail } = personSlice.actions;
+export const { resetPersonDetail, setSelectedPerson } = personSlice.actions;

@@ -10,6 +10,8 @@ import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { Typography } from 'shared/ui/typography';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { useBookingClientForm } from '../lib/hooks/useBookingClientForm';
+import { useModal } from 'shared/lib/modal';
+import { resetPersonDetail } from 'entities/person';
 
 export const BookingClientForm = () => {
 	const {
@@ -25,12 +27,19 @@ export const BookingClientForm = () => {
 		control,
 	} = useBookingClientForm();
 
+	const { openModal } = useModal();
+
+	const reset = () => {
+		resetClientData();
+		resetPersonDetail();
+	};
+
 	return (
 		<OrderPersonInfoCard
 			buttons={[
-				<PenIconButton onClick={() => {}} />,
+				<PenIconButton onClick={openModal} hide={!person} />,
 				<CloseIconButton
-					onClick={resetClientData}
+					onClick={reset}
 					styles={{
 						iconHeight: '12px',
 						width: '25px',

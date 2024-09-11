@@ -256,6 +256,7 @@ export const useOrderFilter = ({
 		selectedStatusCheckbox,
 		selectedPlacesCheckbox,
 		selectedConfirmedCheckbox,
+		fetchDataWithDispatch,
 		changeResources,
 		changeTags,
 		changeParticipantsStart,

@@ -3,8 +3,7 @@ import { FC, ReactNode, useCallback, useEffect, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { authorize } from 'entities/user/auth';
 import { ModalProvider } from 'shared/ui/modal';
-import { Booking } from 'widgets/booking';
-import { getWaitingOrders, OrderInfoProvider } from 'entities/orders';
+import { getWaitingOrders } from 'entities/orders';
 import {
 	getTagsForOrder,
 	getTagsForPerson,
@@ -13,20 +12,16 @@ import {
 } from 'entities/tags';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { useLocation } from 'react-router-dom';
-import { usePaginationFilter } from 'shared/lib/pagination';
-
 import { getTimeslots } from 'entities/toolbar/timeslots';
 import { formatWithLocale } from 'shared/lib/datepicker';
 
 interface DashboardContainer {
 	children: ReactNode;
-	usePaginationFetchInBooking?: boolean;
 	fetchTimeslotsOnInit?: boolean;
 }
 
 export const DashboardContainer: FC<DashboardContainer> = ({
 	children,
-	usePaginationFetchInBooking = false,
 	fetchTimeslotsOnInit = true,
 }) => {
 	const dispatch = useAppDispatch();
@@ -38,8 +33,6 @@ export const DashboardContainer: FC<DashboardContainer> = ({
 	const prevTagsForPerson = useRef<typeof tagsForPerson | null>(null);
 	const isWaitingListCalled = useRef(false);
 	const isCalledFetchTimeslots = useRef(false);
-
-	const paginationFilter = usePaginationFilter();
 
 	const getOrdersByCurrentDate = useCallback(async () => {
 		if (pathname !== '/waiting-list') {
@@ -103,16 +96,7 @@ export const DashboardContainer: FC<DashboardContainer> = ({
 	return (
 		<ModalProvider>
 			<Header />
-			<OrderInfoProvider>
-				{children}
-				<Booking
-					fetchDataAfterBooking={
-						usePaginationFetchInBooking
-							? paginationFilter?.fetchDataWithDispatch
-							: undefined
-					}
-				/>
-			</OrderInfoProvider>
+			{children}
 		</ModalProvider>
 	);
 };

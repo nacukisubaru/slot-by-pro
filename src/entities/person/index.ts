@@ -14,7 +14,7 @@ export type { Person, PersonData } from './model/types';
 export { PersonLastVisit } from './ui/personFilters/personLastVisit';
 export { PersonNotesMarker } from './ui/personFilters/PersonNotesMarker';
 export { PersonFieldsRowInfo } from './ui/personInfo/personFieldsRowInfo';
-export { resetPersonDetail } from './model/personSlice';
+export { resetPersonDetail, setSelectedPerson } from './model/personSlice';
 export { PersonForm } from './ui/personForm/personForm';
 export { selectPersonListLoader } from './model/selector';
 export { selectPersonLoader } from './model/selector';

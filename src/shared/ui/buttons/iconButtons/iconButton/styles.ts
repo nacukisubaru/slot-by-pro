@@ -11,6 +11,7 @@ interface Button {
 	$background?: string;
 	$width?: string;
 	$height?: string;
+	$hide?: boolean;
 }
 
 export const Button = styled.button<Button>`
@@ -30,6 +31,12 @@ export const Button = styled.button<Button>`
 		css`
 			background-color: ${MAIN_COLOR};
 			border: none;
+		`};
+
+	${props =>
+		props.$hide &&
+		css`
+			display: none;
 		`};
 
 	user-select: none;
