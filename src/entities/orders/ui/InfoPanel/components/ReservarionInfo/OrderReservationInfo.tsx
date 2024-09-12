@@ -20,13 +20,10 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({
 				const start = formatTime({ time: appointment.dt_start });
 				if (start) {
 					setVisitStart(
-						formatWithLocale(
+						`${formatWithLocale(
 							new Date(appointment.dt_start),
 							'd MMM (EEE)',
-						) +
-							' ' +
-							start.time,
-					);
+						)} ${start.time}`);
 				}
 			}
 		}
@@ -37,21 +34,6 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({
 			{appointment && (
 				<Content>
 					<Flex $justify="space-between">
-						{visitStart && appointment.duration && (
-							<Container>
-								<EnhancedTypography mode="small">
-									Длительность
-								</EnhancedTypography>
-								<TextCard>
-									{formatDuration(
-										appointment.dt_visit_start ||
-											appointment.dt_start,
-										appointment.duration,
-									)}
-								</TextCard>
-							</Container>
-						)}
-
 						<Container>
 							<EnhancedTypography mode="small">
 								Время
@@ -71,6 +53,21 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({
 								</>
 							)}
 						</Container>
+
+						{visitStart && appointment.duration && (
+							<Container>
+								<EnhancedTypography mode="small">
+									Длительность
+								</EnhancedTypography>
+								<TextCard>
+									{formatDuration(
+										appointment.dt_visit_start ||
+										appointment.dt_start,
+										appointment.duration,
+									)}
+								</TextCard>
+							</Container>
+						)}
 					</Flex>
 
 					{appointment.resources && (

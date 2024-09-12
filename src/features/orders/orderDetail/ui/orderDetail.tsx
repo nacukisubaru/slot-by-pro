@@ -1,6 +1,4 @@
 import { FC, useEffect, useMemo } from 'react';
-import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
-import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { withPreloader } from 'shared/ui/spinner';
 import { Panel } from 'shared/ui/panel';
@@ -17,11 +15,11 @@ import {
 	selectOrderVisitLoader,
 	useOrderInfo,
 } from 'entities/orders';
-import { TopButtonsContainer } from './styles';
 import { OrderDetailButtons } from './orderDetailButtons';
 import { OrderDetailProps } from './types';
 import { PersonModalCard } from 'widgets/personModalCard';
 import { ModalProvider } from 'shared/ui/modal';
+import { OrderDetailHeader } from './orderDetailHeader';
 
 export const OrderDetail: FC<OrderDetailProps> = ({
 	goToBookingBtn = false,
@@ -32,6 +30,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	includeContactInfo = true,
 	includeCloseButton = true,
 	orderIsVisit = false,
+	title,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
@@ -77,11 +76,15 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 				isOpen={isOpen}
 				mediaHeight={true}
 				maxHeight={maxHeightPanel}
+				includePadding={false}
 			>
-				<TopButtonsContainer>
-					{includePenButton && <PenIconButton onClick={openModal} />}
-					{includeCloseButton && <CloseIconButton onClick={close} />}
-				</TopButtonsContainer>
+				<OrderDetailHeader
+					includeCloseButton={includeCloseButton}
+					includePenButton={includePenButton} 
+					open={openModal}
+					close={close}
+					title={title}
+				/>
 
 				<OrderInfoWithLoader
 					order={order}

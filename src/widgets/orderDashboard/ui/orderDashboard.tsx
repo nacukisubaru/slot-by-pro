@@ -1,24 +1,12 @@
 import { OrderDetail } from 'features/orders/orderDetail';
 import { Container, MarginLeft } from './styles';
 import { OrderInfoProvider } from 'entities/orders';
-import { FC, ReactNode } from 'react';
+import { FC } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { Booking } from 'widgets/booking';
 import { OrderPlaceHolder } from './orderPlaceHolder';
+import { OrderDashboardProps } from './types';
 
-interface OrderDashboardProps {
-	children: ReactNode;
-	goToBooking?: boolean;
-	marginLeft?: boolean;
-	includeOrderDetailButtons?: boolean;
-	maxHeightOrderDetail?: string;
-	includePenButtonInOrderDetail?: boolean;
-	placeholder?: string;
-	includeContactInfo?: boolean;
-	includeCloseButtonInOrderDetail?: boolean;
-	orderIsVisit?: boolean;
-	fetchDataAfterBooking?: boolean;
-}
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
 	children,
@@ -32,6 +20,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	includeContactInfo = true,
 	orderIsVisit = false,
 	fetchDataAfterBooking = true,
+	orderDetailTitle,
 }) => {
 	const paginationFilter = usePaginationFilter();
 
@@ -55,6 +44,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 					includeContactInfo={includeContactInfo}
 					includeCloseButton={includeCloseButtonInOrderDetail}
 					orderIsVisit={orderIsVisit}
+					title={orderDetailTitle}
 				/>
 				<OrderPlaceHolder placeholder={placeholder} />
 			</Container>

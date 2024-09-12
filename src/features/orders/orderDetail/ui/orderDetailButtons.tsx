@@ -12,7 +12,7 @@ import {
 	toWaitingList,
 	useOrderInfo,
 } from 'entities/orders';
-import { ButtonContainer, ButtonsContainer } from './styles';
+import { ButtonContainer, ButtonsContainer, Padding } from './styles';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { OrderDetailButtonsProps } from './types';
@@ -106,7 +106,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 	};
 
 	return (
-		<ButtonsContainer>
+		<Padding>
 			<ButtonContainer>
 				<ButtonContained
 					isFullWidth={true}
@@ -133,6 +133,6 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 					</ButtonText>
 				)}
 			</Flex>
-		</ButtonsContainer>
+		</Padding>
 	);
 };

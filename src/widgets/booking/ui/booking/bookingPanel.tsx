@@ -6,7 +6,7 @@ import {
 import { BookingDateTime } from 'features/booking/bookingDateTime';
 import { BookingSlotsProvider, BookingSlots } from 'features/booking/slots';
 import { Panel } from 'shared/ui/panel';
-import { Content } from './styles';
+import { Content, MarginTop } from './styles';
 import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
 import { Checkbox } from 'shared/ui/checkbox';
@@ -40,9 +40,11 @@ export const BookingPanel: FC<BookingProps> = props => {
 								resetPersonAfterClose={false}
 							/>
 						</ModalProvider>
-						<Checkbox onChange={handleBookingChange}>
-							<Typography>Ручное бронирование</Typography>
-						</Checkbox>
+						<MarginTop>
+							<Checkbox onChange={handleBookingChange}>
+								<Typography>Ручное бронирование</Typography>
+							</Checkbox>
+						</MarginTop>
 					</Content>
 					<Footer {...props} />
 				</ClientFormProvider>

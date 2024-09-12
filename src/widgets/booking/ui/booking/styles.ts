@@ -44,3 +44,7 @@ export const FlexContainer = styled.div<{ $show: boolean }>`
 export const PanelContent = styled.div`
 	height: 97vh;
 `;
+
+export const MarginTop = styled.div`
+	margin-top: 16px;
+`;

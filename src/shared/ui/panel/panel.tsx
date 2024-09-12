@@ -7,6 +7,7 @@ interface PanelProps {
 	height?: string;
 	mediaHeight?: boolean;
 	maxHeight?: string;
+	includePadding?: boolean;
 }
 
 export const Panel: FC<PanelProps> = ({
@@ -15,6 +16,7 @@ export const Panel: FC<PanelProps> = ({
 	height,
 	mediaHeight = false,
 	maxHeight = '',
+	includePadding = true,
 }) => {
 	return (
 		<PanelStyles
@@ -22,6 +24,7 @@ export const Panel: FC<PanelProps> = ({
 			$height={height}
 			$mediaHeight={mediaHeight}
 			$maxHeight={maxHeight}
+			$includePadding={includePadding}
 		>
 			{children}
 		</PanelStyles>

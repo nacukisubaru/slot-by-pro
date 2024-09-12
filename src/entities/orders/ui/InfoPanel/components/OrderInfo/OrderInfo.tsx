@@ -51,7 +51,6 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 		<OrderInfoContent>
 			{appointment && order && (
 				<>
-					<div>
 						<Flex $justify="space-between" $alignItems="baseline">
 							<Title mode="large" colorVariant={'main'}>
 								Детали бронирования
@@ -69,7 +68,6 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 							appointment={appointment}
 							notes={notes}
 						/>
-					</div>
 					{order.tags && order.tags.length > 0 && (
 						<OrderTags tags={order.tags} forOrder={true} />
 					)}

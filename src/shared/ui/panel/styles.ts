@@ -6,12 +6,11 @@ interface PanelStylesProps {
 	$height?: string;
 	$mediaHeight?: boolean;
 	$maxHeight?: string;
+	$includePadding?: boolean;
 }
 
 export const PanelStyles = styled.div<PanelStylesProps>`
 	background: ${SECONDARY_BG_COLOR};
-	padding: 12px;
-	padding-top: 16px;
 	z-index: 0;
 	display: flex;
 	flex-direction: column;
@@ -29,6 +28,11 @@ export const PanelStyles = styled.div<PanelStylesProps>`
 			display: none;
 		`}
 
+	${props => props.$includePadding && css`
+		padding: 12px;
+		padding-top: 16px;
+	`}
+	
 	${props =>
 		props.$mediaHeight &&
 		css`

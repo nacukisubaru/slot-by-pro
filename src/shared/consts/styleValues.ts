@@ -18,3 +18,4 @@ export const INFO_COLOR = '#B7CFFF';
 export const DEFAULT_BG_COLOR = '#FFFFFF';
 export const SUCCESS_COLOR = 'green';
 export const NEUTRAL_COLOR = '#8e8f8f';
+export const WARNING_COLOR = '#FFB36C';
