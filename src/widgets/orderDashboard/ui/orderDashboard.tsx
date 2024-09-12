@@ -3,7 +3,6 @@ import { Container, MarginLeft } from './styles';
 import { OrderInfoProvider } from 'entities/orders';
 import { FC, ReactNode } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
-import { PaginationHook } from 'shared/lib/pagination';
 import { Booking } from 'widgets/booking';
 import { OrderPlaceHolder } from './orderPlaceHolder';
 
@@ -34,21 +33,22 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	orderIsVisit = false,
 	fetchDataAfterBooking = true,
 }) => {
-	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
+	const paginationFilter = usePaginationFilter();
+
 	return (
 		<OrderInfoProvider>
 			<Container>
 				<Booking
 					fetchDataAfterBooking={
 						fetchDataAfterBooking
-							? fetchDataWithDispatch
+							? paginationFilter?.fetchDataWithDispatch
 							: undefined
 					}
 				/>
 				<MarginLeft $left={marginLeft}>{children}</MarginLeft>
 				<OrderDetail
 					goToBookingBtn={goToBooking}
-					fetchData={fetchDataWithDispatch}
+					fetchData={paginationFilter?.fetchDataWithDispatch}
 					includeButtons={includeOrderDetailButtons}
 					maxHeightPanel={maxHeightOrderDetail}
 					includePenButton={includePenButtonInOrderDetail}

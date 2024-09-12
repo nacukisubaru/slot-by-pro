@@ -1,10 +1,8 @@
-import { FC, useEffect } from 'react';
+import { FC, useEffect, useMemo } from 'react';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-
 import { withPreloader } from 'shared/ui/spinner';
-
 import { Panel } from 'shared/ui/panel';
 import { useModal } from 'shared/lib/modal';
 import {
@@ -22,6 +20,8 @@ import {
 import { TopButtonsContainer } from './styles';
 import { OrderDetailButtons } from './orderDetailButtons';
 import { OrderDetailProps } from './types';
+import { PersonModalCard } from 'widgets/personModalCard';
+import { ModalProvider } from 'shared/ui/modal';
 
 export const OrderDetail: FC<OrderDetailProps> = ({
 	goToBookingBtn = false,
@@ -53,32 +53,51 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 			} else {
 				dispatch(getOrder({ id: selectedId }));
 			}
-		} else {
-			dispatch(resetOrderDetail());
 		}
 	}, [isOpen, selectedId, orderIsVisit, dispatch]);
 
+	const close = () => {
+		toggleOpen();
+		dispatch(resetOrderDetail());
+	};
+
+	const order = useMemo(
+		() => (orderIsVisit ? orderVisit : orderDetail),
+		[orderIsVisit, orderVisit, orderDetail],
+	);
+	const loadingState = useMemo(
+		() => (orderIsVisit ? isLoadingVisit : isLoading),
+		[orderIsVisit, isLoadingVisit, isLoading],
+	);
+
 	return (
-		<Panel isOpen={isOpen} mediaHeight={true} maxHeight={maxHeightPanel}>
-			<TopButtonsContainer>
-				{includePenButton && <PenIconButton onClick={openModal} />}
-				{includeCloseButton && <CloseIconButton onClick={toggleOpen} />}
-			</TopButtonsContainer>
+		<ModalProvider>
+			<PersonModalCard />
+			<Panel
+				isOpen={isOpen}
+				mediaHeight={true}
+				maxHeight={maxHeightPanel}
+			>
+				<TopButtonsContainer>
+					{includePenButton && <PenIconButton onClick={openModal} />}
+					{includeCloseButton && <CloseIconButton onClick={close} />}
+				</TopButtonsContainer>
 
-			<OrderInfoWithLoader
-				order={orderIsVisit ? orderVisit : orderDetail}
-				includeContactInfo={includeContactInfo}
-				isLoading={orderIsVisit ? isLoadingVisit : isLoading}
-				error={error}
-			/>
-
-			{includeButtons && (
-				<OrderDetailButtons
-					order={orderIsVisit ? orderVisit : orderDetail}
-					goToBookingBtn={goToBookingBtn}
-					fetchData={fetchData}
+				<OrderInfoWithLoader
+					order={order}
+					includeContactInfo={includeContactInfo}
+					isLoading={loadingState}
+					error={error}
 				/>
-			)}
-		</Panel>
+
+				{includeButtons && (
+					<OrderDetailButtons
+						order={order}
+						goToBookingBtn={goToBookingBtn}
+						fetchData={fetchData}
+					/>
+				)}
+			</Panel>
+		</ModalProvider>
 	);
 };
