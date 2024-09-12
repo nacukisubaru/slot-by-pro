@@ -39,7 +39,7 @@ export const BookingClientForm = () => {
 	const openPersonModal = async () => {
 		await dispatch(setSelectedPerson(person as Person));
 		openModal();
-	}
+	};
 
 	return (
 		<OrderPersonInfoCard

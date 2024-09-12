@@ -10,7 +10,7 @@ import {
 	getOrderVisit,
 } from './ordersThunk';
 import { Order, OrdersResponce, OrdersState } from './types';
-import { groupOrdersByDate } from '../helpers/manage/manageOrderState';
+import { groupOrdersByDate } from 'entities/orders';
 
 const initialState: OrdersState = {
 	orders: [],

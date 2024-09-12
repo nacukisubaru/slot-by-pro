@@ -1,6 +1,9 @@
+
+
 //provider
-export { useOrderInfo } from './ui/InfoPanel/components/provider/useOrderInfo';
+export { useOrderInfo } from './lib/hooks/order/useOrderInfo';
 export { OrderInfoProvider } from './ui/InfoPanel/components/provider/OrderProvider';
+export { useOrderInfoWithoutError } from './lib/hooks/order/useOrderInfo';
 
 // thunk actions
 export {
@@ -83,7 +86,10 @@ export { OrderPersonInfoContent } from './ui/InfoPanel/components/PersonInfo/Ord
 export type { Filter, Order, Appointment } from './model/types';
 
 // data
-export { statusesMap } from './helpers/data/map';
+export { statusesMap } from './lib/helpers/data/map';
 
 //hooks
-export { useOrderFilter } from './lib/filter/useOrderFilter';
+export { useOrderFilter } from './lib/hooks/filter/useOrderFilter';
+
+//helpers
+export { groupOrdersByDate } from './lib/helpers/manage/manageOrderState';

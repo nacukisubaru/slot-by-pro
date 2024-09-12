@@ -1,5 +1,5 @@
+import { OrderInfoContext } from 'entities/orders/lib/helpers/provider/context';
 import { useState, ReactNode, FC, useCallback } from 'react';
-import { OrderInfoContext } from './context';
 
 interface OrderInfoProviderProps {
 	children: ReactNode;

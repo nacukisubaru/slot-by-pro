@@ -34,7 +34,7 @@ export const OrderTimeInfo: FC<{ appointment?: Appointment }> = ({
 		<Fragment>
 			{appointment && (
 				<MarginBottom>
-					<Flex $justify="space-between" $wrap="wrap">
+					<Flex $justify="space-between" $wrap="wrap" $gap="10px">
 						<div>
 							<EnhancedTypography mode="small">
 								Дата и время

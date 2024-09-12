@@ -156,5 +156,6 @@ export const useBookingClientForm = () => {
 		changeNotes,
 		selectTags,
 		registerWithMask,
+		setPerson,
 	};
 };

@@ -30,12 +30,11 @@ export const OrderTags: FC<OrderTagsProps> = ({
 			{((tags && tags.length > 0) || outputDashInsteadTags) && (
 				<MarginBottom>
 					<Title mode="small">{title}</Title>
-					{outputDashInsteadTags &&
-						(tags?.length === 0 || !tags) && (
-							<MarginLeft>
-								<Typography>—</Typography>
-							</MarginLeft>
-						)}
+					{outputDashInsteadTags && (tags?.length === 0 || !tags) && (
+						<MarginLeft>
+							<Typography>—</Typography>
+						</MarginLeft>
+					)}
 
 					<Flex $wrap="wrap" $gap="6px" $margin="0 0 10px 0">
 						{tags?.map(tag => {
