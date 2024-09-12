@@ -80,7 +80,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 			>
 				<OrderDetailHeader
 					includeCloseButton={includeCloseButton}
-					includePenButton={includePenButton} 
+					includePenButton={includePenButton}
 					open={openModal}
 					close={close}
 					title={title}

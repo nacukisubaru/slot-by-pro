@@ -15,12 +15,7 @@ export const PanelStyles = styled.div<PanelStylesProps>`
 	display: flex;
 	flex-direction: column;
 	max-height: ${props => props.$maxHeight || 'initial'};
-
-	${props =>
-		props.$height &&
-		css`
-			height: ${props.$height};
-		`}
+	height: ${props => props.$height || '82vh'};
 
 	${props =>
 		!props.$isOpen &&
@@ -28,17 +23,13 @@ export const PanelStyles = styled.div<PanelStylesProps>`
 			display: none;
 		`}
 
-	${props => props.$includePadding && css`
-		padding: 12px;
-		padding-top: 16px;
-	`}
+	${props =>
+		props.$includePadding &&
+		css`
+			padding: 12px;
+			padding-top: 16px;
+		`}
 
-	height: 82vh;
-
-	/* @media only screen and (max-width: 1280px) {
-		height: 82vh;
-	} */
-	
 	@media screen and (max-height: 700px) {
 		max-height: 100vh;
 		height: 76vh;

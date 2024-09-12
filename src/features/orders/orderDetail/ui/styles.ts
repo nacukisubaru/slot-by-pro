@@ -26,11 +26,11 @@ export const TopButtonsContainer = styled.div<TopButtonsContainerProps>`
 	justify-content: space-between;
 	background: ${props => getColor(props.$colorVariant)};
 	height: 58px;
-    align-items: center;
+	align-items: center;
 	padding-left: 20px;
 	padding-right: 20px;
 `;
 
 export const Padding = styled.div`
-	padding: 12px;
+	padding: 16px 12px;
 `;

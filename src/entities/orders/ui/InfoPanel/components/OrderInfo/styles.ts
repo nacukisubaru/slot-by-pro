@@ -9,3 +9,18 @@ export const OrderInfoContent = styled.div`
 export const MarginLeft = styled.div`
 	margin-left: 11px;
 `;
+
+export const Content = styled.div`
+	margin-bottom: 10px;
+`;
+
+export const TablesList = styled.div`
+	display: flex;
+	gap: 5px;
+	flex-basis: 70px;
+	flex-wrap: wrap;
+`;
+
+export const MarginBottom = styled.div`
+	margin-bottom: 16px;
+`;

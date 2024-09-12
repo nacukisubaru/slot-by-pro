@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 
 export interface OrderDashboardProps {
 	children: ReactNode;
@@ -12,5 +12,5 @@ export interface OrderDashboardProps {
 	includeCloseButtonInOrderDetail?: boolean;
 	orderIsVisit?: boolean;
 	fetchDataAfterBooking?: boolean;
-    orderDetailTitle?: ReactNode | string;
+	orderDetailTitle?: ReactNode | string;
 }

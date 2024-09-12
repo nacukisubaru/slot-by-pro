@@ -8,25 +8,25 @@ import { FC } from 'react';
 import { OrderDetailHeaderProps } from './types';
 
 export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
-    includeCloseButton,
-    includePenButton,
-    title,
-    open,
-    close
+	includeCloseButton,
+	includePenButton,
+	title,
+	open,
+	close,
 }) => {
-    return (
-        <TopButtonsContainer $colorVariant={'default'}>
-            <div>
-                {typeof title === 'string' ? (
-                    <Typography colorVariant={'main'}>{title}</Typography>
-                ) : (
-                    title
-                )}
-            </div>
-            <Flex>
-                {includePenButton && <PenIconButton onClick={open} />}
-                {includeCloseButton && <CloseIconButton onClick={close} />}
-            </Flex>
-        </TopButtonsContainer>
-    );
+	return (
+		<TopButtonsContainer $colorVariant={'default'}>
+			<div>
+				{typeof title === 'string' ? (
+					<Typography colorVariant={'main'}>{title}</Typography>
+				) : (
+					title
+				)}
+			</div>
+			<Flex>
+				{includePenButton && <PenIconButton onClick={open} />}
+				{includeCloseButton && <CloseIconButton onClick={close} />}
+			</Flex>
+		</TopButtonsContainer>
+	);
 };

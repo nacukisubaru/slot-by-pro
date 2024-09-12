@@ -12,7 +12,7 @@ import {
 	toWaitingList,
 	useOrderInfo,
 } from 'entities/orders';
-import { ButtonContainer, ButtonsContainer, Padding } from './styles';
+import { ButtonContainer, Padding } from './styles';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { OrderDetailButtonsProps } from './types';

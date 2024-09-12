@@ -7,7 +7,6 @@ import { Booking } from 'widgets/booking';
 import { OrderPlaceHolder } from './orderPlaceHolder';
 import { OrderDashboardProps } from './types';
 
-
 export const OrderDashboard: FC<OrderDashboardProps> = ({
 	children,
 	goToBooking = false,

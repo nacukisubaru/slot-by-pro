@@ -1,80 +1,34 @@
-import { Appointment, Order } from 'entities/orders/model/types';
-import { FC, useEffect, useState } from 'react';
-import { OrderReservationInfo } from '../ReservarionInfo/OrderReservationInfo';
-import { Typography, withTypographyContainer } from 'shared/ui/typography';
+import { Order } from 'entities/orders/model/types';
+import { FC } from 'react';
 import { OrderPersonInfo } from '../PersonInfo/OrderPersonInfo';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 import { OrderTags } from './OrderTags';
-//import { BasicCard } from "shared/ui/cards/basicCard";
-import {
-	//CardContent,
-	OrderInfoContent,
-} from './styles';
-import { Person } from 'entities/person';
-import { Flex } from 'shared/ui/flex';
-import { BasicCard } from 'shared/ui/cards/basicCard';
+import { OrderInfoContent } from './styles';
+import { OrderTimeInfo } from './OrderTimeInfo';
+import { OrderResourcesInfo } from './OrderResourcesInfo';
+import { OrderNotesInfo } from './OrderNotesInfo';
+import { OrderTitleInfo } from './OrderTitleInfo';
 
 interface OrderInfoProps extends WithPreloaderHOC {
 	order: Order | null;
 	includeContactInfo?: boolean;
 }
 
-const Title = withTypographyContainer(Typography, '16px');
-
 export const OrderInfo: FC<OrderInfoProps> = ({
 	order,
 	includeContactInfo = true,
 }) => {
-	const [appointment, setAppointment] = useState<Appointment | null>(null);
-	const [notes, setNotes] = useState<string>('');
-	const [person, setPerson] = useState<Person | null>(null);
-
-	useEffect(() => {
-		if (order) {
-			const { appointment, person, notes } = order;
-			if (appointment) {
-				setAppointment(appointment);
-			}
-			if (person) {
-				setPerson(person);
-			}
-
-			if (notes) {
-				setNotes(notes);
-			}
-		}
-	}, [order]);
-
 	return (
 		<OrderInfoContent>
-			{appointment && order && (
-				<>
-					<Flex $justify="space-between" $alignItems="baseline">
-						<Title mode="large" colorVariant={'main'}>
-							Детали бронирования
-						</Title>
-						<BasicCard
-							fitContent={true}
-							styles={{ padding: '0px 15px' }}
-						>
-							<Typography colorVariant={'main'}>
-								{order.id}
-							</Typography>
-						</BasicCard>
-					</Flex>
-					<OrderReservationInfo
-						appointment={appointment}
-						notes={notes}
-					/>
-					{order.tags && order.tags.length > 0 && (
-						<OrderTags tags={order.tags} forOrder={true} />
-					)}
-				</>
-			)}
+			<OrderTitleInfo order={order} />
+			<OrderTimeInfo appointment={order?.appointment} />
+			<OrderResourcesInfo appointment={order?.appointment} />
+			<OrderNotesInfo order={order} />
+			<OrderTags tags={order?.tags} forOrder={true} />
 
-			{person && includeContactInfo && (
+			{order?.person && includeContactInfo && (
 				<div>
-					<OrderPersonInfo person={person} />
+					<OrderPersonInfo person={order?.person} />
 				</div>
 			)}
 		</OrderInfoContent>
