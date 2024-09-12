@@ -11,7 +11,8 @@ import { Typography } from 'shared/ui/typography';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { useBookingClientForm } from '../lib/hooks/useBookingClientForm';
 import { useModal } from 'shared/lib/modal';
-import { resetPersonDetail } from 'entities/person';
+import { Person, resetPersonDetail, setSelectedPerson } from 'entities/person';
+import { useAppDispatch } from 'shared/lib/store';
 
 export const BookingClientForm = () => {
 	const {
@@ -34,10 +35,16 @@ export const BookingClientForm = () => {
 		resetPersonDetail();
 	};
 
+	const dispatch = useAppDispatch();
+	const openPersonModal = async () => {
+		await dispatch(setSelectedPerson(person as Person));
+		openModal();
+	}
+
 	return (
 		<OrderPersonInfoCard
 			buttons={[
-				<PenIconButton onClick={openModal} hide={!person} />,
+				<PenIconButton onClick={openPersonModal} hide={!person} />,
 				<CloseIconButton
 					onClick={reset}
 					styles={{

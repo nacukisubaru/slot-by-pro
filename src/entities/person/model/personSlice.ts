@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Person, PersonState } from './types';
+import { Person, PersonData, PersonState } from './types';
 import { getPerson, getPersons, updatePerson } from './personThunk';
 
 const initialState: PersonState = {
