@@ -32,18 +32,20 @@ export const PanelStyles = styled.div<PanelStylesProps>`
 		padding: 12px;
 		padding-top: 16px;
 	`}
-	
-	${props =>
-		props.$mediaHeight &&
-		css`
-			@media screen and (max-height: 700px) {
-				max-height: 100vh;
-				height: 76vh;
-			}
 
-			@media screen and (max-height: 600px) {
-				max-height: 100vh;
-				height: 70vh;
-			}
-		`}
+	height: 82vh;
+
+	/* @media only screen and (max-width: 1280px) {
+		height: 82vh;
+	} */
+	
+	@media screen and (max-height: 700px) {
+		max-height: 100vh;
+		height: 76vh;
+	}
+
+	@media screen and (max-height: 600px) {
+		max-height: 100vh;
+		height: 70vh;
+	}
 `;

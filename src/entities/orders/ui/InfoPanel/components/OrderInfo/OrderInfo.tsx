@@ -19,8 +19,6 @@ interface OrderInfoProps extends WithPreloaderHOC {
 	includeContactInfo?: boolean;
 }
 
-//TODO расскоментировать когда появится возможность прикрутить апи и редизайн
-//const EnhancedTypography = withTypographyContainer(Typography);
 const Title = withTypographyContainer(Typography, '16px');
 
 export const OrderInfo: FC<OrderInfoProps> = ({
@@ -51,23 +49,23 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 		<OrderInfoContent>
 			{appointment && order && (
 				<>
-						<Flex $justify="space-between" $alignItems="baseline">
-							<Title mode="large" colorVariant={'main'}>
-								Детали бронирования
-							</Title>
-							<BasicCard
-								fitContent={true}
-								styles={{ padding: '0px 15px' }}
-							>
-								<Typography colorVariant={'main'}>
-									{order.id}
-								</Typography>
-							</BasicCard>
-						</Flex>
-						<OrderReservationInfo
-							appointment={appointment}
-							notes={notes}
-						/>
+					<Flex $justify="space-between" $alignItems="baseline">
+						<Title mode="large" colorVariant={'main'}>
+							Детали бронирования
+						</Title>
+						<BasicCard
+							fitContent={true}
+							styles={{ padding: '0px 15px' }}
+						>
+							<Typography colorVariant={'main'}>
+								{order.id}
+							</Typography>
+						</BasicCard>
+					</Flex>
+					<OrderReservationInfo
+						appointment={appointment}
+						notes={notes}
+					/>
 					{order.tags && order.tags.length > 0 && (
 						<OrderTags tags={order.tags} forOrder={true} />
 					)}

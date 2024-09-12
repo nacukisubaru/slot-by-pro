@@ -33,7 +33,7 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({
 		<Fragment>
 			{appointment && (
 				<Content>
-					<Flex $justify="space-between">
+					<Flex $justify="space-between" $wrap='wrap'>
 						<Container>
 							<EnhancedTypography mode="small">
 								Время
