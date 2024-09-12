@@ -11,7 +11,7 @@ interface CardProps {
 }
 
 export const TextCard: FC<CardProps> = ({
-	variant = 'main',
+	variant = 'default',
 	fitContent = true,
 	children,
 }) => {

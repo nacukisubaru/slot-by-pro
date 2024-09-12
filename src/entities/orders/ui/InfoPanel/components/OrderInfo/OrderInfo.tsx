@@ -11,6 +11,8 @@ import {
 	OrderInfoContent,
 } from './styles';
 import { Person } from 'entities/person';
+import { Flex } from 'shared/ui/flex';
+import { BasicCard } from 'shared/ui/cards/basicCard';
 
 interface OrderInfoProps extends WithPreloaderHOC {
 	order: Order | null;
@@ -50,9 +52,19 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 			{appointment && order && (
 				<>
 					<div>
-						<Title mode="large" colorVariant={'main'}>
-							Детали бронирования
-						</Title>
+						<Flex $justify="space-between" $alignItems="baseline">
+							<Title mode="large" colorVariant={'main'}>
+								Детали бронирования
+							</Title>
+							<BasicCard
+								fitContent={true}
+								styles={{ padding: '0px 15px' }}
+							>
+								<Typography colorVariant={'main'}>
+									{order.id}
+								</Typography>
+							</BasicCard>
+						</Flex>
 						<OrderReservationInfo
 							appointment={appointment}
 							notes={notes}
@@ -69,19 +81,6 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 					<OrderPersonInfo person={person} />
 				</div>
 			)}
-
-			{/* 
-            TODO расскоментировать когда появится возможность прикрутить апи и редизайн
-            <EnhancedTypography mode="small">Кол-во визитов</EnhancedTypography >
-            <BasicCard variant="main">
-                <BasicCard variant="default" fitContent={true}>
-                    <CardContent>
-                        <Typography>
-                            14
-                        </Typography>
-                    </CardContent>
-                </BasicCard>
-            </BasicCard> */}
 		</OrderInfoContent>
 	);
 };

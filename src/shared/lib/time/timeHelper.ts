@@ -93,10 +93,10 @@ export const formatDuration = (dateString: string, durationMinutes: number) => {
 	const minutes = totalMinutes % 60;
 
 	if (hours === 0) {
-		return `${minutes} ${pluralize(minutes, 'минута', 'минуты', 'минут')}`;
+		return `${minutes} ${pluralize(minutes, 'мин', 'мин', 'мин')}`;
 	}
 
-	const hoursStr = `${hours} ${pluralize(hours, 'час', 'часа', 'часов')}`;
+	const hoursStr = `${hours} ${pluralize(hours, 'ч', 'ч', 'ч')}`;
 	const minutesStr = `${minutes} ${pluralize(
 		minutes,
 		'минута',

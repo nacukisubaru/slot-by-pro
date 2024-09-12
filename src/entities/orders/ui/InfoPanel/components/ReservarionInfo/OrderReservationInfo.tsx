@@ -1,11 +1,11 @@
-import { BasicCard } from 'shared/ui/cards/basicCard';
 import { Typography, withTypographyContainer } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
-import { FC, useEffect, useState } from 'react';
+import { FC, Fragment, useEffect, useState } from 'react';
 import { OrderReservationInfoProps } from '../../types/props';
 import { formatDuration, formatTime } from 'shared/lib/time';
 import { Container, Content, TablesList } from './styles';
 import { TextCard } from 'shared/ui/cards/textCard';
+import { formatWithLocale } from 'shared/lib/datepicker';
 
 export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({
 	appointment,
@@ -19,84 +19,85 @@ export const OrderReservationInfo: FC<OrderReservationInfoProps> = ({
 			if (appointment.dt_start) {
 				const start = formatTime({ time: appointment.dt_start });
 				if (start) {
-					setVisitStart(start.time);
+					setVisitStart(
+						formatWithLocale(
+							new Date(appointment.dt_start),
+							'd MMM (EEE)',
+						) +
+							' ' +
+							start.time,
+					);
 				}
 			}
 		}
 	}, [appointment]);
 
 	return (
-		<BasicCard>
+		<Fragment>
 			{appointment && (
 				<Content>
-					<Flex $justify="space-between" $wrap="wrap">
-						<Flex $direction="column">
+					<Flex $justify="space-between">
+						{visitStart && appointment.duration && (
 							<Container>
 								<EnhancedTypography mode="small">
-									Время
+									Длительность
 								</EnhancedTypography>
-								<TextCard>{visitStart}</TextCard>
+								<TextCard>
+									{formatDuration(
+										appointment.dt_visit_start ||
+											appointment.dt_start,
+										appointment.duration,
+									)}
+								</TextCard>
 							</Container>
+						)}
 
-							{visitStart && appointment.duration && (
-								<Container>
+						<Container>
+							<EnhancedTypography mode="small">
+								Время
+							</EnhancedTypography>
+							<TextCard>{visitStart}</TextCard>
+						</Container>
+
+						<Container>
+							{appointment.participants_count && (
+								<>
 									<EnhancedTypography mode="small">
-										Продолжительность
+										Гости
 									</EnhancedTypography>
 									<TextCard>
-										{formatDuration(
-											appointment.dt_visit_start ||
-												appointment.dt_start,
-											appointment.duration,
-										)}
+										{appointment.participants_count}
 									</TextCard>
-								</Container>
+								</>
 							)}
-						</Flex>
-
-						<Flex $direction="column" $width="185px">
-							<Container>
-								{appointment.participants_count && (
-									<>
-										<EnhancedTypography mode="small">
-											Количество гостей
-										</EnhancedTypography>
-										<TextCard>
-											{appointment.participants_count}
-										</TextCard>
-									</>
-								)}
-							</Container>
-
-							{appointment.resources && (
-								<Container>
-									<EnhancedTypography mode="small">
-										Стол
-									</EnhancedTypography>
-									<TablesList>
-										{appointment.resources.map(resource => {
-											return (
-												<TextCard key={resource.id}>
-													{resource.name}
-												</TextCard>
-											);
-										})}
-									</TablesList>
-								</Container>
-							)}
-						</Flex>
+						</Container>
 					</Flex>
 
-					{notes && (
-						<>
+					{appointment.resources && (
+						<Container>
 							<EnhancedTypography mode="small">
-								Комментарий по бронированию
+								Стол
 							</EnhancedTypography>
-							<TextCard fitContent={false}>{notes}</TextCard>
-						</>
+							<TablesList>
+								{appointment.resources.map(resource => {
+									return (
+										<TextCard key={resource.id}>
+											{resource.name}
+										</TextCard>
+									);
+								})}
+							</TablesList>
+						</Container>
 					)}
+
+					<EnhancedTypography mode="small">
+						Комментарий по бронированию
+					</EnhancedTypography>
+					<TextCard fitContent={false}>
+						{notes ? notes : 'Нет комментария'}
+					</TextCard>
 				</Content>
 			)}
-		</BasicCard>
+		</Fragment>
 	);
 };
