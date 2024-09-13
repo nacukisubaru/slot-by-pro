@@ -16,7 +16,7 @@ export const OrderPersonInfoCard: FC<OrderPersonInfoCardProps> = ({
 			indentsCard={false}
 			styles={{
 				padding: '4px 12px',
-				header: { height: '35px', padding: '8px 16px' },
+				header: { height: '40px', padding: '8px 16px' },
 				cardVariant: 'secondary',
 			}}
 			buttons={buttons}

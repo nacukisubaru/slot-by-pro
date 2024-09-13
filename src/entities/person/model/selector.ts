@@ -21,7 +21,7 @@ export const selectPersonsMap = createSelector(
 	(state: PersonState): Map<string, Person> => {
 		const personsMap = new Map<string, Person>();
 
-		state.persons.forEach(person => {
+		state.personBookList.forEach(person => {
 			personsMap.set(String(person.id), person);
 		});
 

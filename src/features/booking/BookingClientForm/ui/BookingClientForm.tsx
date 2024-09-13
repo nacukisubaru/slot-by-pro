@@ -48,10 +48,11 @@ export const BookingClientForm = () => {
 				<CloseIconButton
 					onClick={reset}
 					styles={{
-						iconHeight: '12px',
+						iconHeight: '15px',
 						width: '25px',
 						height: '25px',
 					}}
+					hide={!person}
 				/>,
 			]}
 		>
