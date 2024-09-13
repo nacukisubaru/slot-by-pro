@@ -32,6 +32,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 							? paginationFilter?.fetchDataWithDispatch
 							: undefined
 					}
+					resetPersonAfterClose={true}
 				/>
 				<MarginLeft $left={marginLeft}>{children}</MarginLeft>
 				<OrderDetail

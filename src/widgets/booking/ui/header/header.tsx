@@ -6,7 +6,7 @@ import { Typography } from 'shared/ui/typography';
 import { CardContent, Container } from './styles';
 import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { useModal } from 'shared/lib/modal';
-import { resetPersonDetail, usePerson } from 'entities/person';
+import { usePerson } from 'entities/person';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
@@ -54,7 +54,6 @@ export const Header = () => {
 		orderInfo?.close();
 		dispatch(resetBookingData());
 		dispatch(resetOrderDetail());
-		dispatch(resetPersonDetail());
 		setPerson(null);
 	};
 

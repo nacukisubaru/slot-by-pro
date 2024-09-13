@@ -11,10 +11,10 @@ export {
 } from './model/selector';
 
 //thunks
-export { 
-	getPersons, 
-	updatePerson, 
-	getPerson, 
+export {
+	getPersons,
+	updatePerson,
+	getPerson,
 	getPersonsBookList,
 } from './model/personThunk';
 

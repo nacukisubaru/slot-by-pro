@@ -23,6 +23,7 @@ export const BookingPanel: FC<BookingProps> = props => {
 	const handleBookingChange = (isChecked: boolean) => {
 		dispatch(updateByPass({ isByPass: isChecked }));
 	};
+	const { resetPersonAfterClose } = props;
 
 	return (
 		<Panel height={'97vh'}>
@@ -37,7 +38,7 @@ export const BookingPanel: FC<BookingProps> = props => {
 							<BookingClientForm />
 							<PersonModalCard
 								hideBookingBtn={true}
-								resetPersonAfterClose={false}
+								resetPersonAfterClose={resetPersonAfterClose}
 							/>
 						</ModalProvider>
 						<MarginTop>

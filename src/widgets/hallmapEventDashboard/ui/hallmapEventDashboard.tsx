@@ -12,7 +12,7 @@ export const HallmapEventDashboard = () => {
 			<OrderInfoProvider>
 				<OrderDetail />
 				<Guests />
-				<Booking />
+				<Booking resetPersonAfterClose={true} />
 			</OrderInfoProvider>
 		</Container>
 	);

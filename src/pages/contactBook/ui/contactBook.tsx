@@ -9,7 +9,7 @@ export const ContactBook = () => {
 	return (
 		<DashboardContainer>
 			<PaginationFilterProvider fetchData={getPersons}>
-				<Booking />
+				<Booking resetPersonAfterClose={false} />
 				<PersonFilterPanel />
 				<PersonList />
 			</PaginationFilterProvider>

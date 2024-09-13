@@ -29,7 +29,6 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
 	const personError = useAppSelector(selectPersonError);
-	const order = useAppSelector(selectOrderDetail);
 
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
@@ -58,13 +57,10 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 				<OrderDashboard
 					marginLeft={false}
 					includeOrderDetailButtons={false}
-					includePenButtonInOrderDetail={
-						order && order?.status === 'appointed' ? true : false
-					}
 					includeCloseButtonInOrderDetail={false}
 					includeContactInfo={false}
 					maxHeightOrderDetail={'80vh'}
-					placeholder="Нажмите на визит который вас интересует, 
+					placeholder="Нажмите на визит который вас интересует,
 						чтобы вы смогли увидеть полную информацию"
 					orderIsVisit={true}
 					fetchDataAfterBooking={false}

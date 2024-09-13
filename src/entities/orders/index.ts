@@ -1,5 +1,3 @@
-
-
 //provider
 export { useOrderInfo } from './lib/hooks/order/useOrderInfo';
 export { OrderInfoProvider } from './ui/InfoPanel/components/provider/OrderProvider';
