@@ -12,3 +12,6 @@ export interface GameConstructorParams {
 	stage: Konva.default.Stage
 	tables: HallmapTable[]
 }
+
+type emptyIcon = '';
+export type icon = 'iconTimer' | 'iconPerson' | emptyIcon;

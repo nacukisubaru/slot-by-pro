@@ -10,12 +10,15 @@ import { KonvaEventObject } from 'konva/lib/Node';
 import Konva from 'konva';
 import { ImageConfig } from 'konva/lib/shapes/Image';
 
+type StringKeysAndValues = {
+	[key: string]: string;
+};
 
 const loadImages = () => {
-	const urls: any = {
-		iconClock: 'bg/bg.jpg',
-		bgMob: 'bg/bg-mob.jpg',
-		car: 'cars/black.png',
+	const urls: StringKeysAndValues = {
+		iconClock: '/hallmap/icons/natural.png',
+		iconTimer: '/hallmap/icons/timer.svg',
+		iconPerson: '/hallmap/icons/person.svg',
 	}
 
 	let assets: any = {};

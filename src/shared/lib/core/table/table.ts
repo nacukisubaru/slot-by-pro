@@ -1,3 +1,4 @@
+import { icon } from './../types';
 import { COLORS, GRID_QUAD, SIZE_MATRIX, SQUARE_ROTATION, STATUSES, TABLE } from '../constants';
 import TableSquare from './tableSquare';
 import ImageStatus from './imageStatus';
@@ -5,12 +6,14 @@ import TableQuad from './tableQuad';
 import TableCircle from './tableCircle';
 import { Rect } from 'konva/lib/shapes/Rect';
 import Controls from '../controls';
+import { icon } from '../types';
 export class Table{
 	options: any = {
 		id: 0,
 		form: '',
 		size: '',
 		name: '',
+		guestName: '',
 		capacity: 1,
 		booked: 0,
 		state: 'free',
@@ -47,6 +50,7 @@ export class Table{
 		this.updatePositionImageStatus(this.options.form)
 		this.setStatus(this.options.status);
 		this.setBooked(this.options.booked);
+		this.setGuestName(this.options.guestName);
 		this.setSelectable(this.isSelectable);
 		this.snapToGrid();
 	}
@@ -181,8 +185,9 @@ export class Table{
 			booked: this.options.booked,
 			name: this.options.name,
 			state: this.options.state,
+			guestName: this.options.guestName,
 		}
-		const imageStatus = new ImageStatus(options);
+		const imageStatus = new ImageStatus(options, this.shape);
 		this.imageStatus = imageStatus;
 		
 		this.element.add(imageStatus.element);
@@ -222,10 +227,10 @@ export class Table{
 		});
 	}
 
-	private setSoonIcon(state: boolean){
+	private setIcon(iconAsset: icon){
 		if (this.imageStatus) {
-			this.imageStatus.setSoon(state);
-		}
+            this.imageStatus.setIcon(iconAsset);
+        }
 	}
 
 	rotate(rType: string){
@@ -307,6 +312,12 @@ export class Table{
 		}
 	}
 
+	setGuestName(name: string) {
+        if (this.imageStatus) {
+            this.imageStatus.setGuestName(name);
+        }
+    }
+
 	setInactiveAppearence(){
 		let colorBorder = COLORS.SEATS.INACTIVE;
 		if (this.isSelected) {
@@ -317,7 +328,7 @@ export class Table{
 		}
 
 		this.changeAppearence(COLORS.SEATS.INACTIVE, colorBorder, COLORS.SEATS.INACTIVE, .5);
-		this.setSoonIcon(false);
+		this.setIcon('');
 		this.setBooked(0);
 	}
 
@@ -331,7 +342,7 @@ export class Table{
 		}
 
 		this.changeAppearence(COLORS.TABLE.FREE.BG, colorBorder, COLORS.SEATS.ACTIVE);
-		this.setSoonIcon(false);
+		this.setIcon('');
 		this.setBooked(0);
 	}
 
@@ -351,7 +362,7 @@ export class Table{
 	setStatus(status: string){
 		this.status = status;
 
-		this.setSoonIcon(false);
+		this.setIcon('');
 
 		if(this.isActive == false){
 			return
@@ -362,16 +373,17 @@ export class Table{
 		}
 		if(status == STATUSES.WAITING){
 			this.changeAppearence(COLORS.TABLE.WAITING.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
-			// this.setSoonIcon(true);
+			this.setIcon('iconPerson');
 		}
 		if(status == STATUSES.DELAY){
-			this.changeAppearence(COLORS.TABLE.DELAY.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+			this.changeAppearence(COLORS.TABLE.DELAY.BG2, COLORS.BORDER, COLORS.SEATS.ACTIVE);
 		}
 		if(status == STATUSES.BUSY){
 			this.changeAppearence(COLORS.TABLE.BUSY.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
 		}
 		if(status == STATUSES.ENDING){
 			this.changeAppearence(COLORS.TABLE.ENDING.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+			this.setIcon('iconTimer');
 		}
 	}
 }

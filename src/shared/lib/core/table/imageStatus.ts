@@ -6,6 +6,7 @@ class ImageStatus {
 		booked: 0,
 		name: '',
 		soon: false,
+		guestName: '',
 	}
 	
 	element = new Konva.Group();
@@ -13,22 +14,25 @@ class ImageStatus {
 	bookedTextNode: any;
 	bookedBGNode: any;
 	bookedGroupNode: any;
-	soonNode: any;
-
-
+	iconNode: any;
+	guestNameNode: any;
+	private tableShapeNode: any;
 
 	private nameWidth: any; 
 
-	constructor(options = {}){
+	constructor(options = {}, tableShapeNode: any){
 		this.options = options;
+		this.tableShapeNode = tableShapeNode;
 
 		this.initName(this.options.name);
+		this.initGuestName(this.options.guestName);
 		this.initBooked(this.options.booked);
 		this.initSoon(this.options.soon);
-		this.updatePositions();
+
+		// this.updatePositions();
 	}
 
-	initName(name: string){
+	private initName(name: string){
 		const text = new Konva.Text({
 			x: 0,
 			y: 14,
@@ -36,7 +40,6 @@ class ImageStatus {
 			fontSize: 14,
 			fontFamily: 'Arial',
 			fill: 'black',
-
 		});
 
 		this.nameWidth = text.width();
@@ -44,7 +47,7 @@ class ImageStatus {
 		this.element.add(text);
 	}
 	
-	initBooked(number: number){
+	private initBooked(number: number){
 		const group = new Konva.Group();
 		const text = new Konva.Text({
 			x: 0,
@@ -75,7 +78,7 @@ class ImageStatus {
 		this.element.add(group);
 	}
 
-	initSoon(state: boolean){
+	private initSoon(state: boolean){
 		const icon = new Konva.Image({
 			x: 0,
 			y: 28,
@@ -92,14 +95,56 @@ class ImageStatus {
 			icon.show();
 		}
 
-		this.soonNode = icon;
+		this.iconNode = icon;
 		this.element.add(icon);
+	}
+
+	private initGuestName(name: string){
+		const tableShape = this.tableShapeNode
+		const tableWidth = tableShape.constructor.name == 'Circle' ? tableShape.radius() * 2 : tableShape.width();
+		
+		const guestName = new Konva.Text({
+            x: 0,
+            y: 20,
+            text: name,
+            fontSize: 20,
+            fontFamily: 'Arial',
+            fill: 'black',
+			ellipsis: true,
+			width: tableWidth,
+			wrap: 'none'
+        });
+		
+        this.guestNameNode = guestName;
+		this.element.add(guestName);
 	}
 
 	private updatePositions(){
 		this.bookedTextNode.x(this.bookedBGNode.width() / 2 - this.bookedTextNode.width() / 2);
 		this.nameNode.x(this.bookedBGNode.width() / 2 - this.nameNode.width() / 2);
-		this.soonNode.x(this.bookedBGNode.width() / 2 - this.soonNode.width() / 2);
+		this.iconNode.x(this.bookedBGNode.width() / 2 - this.iconNode.width() / 2);
+	}
+
+	private updateGuestNamePosition(){
+		const tableAbsolutePosition = this.tableShapeNode.absolutePosition();
+		const guestNameNode = this.guestNameNode;
+		const textWidth = guestNameNode.getTextWidth();
+		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
+		
+		guestNameNode.absolutePosition(tableAbsolutePosition);
+		
+		if(isCircle){
+			const tableRadius = this.tableShapeNode.radius()
+			guestNameNode.x(guestNameNode.x() - (textWidth / 2));
+			console.log(guestNameNode.y());
+			guestNameNode.y(guestNameNode.y());
+		} else {
+			const width = this.tableShapeNode.width();
+			guestNameNode.x(guestNameNode.x() + (width / 2) - (textWidth / 2))
+			guestNameNode.y(guestNameNode.y() - 35);
+		}
+
+		console.log(this.options.name);
 	}
 
 	setName(name: string){
@@ -117,10 +162,26 @@ class ImageStatus {
 		this.updatePositions();
 	}
 	
-	setSoon(state: boolean){
-		
-		state == true ? this.soonNode.show() : this.soonNode.hide();
+	setIcon(iconName: string){		
+		if(iconName == '') this.iconNode.hide();
+		this.iconNode.image(assets[`${iconName}`], iconName);
+		console.log(assets[`${iconName}`]);
+		this.iconNode.show();
 		this.updatePositions();
+	}
+
+	setGuestName(name: string, posY?: number){
+		if(name == ''){
+            this.guestNameNode.hide();
+            return;
+        }
+
+		this.guestNameNode.text(name);
+		this.guestNameNode.show();
+		this.updateGuestNamePosition();
+		
+		if(posY)
+			this.guestNameNode.y(posY)
 	}
 }
 

@@ -74,6 +74,7 @@ const COLORS = {
 		},
 		DELAY: {
 			BG: '#FAC712',
+			BG2: '#F75D61'
 		},
 		BUSY: {
 			BG: '#CEE741',
@@ -91,6 +92,18 @@ const STATUSES = {
 	BUSY: 'busy',
 	ENDING: 'ending',
 	INACTIVE: 'inactive',
+	
+	// LINGER: 'linger',
+	// LATE: 'late',
+	// COME_SOON: 'comeSoon',
+}
+
+const ICONS = {
+	WAITING: 'waiting',
+    DELAY: 'delay',
+    BUSY: 'busy',
+    ENDING: 'ending',
+    INACTIVE: 'inactive',
 }
 
 export const MODES = {
