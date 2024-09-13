@@ -3,8 +3,8 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	selectPersonsError,
 	selectPersonListLoader,
-	selectPersons,
 	selectPersonsMap,
+	selectPersonBookList,
 } from '../../model/selector';
 import { BasicCard } from 'shared/ui/cards/basicCard';
 import { GridTable } from 'shared/ui/gridTable';
@@ -19,7 +19,7 @@ import { PaginationHook } from 'shared/lib/pagination';
 import { setSelectedPerson } from 'entities/person/model/personSlice';
 
 export const PersonBook = () => {
-	const persons = useAppSelector(selectPersons);
+	const persons = useAppSelector(selectPersonBookList);
 	const personsMap = useAppSelector(selectPersonsMap);
 	const isLoadingGeneral = useAppSelector(selectPersonListLoader);
 	const error = useAppSelector(selectPersonsError);

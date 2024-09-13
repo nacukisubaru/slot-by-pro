@@ -11,6 +11,11 @@ export const selectPersons = createSelector(
 	(state: PersonState) => state.persons,
 );
 
+export const selectPersonBookList = createSelector(
+	selectPersonBase,
+	(state: PersonState) => state.personBookList,
+);
+
 export const selectPersonsMap = createSelector(
 	selectPersonBase,
 	(state: PersonState): Map<string, Person> => {

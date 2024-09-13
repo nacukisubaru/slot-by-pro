@@ -23,6 +23,7 @@ export interface UpdatePersonParams {
 
 export interface PersonState {
 	persons: Person[];
+	personBookList: Person[];
 	selectedPerson: Person | null;
 	selectedPersonId: number;
 	isLoadingPerson: boolean;
@@ -38,6 +39,7 @@ export interface PersonParams {
 	dt_visit__lte?: string;
 	page?: number;
 	search?: string;
+	saveToPersonBookList?: boolean;
 }
 
 export interface PersonResponse {
