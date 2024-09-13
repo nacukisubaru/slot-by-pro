@@ -11,6 +11,7 @@ interface Button {
 	$background?: string;
 	$width?: string;
 	$height?: string;
+	$hide?: boolean;
 }
 
 export const Button = styled.button<Button>`
@@ -32,11 +33,17 @@ export const Button = styled.button<Button>`
 			border: none;
 		`};
 
+	${props =>
+		props.$hide &&
+		css`
+			display: none;
+		`};
+
 	user-select: none;
 	-webkit-user-select: none;
 	-moz-user-select: none;
 `;
 
-export const Image = styled.img<Image>`
-	height: '15px';
+export const Image = styled.img<{height?: string}>`
+	height: ${props => props.height || 'initial'};
 `;

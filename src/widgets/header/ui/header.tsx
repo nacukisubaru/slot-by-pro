@@ -18,12 +18,25 @@ import contactMainIcon from 'shared/assets/icons/contact-main.svg';
 import contactIcon from 'shared/assets/icons/contact.svg';
 
 import { useModal } from 'shared/lib/modal';
-import { useAppSelector } from 'shared/lib/store';
-import { selectWaitingOrders } from 'entities/orders';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import {
+	resetBookingData,
+	resetOrderDetail,
+	selectWaitingOrders,
+} from 'entities/orders';
+import { resetPersonDetail } from 'entities/person';
 
 export const Header = () => {
 	const { openModal } = useModal();
+	const dispatch = useAppDispatch();
 	const orders = useAppSelector(selectWaitingOrders);
+
+	const toBooking = async () => {
+		await dispatch(resetBookingData());
+		await dispatch(resetOrderDetail());
+		await dispatch(resetPersonDetail());
+		openModal();
+	};
 
 	return (
 		<Wrapper>
@@ -62,7 +75,7 @@ export const Header = () => {
 			</Column>
 			<Search />
 			<Column>
-				<ButtonContained onClick={openModal} padding="8px 30px">
+				<ButtonContained onClick={toBooking} padding="8px 30px">
 					Забронировать
 				</ButtonContained>
 			</Column>

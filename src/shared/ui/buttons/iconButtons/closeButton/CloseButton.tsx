@@ -9,11 +9,13 @@ interface CloseIconButtonProps {
 		width?: string;
 		height?: string;
 	};
+	hide?: boolean;
 }
 
 export const CloseIconButton: FC<CloseIconButtonProps> = ({
 	onClick,
 	styles = { iconHeight: '16px' },
+	hide = false,
 }) => {
 	return (
 		<IconButton
@@ -21,6 +23,8 @@ export const CloseIconButton: FC<CloseIconButtonProps> = ({
 			iconSrc={closeIcon}
 			styles={styles}
 			onClick={onClick}
+			hide={hide}
+			
 		/>
 	);
 };

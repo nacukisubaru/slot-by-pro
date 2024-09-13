@@ -24,6 +24,8 @@ const getVariant = (variant?: string) => {
 			return INFO_COLOR;
 		case 'default':
 			return DEFAULT_BG_COLOR;
+		case 'transparent':
+			return 'transparent';
 		default:
 			return DEFAULT_BG_COLOR;
 	}

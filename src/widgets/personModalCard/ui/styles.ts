@@ -9,9 +9,15 @@ export const MarginBottom = styled.div`
 	margin-bottom: 32px;
 `;
 
+export const Container = styled.div`
+	margin-bottom: 32px;
+	width: 423px;
+`;
+
 export const Content = styled.div`
 	overflow-y: auto;
-	max-height: 85vh;
+	max-height: 77vh;
+	width: 500px;
 `;
 
 export const ButtonsContainer = styled.div``;

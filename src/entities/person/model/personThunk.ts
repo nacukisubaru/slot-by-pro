@@ -36,6 +36,32 @@ export const getPersons = createAsyncThunk<PersonResponse, PersonParams>(
 	},
 );
 
+export const getPersonsBookList = createAsyncThunk<
+	PersonResponse,
+	PersonParams
+>(
+	'getPersonsBookList',
+	async (params, { rejectWithValue }) => {
+		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+			let page: number = 1;
+			if (params.page) {
+				page = params.page;
+			}
+			const data2: any = data;
+			return data2[page];
+		}
+
+		return await thunkAxiosRequest({
+			path: `/api/v1/persons`,
+			params,
+			rejectWithValue,
+		});
+	},
+	{
+		getPendingMeta: params => params,
+	},
+);
+
 export const getPerson = createAsyncThunk<Person, { id: number }>(
 	'getPerson',
 	async (params, { rejectWithValue }) => {

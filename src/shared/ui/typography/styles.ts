@@ -70,5 +70,5 @@ export const TypographyText = styled.p<TypographyTextProps>`
 
 export const TypographyContainer = styled.div<{ $marginBottom?: string }>`
 	margin-bottom: ${props => props.$marginBottom || '6px'};
-	margin-left: 10px;
+	margin-left: 3px;
 `;

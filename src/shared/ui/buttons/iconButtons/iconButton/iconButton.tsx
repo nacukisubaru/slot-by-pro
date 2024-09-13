@@ -7,6 +7,7 @@ export interface IconButtonProps {
 	isPrimary?: boolean;
 	styles?: IconButtonStyles;
 	role?: string;
+	hide?: boolean;
 	onClick?: () => void;
 }
 
@@ -24,6 +25,7 @@ export const IconButton: FC<IconButtonProps> = ({
 	styles,
 	onClick,
 	role = 'icon-button',
+	hide = false,
 }) => {
 	return (
 		<Button
@@ -33,6 +35,7 @@ export const IconButton: FC<IconButtonProps> = ({
 			$background={styles?.background}
 			$width={styles?.width}
 			$height={styles?.height}
+			$hide={hide}
 			onClick={onClick}
 		>
 			<Image role="image" src={iconSrc} height={styles?.iconHeight} />

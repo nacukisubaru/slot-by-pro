@@ -1,242 +1,136 @@
-import { ChangeEvent, useEffect, useRef } from 'react';
 import { LabelText } from 'shared/ui/label';
 import { Container } from './styles';
-import { useHookFormMask } from 'use-mask-input';
-import { Controller, ControllerRenderProps } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 import { TagsOptions } from 'entities/tags';
-import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { usePerson } from 'entities/person';
 import { unmaskPhone } from 'shared/lib/string';
-import { useDebounceCallback } from 'shared/lib/debounce';
-import { selectPerson, selectPersons } from 'entities/person/model/selector';
 import { Input, InputText } from 'shared/ui/Inputs/Input';
 import { Textarea } from 'shared/ui/Inputs/textarea';
-import {
-	resetBookingPerson,
-	selectOrderDetail,
-	updateBookingPersonId,
-	updateBookingPersonName,
-	updateBookingPersonNotes,
-	updateBookingPersonPhone,
-	updateBookingPersonTags,
-} from 'entities/orders';
-import { MultiValue } from 'react-select';
-import { Option } from 'shared/types';
+import { OrderPersonInfoCard, OrderPersonInfoContent } from 'entities/orders';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
-import { Flex } from 'shared/ui/flex';
-import { PersonData } from 'entities/person';
-import { useClientForm } from '../lib/hooks/useClientForm';
-import { FormValues } from '../types';
 import { Typography } from 'shared/ui/typography';
-import { usePaginationFilter, PaginationHook } from 'shared/lib/pagination';
+import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
+import { useBookingClientForm } from '../lib/hooks/useBookingClientForm';
+import { useModal } from 'shared/lib/modal';
+import { Person, resetPersonDetail, setSelectedPerson } from 'entities/person';
+import { useAppDispatch } from 'shared/lib/store';
 
 export const BookingClientForm = () => {
 	const {
-		register,
+		registerWithMask,
+		resetClientData,
+		getPersonsByPhone,
+		changeName,
+		changeNotes,
+		selectTags,
+		phoneMask,
+		person,
+		errors,
 		control,
-		setValue,
-		reset,
-		formState: { errors },
-	} = useClientForm().formMethods;
+	} = useBookingClientForm();
 
-	const registerWithMask = useHookFormMask(register);
+	const { openModal } = useModal();
+
+	const reset = () => {
+		resetClientData();
+		resetPersonDetail();
+	};
+
 	const dispatch = useAppDispatch();
-	const { person, searchMode, setOpenPersonBook, setSearchMode, setPerson } =
-		usePerson();
-	const { fetchDataWithDispatch, filters } =
-		usePaginationFilter() as PaginationHook;
-	const phoneMask = useRef('+7 (999) 999-99-99');
-	const persons = useAppSelector(selectPersons);
-	const orderDetail = useAppSelector(selectOrderDetail);
-	const personDetail = useAppSelector(selectPerson);
-
-	useEffect(() => {
-		if (person) {
-			const phone = person.phone || '';
-			const name = person.name || '';
-			const notes = person.notes || '';
-			const personId = person.id;
-
-			setValue('phone', phone);
-			setValue('name', name);
-			setValue('notes', notes);
-
-			dispatch(updateBookingPersonName({ name }));
-			dispatch(updateBookingPersonNotes({ notes }));
-			dispatch(updateBookingPersonPhone({ phone }));
-
-			if (personId) {
-				dispatch(updateBookingPersonId({ id: personId }));
-			}
-		}
-	}, [person, setValue, dispatch]);
-
-	const debouncedDispatch = useDebounceCallback((search: string) => {
-		fetchDataWithDispatch({ search, page: 1 });
-	}, 500);
-
-	const getPersonsByPhone = (event: ChangeEvent<HTMLInputElement>) => {
-		const phone = event.target.value;
-		const search = unmaskPhone(phone);
-		setSearchMode('searchByPhone');
-		dispatch(updateBookingPersonPhone({ phone: search }));
-		if (search) {
-			debouncedDispatch(search);
-		}
+	const openPersonModal = async () => {
+		await dispatch(setSelectedPerson(person as Person));
+		openModal();
 	};
-
-	useEffect(() => {
-		if (searchMode === 'searchByPhone') {
-			if (persons.length && filters.search?.length > 5) {
-				setOpenPersonBook(true);
-			} else {
-				setOpenPersonBook(false);
-			}
-		}
-	}, [persons, filters, searchMode, setOpenPersonBook]);
-
-	const resetClientData = () => {
-		reset();
-		setPerson(null);
-		dispatch(resetBookingPerson());
-	};
-
-	const changeName = (
-		event: ChangeEvent<HTMLInputElement>,
-		field: ControllerRenderProps<FormValues, 'name'>,
-	) => {
-		const name = event.target.value;
-		field.onChange(event);
-		dispatch(updateBookingPersonName({ name }));
-	};
-
-	const changeNotes = (
-		event: ChangeEvent<HTMLTextAreaElement>,
-		field: ControllerRenderProps<FormValues, 'notes'>,
-	) => {
-		const notes = event.target.value;
-		field.onChange(event);
-		dispatch(updateBookingPersonNotes({ notes }));
-	};
-
-	const selectTags = (values: MultiValue<Option>) => {
-		const tags = values.map(val => val.label);
-		dispatch(updateBookingPersonTags({ tags }));
-	};
-
-	useEffect(() => {
-		if (orderDetail) {
-			const personId = orderDetail.person.id;
-			const name = orderDetail.person.name || ' ';
-			const phone = orderDetail.person.phone || ' ';
-			const notes = orderDetail.person.notes || ' ';
-			const tags = orderDetail.person.tags;
-
-			const personData: PersonData = {
-				id: personId,
-				name,
-				phone,
-				notes,
-				tags,
-			};
-
-			setPerson(personData);
-		}
-	}, [orderDetail, dispatch, setPerson]);
-
-	useEffect(() => {
-		if (personDetail) {
-			setPerson(personDetail);
-		}
-	}, [personDetail, setPerson]);
 
 	return (
-		<form>
-			<Flex $justify="flex-end">
-				{person?.name && (
-					<CloseIconButton
-						onClick={resetClientData}
-						styles={{
-							iconHeight: '12px',
-							width: '25px',
-							height: '25px',
-						}}
-					/>
-				)}
-			</Flex>
-			<Container>
-				<LabelText>Телефон</LabelText>
-				<InputText
-					{...registerWithMask('phone', [phoneMask.current], {
-						validate: value => {
-							if (!value || person) {
-								return true;
-							}
-							if (unmaskPhone(value).length !== 12) {
-								return 'Некорректный номер телефона';
-							}
-						},
-					})}
-					onChange={getPersonsByPhone}
-					autoComplete="off"
-					disabled={person ? true : false}
-					$textIndent="15px"
-				/>
-				{errors.phone && (
-					<Typography colorVariant={'danger'} mode="small">
-						{errors.phone.message}
-					</Typography>
-				)}
-			</Container>
-			<Container>
-				<LabelText>Имя и фамилия</LabelText>
-				<Controller
-					name="name"
-					control={control}
-					rules={{ required: 'Имя обязательно' }}
-					render={({ field }) => (
-						<>
-							<Input
-								name={field.name}
-								value={field.value}
-								disabled={person ? true : false}
-								onChange={event => changeName(event, field)}
-							/>
-							{errors.name && (
-								<Typography
-									colorVariant={'danger'}
-									mode="small"
-								>
-									{errors.name.message}
-								</Typography>
-							)}
-						</>
-					)}
-				/>
-			</Container>
-			<Container>
-				<LabelText>Комментарий к карточке гостя</LabelText>
-				<Controller
-					name="notes"
-					control={control}
-					render={({ field }) => (
-						<Textarea
-							name={field.name}
-							disabled={person ? true : false}
-							onChange={event => changeNotes(event, field)}
+		<OrderPersonInfoCard
+			buttons={[
+				<PenIconButton onClick={openPersonModal} hide={!person} />,
+				<CloseIconButton
+					onClick={reset}
+					styles={{
+						iconHeight: '15px',
+						width: '25px',
+						height: '25px',
+					}}
+					hide={!person}
+				/>,
+			]}
+		>
+			{person ? (
+				<OrderPersonInfoContent person={person} />
+			) : (
+				<form>
+					<Container>
+						<LabelText>Телефон</LabelText>
+						<InputText
+							{...registerWithMask('phone', [phoneMask.current], {
+								validate: value => {
+									if (!value || person) {
+										return true;
+									}
+									if (unmaskPhone(value).length !== 12) {
+										return 'Некорректный номер телефона';
+									}
+								},
+							})}
+							onChange={getPersonsByPhone}
+							autoComplete="off"
+							$textIndent="15px"
 						/>
-					)}
-				/>
-			</Container>
-			<Container>
-				<LabelText>Теги</LabelText>
-				<TagsOptions
-					isForOrder={false}
-					tagsOptions={person?.tags}
-					onSelect={selectTags}
-					readonly={person ? true : false}
-				/>
-			</Container>
-		</form>
+						{errors.phone && (
+							<Typography colorVariant={'danger'} mode="small">
+								{errors.phone.message}
+							</Typography>
+						)}
+					</Container>
+					<Container>
+						<LabelText>Имя и фамилия</LabelText>
+						<Controller
+							name="name"
+							control={control}
+							rules={{ required: 'Имя обязательно' }}
+							render={({ field }) => (
+								<>
+									<Input
+										name={field.name}
+										value={field.value}
+										onChange={event =>
+											changeName(event, field)
+										}
+									/>
+									{errors.name && (
+										<Typography
+											colorVariant={'danger'}
+											mode="small"
+										>
+											{errors.name.message}
+										</Typography>
+									)}
+								</>
+							)}
+						/>
+					</Container>
+					<Container>
+						<LabelText>Комментарий к карточке гостя</LabelText>
+						<Controller
+							name="notes"
+							control={control}
+							render={({ field }) => (
+								<Textarea
+									name={field.name}
+									onChange={event =>
+										changeNotes(event, field)
+									}
+								/>
+							)}
+						/>
+					</Container>
+					<Container>
+						<LabelText>Теги</LabelText>
+						<TagsOptions isForOrder={false} onSelect={selectTags} />
+					</Container>
+				</form>
+			)}
+		</OrderPersonInfoCard>
 	);
 };

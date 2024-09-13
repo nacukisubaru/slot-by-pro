@@ -1,9 +1,15 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { PersonState } from './types';
-import { getPerson, getPersons, updatePerson } from './personThunk';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { Person, PersonState } from './types';
+import {
+	getPerson,
+	getPersons,
+	getPersonsBookList,
+	updatePerson,
+} from './personThunk';
 
 const initialState: PersonState = {
 	persons: [],
+	personBookList: [],
 	selectedPerson: null,
 	selectedPersonId: 0,
 	loading: false,
@@ -19,6 +25,9 @@ const personSlice = createSlice({
 		resetPersonDetail: state => {
 			state.selectedPerson = null;
 			state.selectedPersonId = 0;
+		},
+		setSelectedPerson: (state, action: PayloadAction<Person>) => {
+			state.selectedPerson = action.payload;
 		},
 	},
 	extraReducers: builder => {
@@ -39,6 +48,26 @@ const personSlice = createSlice({
 				state.loading = false;
 			})
 			.addCase(getPersons.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload;
+			})
+
+			.addCase(getPersonsBookList.pending, state => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(getPersonsBookList.fulfilled, (state, action) => {
+				const persons = action.payload.results;
+				const page = action.meta.arg.page;
+				if (page && page > 1) {
+					state.personBookList = state.personBookList.concat(persons);
+				} else {
+					state.personBookList = persons;
+				}
+
+				state.loading = false;
+			})
+			.addCase(getPersonsBookList.rejected, (state, action) => {
 				state.loading = false;
 				state.error = action.payload;
 			})
@@ -77,4 +106,4 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
-export const { resetPersonDetail } = personSlice.actions;
+export const { resetPersonDetail, setSelectedPerson } = personSlice.actions;

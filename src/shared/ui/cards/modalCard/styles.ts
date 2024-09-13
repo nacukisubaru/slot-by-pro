@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components';
+import { ContentContainerProps, HeaderWrapperProps } from './types';
 
 interface CardContainerProps {
 	$width?: string;
@@ -14,16 +15,13 @@ export const CardContainer = styled.div<CardContainerProps>`
 	}
 `;
 
-export const HeaderWrapper = styled.div`
+export const HeaderWrapper = styled.div<HeaderWrapperProps>`
 	background: white;
-	border-radius: 20px 20px 0 0;
-	height: 40px;
-	padding: 16px;
+	border-radius: 24px 24px 0 0;
+	align-content: center;
+	height: ${props => props.$height || '40px'};
+	padding: ${props => props.$padding || '16px'};
 `;
-
-interface ContentContainerProps {
-	$margins?: boolean;
-}
 
 export const ContentContainer = styled.div<ContentContainerProps>`
 	${props =>
@@ -33,5 +31,5 @@ export const ContentContainer = styled.div<ContentContainerProps>`
 			margin-left: 80px;
 		`};
 
-	padding: 16px;
+	padding: ${props => props.$padding || '16px'};
 `;

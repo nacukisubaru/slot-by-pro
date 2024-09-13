@@ -1,34 +1,24 @@
-import { BasicCard } from 'shared/ui/cards/basicCard';
-import { Typography, withTypographyContainer } from 'shared/ui/typography';
 import { FC } from 'react';
 import { OrderPersonInfoProps } from '../../types/props';
-import { Content, SubContent } from './styles';
-import { OrderPersonNotes } from './OrderPersonNotes';
-
-const EnhancedTypography = withTypographyContainer(Typography);
+import { OrderPersonInfoCard } from './OrderPersonInfoCard';
+import { OrderPersonInfoContent } from './OrderPersonInfoContent';
+import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
+import { useModal } from 'shared/lib/modal';
+import { setSelectedPerson } from 'entities/person';
+import { useAppDispatch } from 'shared/lib/store';
 
 export const OrderPersonInfo: FC<OrderPersonInfoProps> = ({ person }) => {
+	const { openModal } = useModal();
+	const dispatch = useAppDispatch();
+
+	const openPerson = () => {
+		dispatch(setSelectedPerson(person));
+		openModal();
+	};
+
 	return (
-		<BasicCard>
-			<Content>
-				<SubContent>
-					<EnhancedTypography mode="small">Имя</EnhancedTypography>
-					<EnhancedTypography isBold={true}>
-						{person.name}
-					</EnhancedTypography>
-				</SubContent>
-
-				<SubContent>
-					<EnhancedTypography mode="small">
-						Номер телефона
-					</EnhancedTypography>
-					<EnhancedTypography isBold={true}>
-						{person.phone}
-					</EnhancedTypography>
-				</SubContent>
-
-				<OrderPersonNotes person={person} variant={'main'} />
-			</Content>
-		</BasicCard>
+		<OrderPersonInfoCard buttons={[<PenIconButton onClick={openPerson} />]}>
+			<OrderPersonInfoContent person={person} />
+		</OrderPersonInfoCard>
 	);
 };

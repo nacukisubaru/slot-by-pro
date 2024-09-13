@@ -18,4 +18,5 @@ export {
 	INFO_COLOR,
 	DEFAULT_BG_COLOR,
 	SUCCESS_COLOR,
+	WARNING_COLOR,
 } from './styleValues';

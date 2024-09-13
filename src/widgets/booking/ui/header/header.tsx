@@ -11,8 +11,9 @@ import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	resetBookingData,
+	resetOrderDetail,
 	selectOrderDetail,
-	useOrderInfo,
+	useOrderInfoWithoutError,
 } from 'entities/orders';
 import { useEffect, useState } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
@@ -20,9 +21,14 @@ import { PaginationHook } from 'shared/lib/pagination';
 
 export const Header = () => {
 	const { closeModal } = useModal();
-	const { setOpenPersonBook, setSearchMode, isOpenPersonBook, searchMode } =
-		usePerson();
-	const { close } = useOrderInfo();
+	const {
+		setOpenPersonBook,
+		setSearchMode,
+		setPerson,
+		isOpenPersonBook,
+		searchMode,
+	} = usePerson();
+	const orderInfo = useOrderInfoWithoutError();
 	const dispatch = useAppDispatch();
 	const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
 	const orderDetail = useAppSelector(selectOrderDetail);
@@ -45,8 +51,10 @@ export const Header = () => {
 
 	const closeBooking = () => {
 		closeModal();
-		close();
+		orderInfo?.close();
 		dispatch(resetBookingData());
+		dispatch(resetOrderDetail());
+		setPerson(null);
 	};
 
 	useEffect(() => {

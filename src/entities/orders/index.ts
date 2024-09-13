@@ -1,6 +1,7 @@
 //provider
-export { useOrderInfo } from './ui/InfoPanel/components/provider/useOrderInfo';
+export { useOrderInfo } from './lib/hooks/order/useOrderInfo';
 export { OrderInfoProvider } from './ui/InfoPanel/components/provider/OrderProvider';
+export { useOrderInfoWithoutError } from './lib/hooks/order/useOrderInfo';
 
 // thunk actions
 export {
@@ -17,6 +18,7 @@ export {
 	toEndVisitOrder,
 	toCancelBooking,
 	getOrdersByPerson,
+	getOrderVisit,
 } from './model/ordersThunk';
 
 // selectors
@@ -36,6 +38,8 @@ export {
 	selectOrderId,
 	selectWaitingOrders,
 	selectLoaderWaitingOrders,
+	selectOrderVisit,
+	selectOrderVisitLoader,
 } from './model/selectors';
 export { ordersReducer } from './model/ordersSlice';
 
@@ -74,12 +78,16 @@ export { OrderResourcesGuestsFilters } from './ui/orderFilters/components/orderR
 export { OrderCheckboxFilters } from './ui/orderFilters/components/orderCheckboxFilters';
 export { OrderStatus } from './ui/ordersTableColumns/orderStatus/orderStatus';
 export { OrderPersonNotes } from './ui/InfoPanel/components/PersonInfo/OrderPersonNotes';
-
+export { OrderPersonInfoCard } from './ui/InfoPanel/components/PersonInfo/OrderPersonInfoCard';
+export { OrderPersonInfoContent } from './ui/InfoPanel/components/PersonInfo/OrderPersonInfoContent';
 // types
 export type { Filter, Order, Appointment } from './model/types';
 
 // data
-export { statusesMap } from './helpers/data/map';
+export { statusesMap } from './lib/helpers/data/map';
 
 //hooks
-export { useOrderFilter } from './lib/filter/useOrderFilter';
+export { useOrderFilter } from './lib/hooks/filter/useOrderFilter';
+
+//helpers
+export { groupOrdersByDate } from './lib/helpers/manage/manageOrderState';

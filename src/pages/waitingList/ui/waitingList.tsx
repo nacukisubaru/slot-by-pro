@@ -11,12 +11,13 @@ export const WaitingList = () => {
 		<PaginationFilterProvider
 			fetchData={getWaitingOrders as AsyncThunk<any, any, any>}
 		>
-			<DashboardContainer usePaginationFetchInBooking={true}>
+			<DashboardContainer>
 				<WaitingOrdersFilterPanel />
 				<OrderDashboard
 					goToBooking={true}
 					placeholder="Нажмите на карточку, которая вас интересует,
-					чтобы вы смогли увидеть более полную информацию о бронировании"
+						чтобы вы смогли увидеть более полную информацию о бронировании"
+					orderDetailTitle="Лист ожидания"
 				>
 					<OrderWaitingList />
 				</OrderDashboard>

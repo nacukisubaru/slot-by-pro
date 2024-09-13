@@ -6,22 +6,16 @@ interface PanelStylesProps {
 	$height?: string;
 	$mediaHeight?: boolean;
 	$maxHeight?: string;
+	$includePadding?: boolean;
 }
 
 export const PanelStyles = styled.div<PanelStylesProps>`
 	background: ${SECONDARY_BG_COLOR};
-	padding: 12px;
-	padding-top: 16px;
 	z-index: 0;
 	display: flex;
 	flex-direction: column;
 	max-height: ${props => props.$maxHeight || 'initial'};
-
-	${props =>
-		props.$height &&
-		css`
-			height: ${props.$height};
-		`}
+	height: ${props => props.$height || '82vh'};
 
 	${props =>
 		!props.$isOpen &&
@@ -30,16 +24,19 @@ export const PanelStyles = styled.div<PanelStylesProps>`
 		`}
 
 	${props =>
-		props.$mediaHeight &&
+		props.$includePadding &&
 		css`
-			@media screen and (max-height: 700px) {
-				max-height: 100vh;
-				height: 76vh;
-			}
-
-			@media screen and (max-height: 600px) {
-				max-height: 100vh;
-				height: 70vh;
-			}
+			padding: 12px;
+			padding-top: 16px;
 		`}
+
+	@media screen and (max-height: 700px) {
+		max-height: 100vh;
+		height: 76vh;
+	}
+
+	@media screen and (max-height: 600px) {
+		max-height: 100vh;
+		height: 70vh;
+	}
 `;

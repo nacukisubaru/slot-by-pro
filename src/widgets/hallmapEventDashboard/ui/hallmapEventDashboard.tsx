@@ -2,13 +2,18 @@ import { OrderDetail } from 'features/orders/orderDetail';
 import { Container } from './styles';
 import { Guests } from 'features/hallmapToolbar/guests';
 import { HallmapManager } from 'features/hallmapManager';
+import { Booking } from 'widgets/booking';
+import { OrderInfoProvider } from 'entities/orders';
 
 export const HallmapEventDashboard = () => {
 	return (
 		<Container>
 			<HallmapManager />
-			<OrderDetail />
-			<Guests />
+			<OrderInfoProvider>
+				<OrderDetail />
+				<Guests />
+				<Booking resetPersonAfterClose={true} />
+			</OrderInfoProvider>
 		</Container>
 	);
 };

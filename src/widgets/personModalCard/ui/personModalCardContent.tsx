@@ -1,23 +1,30 @@
 import { Person, PersonFieldsRowInfo } from 'entities/person';
 import { OrderTags } from 'entities/orders/ui/InfoPanel/components/OrderInfo/OrderTags';
 import { PersonVisitOrders } from 'features/orders/personVisitOrders';
-import { FC } from 'react';
-import { OrderPersonNotes, resetOrderDetail } from 'entities/orders';
+import { FC, useEffect } from 'react';
+import {
+	getOrdersByFilter,
+	OrderPersonNotes,
+	resetOrderDetail,
+} from 'entities/orders';
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
-import { ButtonsContainer, Content, MarginBottom } from './styles';
+import { ButtonsContainer, Container, Content, MarginBottom } from './styles';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 import { useModal } from 'shared/lib/modal';
 import { useAppDispatch } from 'shared/lib/store';
+import { PaginationFilterProvider } from 'shared/ui/pagination';
 
 interface PersonModalCardContentProps extends WithPreloaderHOC {
 	person: Person | null;
+	hideBookingBtn?: boolean;
 	onCloseModal: () => void;
 }
 
 export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 	person,
+	hideBookingBtn = false,
 	onCloseModal,
 }) => {
 	const { openModal } = useModal();
@@ -27,46 +34,54 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 		await dispatch(resetOrderDetail());
 		openModal();
 	};
+	useEffect(() => {
+		console.log({ person });
+	}, [person]);
 
 	return (
-		<Content>
-			<MarginBottom>
-				<PersonFieldsRowInfo person={person} />
-			</MarginBottom>
+		<>
+			<Content>
+				<Container>
+					<PersonFieldsRowInfo person={person} />
+				</Container>
 
-			<MarginBottom>
-				<OrderTags
-					tags={person?.tags || []}
-					forOrder={false}
-					title="Теги"
-					textTagPointer={true}
-					outputDashInsteadTags={true}
-				/>
-			</MarginBottom>
+				<Container>
+					<OrderTags
+						tags={person?.tags || []}
+						forOrder={false}
+						title="Теги"
+						textTagPointer={true}
+						outputDashInsteadTags={true}
+					/>
+				</Container>
 
-			<MarginBottom>
-				<OrderPersonNotes
-					person={person}
-					variant={'default'}
-					title="Комментарий"
-					outputDashInsteadNotes={true}
-				/>
-			</MarginBottom>
+				<Container>
+					<OrderPersonNotes
+						person={person}
+						variant={'default'}
+						title="Комментарий"
+						outputDashInsteadNotes={true}
+					/>
+				</Container>
 
-			<MarginBottom>
-				<PersonVisitOrders title="История визитов" />
-			</MarginBottom>
-
+				<MarginBottom>
+					<PaginationFilterProvider fetchData={getOrdersByFilter}>
+						<PersonVisitOrders title="История визитов" />
+					</PaginationFilterProvider>
+				</MarginBottom>
+			</Content>
 			<ButtonsContainer>
 				<Flex $justify="center" $direction="column" $gap="10px">
-					<ButtonContained onClick={openBook}>
-						Новое бронирование
-					</ButtonContained>
+					{!hideBookingBtn && (
+						<ButtonContained onClick={openBook}>
+							Новое бронирование
+						</ButtonContained>
+					)}
 					<ButtonText color={'danger'} onClick={onCloseModal}>
-						Отменить
+						Закрыть
 					</ButtonText>
 				</Flex>
 			</ButtonsContainer>
-		</Content>
+		</>
 	);
 };

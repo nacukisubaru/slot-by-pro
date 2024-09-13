@@ -1,23 +1,11 @@
 import { OrderDetail } from 'features/orders/orderDetail';
-import { Container, MarginLeft, TypographyContainer } from './styles';
-import { useOrderInfo } from 'entities/orders';
-import { Typography } from 'shared/ui/typography';
-import { Flex } from 'shared/ui/flex';
-import { FC, ReactNode } from 'react';
+import { Container, MarginLeft } from './styles';
+import { OrderInfoProvider } from 'entities/orders';
+import { FC } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
-import { PaginationHook } from 'shared/lib/pagination';
-
-interface OrderDashboardProps {
-	children: ReactNode;
-	goToBooking?: boolean;
-	marginLeft?: boolean;
-	includeOrderDetailButtons?: boolean;
-	maxHeightOrderDetail?: string;
-	includePenButtonInOrderDetail?: boolean;
-	placeholder?: string;
-	includeContactInfo?: boolean;
-	includeCloseButtonInOrderDetail?: boolean;
-}
+import { Booking } from 'widgets/booking';
+import { OrderPlaceHolder } from './orderPlaceHolder';
+import { OrderDashboardProps } from './types';
 
 export const OrderDashboard: FC<OrderDashboardProps> = ({
 	children,
@@ -29,31 +17,37 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	maxHeightOrderDetail = '',
 	placeholder = '',
 	includeContactInfo = true,
+	orderIsVisit = false,
+	fetchDataAfterBooking = true,
+	orderDetailTitle,
 }) => {
-	const { isOpen } = useOrderInfo();
-	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
+	const paginationFilter = usePaginationFilter();
 
 	return (
-		<Container>
-			<MarginLeft $left={marginLeft}>{children}</MarginLeft>
-			<OrderDetail
-				goToBookingBtn={goToBooking}
-				fetchData={fetchDataWithDispatch}
-				includeButtons={includeOrderDetailButtons}
-				maxHeightPanel={maxHeightOrderDetail}
-				includePenButton={includePenButtonInOrderDetail}
-				includeContactInfo={includeContactInfo}
-				includeCloseButton={includeCloseButtonInOrderDetail}
-			/>
-			{!isOpen && (
-				<Flex $justify="center" $alignItems="center">
-					<TypographyContainer>
-						<Typography colorVariant={'main'}>
-							{placeholder}
-						</Typography>
-					</TypographyContainer>
-				</Flex>
-			)}
-		</Container>
+		<OrderInfoProvider>
+			<Container>
+				<Booking
+					fetchDataAfterBooking={
+						fetchDataAfterBooking
+							? paginationFilter?.fetchDataWithDispatch
+							: undefined
+					}
+					resetPersonAfterClose={true}
+				/>
+				<MarginLeft $left={marginLeft}>{children}</MarginLeft>
+				<OrderDetail
+					goToBookingBtn={goToBooking}
+					fetchData={paginationFilter?.fetchDataWithDispatch}
+					includeButtons={includeOrderDetailButtons}
+					maxHeightPanel={maxHeightOrderDetail}
+					includePenButton={includePenButtonInOrderDetail}
+					includeContactInfo={includeContactInfo}
+					includeCloseButton={includeCloseButtonInOrderDetail}
+					orderIsVisit={orderIsVisit}
+					title={orderDetailTitle}
+				/>
+				<OrderPlaceHolder placeholder={placeholder} />
+			</Container>
+		</OrderInfoProvider>
 	);
 };

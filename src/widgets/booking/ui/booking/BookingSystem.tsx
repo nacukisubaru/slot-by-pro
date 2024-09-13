@@ -1,7 +1,7 @@
 import { FlexContainer } from './styles';
 import { BookingPanel } from './bookingPanel';
 import { ResourcesPanel } from 'features/booking/resourcesPanel';
-import { getPersons, PersonBook, usePerson } from 'entities/person';
+import { getPersonsBookList, PersonBook, usePerson } from 'entities/person';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
 import { HallmapManager } from 'features/hallmapManager';
 import { useLocation } from 'react-router-dom';
@@ -13,7 +13,7 @@ export const BookingSystem: FC<BookingProps> = props => {
 	const { pathname } = useLocation();
 
 	return (
-		<PaginationFilterProvider fetchData={getPersons}>
+		<PaginationFilterProvider fetchData={getPersonsBookList}>
 			<PersonBook />
 			<FlexContainer $show={!isOpenPersonBook}>
 				<ResourcesPanel />
