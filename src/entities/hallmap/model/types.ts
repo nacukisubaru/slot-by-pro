@@ -1,3 +1,4 @@
+import { CustomError } from 'shared/api';
 import { Table, TSize } from 'shared/lib/core';
 import { TNext } from 'shared/types';
 
@@ -24,7 +25,7 @@ export interface HallmapState extends HallmapResources {
 	conflictedTables: string[];
 	isConflict: boolean;
 	loading: boolean;
-	error: unknown | null;
+	error: CustomError | null;
 }
 
 export interface Resource {

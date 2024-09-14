@@ -1,19 +1,7 @@
 import axios from 'axios';
 import $api from './axios.middlewares';
 import { HTTP_HOST } from 'shared/consts/https';
-
-interface Params {
-	[key: string]: string | number | boolean | Array<string | number | boolean>;
-}
-
-interface ThunkAxiosParams<T extends Params = any> {
-	path: string;
-	params?: T;
-	isApi?: boolean;
-	headers?: { [key: string]: string };
-	method?: 'get' | 'post' | 'put' | 'patch';
-	rejectWithValue: (value: any) => void;
-}
+import { CustomError, Params, ThunkAxiosParams } from './types';
 
 export const queryBuilder = (path: string, params: Params): string => {
 	let url: string = HTTP_HOST + path;
@@ -65,7 +53,10 @@ export const thunkAxiosRequest = async ({
 
 			return response.data;
 		} catch (error: any) {
-			return rejectWithValue(error);
+			const status = error.request.status;
+			const message = error.message;
+			const code = error.code;
+			return rejectWithValue({ status, message, code } as CustomError);
 		}
 	}
 };

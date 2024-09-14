@@ -1,7 +1,7 @@
 import { Person, PersonFieldsRowInfo } from 'entities/person';
 import { OrderTags } from 'entities/orders/ui/InfoPanel/components/OrderInfo/OrderTags';
 import { PersonVisitOrders } from 'features/orders/personVisitOrders';
-import { FC, useEffect } from 'react';
+import { FC } from 'react';
 import {
 	getOrdersByFilter,
 	OrderPersonNotes,
@@ -34,9 +34,6 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 		await dispatch(resetOrderDetail());
 		openModal();
 	};
-	useEffect(() => {
-		console.log({ person });
-	}, [person]);
 
 	return (
 		<>

@@ -14,14 +14,21 @@ import { Textarea } from 'shared/ui/Inputs/textarea';
 import { TagsOptions } from 'entities/tags';
 import { useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { selectPerson } from 'entities/person/model/selector';
+import {
+	selectPerson,
+	selectPersonListLoader,
+	selectPersonsError,
+	selectPersonSuccessPost,
+} from 'entities/person/model/selector';
 import { Flex } from 'shared/ui/flex';
-import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { updatePerson } from 'entities/person/model/personThunk';
 import { useModal } from 'shared/lib/modal';
 import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
+import { resetError } from 'entities/person';
+import { ActionButtonWithFeedback } from 'shared/ui/buttons/actionButtonWithFeedback';
+import { CustomError } from 'shared/api';
 
 export const PersonForm = () => {
 	const {
@@ -40,10 +47,18 @@ export const PersonForm = () => {
 	const [selectedTags, setSelectedTags] = useState<string[] | []>(
 		person?.tags || [],
 	);
+	const error = useAppSelector(selectPersonsError);
+	const loader = useAppSelector(selectPersonListLoader);
+	const isSuccessPost = useAppSelector(selectPersonSuccessPost);
 
-	const onSubmit: SubmitHandler<FieldValues> = data => {
+	const closeForm = () => {
+		dispatch(resetError());
+		closeModal();
+	};
+
+	const onSubmit: SubmitHandler<FieldValues> = async data => {
 		if (person) {
-			dispatch(
+			const result = await dispatch(
 				updatePerson({
 					id: person.id,
 					body: {
@@ -54,7 +69,11 @@ export const PersonForm = () => {
 					},
 				}),
 			);
-			closeModal();
+			
+			const errorObj = result?.payload as CustomError;
+			if (!errorObj.status) {
+				closeModal();
+			}
 		}
 	};
 
@@ -137,8 +156,14 @@ export const PersonForm = () => {
 
 			<div>
 				<Flex $justify="center" $direction="column" $gap="10px">
-					<ButtonContained>Сохранить</ButtonContained>
-					<ButtonText color={'danger'} onClick={closeModal}>
+					<ActionButtonWithFeedback
+						isLoading={loader}
+						error={error}
+						isSuccess={isSuccessPost}
+					>
+						Сохранить
+					</ActionButtonWithFeedback>
+					<ButtonText color={'danger'} onClick={closeForm}>
 						Отменить
 					</ButtonText>
 				</Flex>

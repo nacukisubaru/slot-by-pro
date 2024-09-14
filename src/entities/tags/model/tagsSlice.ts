@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getTagsForPerson, getTagsForOrder } from './tagsThunk';
 import { TagsState, Tag } from './types';
+import { CustomError } from 'shared/api';
 
 const initialState: TagsState = {
 	tagsForPerson: [],
@@ -28,7 +29,7 @@ const tagsSlice = createSlice({
 			)
 			.addCase(getTagsForPerson.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload ?? null;
+				state.error = action.payload as CustomError;
 			})
 			.addCase(getTagsForOrder.pending, state => {
 				state.loading = true;
@@ -43,7 +44,7 @@ const tagsSlice = createSlice({
 			)
 			.addCase(getTagsForOrder.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload ?? null;
+				state.error = action.payload as CustomError;
 			});
 	},
 });

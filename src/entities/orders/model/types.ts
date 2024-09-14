@@ -1,5 +1,6 @@
 import { Resource } from 'entities/hallmap/model/types';
 import { Person } from 'entities/person';
+import { CustomError } from 'shared/api';
 
 type Status =
 	| 'new'
@@ -66,7 +67,8 @@ export interface OrdersState {
 	loadingOrderGroups: boolean;
 	loadingWaitingOrders: boolean;
 	loadingOrderVisit: boolean;
-	error: unknown | null;
+	error: CustomError | null;
+	successPost: boolean;
 }
 
 export interface OrderBookingData {

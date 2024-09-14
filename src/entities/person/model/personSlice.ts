@@ -6,6 +6,7 @@ import {
 	getPersonsBookList,
 	updatePerson,
 } from './personThunk';
+import { CustomError } from 'shared/api';
 
 const initialState: PersonState = {
 	persons: [],
@@ -13,6 +14,7 @@ const initialState: PersonState = {
 	selectedPerson: null,
 	selectedPersonId: 0,
 	loading: false,
+	successPost: false,
 	isLoadingPerson: false,
 	error: null,
 	errorPerson: null,
@@ -28,6 +30,9 @@ const personSlice = createSlice({
 		},
 		setSelectedPerson: (state, action: PayloadAction<Person>) => {
 			state.selectedPerson = action.payload;
+		},
+		resetError: state => {
+			state.error = null;
 		},
 	},
 	extraReducers: builder => {
@@ -49,7 +54,7 @@ const personSlice = createSlice({
 			})
 			.addCase(getPersons.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload;
+				state.error = action.payload as CustomError;
 			})
 
 			.addCase(getPersonsBookList.pending, state => {
@@ -69,7 +74,7 @@ const personSlice = createSlice({
 			})
 			.addCase(getPersonsBookList.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload;
+				state.error = action.payload as CustomError;
 			})
 
 			.addCase(getPerson.pending, (state, action) => {
@@ -84,26 +89,34 @@ const personSlice = createSlice({
 			})
 			.addCase(getPerson.rejected, (state, action) => {
 				state.isLoadingPerson = false;
-				state.errorPerson = action.payload;
+				state.errorPerson = action.payload as CustomError;
 			})
 
 			.addCase(updatePerson.pending, state => {
 				state.error = null;
+				state.loading = true;
+				state.successPost = false;
 			})
 			.addCase(updatePerson.fulfilled, (state, action) => {
 				const updatedPerson = action.payload;
 				state.selectedPerson = updatedPerson;
+				state.successPost = true;
 				state.persons.forEach((person, key) => {
 					if (person.id === updatedPerson.id) {
 						state.persons[key] = updatedPerson;
 					}
 				});
+				state.loading = false;
 			})
 			.addCase(updatePerson.rejected, (state, action) => {
-				state.error = action.payload;
+				console.log({ action });
+				state.error = action.payload as CustomError;
+				state.loading = false;
+				state.successPost = false;
 			});
 	},
 });
 
 export const personReducer = personSlice.reducer;
-export const { resetPersonDetail, setSelectedPerson } = personSlice.actions;
+export const { resetPersonDetail, setSelectedPerson, resetError } =
+	personSlice.actions;

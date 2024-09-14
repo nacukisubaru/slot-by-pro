@@ -14,6 +14,7 @@ import {
 	ResourcesState,
 } from './types';
 import { Table } from 'shared/lib/core';
+import { CustomError } from 'shared/api';
 
 const initialState: HallmapState = {
 	resources: [],
@@ -106,7 +107,7 @@ const hallmapSlice = createSlice({
 			)
 			.addCase(getHallmapResources.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload ?? null;
+				state.error = action.payload as CustomError;
 			})
 
 			.addCase(getResourcesState.pending, state => {
@@ -121,7 +122,7 @@ const hallmapSlice = createSlice({
 			)
 			.addCase(getResourcesState.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload ?? null;
+				state.error = action.payload as CustomError;
 			})
 
 			.addCase(getResourcesFree.pending, state => {
@@ -136,7 +137,7 @@ const hallmapSlice = createSlice({
 			)
 			.addCase(getResourcesFree.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload ?? null;
+				state.error = action.payload as CustomError;
 			})
 
 			.addCase(getResources.pending, state => {
@@ -151,7 +152,7 @@ const hallmapSlice = createSlice({
 			)
 			.addCase(getResources.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload ?? null;
+				state.error = action.payload as CustomError;
 			});
 	},
 });
