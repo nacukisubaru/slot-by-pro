@@ -1,7 +1,7 @@
 import { FULL_SLOT } from "shared/consts"
 
 const FONT = {
-	REGULAR: 'Cervo Regular',
+	REGULAR: 'Open Sans',
 	MEDIUM: 'Cervo Medium',
 	LIGHT: 'Cervo Light',
 }

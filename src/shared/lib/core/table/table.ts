@@ -198,8 +198,6 @@ export class Table{
 		const imageStatusRect = imageStatus.element.getClientRect();
 
 		if(type == TABLE.FORMS.SQUARE){
-			imageStatus.element.x((this.shape.width() + 30) / 2 - imageStatus.element.width() / 2 - 5)
-			imageStatus.element.y(this.shape.height() / 2 - imageStatus.element.height() / 2)
 			imageStatus.element.rotate(-imageStatus.element.getAbsoluteRotation())
 
 			if(this.table.rotation == SQUARE_ROTATION.VERTICAL){
@@ -320,6 +318,7 @@ export class Table{
 
 	setInactiveAppearence(){
 		let colorBorder = COLORS.SEATS.INACTIVE;
+
 		if (this.isSelected) {
 			colorBorder = COLORS.SELECTED_CONFLICT;
 			if (this.onConflictTable) {
