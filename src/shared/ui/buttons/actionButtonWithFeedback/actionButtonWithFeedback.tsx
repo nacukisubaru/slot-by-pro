@@ -46,7 +46,7 @@ export const ActionButtonWithFeedback: FC<
 	return (
 		<>
 			{showPreloader ? (
-				<ButtonContained {...rest}>
+				<ButtonContained>
 					<Flex $justify="center">
 						<Preloader
 							$borderColor={'#0c21634d'}
