@@ -68,7 +68,6 @@ export interface OrdersState {
 	loadingWaitingOrders: boolean;
 	loadingOrderVisit: boolean;
 	error: CustomError | null;
-	successPost: boolean;
 }
 
 export interface OrderBookingData {

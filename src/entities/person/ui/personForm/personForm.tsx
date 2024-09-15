@@ -3,23 +3,13 @@ import { LabelText } from 'shared/ui/label';
 import { Typography } from 'shared/ui/typography';
 import { Container } from './styles';
 import { useHookFormMask } from 'use-mask-input';
-import {
-	useForm,
-	Controller,
-	SubmitHandler,
-	FieldValues,
-} from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { unmaskPhone } from 'shared/lib/string';
 import { Textarea } from 'shared/ui/Inputs/textarea';
 import { TagsOptions } from 'entities/tags';
 import { useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import {
-	selectPerson,
-	selectPersonListLoader,
-	selectPersonsError,
-	selectPersonSuccessPost,
-} from 'entities/person/model/selector';
+import { selectPerson } from 'entities/person/model/selector';
 import { Flex } from 'shared/ui/flex';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { updatePerson } from 'entities/person/model/personThunk';
@@ -29,14 +19,16 @@ import { Option } from 'shared/types';
 import { resetError } from 'entities/person';
 import { ActionButtonWithFeedback } from 'shared/ui/buttons/actionButtonWithFeedback';
 import { CustomError } from 'shared/api';
+import { isRejectedWithValue } from '@reduxjs/toolkit';
 
 export const PersonForm = () => {
 	const {
 		register,
 		control,
 		setValue,
-		handleSubmit,
 		formState: { errors },
+		getValues,
+		trigger,
 	} = useForm();
 
 	const registerWithMask = useHookFormMask(register);
@@ -47,32 +39,34 @@ export const PersonForm = () => {
 	const [selectedTags, setSelectedTags] = useState<string[] | []>(
 		person?.tags || [],
 	);
-	const error = useAppSelector(selectPersonsError);
-	const loader = useAppSelector(selectPersonListLoader);
-	const isSuccessPost = useAppSelector(selectPersonSuccessPost);
 
 	const closeForm = () => {
 		dispatch(resetError());
 		closeModal();
 	};
 
-	const onSubmit: SubmitHandler<FieldValues> = async data => {
+	const submit = async (): Promise<CustomError | void> => {
 		if (person) {
-			const result = await dispatch(
-				updatePerson({
-					id: person.id,
-					body: {
-						phone: data.phone,
-						name: data.name,
-						notes: data.notes,
-						tags: selectedTags,
-					},
-				}),
-			);
-			
-			const errorObj = result?.payload as CustomError;
-			if (!errorObj.status) {
-				closeModal();
+			const isValid = await trigger(['phone', 'name']);
+			if (isValid) {
+				const result = await dispatch(
+					updatePerson({
+						id: person.id,
+						body: {
+							phone: getValues('phone'),
+							name: getValues('name'),
+							notes: getValues('notes'),
+							tags: selectedTags,
+						},
+					}),
+				);
+
+				if (!isRejectedWithValue(result)) {
+					closeModal();
+				} else {
+					const errorPayload = result.payload as CustomError;
+					return errorPayload;
+				}
 			}
 		}
 	};
@@ -95,7 +89,7 @@ export const PersonForm = () => {
 	}, [person, setValue]);
 
 	return (
-		<form onSubmit={handleSubmit(onSubmit)}>
+		<>
 			<Container>
 				<LabelText>Телефон</LabelText>
 				<InputText
@@ -156,11 +150,7 @@ export const PersonForm = () => {
 
 			<div>
 				<Flex $justify="center" $direction="column" $gap="10px">
-					<ActionButtonWithFeedback
-						isLoading={loader}
-						error={error}
-						isSuccess={isSuccessPost}
-					>
+					<ActionButtonWithFeedback onClick={submit}>
 						Сохранить
 					</ActionButtonWithFeedback>
 					<ButtonText color={'danger'} onClick={closeForm}>
@@ -168,6 +158,6 @@ export const PersonForm = () => {
 					</ButtonText>
 				</Flex>
 			</div>
-		</form>
+		</>
 	);
 };

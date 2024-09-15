@@ -64,16 +64,16 @@ export const Guests = () => {
 
 		switch (selectedTab) {
 			case 'Опаздывают':
-				dispatch(getOrdersDelayed());
+				dispatch(getOrdersDelayed({}));
 				break;
 			case 'Ожидание':
 				getWaitingGuests(openedTimeslots[0]);
 				break;
 			case 'Зал':
-				dispatch(getOrdersByVisit());
+				dispatch(getOrdersByVisit({}));
 				break;
 			default:
-				dispatch(getOrdersDelayed());
+				dispatch(getOrdersDelayed({}));
 				break;
 		}
 	};
@@ -85,7 +85,7 @@ export const Guests = () => {
 
 	useEffect(() => {
 		if (isGuestsInit) {
-			dispatch(getOrdersDelayed());
+			dispatch(getOrdersDelayed({}));
 		}
 		setGuestsInit(true);
 	}, [isGuestsInit, dispatch]);

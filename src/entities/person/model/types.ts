@@ -30,7 +30,6 @@ export interface PersonState {
 	selectedPersonId: number;
 	isLoadingPerson: boolean;
 	loading: boolean;
-	successPost: boolean;
 	error: CustomError | null;
 	errorPerson: CustomError | null;
 }

@@ -1,47 +1,57 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useState } from 'react';
 import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import { ButtonContained, ButtonContainedProps } from '../buttonContained';
-import { Preloader, WithPreloaderHOC } from 'shared/ui/spinner';
+import { Preloader } from 'shared/ui/spinner';
 import { Flex } from 'shared/ui/flex';
+import { CustomError } from 'shared/api';
 
-export interface ActionButtonWithFeedbackProps
-	extends ButtonContainedProps,
-		WithPreloaderHOC {
-	isSuccess: boolean;
+export interface ActionButtonWithFeedbackProps extends ButtonContainedProps {
+	onClick: () => Promise<CustomError | void>;
 }
 
 export const ActionButtonWithFeedback: FC<
 	ActionButtonWithFeedbackProps
 > = props => {
-	const [showPreloader, setShowPreloader] = useState(true);
-	const { isLoading, error, isSuccess, children, ...rest } = props;
+	const [showPreloader, setShowPreloader] = useState(false);
+	const { children, onClick, ...rest } = props;
 
-	useEffect(() => {
-		if (isLoading) {
+	const showError = (error: CustomError) => {
+		if (error) {
+			let errorText;
+			if (error.code === 'ERR_NETWORK') {
+				errorText = 'Вы не в сети!';
+				return;
+			}
+
+			switch (error.status) {
+				case 500:
+					errorText = 'Ошибка! Отправить данные не удалось.';
+					break;
+				case 401:
+					errorText =
+						'Ошибка Авторизации! Пожалуйста авторизуйтесь и попробуйте снова.';
+					break;
+				default:
+					errorText =
+						'Извините кажется произошла ошибка. Не верный запрос.';
+			}
+
+			toast.error(errorText);
+		}
+	};
+
+	const submitAction = async () => {
+		if (onClick) {
 			setShowPreloader(true);
-		} else {
+			const res = await onClick();
 			setShowPreloader(false);
+			if (res) {
+				showError(res);
+			} else {
+				toast.success('Данные успешно отправлены');
+			}
 		}
-	}, [isLoading]);
-
-	useEffect(() => {
-		if (error?.status === 500) {
-			toast.error('Ошибка! Отправить данные не удалось.');
-		} else if (error?.status === 401) {
-			toast.error(
-				'Ошибка Авторизации! Пожалуйста авторизуйтесь и попробуйте снова.',
-			);
-		} else if (error?.status) {
-			toast.error('Извините кажется произошла ошибка. Не верный запрос.');
-		}
-	}, [error]);
-
-	useEffect(() => {
-		if (isSuccess) {
-			toast.success('Данные успешно отправлены');
-		}
-	}, [isSuccess]);
+	};
 
 	return (
 		<>
@@ -57,7 +67,9 @@ export const ActionButtonWithFeedback: FC<
 					</Flex>
 				</ButtonContained>
 			) : (
-				<ButtonContained {...rest}>{children}</ButtonContained>
+				<ButtonContained {...rest} onClick={submitAction}>
+					{children}
+				</ButtonContained>
 			)}
 		</>
 	);

@@ -47,7 +47,6 @@ const initialState: OrdersState = {
 	loadingDetail: true,
 	loadingWaitingOrders: true,
 	loadingOrderVisit: true,
-	successPost: false,
 	error: null,
 };
 
@@ -259,7 +258,9 @@ export const ordersSlice = createSlice({
 			)
 			.addCase(getOrdersByVisit.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload as CustomError;
+				if (action.payload) {
+					state.error = action.payload;
+				}
 			})
 
 			.addCase(getOrdersDelayed.pending, state => {
@@ -275,10 +276,15 @@ export const ordersSlice = createSlice({
 					state.error = null;
 				},
 			)
-			.addCase(getOrdersDelayed.rejected, (state, action) => {
-				state.loading = false;
-				state.error = action.payload as CustomError;
-			})
+			.addCase(
+				getOrdersDelayed.rejected,
+				(state, action: PayloadAction<CustomError | undefined>) => {
+					state.loading = false;
+					if (action.payload) {
+						state.error = action.payload;
+					}
+				},
+			)
 
 			.addCase(getOrder.pending, (state, action) => {
 				state.loadingDetail = true;
@@ -293,10 +299,15 @@ export const ordersSlice = createSlice({
 					state.error = null;
 				},
 			)
-			.addCase(getOrder.rejected, (state, action) => {
-				state.loadingDetail = false;
-				state.error = action.payload as CustomError;
-			})
+			.addCase(
+				getOrder.rejected,
+				(state, action: PayloadAction<CustomError | undefined>) => {
+					state.loadingDetail = false;
+					if (action.payload) {
+						state.error = action.payload;
+					}
+				},
+			)
 
 			.addCase(getOrderVisit.pending, state => {
 				state.loadingOrderVisit = true;
@@ -310,10 +321,15 @@ export const ordersSlice = createSlice({
 					state.error = null;
 				},
 			)
-			.addCase(getOrderVisit.rejected, (state, action) => {
-				state.loadingOrderVisit = false;
-				state.error = action.payload as CustomError;
-			})
+			.addCase(
+				getOrderVisit.rejected,
+				(state, action: PayloadAction<CustomError | undefined>) => {
+					state.loadingOrderVisit = false;
+					if (action.payload) {
+						state.error = action.payload;
+					}
+				},
+			)
 
 			.addCase(getOrdersByPerson.pending, state => {
 				state.orders = [];
@@ -326,10 +342,15 @@ export const ordersSlice = createSlice({
 				state.loading = false;
 			})
 
-			.addCase(getOrdersByPerson.rejected, (state, action) => {
-				state.error = action.payload as CustomError;
-				state.loading = false;
-			});
+			.addCase(
+				getOrdersByPerson.rejected,
+				(state, action: PayloadAction<CustomError | undefined>) => {
+					if (action.payload) {
+						state.error = action.payload;
+					}
+					state.loading = false;
+				},
+			);
 	},
 });
 

@@ -14,7 +14,6 @@ const initialState: PersonState = {
 	selectedPerson: null,
 	selectedPersonId: 0,
 	loading: false,
-	successPost: false,
 	isLoadingPerson: false,
 	error: null,
 	errorPerson: null,
@@ -95,12 +94,10 @@ const personSlice = createSlice({
 			.addCase(updatePerson.pending, state => {
 				state.error = null;
 				state.loading = true;
-				state.successPost = false;
 			})
 			.addCase(updatePerson.fulfilled, (state, action) => {
 				const updatedPerson = action.payload;
 				state.selectedPerson = updatedPerson;
-				state.successPost = true;
 				state.persons.forEach((person, key) => {
 					if (person.id === updatedPerson.id) {
 						state.persons[key] = updatedPerson;
@@ -112,7 +109,6 @@ const personSlice = createSlice({
 				console.log({ action });
 				state.error = action.payload as CustomError;
 				state.loading = false;
-				state.successPost = false;
 			});
 	},
 });

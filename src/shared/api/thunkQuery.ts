@@ -1,7 +1,7 @@
 import axios from 'axios';
 import $api from './axios.middlewares';
 import { HTTP_HOST } from 'shared/consts/https';
-import { CustomError, Params, ThunkAxiosParams } from './types';
+import { Params, ThunkAxiosParams } from './types';
 
 export const queryBuilder = (path: string, params: Params): string => {
 	let url: string = HTTP_HOST + path;
@@ -39,8 +39,15 @@ export const thunkAxiosRequest = async ({
 		const apiMethod = $api[method];
 
 		const request = isApi ? apiMethod : axiosMethod;
-
 		try {
+			if (!navigator.onLine) {
+				return rejectWithValue({
+					status: 0,
+					message: 'Ошибка сети',
+					code: 'ERR_NETWORK',
+				});
+			}
+
 			const response = await request(
 				url,
 				method === 'get' ? { headers } : params,
@@ -56,7 +63,7 @@ export const thunkAxiosRequest = async ({
 			const status = error.request.status;
 			const message = error.message;
 			const code = error.code;
-			return rejectWithValue({ status, message, code } as CustomError);
+			return rejectWithValue({ status, message, code });
 		}
 	}
 };

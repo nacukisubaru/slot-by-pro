@@ -8,7 +8,6 @@ export {
 	selectPersonBookList,
 	selectPersonListLoader,
 	selectPersonLoader,
-	selectPersonSuccessPost,
 } from './model/selector';
 
 //thunks
