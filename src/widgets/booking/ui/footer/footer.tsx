@@ -20,9 +20,12 @@ import { useClientForm } from 'features/booking/BookingClientForm';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { useLocation } from 'react-router-dom';
 import { BookingProps } from '../types';
-import { ActionButtonWithFeedback } from 'shared/ui/buttons/actionButtonWithFeedback';
 import { CustomError } from 'shared/api';
 import { isRejectedWithValue } from '@reduxjs/toolkit';
+import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
+import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+
+const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
 export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking }) => {
 	const isConflict = useAppSelector(selectisConflict);

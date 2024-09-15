@@ -111,7 +111,8 @@ export const getOrderVisit = createAsyncThunk<
 
 export const toStartVisitForOrder = createAsyncThunk<
 	OrdersResponce,
-	{ id: number }
+	{ id: number },
+	{ rejectValue: CustomError }
 >('toStartVisitForOrder', async (params, { rejectWithValue }) => {
 	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
 		return true;
@@ -123,7 +124,11 @@ export const toStartVisitForOrder = createAsyncThunk<
 	});
 });
 
-export const toEndVisitOrder = createAsyncThunk<OrdersResponce, { id: number }>(
+export const toEndVisitOrder = createAsyncThunk<
+	OrdersResponce, 
+	{ id: number },
+	{ rejectValue: CustomError }
+>(
 	'toEndVisitOrder',
 	async (params, { rejectWithValue }) => {
 		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
@@ -137,7 +142,11 @@ export const toEndVisitOrder = createAsyncThunk<OrdersResponce, { id: number }>(
 	},
 );
 
-export const toCancelBooking = createAsyncThunk<OrdersResponce, { id: number }>(
+export const toCancelBooking = createAsyncThunk<
+	OrdersResponce, 
+	{ id: number },
+	{ rejectValue: CustomError }
+>(
 	'toCancelBooking',
 	async (params, { rejectWithValue }) => {
 		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
@@ -151,7 +160,11 @@ export const toCancelBooking = createAsyncThunk<OrdersResponce, { id: number }>(
 	},
 );
 
-export const toWaitingList = createAsyncThunk<OrdersResponce, { id: number }>(
+export const toWaitingList = createAsyncThunk<
+	OrdersResponce, 
+	{ id: number },
+	{ rejectValue: CustomError }
+>(
 	'toWaitingList',
 	async (params, { rejectWithValue }) => {
 		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {

@@ -16,10 +16,13 @@ import { updatePerson } from 'entities/person/model/personThunk';
 import { useModal } from 'shared/lib/modal';
 import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
-import { resetError } from 'entities/person';
-import { ActionButtonWithFeedback } from 'shared/ui/buttons/actionButtonWithFeedback';
+import { resetError } from 'entities/person';;
 import { CustomError } from 'shared/api';
 import { isRejectedWithValue } from '@reduxjs/toolkit';
+import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
+import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+
+const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
 export const PersonForm = () => {
 	const {
@@ -30,7 +33,6 @@ export const PersonForm = () => {
 		getValues,
 		trigger,
 	} = useForm();
-
 	const registerWithMask = useHookFormMask(register);
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const person = useAppSelector(selectPerson);
