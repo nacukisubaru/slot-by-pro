@@ -1,4 +1,3 @@
-import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { Flex } from 'shared/ui/flex';
 import { FC, useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -17,6 +16,13 @@ import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { OrderDetailButtonsProps } from './types';
 import { useModal } from 'shared/lib/modal';
+import { isRejectedWithValue } from '@reduxjs/toolkit';
+import { CustomError } from 'shared/api';
+import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
+import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+
+const ActionButtonContainedWithFeedback = withAsyncActionFeedback(ButtonContained);
+const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonText);
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 	order,
@@ -43,13 +49,13 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 
 	const accomodateGuest = async () => {
 		if (selectedId) {
-			await dispatch(toStartVisitForOrder({ id: selectedId }));
+			return await dispatch(toStartVisitForOrder({ id: selectedId }));
 		}
 	};
 
 	const seeOffGuest = async () => {
 		if (selectedId) {
-			await dispatch(toEndVisitOrder({ id: selectedId }));
+			return await dispatch(toEndVisitOrder({ id: selectedId }));
 		}
 	};
 
@@ -74,8 +80,11 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 		};
 	};
 
-	const dispatchToWaitingList = () => {
-		dispatch(toWaitingList({ id: selectedId }));
+	const dispatchToWaitingList = async () => {
+		const actionResult = await dispatch(toWaitingList({ id: selectedId }));
+		if (isRejectedWithValue(actionResult)) {
+			return actionResult.payload;
+		}
 		closeAndGetList();
 		dispatch(getWaitingOrders(getDateParams()));
 	};
@@ -84,53 +93,61 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 		openModal();
 	};
 
-	const cancelBook = () => {
-		dispatch(toCancelBooking({ id: selectedId }));
+	const cancelBook = async () => {
+		const actionResult = await dispatch(toCancelBooking({ id: selectedId }));
+		if (isRejectedWithValue(actionResult)) {
+			return actionResult.payload;
+		}
+
 		closeAndGetList();
 		if (fetchData) {
 			fetchData();
 		}
 	};
 
-	const handleActionButton = () => {
+	const handleActionButton = async (): Promise<CustomError | void> => {
 		if (goToBookingBtn) {
 			toBooking();
 			return;
 		}
-
+		let actionResult;
 		if (order?.status === 'visit_started') {
-			seeOffGuest();
+			actionResult = await seeOffGuest();
 		} else {
-			accomodateGuest();
+			actionResult = await accomodateGuest();
+		}
+
+		if (isRejectedWithValue(actionResult)) {
+			return actionResult.payload;
 		}
 	};
 
 	return (
 		<Padding>
 			<ButtonContainer>
-				<ButtonContained
+				<ActionButtonContainedWithFeedback
 					isFullWidth={true}
 					onClick={handleActionButton}
 				>
 					{nameButton}
-				</ButtonContained>
+				</ActionButtonContainedWithFeedback>
 			</ButtonContainer>
 			<Flex $justify="space-between">
-				<ButtonText
+				<ActionButtonTextWithFeedback
 					color="danger"
 					isFullWidth={true}
 					onClick={cancelBook}
 				>
 					Отменить бронь
-				</ButtonText>
+				</ActionButtonTextWithFeedback>
 				{order?.status && order?.status !== 'waiting_list' && (
-					<ButtonText
+					<ActionButtonTextWithFeedback
 						color="main"
 						isFullWidth={true}
 						onClick={dispatchToWaitingList}
 					>
 						В лист ожидания
-					</ButtonText>
+					</ActionButtonTextWithFeedback>
 				)}
 			</Flex>
 		</Padding>

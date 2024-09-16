@@ -10,6 +10,7 @@ import {
 	createTimesOptions,
 	extractBookingTimes,
 } from '../lib/helpers/timeslotDateTIme/timeslotDate';
+import { CustomError } from 'shared/api';
 
 const initialState: TimeslotState = {
 	timeslots: [],
@@ -115,7 +116,7 @@ const timeslotsSlice = createSlice({
 			)
 			.addCase(getTimeslots.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload ?? null;
+				state.error = action.payload as CustomError;
 			})
 
 			.addCase(getBookingTimeslots.pending, state => {

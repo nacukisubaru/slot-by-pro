@@ -1,9 +1,10 @@
+import { CustomError } from 'shared/api';
 import { TNext } from 'shared/types';
 
 export interface PlacesState {
 	places: Place[];
 	loading: boolean;
-	error: unknown | null;
+	error: CustomError | null;
 }
 
 export interface Place {

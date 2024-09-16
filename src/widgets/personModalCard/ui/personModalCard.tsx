@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
 import { FC, useEffect } from 'react';
-import { getOrdersByPerson, selectOrderDetail } from 'entities/orders';
+import { getOrdersByPerson } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { withPreloader } from 'shared/ui/spinner';
 import { PersonModalCardContent } from './personModalCardContent';

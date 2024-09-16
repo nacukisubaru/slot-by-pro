@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getPlaces } from './placesThunk';
 import { Place, PlacesState } from './types';
+import { CustomError } from 'shared/api';
 
 const initialState: PlacesState = {
 	places: [],
@@ -29,7 +30,7 @@ export const placesSlice = createSlice({
 			)
 			.addCase(getPlaces.rejected, (state, action) => {
 				state.loading = false;
-				state.error = action.payload;
+				state.error = action.payload as CustomError;
 			});
 	},
 });

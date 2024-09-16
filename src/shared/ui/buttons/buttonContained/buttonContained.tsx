@@ -1,18 +1,8 @@
-import { FC, ReactNode } from 'react';
+import { FC } from 'react';
 import { Button } from './styles';
+import { ButtonContainedProps } from './types';
 
-interface ButtonContained {
-	children: ReactNode;
-	onClick?: () => void;
-	isFullWidth?: boolean;
-	padding?: string;
-	background?: string | false;
-	color?: string | false;
-	hover?: boolean;
-	disabled?: boolean;
-}
-
-export const ButtonContained: FC<ButtonContained> = ({
+export const ButtonContained: FC<ButtonContainedProps> = ({
 	children,
 	padding,
 	onClick,

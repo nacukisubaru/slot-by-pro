@@ -44,6 +44,6 @@ export const Button = styled.button<Button>`
 	-moz-user-select: none;
 `;
 
-export const Image = styled.img<{height?: string}>`
+export const Image = styled.img<{ height?: string }>`
 	height: ${props => props.height || 'initial'};
 `;

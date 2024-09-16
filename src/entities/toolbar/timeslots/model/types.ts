@@ -1,3 +1,4 @@
+import { CustomError } from 'shared/api';
 import { Option } from 'shared/types';
 import { TColorSlot } from 'shared/types/stylesTypes';
 
@@ -63,7 +64,7 @@ export interface TimeslotState {
 	openedTimeslots: TimeslotMapItem[];
 	lastTimeUsed: Date;
 	loading: boolean;
-	error: any;
+	error: CustomError | null;
 	loadingBookingSlots: boolean;
 	errorBookingSlots: any;
 }

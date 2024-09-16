@@ -24,7 +24,6 @@ export const CloseIconButton: FC<CloseIconButtonProps> = ({
 			styles={styles}
 			onClick={onClick}
 			hide={hide}
-			
 		/>
 	);
 };

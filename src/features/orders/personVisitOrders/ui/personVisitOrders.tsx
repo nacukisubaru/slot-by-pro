@@ -4,6 +4,7 @@ import {
 	OrderTime,
 	OrderVisitDate,
 	selectOrders,
+	selectOrdersError,
 	selectOrdersLoader,
 } from 'entities/orders';
 import { FC, Fragment, useEffect, useState } from 'react';
@@ -23,6 +24,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 	const orders = useAppSelector(selectOrders);
 	const loader = useAppSelector(selectOrdersLoader);
 	const [rows, setRows] = useState<GridRows[]>([]);
+	const error = useAppSelector(selectOrdersError);
 
 	useEffect(() => {
 		if (orders.length) {
@@ -52,7 +54,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 					isLoading={loader}
 					tableRows={rows}
 					columnCount={3}
-					error={undefined}
+					error={error}
 					gridSettings={{
 						columnSize: 6,
 					}}

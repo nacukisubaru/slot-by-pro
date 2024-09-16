@@ -1,12 +1,13 @@
 import { MAIN_COLOR, SHADOW_COLOR } from 'shared/consts/styleValues';
 import styled from 'styled-components';
+import { PreloaderProps } from './types';
 
-export const Preloader = styled.div`
-	border: 4px solid ${SHADOW_COLOR};
-	border-top: 4px ${MAIN_COLOR} solid;
+export const Preloader = styled.div<PreloaderProps>`
+	border: 4px solid ${props => props.$borderColor || SHADOW_COLOR};
+	border-top: 4px ${props => props.$borderTopColor || MAIN_COLOR} solid;
 	border-radius: 50%;
-	height: 24px;
-	width: 24px;
+	height: ${props => props.$height || '24px'};
+	width: ${props => props.$width || '24px'};
 	animation: spin 2s linear infinite;
 
 	@keyframes spin {

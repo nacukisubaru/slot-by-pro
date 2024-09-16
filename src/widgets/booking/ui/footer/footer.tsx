@@ -1,4 +1,3 @@
-import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { Container } from './styles';
 import {
@@ -21,17 +20,26 @@ import { useClientForm } from 'features/booking/BookingClientForm';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { useLocation } from 'react-router-dom';
 import { BookingProps } from '../types';
+import { CustomError } from 'shared/api';
+import { isRejectedWithValue } from '@reduxjs/toolkit';
+import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
+import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+
+const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
 export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking }) => {
 	const isConflict = useAppSelector(selectisConflict);
 	const bookingData = useAppSelector(selectOrderBookingData);
-	const { currentActive } = useBookingSlots();
-	const dispatch = useAppDispatch();
-	const [isDisabled, setDisable] = useState(false);
-	const { formMethods } = useClientForm();
-	const [isNewBooking, setIsNewBooking] = useState(true);
-	const order = useAppSelector(selectOrderDetail);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
+	const order = useAppSelector(selectOrderDetail);
+	const dispatch = useAppDispatch();
+
+	const [isDisabled, setDisable] = useState(false);
+	const [isNewBooking, setIsNewBooking] = useState(true);
+
+	const { currentActive } = useBookingSlots();
+	const { formMethods } = useClientForm();
+
 	const { pathname } = useLocation();
 
 	const getWaitingOrdersList = () => {
@@ -44,16 +52,22 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking }) => {
 		);
 	};
 
-	const book = async () => {
+	const book = async (): Promise<CustomError | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
 		if (isValid) {
+			let res;
 			if (isNewBooking) {
-				await dispatch(toBook(bookingData));
+				res = await dispatch(toBook(bookingData));
 			} else {
-				await dispatch(editBooking(bookingData));
+				res = await dispatch(editBooking(bookingData));
 			}
 			if (pathname === '/waiting-list') {
 				fetchDataAfterBooking?.();
+			}
+
+			if (isRejectedWithValue(res)) {
+				const errorPayload = res.payload as CustomError;
+				return errorPayload;
 			}
 		}
 	};
@@ -82,9 +96,9 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking }) => {
 
 	return (
 		<Container>
-			<ButtonContained disabled={isDisabled} onClick={book}>
+			<ActionButtonWithFeedback disabled={isDisabled} onClick={book}>
 				Забронировать
-			</ButtonContained>
+			</ActionButtonWithFeedback>
 			<ButtonOutlined
 				color={'main'}
 				onClick={addToWaitingList}

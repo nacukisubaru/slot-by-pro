@@ -31,5 +31,5 @@ export { PersonForm } from './ui/personForm/personForm';
 export { PersonBook } from './ui/personBook/personBook';
 
 //lib
-export { personReducer } from './model/personSlice';
+export { personReducer, resetError } from './model/personSlice';
 export { usePerson } from './lib/hooks/usePerson';

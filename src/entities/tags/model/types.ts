@@ -1,3 +1,5 @@
+import { CustomError } from 'shared/api';
+
 export interface Tag {
 	id: number;
 	name: string;
@@ -14,7 +16,7 @@ export interface TagsState {
 	tagsForPerson: Tag[];
 	tagsForOrder: Tag[];
 	loading: boolean;
-	error: unknown | null;
+	error: CustomError | null;
 }
 
 export interface TagParams {

@@ -1,3 +1,5 @@
+import { CustomError } from 'shared/api';
+
 export interface PersonData {
 	id?: number;
 	name: string;
@@ -28,8 +30,8 @@ export interface PersonState {
 	selectedPersonId: number;
 	isLoadingPerson: boolean;
 	loading: boolean;
-	error: unknown | null;
-	errorPerson: unknown | null;
+	error: CustomError | null;
+	errorPerson: CustomError | null;
 }
 
 export interface PersonParams {
