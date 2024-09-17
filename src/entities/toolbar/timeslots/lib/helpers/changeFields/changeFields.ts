@@ -49,6 +49,7 @@ export const changeOpenFieldByHour = (
 			slot[1].map(itemSlot => {
 				if (itemSlot.is_open) {
 					itemSlot.is_open = false;
+					itemSlot.selected = false;
 				}
 			});
 		});

@@ -94,6 +94,8 @@ export const Timebar: FC = () => {
 				);
 				if (index != -1) {
 					setSelectedSlotIndex(index);
+				} else {
+					setSelectedSlotIndex(0);
 				}
 			}
 		},
