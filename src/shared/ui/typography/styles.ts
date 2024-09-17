@@ -3,7 +3,7 @@ import { TypographyTextProps } from "./types";
 import { FULL_SLOT, MAIN_TEXT_COLOR, TEXT_COLOR } from "shared/consts";
 
 export const TypographyText = styled.p<TypographyTextProps>`
-    font-family: Open Sans;
+   font-family: "Open Sans", sans-serif;
     font-size: ${(props) => {
         switch (props.$mode) {
             case "small":

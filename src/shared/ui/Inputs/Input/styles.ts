@@ -22,7 +22,7 @@ export const sharedStyles = css<InputProps>`
     color: ${TEXT_COLOR};
 
     font-size: 16px;
-    font-family: Open Sans;
+	font-family: "Open Sans", sans-serif;
 
     width: 96%;
     outline: none;
