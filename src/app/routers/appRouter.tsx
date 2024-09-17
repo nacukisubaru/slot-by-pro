@@ -1,4 +1,5 @@
 import { PreloaderContainer } from "app/routers/styles";
+import { HallmapGameLab } from "pages/hallmapGameLab";
 import { lazy, Suspense } from "react";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { Preloader } from "shared/ui/spinner";
@@ -53,6 +54,12 @@ export const AppRouter = () => {
             </Suspense>
             ),
         },
+		{
+			path: '/hallmap-game-lab',
+			element: (
+				<HallmapGameLab />
+			)
+		}
     ]);
 
     return <RouterProvider router={router} />;

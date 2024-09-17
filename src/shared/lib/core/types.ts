@@ -1,5 +1,5 @@
 import { HallmapTable } from "entities/hallmap";
-import * as Konva from 'konva';
+import Konva from "konva";
 import Table from "./table/table";
 
 export type TSize = 'S' | 'M' | 'L' | 'XL';
@@ -9,7 +9,7 @@ export interface GameConstructorParams {
 	onSelectTable?: (table: Table) => void
 	onDeselectTable?: (table: Table) => void
 	onConflictTable?: (table: Table) => void
-	stage: Konva.default.Stage
+	stage: Konva.Stage
 	tables: HallmapTable[]
 }
 
