@@ -7,6 +7,7 @@ import {
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	editBooking,
+	getOrdersByDateTime,
 	getWaitingOrders,
 	selectOrderBookingData,
 	selectOrderDetail,
@@ -24,6 +25,7 @@ import { CustomError } from 'shared/api';
 import { isRejectedWithValue } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+import { selectGuestsTab } from 'entities/toolbar/guests';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
@@ -32,6 +34,7 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const order = useAppSelector(selectOrderDetail);
+	const currentTab = useAppSelector(selectGuestsTab);
 	const dispatch = useAppDispatch();
 
 	const [isDisabled, setDisable] = useState(false);
@@ -61,8 +64,18 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking }) => {
 			} else {
 				res = await dispatch(editBooking(bookingData));
 			}
+
 			if (pathname === '/waiting-list') {
 				fetchDataAfterBooking?.();
+			}
+
+			if (pathname === '/' && currentTab === 'Ожидание') {
+				dispatch(
+					getOrdersByDateTime({ 
+						dt_start: bookingData.dt_start, 
+						status: 'appointed' 
+					}),
+				);
 			}
 
 			if (isRejectedWithValue(res)) {

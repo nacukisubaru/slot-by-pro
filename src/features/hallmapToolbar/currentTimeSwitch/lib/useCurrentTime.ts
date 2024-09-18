@@ -31,7 +31,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	const prevTimeText = useRef<string>(currentTimeText);
 	const { formattedTime, time } = useTime();
 	const currentTab = useAppSelector(selectGuestsTab);
-	
+
 	const memoizedSwitchTime = useCallback(
 		(currentTime: Date) => {
 			switchTime(currentTime);
@@ -122,11 +122,13 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 				if (findedSlotsIndex) {
 					const slot = openedTimeslots[findedSlotsIndex];
 					const dt_start = slot.dt_start;
-					dispatch(toSelectTimeslot({slot: {...slot, is_open: true}}));
-					if (dt_start && currentTab !== 'Ожидание') {
-						dispatch(
-							getOrdersByDateTime({ dt_start, status: 'appointed' }),
-						);
+					if (!slot.selected) {
+						dispatch(toSelectTimeslot({ slot: { ...slot, is_open: true } }));
+						if (dt_start && currentTab !== 'Ожидание') {
+							dispatch(
+								getOrdersByDateTime({ dt_start, status: 'appointed' }),
+							);
+						}
 					}
 				}
 			}

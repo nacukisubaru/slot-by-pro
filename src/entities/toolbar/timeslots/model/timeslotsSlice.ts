@@ -11,6 +11,7 @@ import {
 	extractBookingTimes,
 } from '../lib/helpers/timeslotDateTIme/timeslotDate';
 import { CustomError } from 'shared/api';
+import { getTimeslotByHours } from '../lib/helpers/find/findTimeslots';
 
 const initialState: TimeslotState = {
 	timeslots: [],
@@ -35,15 +36,19 @@ const timeslotsSlice = createSlice({
 			action: PayloadAction<{ hours: string; isAuto?: boolean }>,
 		) => {
 			const hours = action.payload.hours;
-			const changedSlots = changeOpenFieldByHour(
-				state.timeslotsMap,
-				hours,
-				true,
-			);
-			state.openedTimeslots = changedSlots;
-			state.selectedTimeslot = null;
-			if (!action.payload.isAuto) {
-				state.lastTimeUsed = new Date();
+			const slots = getTimeslotByHours(state.timeslotsMap, hours);
+
+			if (slots && slots.length && !slots[0].is_open) {
+				const changedSlots = changeOpenFieldByHour(
+					state.timeslotsMap,
+					hours,
+					true,
+				);
+				state.openedTimeslots = changedSlots;
+				state.selectedTimeslot = null;
+				if (!action.payload.isAuto) {
+					state.lastTimeUsed = new Date();
+				}
 			}
 		},
 		closeSlots: (state, action: PayloadAction<{ hours: string }>) => {
