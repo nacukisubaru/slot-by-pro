@@ -131,7 +131,7 @@ export const Timebar: FC = () => {
 			setSelectedSlot(selectedTimeslot);
 		}
 		timebarInit.current = true;
-	}, [selectedTimeslot,timebarInit, setSelectedSlot]);
+	}, [selectedTimeslot, timebarInit, setSelectedSlot]);
 
 	return (
 		<Container>

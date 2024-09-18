@@ -25,6 +25,7 @@ export {
 	toSelectTimeslot,
 	setTimeslotsState,
 	setTimeslotsMapState,
+	setOpenedSlotsByHours,
 } from './model/timeslotsSlice';
 export {
 	getTimeslotByField,

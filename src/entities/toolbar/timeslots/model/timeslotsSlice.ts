@@ -51,6 +51,15 @@ const timeslotsSlice = createSlice({
 				}
 			}
 		},
+		setOpenedSlotsByHours: (state, action: PayloadAction<{ hours: string }>) => {
+			const hours =  action.payload.hours;
+			if (hours) {
+				const slots = getTimeslotByHours(state.timeslotsMap, action.payload.hours);
+				if (slots) {
+					state.openedTimeslots = slots;
+				}
+			}
+		},
 		closeSlots: (state, action: PayloadAction<{ hours: string }>) => {
 			const hours = action.payload.hours;
 			changeOpenFieldByHour(state.timeslotsMap, hours, false);
@@ -140,4 +149,5 @@ export const {
 	setSeletedTimeslot,
 	setTimeslotsState,
 	setTimeslotsMapState,
+	setOpenedSlotsByHours,
 } = timeslotsSlice.actions;

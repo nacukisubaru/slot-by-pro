@@ -9,6 +9,7 @@ import {
 	selectLastTimeUse,
 	selectTimeslots,
 	selectTimeslotsMap,
+	setOpenedSlotsByHours,
 	toSelectTimeslot,
 } from 'entities/toolbar/timeslots';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -31,6 +32,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	const prevTimeText = useRef<string>(currentTimeText);
 	const { formattedTime, time } = useTime();
 	const currentTab = useAppSelector(selectGuestsTab);
+	const guestsByCurrentTimeIsLoading = useRef(false);
 
 	const memoizedSwitchTime = useCallback(
 		(currentTime: Date) => {
@@ -171,6 +173,15 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 		openSlotsAndScrollTimeline,
 		checkCurrentDateSlotDate,
 	]);
+
+	useEffect(() => {
+		if (timeslotsMap.length && !guestsByCurrentTimeIsLoading.current) {
+			const hours = new Date().getHours().toString();
+			dispatch(setOpenedSlotsByHours({hours}))
+			getWaitingGuests(hours);
+			guestsByCurrentTimeIsLoading.current = true;
+		}
+	}, [timeslotsMap]);
 
 	return {
 		setCurrentTime,
