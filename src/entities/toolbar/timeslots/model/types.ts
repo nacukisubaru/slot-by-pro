@@ -60,7 +60,7 @@ export interface TimeslotState {
 	timeslotsMap: TimeslotsMap[];
 	bookingTimes: BookingTime[];
 	timesOptions: Option[];
-	selectedTimeslot: TimeslotMapItem;
+	selectedTimeslot: TimeslotMapItem | null;
 	openedTimeslots: TimeslotMapItem[];
 	lastTimeUsed: Date;
 	loading: boolean;

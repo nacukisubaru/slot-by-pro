@@ -1,13 +1,13 @@
 import {
-	findTimeslotIndexByMinutesRange,
 	getTimeslotIndexByHours,
 	openSlots,
 	selectOpenedTimeslots,
 	selectSelectedTimeslot,
 	selectTimeslotsMap,
 	TimeslotMapItem,
+	toSelectTimeslot,
 } from 'entities/toolbar/timeslots';
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ArrowLeftIconButton } from 'shared/ui/buttons/iconButtons/arrowLeftIconButton';
 import { ArrowRightIconButton } from 'shared/ui/buttons/iconButtons/arrowRightIconButton';
@@ -22,6 +22,7 @@ export const Timebar: FC = () => {
 	const timeslots = useAppSelector(selectTimeslotsMap);
 	const [selectedSlotIndex, setSelectedSlotIndex] = useState(0);
 	const dispatch = useAppDispatch();
+	const timebarInit = useRef(false);
 
 	const previousSlot = () => {
 		if (selectedSlotIndex - 1 < 0) {
@@ -30,20 +31,30 @@ export const Timebar: FC = () => {
 				let slotDate = new Date(currentSlot.dt_start);
 				slotDate = subHours(slotDate, 1);
 				const formatedTime = formatTime({ day: slotDate });
+				
 				if (formatedTime) {
 					const { hours } = formatedTime;
-
+				
 					const slotIndex = getTimeslotIndexByHours(timeslots, hours);
-					if (slotIndex > -1) {
+					if (slotIndex > -1 && timeslots[slotIndex]) {
 						dispatch(openSlots({ hours }));
 						setSelectedSlotIndex(slots.length - 1);
+						const prevSlots = timeslots[slotIndex][1];
+						dispatch(toSelectTimeslot({slot: {...prevSlots[prevSlots.length - 1], is_open: true}}));
 					}
 
 					return;
 				}
 			}
+		} else {
+			const slotsForSelect = slots[selectedSlotIndex - 1];
+			if (slotsForSelect) {
+				dispatch(toSelectTimeslot({
+					slot: {...slots[selectedSlotIndex - 1], is_open: true}
+				}));
+			}
 		}
-
+	
 		setSelectedSlotIndex(prevIndex => Math.max(prevIndex - 1, 0));
 	};
 
@@ -56,13 +67,23 @@ export const Timebar: FC = () => {
 				if (formatedTime) {
 					const { hours } = formatedTime;
 					const slotIndex = getTimeslotIndexByHours(timeslots, hours);
-					if (slotIndex !== timeslots.length - 1) {
+					if (slotIndex !== timeslots.length - 1 && timeslots[slotIndex]) {
 						dispatch(openSlots({ hours }));
 						setSelectedSlotIndex(0);
+
+						const nextSlots = timeslots[slotIndex][1];
+						dispatch(toSelectTimeslot({slot: {...nextSlots[0], is_open: true}}));
 					}
 
 					return;
 				}
+			}
+		} else {
+			const slotsForSelect = slots[selectedSlotIndex + 1];
+			if (slotsForSelect) {
+				dispatch(toSelectTimeslot({
+					slot: {...slots[selectedSlotIndex + 1], is_open: true}
+				}));
 			}
 		}
 
@@ -71,28 +92,18 @@ export const Timebar: FC = () => {
 		);
 	};
 
-	const selectSlotByCurrentTime = useCallback((slots: TimeslotMapItem[]) => {
-		if (slots.length) {
-			const slotDay = new Date(slots[0].dt_start);
-			if (slotDay.getUTCHours() === new Date().getHours()) {
-				const slotIndex = findTimeslotIndexByMinutesRange(
-					slots,
-					new Date(),
-				);
-				if (slotIndex) {
-					setSelectedSlotIndex(slotIndex);
-				}
-			}
-		}
-	}, []);
 
 	const setSelectedSlot = useCallback(
 		(selectedTimeslot: TimeslotMapItem) => {
-			if (selectedTimeslot) {
+			if (selectedTimeslot 
+				&& selectedTimeslot.dt_start
+				
+			) {
 				const index = slots.findIndex(
 					item => item.dt_start === selectedTimeslot.dt_start,
 				);
 				if (index != -1) {
+					getOrderByDate(slots[index]);
 					setSelectedSlotIndex(index);
 				} else {
 					setSelectedSlotIndex(0);
@@ -114,25 +125,21 @@ export const Timebar: FC = () => {
 		[dispatch],
 	);
 
-	useEffect(() => {
-		selectSlotByCurrentTime(slots);
-	}, [slots, selectSlotByCurrentTime]);
 
 	useEffect(() => {
-		const timeslot = slots[selectedSlotIndex];
-		if (timeslot) {
-			getOrderByDate(timeslot);
+		if (selectedTimeslot && timebarInit.current) {
+			setSelectedSlot(selectedTimeslot);
 		}
-	}, [selectedSlotIndex, slots, getOrderByDate]);
-
-	useEffect(() => {
-		setSelectedSlot(selectedTimeslot);
-	}, [selectedTimeslot, setSelectedSlot]);
+		timebarInit.current = true;
+	}, [selectedTimeslot,timebarInit, setSelectedSlot]);
 
 	return (
 		<Container>
 			<ArrowLeftIconButton onClick={previousSlot} />
-			<TimeText>{slots[selectedSlotIndex]?.time}</TimeText>
+		
+				<TimeText>{slots[selectedSlotIndex]?.time}</TimeText>
+			
+			
 			<ArrowRightIconButton onClick={nextSlot} />
 		</Container>
 	);

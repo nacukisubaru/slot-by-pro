@@ -39,7 +39,6 @@ export const Guests = () => {
 	const ordersDelayed = useAppSelector(selectOrdersDelayed);
 	const ordersByVisit = useAppSelector(selectOrdersByVisit);
 	const currentTab = useAppSelector(selectGuestsTab);
-	const openedTimeslots = useAppSelector(selectOpenedTimeslots);
 	const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
 	const quanOrders = useAppSelector(selectQuanOrdersDelayed);
 	const error = useAppSelector(selectOrdersError);
@@ -48,26 +47,12 @@ export const Guests = () => {
 	const { toggleOpen, setSelectedId, isOpen } = useOrderInfo();
 	const [isGuestsInit, setGuestsInit] = useState(false);
 
-	const getWaitingGuests = (timeslot: TimeslotMapItem) => {
-		if (timeslot) {
-			const dt_start = timeslot.dt_start;
-			if (dt_start) {
-				dispatch(
-					getOrdersByDateTime({ dt_start, status: 'appointed' }),
-				);
-			}
-		}
-	};
-
 	const selectTab = (selectedTab: TGuestsTab | any) => {
 		dispatch(setSelectedGuestsTab({ selectedTab }));
 
 		switch (selectedTab) {
 			case 'Опаздывают':
 				dispatch(getOrdersDelayed({}));
-				break;
-			case 'Ожидание':
-				getWaitingGuests(openedTimeslots[0]);
 				break;
 			case 'Зал':
 				dispatch(getOrdersByVisit({}));

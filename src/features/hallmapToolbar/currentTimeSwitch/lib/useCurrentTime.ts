@@ -1,5 +1,6 @@
 import { getOrdersByDateTime } from 'entities/orders';
 import {
+	findTimeslotIndexByMinutesRange,
 	getTimeslotByHours,
 	getTimeslotByMinutesRange,
 	isCurrentDateSlotDate,
@@ -8,6 +9,7 @@ import {
 	selectLastTimeUse,
 	selectTimeslots,
 	selectTimeslotsMap,
+	toSelectTimeslot,
 } from 'entities/toolbar/timeslots';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -18,6 +20,7 @@ import {
 	useTime,
 } from 'shared/lib/time';
 import { TSwitchTimeFunction } from './types';
+import { selectGuestsTab } from 'entities/toolbar/guests';
 
 export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	const dispatch = useAppDispatch();
@@ -27,7 +30,8 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	const [currentTimeText, setCurrentTimeText] = useState<string>('');
 	const prevTimeText = useRef<string>(currentTimeText);
 	const { formattedTime, time } = useTime();
-
+	const currentTab = useAppSelector(selectGuestsTab);
+	
 	const memoizedSwitchTime = useCallback(
 		(currentTime: Date) => {
 			switchTime(currentTime);
@@ -113,11 +117,17 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 		async (hours: string) => {
 			const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
 			if (openedTimeslots) {
-				const dt_start = openedTimeslots[0].dt_start;
-				if (dt_start) {
-					dispatch(
-						getOrdersByDateTime({ dt_start, status: 'appointed' }),
-					);
+				const day = new Date();
+				const findedSlotsIndex = findTimeslotIndexByMinutesRange(openedTimeslots, day);
+				if (findedSlotsIndex) {
+					const slot = openedTimeslots[findedSlotsIndex];
+					const dt_start = slot.dt_start;
+					dispatch(toSelectTimeslot({slot: {...slot, is_open: true}}));
+					if (dt_start && currentTab !== 'Ожидание') {
+						dispatch(
+							getOrdersByDateTime({ dt_start, status: 'appointed' }),
+						);
+					}
 				}
 			}
 		},

@@ -17,23 +17,7 @@ const initialState: TimeslotState = {
 	timeslotsMap: [],
 	bookingTimes: [],
 	timesOptions: [],
-	selectedTimeslot: {
-		time: '',
-		is_open: false,
-		color: '#80ED76',
-		selected: false,
-		dt_start: '',
-		dt_end: '',
-		max_capacity: 0,
-		max_excess: 0,
-		booked: 0,
-		vacancies: 0,
-		is_overbooked: false,
-		minuteBeginSlot: 0,
-		minuteEndSlot: 0,
-		base_duration: 0,
-		min_duration: 0,
-	},
+	selectedTimeslot: null,
 	openedTimeslots: [],
 	lastTimeUsed: new Date(),
 	loading: true,
@@ -57,6 +41,7 @@ const timeslotsSlice = createSlice({
 				true,
 			);
 			state.openedTimeslots = changedSlots;
+			state.selectedTimeslot = null;
 			if (!action.payload.isAuto) {
 				state.lastTimeUsed = new Date();
 			}
@@ -92,6 +77,9 @@ const timeslotsSlice = createSlice({
 		setTimeslotsMapState(state, action) {
 			state.timeslotsMap = action.payload;
 		},
+		setSeletedTimeslot(state, action: PayloadAction<{ slot: TimeslotMapItem }>) {
+			state.selectedTimeslot = action.payload.slot;
+		}
 	},
 	extraReducers: builder =>
 		builder
@@ -144,6 +132,7 @@ export const {
 	openSlots,
 	closeSlots,
 	toSelectTimeslot,
+	setSeletedTimeslot,
 	setTimeslotsState,
 	setTimeslotsMapState,
 } = timeslotsSlice.actions;

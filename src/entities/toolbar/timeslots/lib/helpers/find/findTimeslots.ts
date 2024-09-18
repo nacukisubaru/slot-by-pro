@@ -61,7 +61,7 @@ export const getTimeslotByMinutesRange = (
 
 export const findTimeslotIndexByMinutesRange = (
 	timeslotsMap: TimeslotMapItem[],
-	time: Date,
+	time: Date = new Date(),
 ) => {
 	const func = prepareFuncForFindSlotByMinutesRange(time);
 
