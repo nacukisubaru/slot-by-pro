@@ -8,9 +8,7 @@ import { formatWithLocale } from 'shared/lib/datepicker';
 import { MarginBottom } from './styles';
 import { Order } from 'entities/orders';
 
-export const OrderTimeInfo: FC<{ order: Order | null }> = ({
-	order,
-}) => {
+export const OrderTimeInfo: FC<{ order: Order | null }> = ({ order }) => {
 	const EnhancedTypography = withTypographyContainer(Typography);
 	const [visitStart, setVisitStart] = useState('');
 

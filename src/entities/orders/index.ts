@@ -81,7 +81,13 @@ export { OrderPersonNotes } from './ui/InfoPanel/components/PersonInfo/OrderPers
 export { OrderPersonInfoCard } from './ui/InfoPanel/components/PersonInfo/OrderPersonInfoCard';
 export { OrderPersonInfoContent } from './ui/InfoPanel/components/PersonInfo/OrderPersonInfoContent';
 // types
-export type { Filter, Order, Appointment, Status, OrdersByDateTimeParams } from './model/types';
+export type {
+	Filter,
+	Order,
+	Appointment,
+	Status,
+	OrdersByDateTimeParams,
+} from './model/types';
 
 // data
 export { statusesMap } from './lib/helpers/data/map';

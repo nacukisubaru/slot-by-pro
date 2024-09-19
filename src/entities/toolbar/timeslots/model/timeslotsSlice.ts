@@ -124,7 +124,7 @@ const timeslotsSlice = createSlice({
 
 					state.timeslotsMap = timeslotsMap;
 					state.timeslots = action.payload;
-					
+
 					state.selectedTimeslot = null;
 					state.loading = false;
 					state.error = null;

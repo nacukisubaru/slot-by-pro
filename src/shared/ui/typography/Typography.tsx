@@ -15,6 +15,7 @@ export const Typography: FC<TypographyProps> = ({
 	icon = {
 		src: '',
 	},
+	textAlignCenter = false,
 	...rest
 }) => {
 	const content = (
@@ -25,6 +26,7 @@ export const Typography: FC<TypographyProps> = ({
 			$truncate={truncate}
 			$whiteSpace={whiteSpace}
 			$pointer={pointer}
+			$textAlignCenter={textAlignCenter}
 			{...rest}
 		>
 			{children}

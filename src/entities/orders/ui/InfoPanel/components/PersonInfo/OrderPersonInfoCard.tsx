@@ -10,7 +10,7 @@ interface OrderPersonInfoCardProps {
 export const OrderPersonInfoCard: FC<OrderPersonInfoCardProps> = ({
 	children,
 	buttons,
-	title = 'Контактная информация'
+	title = 'Контактная информация',
 }) => {
 	return (
 		<Card

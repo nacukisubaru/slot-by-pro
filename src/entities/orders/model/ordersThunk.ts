@@ -13,7 +13,7 @@ export const getOrdersByDateTime = createAsyncThunk<
 	OrdersResponce,
 	OrdersByDateTimeParams
 >('getOrdersByDateTime', async (params, { rejectWithValue }) => {
-	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES && params.dt_start) {
 		const response = { results: ordersByDate[params.dt_start] };
 		return response;
 	}

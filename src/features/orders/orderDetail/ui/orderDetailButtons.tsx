@@ -22,6 +22,8 @@ import { CustomError } from 'shared/api';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { OrdersByDateTimeParams } from 'entities/orders';
+import { OrderDetailCancelConfirm } from './orderDetailCancelConfirm';
+import { ModalProvider } from 'shared/ui/modal';
 
 const ActionButtonContainedWithFeedback =
 	withAsyncActionFeedback(ButtonContained);
@@ -74,9 +76,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 				params.dt_start = selectedTimeslot.dt_start;
 			}
 
-			dispatch(
-				getOrdersByDateTime(params),
-			);
+			dispatch(getOrdersByDateTime(params));
 		}
 	};
 
@@ -153,24 +153,23 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 							{nameButton}
 						</ActionButtonContainedWithFeedback>
 					</ButtonContainer>
-					{order.status !== "visit_started" && (
+					{order.status !== 'visit_started' && (
 						<Flex $justify="space-between">
-							<ActionButtonTextWithFeedback
-								color="danger"
-								isFullWidth={true}
-								onClick={cancelBook}
-							>
-								Отменить бронь
-							</ActionButtonTextWithFeedback>
-							{order?.status && order?.status !== 'waiting_list' && (
-								<ActionButtonTextWithFeedback
-									color="main"
-									isFullWidth={true}
-									onClick={dispatchToWaitingList}
-								>
-									В лист ожидания
-								</ActionButtonTextWithFeedback>
-							)}
+							<ModalProvider>
+								<OrderDetailCancelConfirm
+									cancelBook={cancelBook}
+								/>
+							</ModalProvider>
+							{order?.status &&
+								order?.status !== 'waiting_list' && (
+									<ActionButtonTextWithFeedback
+										color="main"
+										isFullWidth={true}
+										onClick={dispatchToWaitingList}
+									>
+										В лист ожидания
+									</ActionButtonTextWithFeedback>
+								)}
 						</Flex>
 					)}
 				</Padding>

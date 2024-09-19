@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 type ImgProps = {
-	$size?: 'small' | 'medium' | 'large';
+	$size?: 'small' | 'medium' | 'large' | 'giant';
 };
 
 const getSize = (size: string) => {
@@ -12,6 +12,8 @@ const getSize = (size: string) => {
 			return '24px';
 		case 'large':
 			return '32px';
+		case 'giant':
+			return '60px';
 		default:
 			return '24px';
 	}

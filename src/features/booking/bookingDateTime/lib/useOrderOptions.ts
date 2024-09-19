@@ -3,7 +3,10 @@ import { selectOrderDetail, updateBookingDate } from 'entities/orders';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useEffect, useState } from 'react';
 import { Option } from 'shared/types';
-import { selectSelectedTimeslot, selectTimesOptions } from 'entities/toolbar/timeslots';
+import {
+	selectSelectedTimeslot,
+	selectTimesOptions,
+} from 'entities/toolbar/timeslots';
 
 export const useOrderOptions = (timeslotDate: string) => {
 	const orderDetail = useAppSelector(selectOrderDetail);
@@ -49,8 +52,7 @@ export const useOrderOptions = (timeslotDate: string) => {
 			const duration = orderDetail.duration;
 			const durationTime = minutesToTime(duration);
 			setDurationOption({ value: durationTime, label: durationTime });
-		}
-		 else if (timesOptions.length) {
+		} else if (timesOptions.length) {
 			setTimeOption(timesOptions[0]);
 		}
 	}, [orderDetail, timesOptions, dispatch]);
@@ -62,11 +64,10 @@ export const useOrderOptions = (timeslotDate: string) => {
 				value: selectedTimeslot.time,
 			});
 			dispatch(updateBookingDate({ date: selectedTimeslot.dt_start }));
-		}
-		 else if (timesOptions.length) { 
+		} else if (timesOptions.length) {
 			setTimeOption(timesOptions[0]);
 		}
-	}, [selectedTimeslot, timesOptions]);
+	}, [selectedTimeslot, timesOptions, dispatch]);
 
 	return {
 		dateOption,
