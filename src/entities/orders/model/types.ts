@@ -2,7 +2,7 @@ import { Resource } from 'entities/hallmap/model/types';
 import { Person } from 'entities/person';
 import { CustomError } from 'shared/api';
 
-type Status =
+export type Status =
 	| 'new'
 	| 'appointed'
 	| 'visit_started'
@@ -15,8 +15,8 @@ type Status =
 type SortBy = 'dt_start';
 
 export interface OrdersByDateTimeParams {
-	dt_start: string;
-	status: Status;
+	dt_start?: string;
+	status?: Status;
 }
 
 export interface Filter {

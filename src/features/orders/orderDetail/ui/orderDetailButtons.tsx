@@ -1,10 +1,11 @@
 import { Flex } from 'shared/ui/flex';
-import { FC, useEffect, useState } from 'react';
+import { FC, Fragment, useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import {
 	getOrdersByDateTime,
 	getWaitingOrders,
+	Status,
 	toCancelBooking,
 	toEndVisitOrder,
 	toStartVisitForOrder,
@@ -20,6 +21,7 @@ import { isRejectedWithValue } from '@reduxjs/toolkit';
 import { CustomError } from 'shared/api';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+import { OrdersByDateTimeParams } from 'entities/orders';
 
 const ActionButtonContainedWithFeedback =
 	withAsyncActionFeedback(ButtonContained);
@@ -61,14 +63,19 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 		}
 	};
 
-	const closeAndGetList = () => {
+	const closeAndGetList = (status: Status = 'appointed') => {
 		close();
 		if (selectedTimeslot) {
+			const params: OrdersByDateTimeParams = {
+				status,
+			};
+
+			if (status !== 'visit_started') {
+				params.dt_start = selectedTimeslot.dt_start;
+			}
+
 			dispatch(
-				getOrdersByDateTime({
-					dt_start: selectedTimeslot.dt_start,
-					status: 'appointed',
-				}),
+				getOrdersByDateTime(params),
 			);
 		}
 	};
@@ -114,7 +121,9 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 			toBooking();
 			return;
 		}
+
 		let actionResult;
+
 		if (order?.status === 'visit_started') {
 			actionResult = await seeOffGuest();
 		} else {
@@ -124,36 +133,48 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 		if (isRejectedWithValue(actionResult)) {
 			return actionResult.payload;
 		}
+
+		if (order?.status === 'visit_started') {
+			closeAndGetList('visit_started');
+		} else {
+			close();
+		}
 	};
 
 	return (
-		<Padding>
-			<ButtonContainer>
-				<ActionButtonContainedWithFeedback
-					isFullWidth={true}
-					onClick={handleActionButton}
-				>
-					{nameButton}
-				</ActionButtonContainedWithFeedback>
-			</ButtonContainer>
-			<Flex $justify="space-between">
-				<ActionButtonTextWithFeedback
-					color="danger"
-					isFullWidth={true}
-					onClick={cancelBook}
-				>
-					Отменить бронь
-				</ActionButtonTextWithFeedback>
-				{order?.status && order?.status !== 'waiting_list' && (
-					<ActionButtonTextWithFeedback
-						color="main"
-						isFullWidth={true}
-						onClick={dispatchToWaitingList}
-					>
-						В лист ожидания
-					</ActionButtonTextWithFeedback>
-				)}
-			</Flex>
-		</Padding>
+		<Fragment>
+			{order && (
+				<Padding>
+					<ButtonContainer>
+						<ActionButtonContainedWithFeedback
+							isFullWidth={true}
+							onClick={handleActionButton}
+						>
+							{nameButton}
+						</ActionButtonContainedWithFeedback>
+					</ButtonContainer>
+					{order.status !== "visit_started" && (
+						<Flex $justify="space-between">
+							<ActionButtonTextWithFeedback
+								color="danger"
+								isFullWidth={true}
+								onClick={cancelBook}
+							>
+								Отменить бронь
+							</ActionButtonTextWithFeedback>
+							{order?.status && order?.status !== 'waiting_list' && (
+								<ActionButtonTextWithFeedback
+									color="main"
+									isFullWidth={true}
+									onClick={dispatchToWaitingList}
+								>
+									В лист ожидания
+								</ActionButtonTextWithFeedback>
+							)}
+						</Flex>
+					)}
+				</Padding>
+			)}
+		</Fragment>
 	);
 };

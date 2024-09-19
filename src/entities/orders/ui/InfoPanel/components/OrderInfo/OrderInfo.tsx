@@ -21,7 +21,7 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 	return (
 		<OrderInfoContent>
 			<OrderTitleInfo order={order} />
-			<OrderTimeInfo appointment={order?.appointment} />
+			<OrderTimeInfo order={order} />
 			<OrderResourcesInfo appointment={order?.appointment} />
 			<OrderNotesInfo order={order} />
 			<OrderTags tags={order?.tags} forOrder={true} />

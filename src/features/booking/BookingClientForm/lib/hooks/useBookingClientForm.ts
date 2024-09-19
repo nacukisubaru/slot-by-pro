@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { usePerson } from 'entities/person';
 import { unmaskPhone } from 'shared/lib/string';
 import { useDebounceCallback } from 'shared/lib/debounce';
-import { selectPerson, selectPersons } from 'entities/person/model/selector';
+import { selectPerson, selectPersonBookList } from 'entities/person/model/selector';
 import {
 	resetBookingPerson,
 	selectOrderDetail,
@@ -41,7 +41,7 @@ export const useBookingClientForm = () => {
 	const { fetchDataWithDispatch, filters } =
 		usePaginationFilter() as PaginationHook;
 	const phoneMask = useRef('+7 (999) 999-99-99');
-	const persons = useAppSelector(selectPersons);
+	const persons = useAppSelector(selectPersonBookList);
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const personDetail = useAppSelector(selectPerson);
 

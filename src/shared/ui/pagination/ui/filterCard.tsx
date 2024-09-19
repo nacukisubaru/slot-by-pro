@@ -22,6 +22,11 @@ export const FilterCard: FC<OrderFilterCardProps> = ({ children, reset }) => {
 		closeModal();
 	};
 
+	const resetFilters = () => {
+		reset();
+		closeModal();
+	}
+
 	return (
 		<ModalCard headerContent={'Фильтры'}>
 			{children}
@@ -30,7 +35,7 @@ export const FilterCard: FC<OrderFilterCardProps> = ({ children, reset }) => {
 					<ButtonContained onClick={getByFilter}>
 						Применить
 					</ButtonContained>
-					<ButtonOutlined onClick={reset}>Сбросить</ButtonOutlined>
+					<ButtonOutlined onClick={resetFilters}>Сбросить</ButtonOutlined>
 				</Flex>
 			</ButtonsContainer>
 		</ModalCard>

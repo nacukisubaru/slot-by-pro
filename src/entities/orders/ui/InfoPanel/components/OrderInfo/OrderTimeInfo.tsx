@@ -6,33 +6,33 @@ import { formatDuration, formatTime } from 'shared/lib/time';
 import { TextCard } from 'shared/ui/cards/textCard';
 import { formatWithLocale } from 'shared/lib/datepicker';
 import { MarginBottom } from './styles';
-import { Appointment } from 'entities/orders';
+import { Order } from 'entities/orders';
 
-export const OrderTimeInfo: FC<{ appointment?: Appointment }> = ({
-	appointment,
+export const OrderTimeInfo: FC<{ order: Order | null }> = ({
+	order,
 }) => {
 	const EnhancedTypography = withTypographyContainer(Typography);
 	const [visitStart, setVisitStart] = useState('');
 
 	useEffect(() => {
-		if (appointment) {
-			if (appointment.dt_start) {
-				const start = formatTime({ time: appointment.dt_start });
+		if (order) {
+			if (order.dt_start) {
+				const start = formatTime({ time: order.dt_start });
 				if (start) {
 					setVisitStart(
 						`${formatWithLocale(
-							new Date(appointment.dt_start),
+							new Date(order.dt_start),
 							'd MMM (EEE)',
 						)} ${start.time}`,
 					);
 				}
 			}
 		}
-	}, [appointment]);
+	}, [order]);
 
 	return (
 		<Fragment>
-			{appointment && (
+			{order && (
 				<MarginBottom>
 					<Flex $justify="space-between" $wrap="wrap" $gap="10px">
 						<div>
@@ -42,27 +42,27 @@ export const OrderTimeInfo: FC<{ appointment?: Appointment }> = ({
 							<TextCard>{visitStart}</TextCard>
 						</div>
 
-						{appointment.participants_count && (
+						{order.participants_count && (
 							<div>
 								<EnhancedTypography mode="small">
 									Гости
 								</EnhancedTypography>
 								<TextCard padding="4px 16px">
-									{appointment.participants_count}
+									{order.participants_count}
 								</TextCard>
 							</div>
 						)}
 
-						{visitStart && appointment.duration && (
+						{visitStart && order.duration && (
 							<div>
 								<EnhancedTypography mode="small">
 									Длительность
 								</EnhancedTypography>
 								<TextCard>
 									{formatDuration(
-										appointment.dt_visit_start ||
-											appointment.dt_start,
-										appointment.duration,
+										order.appointment?.dt_visit_start ||
+											order.dt_start,
+										order.duration,
 									)}
 								</TextCard>
 							</div>

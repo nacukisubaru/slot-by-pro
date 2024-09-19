@@ -2,6 +2,8 @@ import { FC } from 'react';
 import { GuestCardContainer } from '../styles/card';
 import { GuestsCard } from './GuestCard';
 import { GuestsCardsListProps } from '../types/components';
+import { Typography } from 'shared/ui/typography';
+import { Flex } from 'shared/ui/flex';
 
 export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 	orders,
@@ -9,7 +11,7 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 }) => {
 	return (
 		<GuestCardContainer>
-			{orders &&
+			{orders.length ?
 				orders.map(order => {
 					return (
 						<GuestsCard
@@ -27,7 +29,11 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 							select={select}
 						/>
 					);
-				})}
+				}) : (
+					<Flex $justify='center' $height='100%' $alignItems='center'>
+						<Typography mode={'large'}>Нет данных</Typography>
+					</Flex>
+				)}
 		</GuestCardContainer>
 	);
 };
