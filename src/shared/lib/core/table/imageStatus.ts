@@ -124,8 +124,8 @@ class ImageStatus {
             x: 0,
             y: 0,
             text: name,
-            fontSize: 20,
-            fontFamily: 'Arial',
+            fontSize: 10,
+            fontFamily: FONT.SUBFACE,
             fill: 'black',
 			ellipsis: true,
 			width: tableWidth,
@@ -176,17 +176,16 @@ class ImageStatus {
 		guestNameNode.absolutePosition(tableAbsolutePosition);
 		
 		if(isCircle){
+			console.log(this.tableShapeNode);
 			const tableRadius = this.tableShapeNode.radius()
 			guestNameNode.x(guestNameNode.x() - (textWidth / 2));
-			console.log(guestNameNode.y());
+			// console.log(guestNameNode.y());
 			guestNameNode.y(guestNameNode.y());
 		} else {
 			const width = this.tableShapeNode.width();
 			guestNameNode.x(guestNameNode.x() + (width / 2) - (textWidth / 2))
-			guestNameNode.y(guestNameNode.y() - 35);
+			guestNameNode.y(guestNameNode.y() - 21);
 		}
-
-		console.log(this.options.name);
 	}
 
 	setName(name: string){

@@ -2,8 +2,9 @@ import { FULL_SLOT } from "shared/consts"
 
 const FONT = {
 	REGULAR: 'Open Sans',
-	MEDIUM: 'Cervo Medium',
-	LIGHT: 'Cervo Light',
+	SUBFACE: 'PT Sans Narrow',
+	// MEDIUM: 'Cervo Medium',
+	// LIGHT: 'Cervo Light',
 }
 
 const TABLE = {

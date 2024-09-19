@@ -1,4 +1,4 @@
-import { MODES, TABLE, MAP_SCALES } from './constants';
+import { MODES, TABLE} from './constants';
 import { GameConstructorParams, TSize } from './types';
 import { HallmapTable } from 'entities/hallmap';
 import { Layer } from 'konva/lib/Layer';

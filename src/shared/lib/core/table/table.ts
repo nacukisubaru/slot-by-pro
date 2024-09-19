@@ -207,12 +207,14 @@ export class Table{
 		}
 
 		if(type == TABLE.FORMS.QUAD){
-			imageStatus.element.x((this.shape.width()) / 2 - imageStatus.bookedBGNode.width() / 2)
-			imageStatus.element.y((this.shape.height()) / 2 - imageStatusRect.height / 2 - 5)
+			// console.log(this);
+			// imageStatus.element.x((this.shape.width()) / 2 - imageStatus.bookedBGNode.width() / 2)
+			// imageStatus.element.y((this.shape.height()) / 2 - imageStatusRect.height / 2 - 5)
 		}
 		if(type == TABLE.FORMS.CIRCLE){
-			imageStatus.element.x(0 - imageStatus.bookedBGNode.width() / 2)
-			imageStatus.element.y(0 - imageStatusRect.height / 2 - 5)
+			// console.log(this);
+			// imageStatus.element.x(0 - imageStatus.bookedBGNode.width() / 2)
+			// imageStatus.element.y(0 - imageStatusRect.height / 2 - 5)
 		}
 	}
 
