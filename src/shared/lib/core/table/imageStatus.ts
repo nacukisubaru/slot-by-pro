@@ -223,17 +223,19 @@ class ImageStatus {
 	}
 
 	setGuestName(name: string, posY?: number){
+		this.options.guestName = name;
 		if(name == ''){
             this.guestNameNode.hide();
             return;
         }
 
 		this.guestNameNode.text(name);
-		this.guestNameNode.show();
 		this.updateGuestNamePosition();
+		this.guestNameNode.show();
 		
-		if(posY)
+		if(posY){
 			this.guestNameNode.y(posY)
+		}
 	}
 }
 
