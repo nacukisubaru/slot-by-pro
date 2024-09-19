@@ -1,9 +1,12 @@
-import { ReactNode, useState } from 'react';
+import { FC, ReactNode, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Preloader } from 'shared/ui/spinner';
 import { Flex } from 'shared/ui/flex';
 import { CustomError } from 'shared/api';
-import { ButtonContained, ButtonContainedProps } from '../buttons/buttonContained';
+import {
+	ButtonContained,
+	ButtonContainedProps,
+} from '../buttons/buttonContained';
 
 interface WithFeedbackProps extends ButtonContainedProps {
 	onClick: () => Promise<CustomError | void>;
@@ -11,7 +14,7 @@ interface WithFeedbackProps extends ButtonContainedProps {
 }
 
 export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
-	WrappedComponent = ButtonContained
+	WrappedComponent: FC<ButtonContainedProps> = ButtonContained,
 ) => {
 	return (props: Omit<P, keyof WithFeedbackProps> & WithFeedbackProps) => {
 		const [showPreloader, setShowPreloader] = useState(false);
@@ -30,10 +33,12 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 						errorText = 'Ошибка! Отправить данные не удалось.';
 						break;
 					case 401:
-						errorText = 'Ошибка Авторизации! Пожалуйста авторизуйтесь и попробуйте снова.';
+						errorText =
+							'Ошибка Авторизации! Пожалуйста авторизуйтесь и попробуйте снова.';
 						break;
 					default:
-						errorText = 'Извините кажется произошла ошибка. Не верный запрос.';
+						errorText =
+							'Извините кажется произошла ошибка. Не верный запрос.';
 				}
 
 				toast.error(errorText);
@@ -67,7 +72,9 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 						</Flex>
 					</WrappedComponent>
 				) : (
-					<WrappedComponent {...(rest as P)} onClick={submitAction} >{children}</WrappedComponent>
+					<WrappedComponent {...(rest as P)} onClick={submitAction}>
+						{children}
+					</WrappedComponent>
 				)}
 			</>
 		);

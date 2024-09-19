@@ -125,58 +125,49 @@ export const toStartVisitForOrder = createAsyncThunk<
 });
 
 export const toEndVisitOrder = createAsyncThunk<
-	OrdersResponce, 
+	OrdersResponce,
 	{ id: number },
 	{ rejectValue: CustomError }
->(
-	'toEndVisitOrder',
-	async (params, { rejectWithValue }) => {
-		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-			return true;
-		}
-		return await thunkAxiosRequest({
-			method: 'post',
-			path: `/api/v1/orders/${params.id}/status/end_visit`,
-			rejectWithValue,
-		});
-	},
-);
+>('toEndVisitOrder', async (params, { rejectWithValue }) => {
+	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+		return true;
+	}
+	return await thunkAxiosRequest({
+		method: 'post',
+		path: `/api/v1/orders/${params.id}/status/end_visit`,
+		rejectWithValue,
+	});
+});
 
 export const toCancelBooking = createAsyncThunk<
-	OrdersResponce, 
+	OrdersResponce,
 	{ id: number },
 	{ rejectValue: CustomError }
->(
-	'toCancelBooking',
-	async (params, { rejectWithValue }) => {
-		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-			return true;
-		}
-		return await thunkAxiosRequest({
-			method: 'post',
-			path: `/api/v1/orders/${params.id}/status/cancel`,
-			rejectWithValue,
-		});
-	},
-);
+>('toCancelBooking', async (params, { rejectWithValue }) => {
+	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+		return true;
+	}
+	return await thunkAxiosRequest({
+		method: 'post',
+		path: `/api/v1/orders/${params.id}/status/cancel`,
+		rejectWithValue,
+	});
+});
 
 export const toWaitingList = createAsyncThunk<
-	OrdersResponce, 
+	OrdersResponce,
 	{ id: number },
 	{ rejectValue: CustomError }
->(
-	'toWaitingList',
-	async (params, { rejectWithValue }) => {
-		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-			return true;
-		}
-		return await thunkAxiosRequest({
-			method: 'post',
-			path: `/api/v1/orders/${params.id}/status/to_waiting_list`,
-			rejectWithValue,
-		});
-	},
-);
+>('toWaitingList', async (params, { rejectWithValue }) => {
+	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+		return true;
+	}
+	return await thunkAxiosRequest({
+		method: 'post',
+		path: `/api/v1/orders/${params.id}/status/to_waiting_list`,
+		rejectWithValue,
+	});
+});
 
 export const toBook = createAsyncThunk<
 	OrdersResponce,

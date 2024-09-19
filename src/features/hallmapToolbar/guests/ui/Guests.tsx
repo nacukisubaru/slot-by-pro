@@ -1,5 +1,4 @@
 import {
-	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
 	selectOrders,
@@ -18,10 +17,6 @@ import {
 	setSelectedGuestsTab,
 	TGuestsTab,
 } from 'entities/toolbar/guests';
-import {
-	selectOpenedTimeslots,
-	TimeslotMapItem,
-} from 'entities/toolbar/timeslots';
 import { Timebar } from 'features/hallmapToolbar/timebar';
 import { useEffect, useState } from 'react';
 import { FULL_SLOT, MAIN_COLOR } from 'shared/consts/styleValues';

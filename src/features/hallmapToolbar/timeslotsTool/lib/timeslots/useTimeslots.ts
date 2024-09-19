@@ -54,7 +54,11 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		const timeslotItem: TimeslotMapItem[] = timeslot[1];
 		if (!timeslotItem[0].is_open) {
 			dispatch(openSlots({ hours }));
-	 		dispatch(toSelectTimeslot({slot: {...timeslotItem[0], is_open: true}}));
+			dispatch(
+				toSelectTimeslot({
+					slot: { ...timeslotItem[0], is_open: true },
+				}),
+			);
 			if (currentTab !== 'Ожидание') {
 				dispatch(
 					getOrdersByDateTime({
@@ -114,7 +118,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	};
 
 	const selectSlot = (slot: TimeslotMapItem) => {
-	
 		dispatch(toSelectTimeslot({ slot }));
 		if (currentTab !== 'Ожидание') {
 			dispatch(
@@ -141,7 +144,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 				scrollContainer.removeEventListener('scroll', handleScroll);
 		}
 	}, [isLoadingTimeslots]);
-
 
 	return {
 		timeslots,

@@ -51,10 +51,16 @@ const timeslotsSlice = createSlice({
 				}
 			}
 		},
-		setOpenedSlotsByHours: (state, action: PayloadAction<{ hours: string }>) => {
-			const hours =  action.payload.hours;
+		setOpenedSlotsByHours: (
+			state,
+			action: PayloadAction<{ hours: string }>,
+		) => {
+			const hours = action.payload.hours;
 			if (hours) {
-				const slots = getTimeslotByHours(state.timeslotsMap, action.payload.hours);
+				const slots = getTimeslotByHours(
+					state.timeslotsMap,
+					action.payload.hours,
+				);
 				if (slots) {
 					state.openedTimeslots = slots;
 				}
@@ -91,9 +97,12 @@ const timeslotsSlice = createSlice({
 		setTimeslotsMapState(state, action) {
 			state.timeslotsMap = action.payload;
 		},
-		setSeletedTimeslot(state, action: PayloadAction<{ slot: TimeslotMapItem }>) {
+		setSeletedTimeslot(
+			state,
+			action: PayloadAction<{ slot: TimeslotMapItem }>,
+		) {
 			state.selectedTimeslot = action.payload.slot;
-		}
+		},
 	},
 	extraReducers: builder =>
 		builder

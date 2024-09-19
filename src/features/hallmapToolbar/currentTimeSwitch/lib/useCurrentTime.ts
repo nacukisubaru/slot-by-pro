@@ -120,22 +120,32 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 			const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
 			if (openedTimeslots) {
 				const day = new Date();
-				const findedSlotsIndex = findTimeslotIndexByMinutesRange(openedTimeslots, day);
+				const findedSlotsIndex = findTimeslotIndexByMinutesRange(
+					openedTimeslots,
+					day,
+				);
 				if (findedSlotsIndex) {
 					const slot = openedTimeslots[findedSlotsIndex];
 					const dt_start = slot.dt_start;
 					if (!slot.selected) {
-						dispatch(toSelectTimeslot({ slot: { ...slot, is_open: true } }));
+						dispatch(
+							toSelectTimeslot({
+								slot: { ...slot, is_open: true },
+							}),
+						);
 						if (dt_start && currentTab !== 'Ожидание') {
 							dispatch(
-								getOrdersByDateTime({ dt_start, status: 'appointed' }),
+								getOrdersByDateTime({
+									dt_start,
+									status: 'appointed',
+								}),
 							);
 						}
 					}
 				}
 			}
 		},
-		[dispatch, timeslotsMap],
+		[dispatch, timeslotsMap, currentTab],
 	);
 
 	const openSlotsAndScrollTimeline = useCallback(
@@ -177,11 +187,11 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	useEffect(() => {
 		if (timeslotsMap.length && !guestsByCurrentTimeIsLoading.current) {
 			const hours = new Date().getHours().toString();
-			dispatch(setOpenedSlotsByHours({hours}))
+			dispatch(setOpenedSlotsByHours({ hours }));
 			getWaitingGuests(hours);
 			guestsByCurrentTimeIsLoading.current = true;
 		}
-	}, [timeslotsMap]);
+	}, [timeslotsMap, dispatch, getWaitingGuests]);
 
 	return {
 		setCurrentTime,

@@ -71,9 +71,9 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking }) => {
 
 			if (pathname === '/' && currentTab === 'Ожидание') {
 				dispatch(
-					getOrdersByDateTime({ 
-						dt_start: bookingData.dt_start, 
-						status: 'appointed' 
+					getOrdersByDateTime({
+						dt_start: bookingData.dt_start,
+						status: 'appointed',
 					}),
 				);
 			}

@@ -21,8 +21,10 @@ import { CustomError } from 'shared/api';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
-const ActionButtonContainedWithFeedback = withAsyncActionFeedback(ButtonContained);
-const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonText);
+const ActionButtonContainedWithFeedback =
+	withAsyncActionFeedback(ButtonContained);
+//TO DO доделать и исправить типизацию по компоненту
+const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonText as any);
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 	order,
@@ -61,7 +63,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 
 	const closeAndGetList = () => {
 		close();
-		if (selectedTimeslot.dt_start) {
+		if (selectedTimeslot) {
 			dispatch(
 				getOrdersByDateTime({
 					dt_start: selectedTimeslot.dt_start,
@@ -94,7 +96,9 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 	};
 
 	const cancelBook = async () => {
-		const actionResult = await dispatch(toCancelBooking({ id: selectedId }));
+		const actionResult = await dispatch(
+			toCancelBooking({ id: selectedId }),
+		);
 		if (isRejectedWithValue(actionResult)) {
 			return actionResult.payload;
 		}
