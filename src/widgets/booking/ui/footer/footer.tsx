@@ -82,15 +82,6 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking, toProhibitClos
 				fetchDataAfterBooking?.();
 			}
 
-			if (pathname === '/' && currentTab === 'Ожидание') {
-				dispatch(
-					getOrdersByDateTime({
-						dt_start: bookingData.dt_start,
-						status: 'appointed',
-					}),
-				);
-			}
-
 			if (isRejectedWithValue(result)) {
 				const errorPayload = result.payload as CustomError;
 				return errorPayload;
@@ -131,34 +122,48 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking, toProhibitClos
 		setDisable(false);
 	}
 
+	const handleBookingStatusCheck = async (intervalId: NodeJS.Timeout) => {
+		const result = await bookOrEdit();
+
+		if (isRejectedWithValue(result)) {
+			showError(result.payload as CustomError);
+			removeRestrictions();
+			return;
+		}
+
+		const responseStatus = result.payload?.status;
+		if (responseStatus) {
+			toast.dismiss(toastAwaitId);
+			if (responseStatus === 1) {
+				toast.success('Бронирование успешно завершено');
+
+				if (pathname === '/' && currentTab === 'Ожидание') {
+					dispatch(
+						getOrdersByDateTime({
+							dt_start: bookingData.dt_start,
+							status: 'appointed',
+						}),
+					);
+				}
+
+				closeModal();
+			} else if (responseStatus === 99) {
+				removeRestrictions();
+				toast.error(`Ошибка бронирования. ${result.payload?.errors}`);
+
+				dispatch(getResourcesFree({
+					duration: bookingData.duration,
+					dt_requested_start: bookingData.dt_start
+				}));
+			}
+			clearInterval(intervalId);
+		}
+	};
+
 	useEffect(() => {
 		if (toastAwaitId) {
 			const intervalId = setInterval(async () => {
-				const result = await bookOrEdit();
-
-				if (isRejectedWithValue(result)) {
-					showError(result.payload as CustomError);
-					removeRestrictions();
-					return;
-				}
-
-				const responseStatus = result.payload?.status;
-				if (responseStatus) {
-					toast.dismiss(toastAwaitId);
-					if (responseStatus === 1) {
-						toast.success('Бронирование успешно завершено');
-						closeModal();
-					} else if (responseStatus === 99) {
-						removeRestrictions();
-						toast.error(`Ошибка бронирования. ${result.payload?.errors}`);
-
-						dispatch(getResourcesFree({
-							duration: bookingData.duration,
-							dt_requested_start: bookingData.dt_start
-						}));
-					}
-					clearInterval(intervalId);
-				}
+				await handleBookingStatusCheck(intervalId);
 			}, 1000);
 
 			return () => clearInterval(intervalId);
