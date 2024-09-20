@@ -39,7 +39,9 @@ export interface OrdersByStatusParams {
 }
 
 export interface OrdersResponce {
-	results: Order[];
+	order: Order[];
+	status: number;
+	errors: string;
 }
 
 export interface OrderGroup {
@@ -80,6 +82,7 @@ export interface OrderBookingData {
 	resources: number[];
 	tags: string[];
 	bypass: boolean;
+	idempotencyKey?: string;
 }
 interface OrderBookingPerson
 	extends Omit<Person, 'id' | 'email' | 'uid' | 'dt_created'> {

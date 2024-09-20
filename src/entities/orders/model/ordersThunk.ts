@@ -177,13 +177,14 @@ export const toBook = createAsyncThunk<
 	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
 		return true;
 	}
-
+	const cryptoKey = params.idempotencyKey || crypto.randomUUID();
+	delete params.idempotencyKey;
 	return await thunkAxiosRequest({
 		method: 'post',
 		path: `/api/v1/orders/book`,
 		params: { ...params },
 		rejectWithValue,
-		headers: { 'X-Idempotency-Key': crypto.randomUUID() },
+		headers: { 'X-Idempotency-Key': cryptoKey },
 	});
 });
 
@@ -196,12 +197,15 @@ export const editBooking = createAsyncThunk<
 		return true;
 	}
 
+	const cryptoKey = params.idempotencyKey || crypto.randomUUID();
+	delete params.idempotencyKey;
+
 	return await thunkAxiosRequest({
 		path: `/api/v1/orders/book`,
 		params: { ...params, bypass: false },
 		method: 'put',
 		rejectWithValue,
-		headers: { 'X-Idempotency-Key': crypto.randomUUID() },
+		headers: { 'X-Idempotency-Key': cryptoKey },
 	});
 });
 

@@ -7,43 +7,21 @@ import {
 	ButtonContained,
 	ButtonContainedProps,
 } from '../buttons/buttonContained';
+import { showError } from 'shared/lib/asyncActionFeedback';
 
 interface WithFeedbackProps extends ButtonContainedProps {
 	onClick: () => Promise<CustomError | void>;
 	children: ReactNode;
+	disableSuccessToast?: boolean;
 }
 
 export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 	WrappedComponent: FC<ButtonContainedProps> = ButtonContained,
+	disableSuccessToast = false,
 ) => {
 	return (props: Omit<P, keyof WithFeedbackProps> & WithFeedbackProps) => {
 		const [showPreloader, setShowPreloader] = useState(false);
 		const { onClick, children, ...rest } = props as P;
-
-		const showError = (error: CustomError) => {
-			if (error) {
-				let errorText;
-				if (error.code === 'ERR_NETWORK') {
-					errorText = 'Вы не в сети!';
-					return;
-				}
-
-				switch (error.status) {
-					case 500:
-						errorText = 'Ошибка! Отправить данные не удалось.';
-						break;
-					case 401:
-						errorText =
-							'Ошибка Авторизации! Пожалуйста авторизуйтесь и попробуйте снова.';
-						break;
-					default:
-						errorText =
-							'Извините кажется произошла ошибка. Не верный запрос.';
-				}
-
-				toast.error(errorText);
-			}
-		};
 
 		const submitAction = async () => {
 			if (onClick) {
@@ -53,7 +31,9 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 				if (res) {
 					showError(res);
 				} else {
-					toast.success('Данные успешно отправлены');
+					if (!disableSuccessToast) {
+						toast.success('Данные успешно отправлены');
+					}
 				}
 			}
 		};

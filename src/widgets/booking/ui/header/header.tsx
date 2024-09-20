@@ -15,11 +15,17 @@ import {
 	selectOrderDetail,
 	useOrderInfoWithoutError,
 } from 'entities/orders';
-import { useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
 
-export const Header = () => {
+interface HeaderProps {
+	prohibitToClose: boolean;
+}
+
+export const Header: FC<HeaderProps> = ({
+	prohibitToClose
+}) => {
 	const { closeModal } = useModal();
 	const {
 		setOpenPersonBook,
@@ -50,6 +56,10 @@ export const Header = () => {
 	};
 
 	const closeBooking = () => {
+		if (prohibitToClose) {
+			return;
+		}
+		
 		closeModal();
 		orderInfo?.close();
 		dispatch(resetBookingData());
