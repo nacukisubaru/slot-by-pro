@@ -21,7 +21,6 @@ export const BookingSystem: FC<BookingProps> = props => {
 					hallmapId="hallmap-modal"
 					hallmapContainerId="hallmap-modal-container"
 					mode="select"
-					sendRequestToGetResources={pathname !== '/'}
 				/>
 			</FlexContainer>
 			<BookingPanel {...props} />

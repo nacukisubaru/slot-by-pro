@@ -10,6 +10,7 @@ import { getTimeslots } from 'entities/toolbar/timeslots';
 import { formatWithLocale } from 'shared/lib/datepicker';
 import { getPlaces } from 'entities/toolbar/places';
 import { useLocation } from 'react-router-dom';
+import { getHallmapResources } from 'entities/hallmap';
 
 export const useAppInit = () => {
 	const dispatch = useAppDispatch();
@@ -37,6 +38,7 @@ export const useAppInit = () => {
 				);
 			}
 
+			dispatch(getHallmapResources());
 			dispatch(getPlaces());
 		}
 

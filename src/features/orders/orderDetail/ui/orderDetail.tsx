@@ -31,6 +31,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	includeCloseButton = true,
 	orderIsVisit = false,
 	title,
+	infoTitle = 'Детали бронирования'
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
@@ -91,6 +92,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					includeContactInfo={includeContactInfo}
 					isLoading={loadingState}
 					error={error}
+					title={infoTitle}
 				/>
 
 				{includeButtons && (

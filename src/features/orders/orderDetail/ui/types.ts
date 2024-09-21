@@ -12,6 +12,7 @@ export interface OrderDetailProps {
 	includeCloseButton?: boolean;
 	orderIsVisit?: boolean;
 	title?: ReactNode | string;
+	infoTitle?: string;
 }
 
 export interface OrderDetailButtonsProps {

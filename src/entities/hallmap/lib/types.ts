@@ -9,7 +9,6 @@ export interface HallmapProps {
 	containerId?: string;
 	mode?: TMode;
 	order: Order | null;
-	sendRequestToGetResources?: boolean;
 }
 
 export interface CanvasGameProps

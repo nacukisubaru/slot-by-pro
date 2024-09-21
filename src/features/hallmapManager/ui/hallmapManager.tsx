@@ -12,14 +12,12 @@ interface HallmapTablesProps {
 	hallmapContainerId?: string;
 	mode?: TMode;
 	height?: number;
-	sendRequestToGetResources?: boolean;
 }
 
 export const HallmapManager: FC<HallmapTablesProps> = ({
 	hallmapId = 'hallmap',
 	hallmapContainerId = 'hallmap-container',
 	mode = 'static',
-	sendRequestToGetResources = true,
 }) => {
 	const [hallmap, setHallmap] = useState<Game | undefined>();
 	const order = useAppSelector(selectOrderDetail);
@@ -43,7 +41,6 @@ export const HallmapManager: FC<HallmapTablesProps> = ({
 				containerId={hallmapContainerId}
 				mode={mode}
 				order={order}
-				sendRequestToGetResources={sendRequestToGetResources}
 			/>
 		</HallmapWrapper>
 	);

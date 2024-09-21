@@ -12,15 +12,17 @@ import { OrderTitleInfo } from './OrderTitleInfo';
 interface OrderInfoProps extends WithPreloaderHOC {
 	order: Order | null;
 	includeContactInfo?: boolean;
+	title?: string;
 }
 
 export const OrderInfo: FC<OrderInfoProps> = ({
 	order,
 	includeContactInfo = true,
+	title = 'Детали бронирования',
 }) => {
 	return (
 		<OrderInfoContent>
-			<OrderTitleInfo order={order} />
+			<OrderTitleInfo order={order} title={title} />
 			<OrderTimeInfo order={order} />
 			<OrderResourcesInfo appointment={order?.appointment} />
 			<OrderNotesInfo order={order} />
