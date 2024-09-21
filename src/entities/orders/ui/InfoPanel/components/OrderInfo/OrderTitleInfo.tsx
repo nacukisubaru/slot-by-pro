@@ -10,7 +10,7 @@ interface OrderTitleInfoProps {
 	title?: string;
 }
 
-export const OrderTitleInfo: FC<OrderTitleInfoProps> = ({ 
+export const OrderTitleInfo: FC<OrderTitleInfoProps> = ({
 	order,
 	title = 'Детали бронирования',
 }) => {

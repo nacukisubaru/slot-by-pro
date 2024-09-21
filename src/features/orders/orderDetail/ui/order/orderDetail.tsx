@@ -15,8 +15,8 @@ import {
 	selectOrderVisitLoader,
 	useOrderInfo,
 } from 'entities/orders';
-import { OrderDetailButtons } from './orderDetailButtons';
-import { OrderDetailProps } from './types';
+import { OrderDetailButtons } from '../buttons/orderDetailButtons';
+import { OrderDetailProps } from '../types';
 import { PersonModalCard } from 'widgets/personModalCard';
 import { ModalProvider } from 'shared/ui/modal';
 import { OrderDetailHeader } from './orderDetailHeader';
@@ -31,7 +31,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	includeCloseButton = true,
 	orderIsVisit = false,
 	title,
-	infoTitle = 'Детали бронирования'
+	infoTitle = 'Детали бронирования',
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();

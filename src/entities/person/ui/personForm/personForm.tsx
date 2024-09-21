@@ -17,8 +17,7 @@ import { useModal } from 'shared/lib/modal';
 import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
 import { resetError } from 'entities/person';
-import { CustomError } from 'shared/api';
-import { isRejectedWithValue } from '@reduxjs/toolkit';
+import { PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
@@ -47,7 +46,7 @@ export const PersonForm = () => {
 		closeModal();
 	};
 
-	const submit = async (): Promise<CustomError | void> => {
+	const submit = async (): Promise<PayloadAction<unknown> | void> => {
 		if (person) {
 			const isValid = await trigger(['phone', 'name']);
 			if (isValid) {
@@ -63,12 +62,7 @@ export const PersonForm = () => {
 					}),
 				);
 
-				if (!isRejectedWithValue(result)) {
-					closeModal();
-				} else {
-					const errorPayload = result.payload as CustomError;
-					return errorPayload;
-				}
+				return result;
 			}
 		}
 	};
@@ -152,7 +146,10 @@ export const PersonForm = () => {
 
 			<div>
 				<Flex $justify="center" $direction="column" $gap="10px">
-					<ActionButtonWithFeedback onClick={submit}>
+					<ActionButtonWithFeedback
+						onClick={submit}
+						onSuccess={closeModal}
+					>
 						Сохранить
 					</ActionButtonWithFeedback>
 					<ButtonText color={'danger'} onClick={closeForm}>

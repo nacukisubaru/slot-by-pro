@@ -80,7 +80,7 @@ export const useCanvasHallmap = ({
 				updateLayout(stage),
 			);
 		};
-	}, [dispatch, createStage, updateLayout]);
+	}, [createStage, updateLayout]);
 
 	useEffect(() => {
 		if (mapInit) {

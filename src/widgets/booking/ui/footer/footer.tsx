@@ -23,7 +23,7 @@ import { getDateRangeFromToday } from 'shared/lib/datepicker';
 import { useLocation } from 'react-router-dom';
 import { BookingProps } from '../types';
 import { CustomError } from 'shared/api';
-import { isRejectedWithValue } from '@reduxjs/toolkit';
+import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { toast } from 'react-toastify';
@@ -81,7 +81,7 @@ export const Footer: FC<FooterProps> = ({
 		return result;
 	}, [bookingData, dispatch, isNewBooking]);
 
-	const book = async (): Promise<CustomError | void> => {
+	const book = async (): Promise<PayloadAction<unknown> | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
 		if (isValid) {
 			const result = await bookOrEdit();
@@ -91,8 +91,7 @@ export const Footer: FC<FooterProps> = ({
 			}
 
 			if (isRejectedWithValue(result)) {
-				const errorPayload = result.payload as CustomError;
-				return errorPayload;
+				return result;
 			}
 
 			if (responseStatus === 99) {
@@ -119,6 +118,7 @@ export const Footer: FC<FooterProps> = ({
 	useEffect(() => {
 		if (isConflict || !currentActive || !selectedResources.length) {
 			setDisable(true);
+			idempotencyKey.current = crypto.randomUUID();
 		} else {
 			setDisable(false);
 		}
