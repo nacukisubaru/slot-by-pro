@@ -6,6 +6,7 @@ import {
 	OrderBookingData,
 	OrdersByDateTimeParams,
 	OrdersResponce,
+	PostOrderResponce,
 } from './types';
 import { orders, ordersByDate, ordersDelayed } from './mock';
 
@@ -110,7 +111,7 @@ export const getOrderVisit = createAsyncThunk<
 });
 
 export const toStartVisitForOrder = createAsyncThunk<
-	OrdersResponce,
+	unknown,
 	{ id: number },
 	{ rejectValue: CustomError }
 >('toStartVisitForOrder', async (params, { rejectWithValue }) => {
@@ -125,7 +126,7 @@ export const toStartVisitForOrder = createAsyncThunk<
 });
 
 export const toEndVisitOrder = createAsyncThunk<
-	OrdersResponce,
+	unknown,
 	{ id: number },
 	{ rejectValue: CustomError }
 >('toEndVisitOrder', async (params, { rejectWithValue }) => {
@@ -140,7 +141,7 @@ export const toEndVisitOrder = createAsyncThunk<
 });
 
 export const toCancelBooking = createAsyncThunk<
-	OrdersResponce,
+	unknown,
 	{ id: number },
 	{ rejectValue: CustomError }
 >('toCancelBooking', async (params, { rejectWithValue }) => {
@@ -155,7 +156,7 @@ export const toCancelBooking = createAsyncThunk<
 });
 
 export const toWaitingList = createAsyncThunk<
-	OrdersResponce,
+	unknown,
 	{ id: number },
 	{ rejectValue: CustomError }
 >('toWaitingList', async (params, { rejectWithValue }) => {
@@ -170,7 +171,7 @@ export const toWaitingList = createAsyncThunk<
 });
 
 export const toBook = createAsyncThunk<
-	OrdersResponce,
+	PostOrderResponce,
 	OrderBookingData,
 	{ rejectValue: CustomError }
 >('toBook', async (params, { rejectWithValue }) => {
@@ -189,7 +190,7 @@ export const toBook = createAsyncThunk<
 });
 
 export const editBooking = createAsyncThunk<
-	OrdersResponce,
+	PostOrderResponce,
 	OrderBookingData,
 	{ rejectValue: CustomError }
 >('editBooking', async (params, { rejectWithValue }) => {

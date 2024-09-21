@@ -39,6 +39,10 @@ export interface OrdersByStatusParams {
 }
 
 export interface OrdersResponce {
+	results: Order[];
+}
+
+export interface PostOrderResponce {
 	order: Order[];
 	status: number;
 	errors: string;

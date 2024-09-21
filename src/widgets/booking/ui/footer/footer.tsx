@@ -16,7 +16,7 @@ import {
 	toWaitingList,
 	updateBookingId,
 } from 'entities/orders';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { useBookingSlots } from 'features/booking/slots';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
@@ -26,19 +26,24 @@ import { CustomError } from 'shared/api';
 import { isRejectedWithValue } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { selectGuestsTab } from 'entities/toolbar/guests';
 import { toast } from 'react-toastify';
 import { useModal } from 'shared/lib/modal';
 import { showError } from 'shared/lib/asyncActionFeedback';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
-export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking, toProhibitClose }) => {
+interface FooterProps extends BookingProps {
+	toProhibitClose: (isClose?: boolean) => void;
+}
+
+export const Footer: FC<FooterProps> = ({
+	fetchDataAfterBooking,
+	toProhibitClose,
+}) => {
 	const isConflict = useAppSelector(selectisConflict);
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const order = useAppSelector(selectOrderDetail);
-	const currentTab = useAppSelector(selectGuestsTab);
 	const dispatch = useAppDispatch();
 	const idempotencyKey = useRef(crypto.randomUUID());
 
@@ -61,9 +66,12 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking, toProhibitClos
 		);
 	};
 
-	const bookOrEdit = async () => {
+	const bookOrEdit = useCallback(async () => {
 		let result;
-		const prepareData = { ...bookingData, idempotencyKey: idempotencyKey.current };
+		const prepareData = {
+			...bookingData,
+			idempotencyKey: idempotencyKey.current,
+		};
 		if (isNewBooking) {
 			result = await dispatch(toBook(prepareData));
 		} else {
@@ -71,13 +79,13 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking, toProhibitClos
 		}
 
 		return result;
-	}
+	}, [bookingData, dispatch, isNewBooking]);
 
 	const book = async (): Promise<CustomError | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
 		if (isValid) {
-			const result = bookOrEdit();
-
+			const result = await bookOrEdit();
+			const responseStatus = result.payload?.status;
 			if (pathname === '/waiting-list') {
 				fetchDataAfterBooking?.();
 			}
@@ -87,11 +95,17 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking, toProhibitClos
 				return errorPayload;
 			}
 
-			const toastId = toast.success('Пожалуйста подождите завершения бронирования...',
-				{ autoClose: false });
-			setToastAwaitId(toastId);
-			setDisable(true);
-			toProhibitClose();
+			if (responseStatus === 99) {
+				onErrorBookingActions(result.payload.errors);
+			} else {
+				const toastId = toast.success(
+					'Пожалуйста подождите завершения бронирования...',
+					{ autoClose: false },
+				);
+				setToastAwaitId(toastId);
+				setDisable(true);
+				toProhibitClose();
+			}
 		}
 	};
 
@@ -117,48 +131,72 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking, toProhibitClos
 		}
 	}, [order, dispatch]);
 
-	const removeRestrictions = () => {
+	const removeRestrictions = useCallback(() => {
 		toProhibitClose(false);
 		setDisable(false);
-	}
+	}, [toProhibitClose]);
 
-	const handleBookingStatusCheck = async (intervalId: NodeJS.Timeout) => {
-		const result = await bookOrEdit();
+	const onSuccessBookingActions = useCallback(() => {
+		toast.success('Бронирование успешно завершено');
 
-		if (isRejectedWithValue(result)) {
-			showError(result.payload as CustomError);
-			removeRestrictions();
-			return;
+		if (pathname === '/') {
+			dispatch(
+				getOrdersByDateTime({
+					dt_start: bookingData.dt_start,
+					status: 'appointed',
+				}),
+			);
 		}
 
-		const responseStatus = result.payload?.status;
-		if (responseStatus) {
-			toast.dismiss(toastAwaitId);
-			if (responseStatus === 1) {
-				toast.success('Бронирование успешно завершено');
+		closeModal();
+	}, [bookingData, closeModal, dispatch, pathname]);
 
-				if (pathname === '/' && currentTab === 'Ожидание') {
-					dispatch(
-						getOrdersByDateTime({
-							dt_start: bookingData.dt_start,
-							status: 'appointed',
-						}),
-					);
+	const onErrorBookingActions = useCallback(
+		(errors: string) => {
+			removeRestrictions();
+			toast.error(`Ошибка бронирования. ${errors}`);
+
+			dispatch(
+				getResourcesFree({
+					duration: bookingData.duration,
+					dt_requested_start: bookingData.dt_start,
+				}),
+			);
+		},
+		[bookingData, dispatch, removeRestrictions],
+	);
+
+	const handleBookingStatusCheck = useCallback(
+		async (intervalId: NodeJS.Timeout) => {
+			const result = await bookOrEdit();
+
+			if (isRejectedWithValue(result)) {
+				showError(result.payload as CustomError);
+				removeRestrictions();
+				return;
+			}
+
+			const responseStatus = result.payload?.status;
+			if (responseStatus) {
+				toast.dismiss(toastAwaitId);
+				if (responseStatus === 1) {
+					onSuccessBookingActions();
+				} else if (responseStatus === 99) {
+					onErrorBookingActions(result.payload?.errors);
 				}
 
-				closeModal();
-			} else if (responseStatus === 99) {
-				removeRestrictions();
-				toast.error(`Ошибка бронирования. ${result.payload?.errors}`);
-
-				dispatch(getResourcesFree({
-					duration: bookingData.duration,
-					dt_requested_start: bookingData.dt_start
-				}));
+				clearInterval(intervalId);
+				setToastAwaitId(0);
 			}
-			clearInterval(intervalId);
-		}
-	};
+		},
+		[
+			toastAwaitId,
+			bookOrEdit,
+			removeRestrictions,
+			onSuccessBookingActions,
+			onErrorBookingActions,
+		],
+	);
 
 	useEffect(() => {
 		if (toastAwaitId) {
@@ -168,7 +206,7 @@ export const Footer: FC<BookingProps> = ({ fetchDataAfterBooking, toProhibitClos
 
 			return () => clearInterval(intervalId);
 		}
-	}, [toastAwaitId]);
+	}, [toastAwaitId, handleBookingStatusCheck]);
 
 	return (
 		<Container>

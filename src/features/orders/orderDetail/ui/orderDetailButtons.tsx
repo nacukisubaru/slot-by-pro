@@ -4,8 +4,8 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import {
 	getOrdersByDateTime,
+	getOrdersByVisit,
 	getWaitingOrders,
-	Status,
 	toCancelBooking,
 	toEndVisitOrder,
 	toStartVisitForOrder,
@@ -21,7 +21,6 @@ import { isRejectedWithValue } from '@reduxjs/toolkit';
 import { CustomError } from 'shared/api';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { OrdersByDateTimeParams } from 'entities/orders';
 import { OrderDetailCancelConfirm } from './orderDetailCancelConfirm';
 import { ModalProvider } from 'shared/ui/modal';
 
@@ -65,18 +64,15 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 		}
 	};
 
-	const closeAndGetList = (status: Status = 'appointed') => {
-		close();
+	const closeAndGetList = async () => {
+		await close();
 		if (selectedTimeslot) {
-			const params: OrdersByDateTimeParams = {
-				status,
-			};
-
-			if (status !== 'visit_started') {
-				params.dt_start = selectedTimeslot.dt_start;
-			}
-
-			dispatch(getOrdersByDateTime(params));
+			dispatch(
+				getOrdersByDateTime({
+					status: 'appointed',
+					dt_start: selectedTimeslot.dt_start,
+				}),
+			);
 		}
 	};
 
@@ -94,7 +90,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 		if (isRejectedWithValue(actionResult)) {
 			return actionResult.payload;
 		}
-		closeAndGetList();
+		//closeAndGetList();
 		dispatch(getWaitingOrders(getDateParams()));
 	};
 
@@ -135,10 +131,10 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 		}
 
 		if (order?.status === 'visit_started') {
-			closeAndGetList('visit_started');
-		} else {
-			close();
+			dispatch(getOrdersByVisit({}));
 		}
+
+		close();
 	};
 
 	return (

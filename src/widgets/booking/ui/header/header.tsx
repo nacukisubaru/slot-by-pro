@@ -23,9 +23,7 @@ interface HeaderProps {
 	prohibitToClose: boolean;
 }
 
-export const Header: FC<HeaderProps> = ({
-	prohibitToClose
-}) => {
+export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	const { closeModal } = useModal();
 	const {
 		setOpenPersonBook,
@@ -59,7 +57,7 @@ export const Header: FC<HeaderProps> = ({
 		if (prohibitToClose) {
 			return;
 		}
-		
+
 		closeModal();
 		orderInfo?.close();
 		dispatch(resetBookingData());

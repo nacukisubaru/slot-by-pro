@@ -1,5 +1,5 @@
-import { toast } from "react-toastify";
-import { CustomError } from "shared/api";
+import { toast } from 'react-toastify';
+import { CustomError } from 'shared/api';
 
 export const showError = (error: CustomError) => {
 	if (error) {

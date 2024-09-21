@@ -26,9 +26,9 @@ export const BookingPanel: FC<BookingProps> = props => {
 	const [prohibitToClose, setProhibitToClose] = useState(false);
 	const { resetPersonAfterClose } = props;
 
-	const toProhibitClose = (isClose: boolean = true) =>{
+	const toProhibitClose = (isClose: boolean = true) => {
 		setProhibitToClose(isClose);
-	}
+	};
 
 	return (
 		<Panel height={'97vh'}>

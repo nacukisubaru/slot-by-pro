@@ -252,7 +252,6 @@ export const ordersSlice = createSlice({
 				(state, action: PayloadAction<OrdersResponce>) => {
 					state.loading = false;
 					state.ordersByVisit = action.payload.results;
-					state.orders = action.payload.results;
 					state.error = null;
 				},
 			)

@@ -49,13 +49,8 @@ export const Guests = () => {
 			case 'Опаздывают':
 				dispatch(getOrdersDelayed({}));
 				break;
-			case 'Ожидание':
-				break;
 			case 'Зал':
 				dispatch(getOrdersByVisit({}));
-				break;
-			default:
-				dispatch(getOrdersDelayed({}));
 				break;
 		}
 	};

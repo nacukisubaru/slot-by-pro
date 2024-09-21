@@ -1,9 +1,8 @@
 import { FC, useCallback, useEffect, useState } from 'react';
-import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import { useAppSelector } from 'shared/lib/store';
 import { Place } from '../model/types';
 import { Container } from './styles';
 import { PlacesItem } from './placesItem';
-import { getPlaces } from '../model/placesThunk';
 import { selectPlaces } from '../model/selectors';
 import { Game } from 'shared/lib/core';
 
@@ -12,22 +11,9 @@ interface PlacesNavigationProps {
 	sendRequestToGetPlaces?: boolean;
 }
 
-export const PlacesNavigation: FC<PlacesNavigationProps> = ({
-	hallmap,
-	sendRequestToGetPlaces = true,
-}) => {
+export const PlacesNavigation: FC<PlacesNavigationProps> = ({ hallmap }) => {
 	const places = useAppSelector(selectPlaces);
-	const dispatch = useAppDispatch();
 	const [selectedItem, setSelectedItem] = useState<number>(1);
-	const [isPlacesInit, setPlacesInit] = useState(false);
-
-	useEffect(() => {
-		if (isPlacesInit && sendRequestToGetPlaces) {
-			dispatch(getPlaces());
-		}
-
-		setPlacesInit(true);
-	}, [isPlacesInit, sendRequestToGetPlaces, dispatch]);
 
 	const selectPlaceHandler = (placeId: number) => {
 		setSelectedItem(placeId);
