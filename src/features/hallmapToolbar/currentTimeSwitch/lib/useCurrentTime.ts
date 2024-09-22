@@ -1,6 +1,5 @@
 import { getOrdersByDateTime } from 'entities/orders';
 import {
-	findTimeslotIndexByMinutesRange,
 	getTimeslotByHours,
 	getTimeslotByMinutesRange,
 	isCurrentDateSlotDate,
@@ -120,17 +119,16 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 			const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
 			if (openedTimeslots) {
 				const day = new Date();
-				const findedSlotsIndex = findTimeslotIndexByMinutesRange(
+				const findedSlot = getTimeslotByMinutesRange(
 					openedTimeslots,
 					day,
 				);
-				if (findedSlotsIndex) {
-					const slot = openedTimeslots[findedSlotsIndex];
-					const dt_start = slot.dt_start;
-					if (!slot.selected) {
+				if (findedSlot) {
+					const dt_start = findedSlot.dt_start;
+					if (!findedSlot.selected) {
 						dispatch(
 							toSelectTimeslot({
-								slot: { ...slot, is_open: true },
+								slot: { ...findedSlot, is_open: true },
 							}),
 						);
 						if (dt_start && currentTab !== 'Ожидание') {
