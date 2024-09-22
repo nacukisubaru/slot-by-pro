@@ -183,12 +183,12 @@ class ImageStatus {
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
 		
 		guestNameNode.absolutePosition(tableAbsolutePosition);
-		guestNameNode.x(this.getTableCenter().x - (textWidth / 2))
 		
 		if(isCircle){
 			guestNameNode.x(-(textWidth / 2))
 			guestNameNode.y(-(this.tableShapeNode.radius() + 21))
 		} else {
+			guestNameNode.x(this.getTableCenter().x - (textWidth / 2))
 			guestNameNode.y(guestNameNode.y() - 21);
 		}
 	}
