@@ -397,6 +397,10 @@ export class SandboxGame {
 		t4.setBooked(4);
 		t4.setGuestName('Sergey')
 
+		t5.setStatus(STATUSES.WAITING);
+		t5.setBooked(4);
+		t5.setGuestName('Sergey')
+
 		t71.setGuestName('Sergey')
 		t8.setGuestName('Sergey')
 
@@ -413,6 +417,18 @@ export class SandboxGame {
 		t12.setStatus(STATUSES.WAITING);
 		t12.setBooked(4);
 		t12.setGuestName('Sergey')
+
+		t13.setStatus(STATUSES.WAITING);
+		t13.setBooked(4);
+		t13.setGuestName('Sergey')
+
+		t17.setStatus(STATUSES.WAITING);
+		t17.setBooked(4);
+		t17.setGuestName('Sergey')
+
+		t21.setStatus(STATUSES.WAITING);
+		t21.setBooked(4);
+		t21.setGuestName('Sergey')
 	}
 
 

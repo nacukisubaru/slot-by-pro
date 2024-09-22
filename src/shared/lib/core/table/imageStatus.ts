@@ -77,7 +77,7 @@ class ImageStatus {
 			y: 1,
 			text: `${number}`,
 			fontSize: 12,
-			fontFamily: 'Open Sans',
+			fontFamily: FONT.SUBFACE,
 			fill: 'black',
 			fontStyle: '600',
 			name: 'booked',
@@ -100,8 +100,8 @@ class ImageStatus {
 			x: 0,
 			y: 0,
 			image: assets.iconClock,
-			width: 10,
-			height: 10,
+			width: 12,
+			height: 12,
 		});
   
 		icon.x(this.getTableCenter().x - icon.width() / 2);
@@ -140,24 +140,33 @@ class ImageStatus {
 		const tableShape = this.tableShapeNode;
         const tableWidth = tableShape.width();
         const tableHeight = tableShape.height();
+		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
+
+		let res = {x: 0, y: 0};
+
+		if(isCircle){
+			res.x = 0;
+			res.y = 0;
+		} else {
+			res.x = tableShape.x() + (tableWidth / 2);
+            res.y = tableShape.y() + (tableHeight / 2);
+		}
         
-        return {
-            x: tableShape.x() + (tableWidth / 2),
-            y: tableShape.y() + (tableHeight / 2),
-        }
+        return res;
 	}
 
 	private updatePositions(){
 		const icon = this.iconNode;
 		const booked = this.bookedNode;
-		const iconX = (this.getTableCenter().x - icon.width() / 2) - 8;
+		const iconX = (this.getTableCenter().x - icon.width() / 2) - 5;
 		const bookedAndIconShow = this.isIconVisible && this.options.booked > 0;
 		const bookedOrIconShow = this.isIconVisible || this.options.booked > 0;
+
 
 		if(bookedAndIconShow){
 			icon.x(iconX);
 			icon.y(this.getTableCenter().y - (icon.height() / 2) + 15);
-			booked.x(iconX + booked.width() - 3);
+			booked.x(iconX + booked.width() - 5);
 			return;
 		} 
 		if (bookedOrIconShow){
@@ -174,16 +183,12 @@ class ImageStatus {
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
 		
 		guestNameNode.absolutePosition(tableAbsolutePosition);
+		guestNameNode.x(this.getTableCenter().x - (textWidth / 2))
 		
 		if(isCircle){
-			console.log(this.tableShapeNode);
-			const tableRadius = this.tableShapeNode.radius()
-			guestNameNode.x(guestNameNode.x() - (textWidth / 2));
-			// console.log(guestNameNode.y());
-			guestNameNode.y(guestNameNode.y());
+			guestNameNode.x(-(textWidth / 2))
+			guestNameNode.y(-(this.tableShapeNode.radius() + 21))
 		} else {
-			const width = this.tableShapeNode.width();
-			guestNameNode.x(guestNameNode.x() + (width / 2) - (textWidth / 2))
 			guestNameNode.y(guestNameNode.y() - 21);
 		}
 	}
@@ -231,10 +236,6 @@ class ImageStatus {
 		this.guestNameNode.text(name);
 		this.updateGuestNamePosition();
 		this.guestNameNode.show();
-		
-		if(posY){
-			this.guestNameNode.y(posY)
-		}
 	}
 }
 

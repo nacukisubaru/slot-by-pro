@@ -24,9 +24,7 @@ export default class Controls {
 	}
 
 	initialize(tables: Table[]){
-		this.tables = tables;
-
-		
+		this.tables = tables;	
 	}
 
 	scaling(e: any) {
