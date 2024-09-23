@@ -82,6 +82,15 @@ export const PersonBook = () => {
 					isLoading={isLoadingGeneral}
 					isLoadingBottom={isLoading}
 					error={error}
+					gridSettings={{
+						columnSize: 3,
+						trackSize: 3
+					}}
+					specificColumnSizes={[
+						{ index: 1, size: 2 },
+						{ index: 2, size: 2 },
+						{ index: 3, size: 3 },
+					]}
 				/>
 			</Content>
 		</BasicCard>
