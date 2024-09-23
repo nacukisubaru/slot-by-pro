@@ -43,7 +43,7 @@ export const PersonForm = () => {
 	const [selectedTags, setSelectedTags] = useState<string[] | []>(
 		person?.tags || [],
 	);
-	const {pathname} = useLocation();
+	const { pathname } = useLocation();
 	const closeForm = () => {
 		dispatch(resetError());
 		closeModal();
@@ -66,9 +66,11 @@ export const PersonForm = () => {
 				);
 
 				if (orderDetail && pathname !== '/contact-book') {
-					dispatch(getOrder({
-						id: orderDetail.id
-					}));
+					dispatch(
+						getOrder({
+							id: orderDetail.id,
+						}),
+					);
 				}
 
 				return result;

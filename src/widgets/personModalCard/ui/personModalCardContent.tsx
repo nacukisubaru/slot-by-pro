@@ -43,7 +43,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 		} else {
 			openBook();
 		}
-	}
+	};
 
 	return (
 		<>

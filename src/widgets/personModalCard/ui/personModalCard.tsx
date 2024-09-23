@@ -80,6 +80,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 						чтобы вы смогли увидеть полную информацию"
 					orderIsVisit={true}
 					fetchDataAfterBooking={false}
+					softDesign={true}
 				>
 					<PersonModalContent
 						isLoading={isLoading}

@@ -11,11 +11,15 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 	includeCloseButton,
 	includePenButton,
 	title,
+	roundedBorders = false,
 	open,
 	close,
 }) => {
 	return (
-		<TopButtonsContainer $colorVariant={'default'}>
+		<TopButtonsContainer
+			$colorVariant={'default'}
+			$roundedBorders={roundedBorders}
+		>
 			<div>
 				{typeof title === 'string' ? (
 					<Typography colorVariant={'main'}>{title}</Typography>

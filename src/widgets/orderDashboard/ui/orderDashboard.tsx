@@ -21,6 +21,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	fetchDataAfterBooking = true,
 	orderDetailTitle,
 	orderDetailInfoTitle,
+	softDesign = false,
 }) => {
 	const paginationFilter = usePaginationFilter();
 
@@ -47,6 +48,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 					orderIsVisit={orderIsVisit}
 					title={orderDetailTitle}
 					infoTitle={orderDetailInfoTitle}
+					softDesign={softDesign}
 				/>
 				<OrderPlaceHolder placeholder={placeholder} />
 			</Container>

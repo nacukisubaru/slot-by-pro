@@ -6,7 +6,6 @@ import { usePerson } from 'entities/person';
 import { unmaskPhone } from 'shared/lib/string';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import {
-	selectPerson,
 	selectPersonBookList,
 } from 'entities/person/model/selector';
 import {
@@ -86,7 +85,7 @@ export const useBookingClientForm = () => {
 		if (searchMode === 'searchByPhone') {
 			if (persons.length && filters.search?.length > 5) {
 				setOpenPersonBook(true);
-			} else if ( filters.search?.length < 5) {
+			} else if (filters.search?.length < 5) {
 				setOpenPersonBook(false);
 			}
 		}

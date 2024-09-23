@@ -39,7 +39,6 @@ export const BookingSystem: FC<BookingProps> = props => {
 				/>
 			</FlexContainer>
 			<BookingPanel {...props} />
-			
 		</PaginationFilterProvider>
 	);
 };

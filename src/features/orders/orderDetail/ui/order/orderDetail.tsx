@@ -20,6 +20,7 @@ import { OrderDetailProps } from '../types';
 import { PersonModalCard } from 'widgets/personModalCard';
 import { ModalProvider } from 'shared/ui/modal';
 import { OrderDetailHeader } from './orderDetailHeader';
+import { MAIN_BG_COLOR } from 'shared/consts';
 
 export const OrderDetail: FC<OrderDetailProps> = ({
 	goToBookingBtn = false,
@@ -32,6 +33,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	orderIsVisit = false,
 	title,
 	infoTitle = 'Детали бронирования',
+	softDesign = false,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
@@ -78,6 +80,8 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 				mediaHeight={true}
 				maxHeight={maxHeightPanel}
 				includePadding={false}
+				background={softDesign ? MAIN_BG_COLOR : undefined}
+				roundedBorders={softDesign}
 			>
 				<OrderDetailHeader
 					includeCloseButton={includeCloseButton}
@@ -85,6 +89,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					open={openModal}
 					close={close}
 					title={title}
+					roundedBorders={softDesign}
 				/>
 
 				<OrderInfoWithLoader

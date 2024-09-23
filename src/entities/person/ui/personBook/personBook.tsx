@@ -84,7 +84,7 @@ export const PersonBook = () => {
 					error={error}
 					gridSettings={{
 						columnSize: 3,
-						trackSize: 3
+						trackSize: 3,
 					}}
 					specificColumnSizes={[
 						{ index: 1, size: 2 },
