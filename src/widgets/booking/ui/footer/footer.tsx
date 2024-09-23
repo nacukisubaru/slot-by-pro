@@ -179,15 +179,16 @@ export const Footer: FC<FooterProps> = ({
 			const responseStatus = result.payload?.status;
 			if (responseStatus) {
 				toast.dismiss(toastAwaitId);
+				clearInterval(intervalId);
+				setToastAwaitId(0);
+
 				if (responseStatus === 1) {
 					onSuccessBookingActions();
 				} else if (responseStatus === 99) {
 					onErrorBookingActions(result.payload?.errors);
 				}
-
-				clearInterval(intervalId);
-				setToastAwaitId(0);
 			}
+			
 		},
 		[
 			toastAwaitId,
@@ -202,7 +203,7 @@ export const Footer: FC<FooterProps> = ({
 		if (toastAwaitId) {
 			const intervalId = setInterval(async () => {
 				await handleBookingStatusCheck(intervalId);
-			}, 1000);
+			}, 5000);
 
 			return () => clearInterval(intervalId);
 		}
