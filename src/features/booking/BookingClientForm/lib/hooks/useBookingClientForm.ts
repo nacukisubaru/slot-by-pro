@@ -86,7 +86,7 @@ export const useBookingClientForm = () => {
 		if (searchMode === 'searchByPhone') {
 			if (persons.length && filters.search?.length > 5) {
 				setOpenPersonBook(true);
-			} else {
+			} else if ( filters.search?.length < 5) {
 				setOpenPersonBook(false);
 			}
 		}

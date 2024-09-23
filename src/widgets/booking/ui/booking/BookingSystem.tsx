@@ -29,16 +29,17 @@ export const BookingSystem: FC<BookingProps> = props => {
 			<ModalProvider>
 				<PersonBook />
 				<PersonModalCard onBooking={selectPersonAndBook} />
-				<FlexContainer $show={!isOpenPersonBook}>
-					<ResourcesPanel />
-					<HallmapManager
-						hallmapId="hallmap-modal"
-						hallmapContainerId="hallmap-modal-container"
-						mode="select"
-					/>
-				</FlexContainer>
-				<BookingPanel {...props} />
 			</ModalProvider>
+			<FlexContainer $show={!isOpenPersonBook}>
+				<ResourcesPanel />
+				<HallmapManager
+					hallmapId="hallmap-modal"
+					hallmapContainerId="hallmap-modal-container"
+					mode="select"
+				/>
+			</FlexContainer>
+			<BookingPanel {...props} />
+			
 		</PaginationFilterProvider>
 	);
 };
