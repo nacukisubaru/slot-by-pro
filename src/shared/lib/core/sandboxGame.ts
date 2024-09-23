@@ -384,14 +384,17 @@ export class SandboxGame {
 		t1.setStatus(STATUSES.FREE);
 		t1.setBooked(4);
 		t1.setGuestName('ALLLA')
+		t1.setDiagram('visit', .5);
 		
 		t2.setStatus(STATUSES.BUSY);
 		t2.setBooked(4);
 		t2.setGuestName('ALLLA')
+		t2.setDiagram('delay', .6);
 		
 		t3.setStatus(STATUSES.DELAY);
 		t3.setBooked(4);
 		t3.setGuestName('ALLLA')
+		t3.setDiagram('exceeding', .4);
 		
 		t4.setStatus(STATUSES.WAITING);
 		t4.setBooked(4);
@@ -400,6 +403,7 @@ export class SandboxGame {
 		t5.setStatus(STATUSES.WAITING);
 		t5.setBooked(4);
 		t5.setGuestName('Sergey')
+		t5.setDiagram('exceeding', .4);
 
 		t71.setGuestName('Sergey')
 		t8.setGuestName('Sergey')

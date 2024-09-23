@@ -167,6 +167,8 @@ class ImageStatus {
 		arcFront.y(this.getTableCenter().y);
 		arcBack.x(this.getTableCenter().x);
 		arcBack.y(this.getTableCenter().y);
+		arcFront.rotate(-90);
+		arcBack.rotate(-90);
 		
 		this.diagramNode = group;
 		

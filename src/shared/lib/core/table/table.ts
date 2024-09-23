@@ -377,17 +377,17 @@ export class Table{
 			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
 		}
 		if(status == STATUSES.WAITING){
-			this.changeAppearence(COLORS.TABLE.WAITING.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
 			this.setIcon('iconPerson');
 		}
 		if(status == STATUSES.DELAY){
-			this.changeAppearence(COLORS.TABLE.DELAY.BG2, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
 		}
 		if(status == STATUSES.BUSY){
-			this.changeAppearence(COLORS.TABLE.BUSY.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
 		}
 		if(status == STATUSES.ENDING){
-			this.changeAppearence(COLORS.TABLE.ENDING.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
 			this.setIcon('iconTimer');
 		}
 	}
