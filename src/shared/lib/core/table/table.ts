@@ -360,6 +360,10 @@ export class Table{
 		this.isSelectable = state;
 	}
 
+	setDiagram(state: string, progress: number){
+		this.imageStatus.setDiagram(state, progress);
+	}
+
 	setStatus(status: string){
 		this.status = status;
 

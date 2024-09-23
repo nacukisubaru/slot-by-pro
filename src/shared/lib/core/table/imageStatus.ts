@@ -1,6 +1,6 @@
 import Konva from "konva";
 import { assets } from "../game";
-import { FONT } from "../constants";
+import { COLORS, DIAGRAM_STATE, FONT } from "../constants";
 
 class ImageStatus {
 	options: any = {
@@ -15,6 +15,8 @@ class ImageStatus {
 	bookedNode: any;
 	iconNode: any;
 	guestNameNode: any;
+	diagramNode: any;
+
 	private tableShapeNode: any;
 	
 	private isIconVisible = false; 
@@ -24,12 +26,14 @@ class ImageStatus {
 		this.options = options;
 		this.tableShapeNode = tableShapeNode;
 
+		this.initDiagram();
+		this.setDiagram('free', 0);
 		this.initName(this.options.name);
 		this.initGuestName(this.options.guestName);
 		this.initBooked(this.options.booked);
 		this.initIcon(this.options.soon);
-
 		// this.updatePositions();
+		
 	}
 
 	private initName(name: string){
@@ -136,6 +140,42 @@ class ImageStatus {
 		this.element.add(guestName);
 	}
 
+	private initDiagram(){
+		const group = new Konva.Group();
+		const arcFront = new Konva.Arc({
+			innerRadius: 0,
+			outerRadius: 23,
+			angle: 360,
+			fill: COLORS.DIAGRAM.EXCEEDING,
+			stroke: 'white',
+			strokeWidth: 0,
+			name: 'arcFront',
+		});
+		
+		const arcBack = new Konva.Arc({
+			innerRadius: 0,
+			outerRadius: 23,
+			angle: 360,
+			fill: COLORS.DIAGRAM.DELAY,
+			stroke: 'white',
+			strokeWidth: 0,
+			name: 'arcBack',
+		});
+
+		
+		arcFront.x(this.getTableCenter().x);
+		arcFront.y(this.getTableCenter().y);
+		arcBack.x(this.getTableCenter().x);
+		arcBack.y(this.getTableCenter().y);
+		
+		this.diagramNode = group;
+		
+		group.add(arcBack);
+		group.add(arcFront);
+		this.element.add(group);
+
+	}
+
 	private getTableCenter(){
 		const tableShape = this.tableShapeNode;
         const tableWidth = tableShape.width();
@@ -224,6 +264,44 @@ class ImageStatus {
 		this.isIconVisible = true;
 		this.updatePositions();
 		this.iconNode.show();
+	}
+
+	setDiagram(state: string, progress: number){
+		const arcFront = this.diagramNode.find('.arcFront')[0];
+		const arcBack = this.diagramNode.find('.arcBack')[0];
+		const hasCorrectState = Object.keys(DIAGRAM_STATE).some(s => s.toLocaleLowerCase() == state);
+
+		if(!hasCorrectState){
+			throw new Error(`Invalid diagram state: ${state}`);
+			return;
+		};
+
+		if(state == DIAGRAM_STATE.FREE){
+            arcFront.hide();
+            arcBack.hide();
+            return;
+        }
+
+		if(progress < 0 || progress > 1){
+            throw new Error(`Invalid diagram progress: ${progress}`);
+            return;
+        };
+
+		if(state == 'exceeding'){
+            arcFront.angle(360 * progress);
+			arcFront.show();
+            arcFront.fill(COLORS.DIAGRAM.EXCEEDING);
+			
+			arcBack.show();
+            arcBack.angle(360);
+            arcBack.fill(COLORS.DIAGRAM.VISIT);
+            return;
+		}
+
+		arcBack.show();
+		arcFront.hide();
+		arcBack.angle(progress * 360);
+		arcBack.fill(DIAGRAM_STATE[state.toLocaleUpperCase()]);
 	}
 
 	setGuestName(name: string, posY?: number){

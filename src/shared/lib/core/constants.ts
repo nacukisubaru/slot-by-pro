@@ -83,7 +83,19 @@ const COLORS = {
 		ENDING: {
 			BG: '#F4A99A',
 		}
+	},
+	DIAGRAM: {
+		DELAY: '#F75D61',
+		VISIT: '#FFB36C',
+		EXCEEDING: '#B7CFFF'
 	}
+}
+
+export const DIAGRAM_STATE = {
+    DELAY: COLORS.DIAGRAM.DELAY,
+    VISIT: COLORS.DIAGRAM.VISIT,
+    EXCEEDING: COLORS.DIAGRAM.EXCEEDING,
+	FREE: '',
 }
 
 const STATUSES = {
