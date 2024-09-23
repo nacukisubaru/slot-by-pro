@@ -44,7 +44,10 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 				(orders.length && orders[0].person.id !== person.id) ||
 				!orders.length
 			) {
-				dispatch(getOrdersByPerson({ person: person.id }));
+				dispatch(getOrdersByPerson({ 
+					person: person.id, 
+					ordering: '-dt_start' 
+				}));
 			}
 			personModalCardIsLoaded.current = true;
 		}
