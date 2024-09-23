@@ -20,6 +20,8 @@ import { resetError } from 'entities/person';
 import { PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+import { getOrder, selectOrderDetail } from 'entities/orders';
+import { useLocation } from 'react-router-dom';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
@@ -35,12 +37,13 @@ export const PersonForm = () => {
 	const registerWithMask = useHookFormMask(register);
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const person = useAppSelector(selectPerson);
+	const orderDetail = useAppSelector(selectOrderDetail);
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
 	const [selectedTags, setSelectedTags] = useState<string[] | []>(
 		person?.tags || [],
 	);
-
+	const {pathname} = useLocation();
 	const closeForm = () => {
 		dispatch(resetError());
 		closeModal();
@@ -61,6 +64,12 @@ export const PersonForm = () => {
 						},
 					}),
 				);
+
+				if (orderDetail && pathname !== '/contact-book') {
+					dispatch(getOrder({
+						id: orderDetail.id
+					}));
+				}
 
 				return result;
 			}
