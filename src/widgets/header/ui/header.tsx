@@ -25,11 +25,16 @@ import {
 	selectWaitingOrders,
 } from 'entities/orders';
 import { resetPersonDetail } from 'entities/person';
+import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
+import { selectTimeslots } from 'entities/toolbar/timeslots';
+
+const ButtonWithLoader = withAsyncActionFeedback(ButtonContained, false, true);
 
 export const Header = () => {
 	const { openModal } = useModal();
 	const dispatch = useAppDispatch();
 	const orders = useAppSelector(selectWaitingOrders);
+	const timeslots = useAppSelector(selectTimeslots);
 
 	const toBooking = async () => {
 		await dispatch(resetBookingData());
@@ -75,9 +80,13 @@ export const Header = () => {
 			</Column>
 			<Search />
 			<Column>
-				<ButtonContained onClick={toBooking} padding="8px 30px">
+				<ButtonWithLoader 
+					onClick={toBooking} 
+					padding="8px 30px"
+					disablePreloader={timeslots.length ? true : false}
+				>
 					Забронировать
-				</ButtonContained>
+				</ButtonWithLoader>
 			</Column>
 
 			<Column>

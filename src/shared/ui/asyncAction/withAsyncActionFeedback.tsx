@@ -1,4 +1,4 @@
-import { FC, ReactNode, useState } from 'react';
+import { FC, ReactNode, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Preloader } from 'shared/ui/spinner';
 import { Flex } from 'shared/ui/flex';
@@ -15,15 +15,17 @@ interface WithFeedbackProps extends ButtonContainedProps {
 	children: ReactNode;
 	disableSuccessToast?: boolean;
 	onSuccess?: () => void;
+	disablePreloader?: boolean;
 }
 
 export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 	WrappedComponent: FC<ButtonContainedProps> = ButtonContained,
 	disableSuccessToast = false,
+	onlyPreloader = false,
 ) => {
 	return (props: Omit<P, keyof WithFeedbackProps> & WithFeedbackProps) => {
-		const [showPreloader, setShowPreloader] = useState(false);
-		const { onClick, onSuccess, children, ...rest } = props as P;
+		const [showPreloader, setShowPreloader] = useState(onlyPreloader);
+		const { onClick, onSuccess, disablePreloader, children, ...rest } = props as P;
 
 		const submitAction = async () => {
 			if (onClick) {
@@ -41,6 +43,12 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 			}
 		};
 
+		useEffect(() => {
+			if (disablePreloader) {
+				setShowPreloader(false);
+			}
+		}, [disablePreloader]);
+
 		return (
 			<>
 				{showPreloader ? (
@@ -55,7 +63,7 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 						</Flex>
 					</WrappedComponent>
 				) : (
-					<WrappedComponent {...(rest as P)} onClick={submitAction}>
+					<WrappedComponent {...(rest as P)} onClick={onlyPreloader ? onClick : submitAction}>
 						{children}
 					</WrappedComponent>
 				)}
