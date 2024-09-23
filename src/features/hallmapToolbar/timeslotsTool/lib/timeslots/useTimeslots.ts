@@ -56,7 +56,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 			dispatch(openSlots({ hours }));
 			dispatch(
 				toSelectTimeslot({
-					slot: { ...timeslotItem[0], is_open: true },
+					slot: timeslotItem[0],
 				}),
 			);
 			if (currentTab !== 'Ожидание') {
@@ -118,7 +118,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	};
 
 	const selectSlot = (slot: TimeslotMapItem) => {
-		dispatch(toSelectTimeslot({ slot }));
+		dispatch(toSelectTimeslot({ slot, resetIfSlotMatches: true }));
 		if (currentTab !== 'Ожидание') {
 			dispatch(
 				getOrdersByDateTime({

@@ -44,7 +44,6 @@ export const Timebar: FC = () => {
 							toSelectTimeslot({
 								slot: {
 									...prevSlots[prevSlots.length - 1],
-									is_open: true,
 								},
 							}),
 						);
@@ -60,7 +59,6 @@ export const Timebar: FC = () => {
 					toSelectTimeslot({
 						slot: {
 							...slots[selectedSlotIndex - 1],
-							is_open: true,
 						},
 					}),
 				);
@@ -89,7 +87,7 @@ export const Timebar: FC = () => {
 						const nextSlots = timeslots[slotIndex][1];
 						dispatch(
 							toSelectTimeslot({
-								slot: { ...nextSlots[0], is_open: true },
+								slot: { ...nextSlots[0] },
 							}),
 						);
 					}
@@ -104,7 +102,6 @@ export const Timebar: FC = () => {
 					toSelectTimeslot({
 						slot: {
 							...slots[selectedSlotIndex + 1],
-							is_open: true,
 						},
 					}),
 				);

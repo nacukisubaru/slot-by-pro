@@ -3,7 +3,12 @@ import { SlotButton } from 'shared/ui/buttons/slotButton/slotButton';
 import { TimeslotMapItem, TimeslotsMap } from '../../model/types';
 import { Container, Timeslot } from './styles';
 import { formatTime } from 'shared/lib/time';
-import { isCurrentDateSlotDate, scrollToSlot } from '../..';
+import {
+	isCurrentDateSlotDate,
+	scrollToSlot,
+	selectSelectedTimeslot,
+} from '../..';
+import { useAppSelector } from 'shared/lib/store';
 
 interface TimeslotsListProps {
 	time: string;
@@ -20,6 +25,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({
 	closeSlotsList,
 	selectSlot,
 }) => {
+	const selectedSlot = useAppSelector(selectSelectedTimeslot);
 	useEffect(() => {
 		if (time && slots.length) {
 			const formattedTime = formatTime({ byUtc: false });
@@ -57,7 +63,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({
 					<SlotButton
 						key={slot.dt_start}
 						isOpen={slot.is_open}
-						isSelected={slot.selected}
+						isSelected={slot.dt_start === selectedSlot?.dt_start}
 						color={slot.color}
 						onClick={() => {
 							selectSlot(slot);

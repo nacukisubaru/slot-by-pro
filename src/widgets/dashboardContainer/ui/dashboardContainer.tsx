@@ -1,7 +1,6 @@
 import { Header } from 'widgets/header';
 import { FC, ReactNode, useCallback, useEffect, useRef } from 'react';
 import { useAppDispatch } from 'shared/lib/store';
-import { authorize } from 'entities/user/auth';
 import { ModalProvider } from 'shared/ui/modal';
 import { getWaitingOrders } from 'entities/orders';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
@@ -30,12 +29,6 @@ export const DashboardContainer: FC<DashboardContainer> = ({ children }) => {
 			);
 		}
 	}, [pathname, dispatch]);
-
-	useEffect(() => {
-		if (!localStorage.getItem('access')) {
-			dispatch(authorize({ username: 'admin', password: 'admin' }));
-		}
-	}, [dispatch]);
 
 	useEffect(() => {
 		if (!isWaitingListCalled.current) {

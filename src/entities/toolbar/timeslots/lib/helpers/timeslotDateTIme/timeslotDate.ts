@@ -1,7 +1,17 @@
 import { formatWithLocale } from 'shared/lib/datepicker';
-import { BookingTime, BookingSlot, Timeslot } from '../../../model/types';
+import {
+	BookingTime,
+	BookingSlot,
+	Timeslot,
+	TimeslotsMap,
+	TimeslotMapItem,
+} from '../../../model/types';
 import { formatTime } from 'shared/lib/time';
 import { Option } from 'shared/types';
+import {
+	getTimeslotByHours,
+	getTimeslotByMinutesRange,
+} from '../find/findTimeslots';
 
 export const isCurrentDateSlotDate = (timeslot: Timeslot) => {
 	if (!timeslot.dt_start) {
@@ -62,4 +72,23 @@ export const createTimesOptions = (timeslots: Timeslot[]): Option[] => {
 	});
 
 	return times;
+};
+
+export const executeActionByCurrentTimeSlot = (
+	timeslotsMap: TimeslotsMap,
+	action: (findedSlot: TimeslotMapItem) => void,
+) => {
+	const openedTimeslots = getTimeslotByHours(
+		timeslotsMap,
+		new Date().getHours().toString(),
+	);
+
+	if (openedTimeslots) {
+		const day = new Date();
+		const findedSlot = getTimeslotByMinutesRange(openedTimeslots, day);
+
+		if (findedSlot) {
+			action(findedSlot);
+		}
+	}
 };

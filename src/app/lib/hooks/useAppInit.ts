@@ -11,6 +11,7 @@ import { formatWithLocale } from 'shared/lib/datepicker';
 import { getPlaces } from 'entities/toolbar/places';
 import { useLocation } from 'react-router-dom';
 import { getHallmapResources } from 'entities/hallmap';
+import { authorize } from 'entities/user/auth';
 
 export const useAppInit = () => {
 	const dispatch = useAppDispatch();
@@ -30,16 +31,18 @@ export const useAppInit = () => {
 				dispatch(getTagsForOrder());
 			}
 
-			if (pathname !== '/') {
-				dispatch(
-					getTimeslots({
-						date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
-					}),
-				);
-			}
+			dispatch(
+				getTimeslots({
+					date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
+				}),
+			);
 
 			dispatch(getHallmapResources());
 			dispatch(getPlaces());
+
+			if (!localStorage.getItem('access')) {
+				dispatch(authorize({ username: 'admin', password: 'admin' }));
+			}
 		}
 
 		isInitApp.current = true;

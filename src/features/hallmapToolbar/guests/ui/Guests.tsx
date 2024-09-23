@@ -1,4 +1,5 @@
 import {
+	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
 	selectOrders,
@@ -18,7 +19,7 @@ import {
 	TGuestsTab,
 } from 'entities/toolbar/guests';
 import { Timebar } from 'features/hallmapToolbar/timebar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FULL_SLOT, MAIN_COLOR } from 'shared/consts/styleValues';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { SmallCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
@@ -26,6 +27,7 @@ import { Flex } from 'shared/ui/flex';
 import { Tab, TabPanel, Tabs } from 'shared/ui/tabs';
 import { TabContainer, TabCounter } from './styles';
 import { withPreloader } from 'shared/ui/spinner';
+import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 
 const GuestsCardsListWithPreloader = withPreloader(GuestsCardsList);
 
@@ -36,6 +38,7 @@ export const Guests = () => {
 	const currentTab = useAppSelector(selectGuestsTab);
 	const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
 	const quanOrders = useAppSelector(selectQuanOrdersDelayed);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const error = useAppSelector(selectOrdersError);
 	const isLoading = useAppSelector(selectOrdersLoader);
 	const dispatch = useAppDispatch();
@@ -66,6 +69,25 @@ export const Guests = () => {
 		}
 		setGuestsInit(true);
 	}, [isGuestsInit, dispatch]);
+
+	const guestsIsLoaded = useRef(false);
+
+	useEffect(() => {
+		if (
+			selectedTimeslot &&
+			currentTab !== 'Ожидание' &&
+			!guestsIsLoaded.current
+		) {
+			dispatch(
+				getOrdersByDateTime({
+					dt_start: selectedTimeslot?.dt_start,
+					status: 'appointed',
+				}),
+			);
+
+			guestsIsLoaded.current = true;
+		}
+	}, [dispatch, selectedTimeslot, currentTab]);
 
 	return (
 		<>

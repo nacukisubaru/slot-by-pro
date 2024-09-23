@@ -1,6 +1,5 @@
 import { Stage } from 'konva/lib/Stage';
 import { useCallback, useEffect, useState } from 'react';
-import { useAppDispatch } from 'shared/lib/store';
 import { HallmapProps } from '../types';
 import { useCanvasGame } from './useCanvasGame';
 
@@ -11,8 +10,6 @@ export const useCanvasHallmap = ({
 	mode = 'static',
 	order,
 }: HallmapProps) => {
-	const dispatch = useAppDispatch();
-
 	const [stage, setStage] = useState<Stage | null>(null);
 	const [mapInit, setMapInit] = useState(false);
 

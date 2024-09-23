@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { TimeButton } from 'shared/ui/buttons/iconButtons/timeButton/TimeButton';
-import { useCurrentTime } from '../lib/useCurrentTime';
 import { TSwitchTimeFunction } from '../lib/types';
+import { useCurrentTime } from '../lib/hooks/useCurrentTime';
 
 interface CurrentTimeSwitchProps {
 	switchTime: TSwitchTimeFunction;
