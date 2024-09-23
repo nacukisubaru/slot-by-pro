@@ -78,14 +78,12 @@ export const Timebar: FC = () => {
 					const { hours } = formatedTime;
 
 					const slotIndex = getTimeslotIndexByHours(timeslots, hours);
-					const lastTimeslotsIndex  = timeslots.length - 1;
+					const lastTimeslotsIndex = timeslots.length - 1;
 					const lastTimeslots = timeslots[lastTimeslotsIndex];
-					const lastTimeslot = timeslots[lastTimeslotsIndex][lastTimeslots.length - 1]
+					const lastTimeslot =
+						timeslots[lastTimeslotsIndex][lastTimeslots.length - 1];
 
-					if (
-						slotIndex !== lastTimeslot &&
-						timeslots[slotIndex]
-					) {
+					if (slotIndex !== lastTimeslot && timeslots[slotIndex]) {
 						dispatch(openSlots({ hours }));
 						setSelectedSlotIndex(0);
 

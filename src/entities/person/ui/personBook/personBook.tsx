@@ -16,6 +16,7 @@ import { Truncate } from 'shared/ui/truncate';
 import { Typography } from 'shared/ui/typography';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
+import { useModal } from 'shared/lib/modal';
 import { setSelectedPerson } from 'entities/person/model/personSlice';
 
 export const PersonBook = () => {
@@ -23,8 +24,7 @@ export const PersonBook = () => {
 	const personsMap = useAppSelector(selectPersonsMap);
 	const isLoadingGeneral = useAppSelector(selectPersonListLoader);
 	const error = useAppSelector(selectPersonsError);
-	const { setPerson, setOpenPersonBook, isOpenPersonBook } = usePerson();
-	const dispatch = useAppDispatch();
+	const { isOpenPersonBook } = usePerson();
 
 	const { loadMore, isLoading } = usePaginationFilter() as PaginationHook;
 
@@ -59,14 +59,12 @@ export const PersonBook = () => {
 			setRows([]);
 		}
 	}, [persons]);
-
+	const dispatch = useAppDispatch();
+	const { openModal } = useModal();
 	const selectPerson = (personId: number) => {
 		const person = personsMap.get(String(personId));
 		if (person) {
-			setPerson({
-				...person,
-			});
-			setOpenPersonBook(false);
+			openModal();
 			dispatch(setSelectedPerson(person));
 		}
 	};

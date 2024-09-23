@@ -7,8 +7,8 @@ import {
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
-import { FC, useEffect } from 'react';
-import { getOrdersByPerson } from 'entities/orders';
+import { FC, useEffect, useRef } from 'react';
+import { getOrdersByPerson, selectOrders } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { withPreloader } from 'shared/ui/spinner';
 import { PersonModalCardContent } from './personModalCardContent';
@@ -20,30 +20,46 @@ const PersonModalContent = withPreloader(PersonModalCardContent);
 interface PersonModalCardProps {
 	hideBookingBtn?: boolean;
 	resetPersonAfterClose?: boolean;
+	onBooking?: () => void;
 }
 
 export const PersonModalCard: FC<PersonModalCardProps> = ({
 	hideBookingBtn = false,
 	resetPersonAfterClose = true,
+	onBooking,
 }) => {
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
 	const personError = useAppSelector(selectPersonError);
+	const orders = useAppSelector(selectOrders);
 
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
 
+	const personModalCardIsLoaded = useRef(false);
+
 	useEffect(() => {
-		if (person) {
-			dispatch(getOrdersByPerson({ person: person.id }));
+		if (person && !personModalCardIsLoaded.current) {
+			if (
+				(orders.length && orders[0].person.id !== person.id) ||
+				!orders.length
+			) {
+				dispatch(getOrdersByPerson({ person: person.id }));
+			}
+			personModalCardIsLoaded.current = true;
 		}
-	}, [person, dispatch]);
+	}, [person, dispatch, orders]);
 
 	const onCloseModal = () => {
 		closeModal();
 		if (resetPersonAfterClose) {
 			dispatch(resetPersonDetail());
 		}
+	};
+
+	const bookingHanlder = () => {
+		onBooking?.();
+		closeModal();
 	};
 
 	return (
@@ -69,6 +85,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 						isLoading={isLoading}
 						person={person}
 						onCloseModal={onCloseModal}
+						onBooking={onBooking && bookingHanlder}
 						error={personError}
 						hideBookingBtn={hideBookingBtn}
 					/>

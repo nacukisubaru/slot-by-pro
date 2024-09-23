@@ -46,7 +46,6 @@ export const useBookingClientForm = () => {
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const persons = useAppSelector(selectPersonBookList);
 	const orderDetail = useAppSelector(selectOrderDetail);
-	const personDetail = useAppSelector(selectPerson);
 
 	useEffect(() => {
 		if (person) {
@@ -141,12 +140,6 @@ export const useBookingClientForm = () => {
 			setPerson(personData);
 		}
 	}, [orderDetail, dispatch, setPerson]);
-
-	useEffect(() => {
-		if (personDetail) {
-			setPerson(personDetail);
-		}
-	}, [personDetail, setPerson]);
 
 	return {
 		control,

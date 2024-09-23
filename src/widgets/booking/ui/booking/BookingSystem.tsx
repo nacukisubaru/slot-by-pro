@@ -1,27 +1,44 @@
 import { FlexContainer } from './styles';
 import { BookingPanel } from './bookingPanel';
 import { ResourcesPanel } from 'features/booking/resourcesPanel';
-import { getPersonsBookList, PersonBook, usePerson } from 'entities/person';
+import {
+	getPersonsBookList,
+	PersonBook,
+	selectPerson,
+	usePerson,
+} from 'entities/person';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
 import { HallmapManager } from 'features/hallmapManager';
 import { FC } from 'react';
 import { BookingProps } from '../types';
+import { ModalProvider } from 'shared/ui/modal';
+import { PersonModalCard } from 'widgets/personModalCard';
+import { useAppSelector } from 'shared/lib/store';
 
 export const BookingSystem: FC<BookingProps> = props => {
-	const { isOpenPersonBook } = usePerson();
+	const { isOpenPersonBook, setPerson, setOpenPersonBook } = usePerson();
+	const selectedPerson = useAppSelector(selectPerson);
+
+	const selectPersonAndBook = () => {
+		setOpenPersonBook(false);
+		setPerson(selectedPerson);
+	};
 
 	return (
 		<PaginationFilterProvider fetchData={getPersonsBookList}>
-			<PersonBook />
-			<FlexContainer $show={!isOpenPersonBook}>
-				<ResourcesPanel />
-				<HallmapManager
-					hallmapId="hallmap-modal"
-					hallmapContainerId="hallmap-modal-container"
-					mode="select"
-				/>
-			</FlexContainer>
-			<BookingPanel {...props} />
+			<ModalProvider>
+				<PersonBook />
+				<PersonModalCard onBooking={selectPersonAndBook} />
+				<FlexContainer $show={!isOpenPersonBook}>
+					<ResourcesPanel />
+					<HallmapManager
+						hallmapId="hallmap-modal"
+						hallmapContainerId="hallmap-modal-container"
+						mode="select"
+					/>
+				</FlexContainer>
+				<BookingPanel {...props} />
+			</ModalProvider>
 		</PaginationFilterProvider>
 	);
 };
