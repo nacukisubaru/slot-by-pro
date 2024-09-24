@@ -1,68 +1,92 @@
-import { createSelector } from '@reduxjs/toolkit'
+import { createSelector } from '@reduxjs/toolkit';
 import { OrdersState } from './types';
 
-
 const selectBase = createSelector(
-    (state: RootState) => state,
-    (state: RootState) => state.ordersReducer
+	(state: RootState) => state,
+	(state: RootState) => state.ordersReducer,
 );
 
 export const selectOrders = createSelector(
-    selectBase,
-    (state: OrdersState) => state.orders
+	selectBase,
+	(state: OrdersState) => state.orders,
 );
 
 export const selectOrdersDelayed = createSelector(
-    selectBase,
-    (state: OrdersState) => state.ordersDelayed
+	selectBase,
+	(state: OrdersState) => state.ordersDelayed,
 );
 
 export const selectQuanOrdersByStatus = createSelector(
-    selectBase,
-    (state: OrdersState) => state.quantityOrdersByStatus
+	selectBase,
+	(state: OrdersState) => state.quantityOrdersByStatus,
 );
 
 export const selectQuanOrdersDelayed = createSelector(
-    selectBase,
-    (state: OrdersState) => state.quantityDelayedOrders
+	selectBase,
+	(state: OrdersState) => state.quantityDelayedOrders,
 );
 
 export const selectOrdersError = createSelector(
-    selectBase,
-    (state: OrdersState) => state.error
+	selectBase,
+	(state: OrdersState) => state.error,
 );
 
 export const selectOrdersLoader = createSelector(
-    selectBase,
-    (state: OrdersState) => state.loading
+	selectBase,
+	(state: OrdersState) => state.loading,
 );
 
 export const selectOrderLoader = createSelector(
-    selectBase,
-    (state: OrdersState) => state.loadingDetail
+	selectBase,
+	(state: OrdersState) => state.loadingDetail,
 );
 
 export const selectOrdersByVisit = createSelector(
-    selectBase,
-    (state: OrdersState) => state.ordersByVisit
+	selectBase,
+	(state: OrdersState) => state.ordersByVisit,
 );
 
 export const selectOrderBookingData = createSelector(
-    selectBase,
-    (state: OrdersState) => state.orderBookingData
+	selectBase,
+	(state: OrdersState) => state.orderBookingData,
 );
 
 export const selectOrderDetail = createSelector(
-    selectBase,
-    (state: OrdersState) => state.orderDetail
+	selectBase,
+	(state: OrdersState) => state.orderDetail,
 );
 
 export const selectOrdersGroups = createSelector(
-    selectBase,
-    (state: OrdersState) => state.ordersGroups
+	selectBase,
+	(state: OrdersState) => state.ordersGroups,
 );
 
 export const selectOrdersGroupsLoader = createSelector(
-    selectBase,
-    (state: OrdersState) => state.loadingOrderGroups
+	selectBase,
+	(state: OrdersState) => state.loadingOrderGroups,
+);
+
+export const selectOrderId = createSelector(
+	selectBase,
+	(state: OrdersState) => state.selectedOrderId,
+);
+
+export const selectWaitingOrders = createSelector(
+	selectBase,
+	(state: OrdersState) => state.waitingOrders,
+);
+
+export const selectLoaderWaitingOrders = createSelector(
+	selectBase,
+	(state: OrdersState) => state.loadingWaitingOrders,
+);
+
+export const selectOrderVisit = createSelector(
+	selectBase,
+	(state: OrdersState) => state.orderVisit,
+);
+
+export const selectOrderVisitLoader = createSelector(
+	selectBase,
+	(state: OrdersState) => state.loadingOrderVisit,
 );

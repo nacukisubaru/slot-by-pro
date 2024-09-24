@@ -1,1 +1,1 @@
-export { MessageIcon } from "./message";
+export { MessageIcon } from './message';

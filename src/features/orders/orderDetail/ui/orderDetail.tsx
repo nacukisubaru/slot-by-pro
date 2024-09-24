@@ -1,70 +1,106 @@
-import { ButtonContained } from "shared/ui/buttons/buttonContained";
-import { Flex } from "shared/ui/flex";
-import { useEffect } from "react";
-import { CloseIconButton } from "shared/ui/buttons/iconButtons/closeButton";
-import { PenIconButton } from "shared/ui/buttons/iconButtons/penButton";
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
+import { FC, useEffect, useMemo } from 'react';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import { withPreloader } from 'shared/ui/spinner';
+import { Panel } from 'shared/ui/panel';
+import { useModal } from 'shared/lib/modal';
+import {
+	getOrder,
+	getOrderVisit,
+	OrderInfo,
+	resetOrderDetail,
+	selectOrderDetail,
+	selectOrderLoader,
+	selectOrdersError,
+	selectOrderVisit,
+	selectOrderVisitLoader,
+	useOrderInfo,
+} from 'entities/orders';
+import { OrderDetailButtons } from './orderDetailButtons';
+import { OrderDetailProps } from './types';
+import { PersonModalCard } from 'widgets/personModalCard';
+import { ModalProvider } from 'shared/ui/modal';
+import { OrderDetailHeader } from './orderDetailHeader';
 
-import { withPreloader } from "shared/ui/spinner";
+export const OrderDetail: FC<OrderDetailProps> = ({
+	goToBookingBtn = false,
+	fetchData,
+	includeButtons = true,
+	maxHeightPanel = '',
+	includePenButton = true,
+	includeContactInfo = true,
+	includeCloseButton = true,
+	orderIsVisit = false,
+	title,
+}) => {
+	const OrderInfoWithLoader = withPreloader(OrderInfo);
+	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
 
-import { Panel } from "shared/ui/panel";
-import { useModal } from "shared/lib/modal";
-import { ButtonText } from "shared/ui/buttons/buttonText";
-import { 
-    getOrder,
-    OrderInfo, resetOrderDetail, selectOrderDetail, 
-    selectOrderLoader, selectOrdersError, 
-    toStartVisitForOrder, 
-    useOrderInfo
-} from "entities/orders";
-import { ButtonContainer, ButtonsContainer, TopButtonsContainer } from "./styles";
+	const orderDetail = useAppSelector(selectOrderDetail);
+	const orderVisit = useAppSelector(selectOrderVisit);
 
-export const OrderDetail = () => {
-    const OrderInfoWithLoader = withPreloader(OrderInfo);
-    const { isOpen, selectedId, toggleOpen } = useOrderInfo();
+	const isLoading = useAppSelector(selectOrderLoader);
+	const isLoadingVisit = useAppSelector(selectOrderVisitLoader);
+	const error = useAppSelector(selectOrdersError);
 
-    const orderDetail = useAppSelector(selectOrderDetail);
-    const isLoading = useAppSelector(selectOrderLoader);
-    const error = useAppSelector(selectOrdersError);
+	const dispatch = useAppDispatch();
+	const { openModal } = useModal();
 
-    const dispatch = useAppDispatch();
-    const { openModal } = useModal();
+	useEffect(() => {
+		if (isOpen && selectedId) {
+			if (orderIsVisit) {
+				dispatch(getOrderVisit({ id: selectedId }));
+			} else {
+				dispatch(getOrder({ id: selectedId }));
+			}
+		}
+	}, [isOpen, selectedId, orderIsVisit, dispatch]);
 
-    const accomodateGuests = async () => {
-        if (selectedId) {
-            await dispatch(toStartVisitForOrder({ id: selectedId }));
-        }
-    }
+	const close = () => {
+		toggleOpen();
+		dispatch(resetOrderDetail());
+	};
 
-    useEffect(() => {
-        if (isOpen && selectedId) {
-            dispatch(getOrder({id: selectedId}));
-        } else {
-            dispatch(resetOrderDetail());
-        }
-    }, [isOpen, selectedId, dispatch]);
+	const order = useMemo(
+		() => (orderIsVisit ? orderVisit : orderDetail),
+		[orderIsVisit, orderVisit, orderDetail],
+	);
+	const loadingState = useMemo(
+		() => (orderIsVisit ? isLoadingVisit : isLoading),
+		[orderIsVisit, isLoadingVisit, isLoading],
+	);
 
-    return (
-        <Panel isOpen={isOpen}>
-            <TopButtonsContainer>
-                <PenIconButton onClick={openModal} />
-                <CloseIconButton onClick={toggleOpen} />
-            </TopButtonsContainer>
+	return (
+		<ModalProvider>
+			<PersonModalCard />
+			<Panel
+				isOpen={isOpen}
+				mediaHeight={true}
+				maxHeight={maxHeightPanel}
+				includePadding={false}
+			>
+				<OrderDetailHeader
+					includeCloseButton={includeCloseButton}
+					includePenButton={includePenButton}
+					open={openModal}
+					close={close}
+					title={title}
+				/>
 
-            <OrderInfoWithLoader order={orderDetail} isLoading={isLoading} error={error} />
+				<OrderInfoWithLoader
+					order={order}
+					includeContactInfo={includeContactInfo}
+					isLoading={loadingState}
+					error={error}
+				/>
 
-            <ButtonsContainer>
-                <ButtonContainer>
-                    <ButtonContained isFullWidth={true} onClick={accomodateGuests}>
-                        Гости пришли
-                    </ButtonContained>
-                </ButtonContainer>
-                <Flex $justify="space-between">
-                    <ButtonText color="danger">Отменить бронь</ButtonText>
-                    <ButtonText color="main">В лист ожидания</ButtonText>
-                </Flex>
-            </ButtonsContainer>
-
-        </Panel>
-    );
-}
+				{includeButtons && (
+					<OrderDetailButtons
+						order={order}
+						goToBookingBtn={goToBookingBtn}
+						fetchData={fetchData}
+					/>
+				)}
+			</Panel>
+		</ModalProvider>
+	);
+};

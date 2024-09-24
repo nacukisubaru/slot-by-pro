@@ -1,16 +1,18 @@
-import { FC, ReactNode, useState } from "react";
-import { BookingSlotsContext } from "../../lib/helpers/context";
+import { FC, ReactNode, useState } from 'react';
+import { BookingSlotsContext } from '../../lib/helpers/context';
 
 interface SlotsProviderProps {
-    children: ReactNode
+	children: ReactNode;
 }
 
 export const BookingSlotsProvider: FC<SlotsProviderProps> = ({ children }) => {
-    const [currentActive, setCurrentActive] = useState<string>('');
+	const [currentActive, setCurrentActive] = useState<string>('');
 
-    return (
-        <BookingSlotsContext.Provider value={{setCurrentActive, currentActive}}>
-            {children}
-        </BookingSlotsContext.Provider>
-    );
+	return (
+		<BookingSlotsContext.Provider
+			value={{ setCurrentActive, currentActive }}
+		>
+			{children}
+		</BookingSlotsContext.Provider>
+	);
 };

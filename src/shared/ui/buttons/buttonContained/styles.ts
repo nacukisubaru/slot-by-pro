@@ -1,33 +1,48 @@
-import { DISABLED_COLOR, MAIN_COLOR, MAIN_HOVER_COLOR } from "shared/consts/styleValues";
-import styled, { css } from "styled-components";
+import {
+	DISABLED_COLOR,
+	MAIN_COLOR,
+	MAIN_HOVER_COLOR,
+} from 'shared/consts/styleValues';
+import styled, { css } from 'styled-components';
 
 interface Button {
-    $isFullWidth?: boolean
-    $padding?: string
-    $background?: string | false
-    $color?: string | false
-    $hover?: boolean
-    $disabled?: boolean
+	$isFullWidth?: boolean;
+	$padding?: string;
+	$background?: string | false;
+	$color?: string | false;
+	$hover?: boolean;
+	$disabled?: boolean;
 }
 
 export const Button = styled.button<Button>`
-    background-color: ${props => props.$background || MAIN_COLOR};
-    color: white;
-    padding: ${props => props.$padding || "8px"};
-    color: ${props => props.$color || "white"};
-    border-radius: 48px;
+	background-color: ${props => props.$background || MAIN_COLOR};
+	color: white;
+	padding: ${props => props.$padding || '8px'};
+	color: ${props => props.$color || 'white'};
+	border-radius: 48px;
 
-    ${props => props.$isFullWidth && css`
-        width: 100%;
-    `}
+	${props =>
+		props.$isFullWidth &&
+		css`
+			width: 100%;
+		`}
 
-    ${props => props.$hover && !props.$disabled && css`
-        &:hover {
-            background-color: ${MAIN_HOVER_COLOR};
-        }
-    `};
+	${props =>
+		props.$hover &&
+		!props.$disabled &&
+		css`
+			&:hover {
+				background-color: ${MAIN_HOVER_COLOR};
+			}
+		`};
 
-    ${props => props.$disabled && css`
-        background-color: ${DISABLED_COLOR};
-    `};
+	${props =>
+		props.$disabled &&
+		css`
+			background-color: ${DISABLED_COLOR};
+		`};
+
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
 `;

@@ -1,1 +1,1 @@
-export { Truncate } from "./styles";
+export { Truncate } from './styles';

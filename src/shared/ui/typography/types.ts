@@ -1,19 +1,44 @@
-import { ReactNode } from "react";
+import React from 'react';
+import { ReactNode } from 'react';
 
-export interface TypographyProps {
-    mode?: TMode,
-    isBold?: boolean,
-    colorVariant?: TColorVariant
-    children: ReactNode,
-    truncate?: boolean
+export interface ITypography {
+	isBold?: boolean;
+	colorVariant?: TColorVariant;
+	truncate?: boolean;
+	icon?: Icon;
+	pointer?: boolean;
+	whiteSpace?: string;
+	mode?: TMode;
+}
+
+interface Icon {
+	src: string;
+	size?: 'small' | 'medium' | 'large';
+	align?: string;
+}
+
+export interface TypographyProps
+	extends ITypography,
+		React.HTMLAttributes<HTMLDivElement> {
+	children: ReactNode;
 }
 
 export interface TypographyTextProps {
-    $mode?: TMode,
-    $isBold?: boolean
-    $colorVariant?: TColorVariant
-    $truncate?: boolean
+	$mode?: TMode;
+	$isBold?: boolean;
+	$colorVariant?: TColorVariant;
+	$truncate?: boolean;
+	$whiteSpace?: string;
+	$pointer?: boolean;
+	$icon?: string;
 }
 
-export type TMode = "small" | "medium" | "large" | "h3" | "h2" | "h1";
-export type TColorVariant = "white" | "main" | "danger" | "default";
+export type TMode = 'small' | 'medium' | 'large' | 'h3' | 'h2' | 'h1';
+export type TColorVariant =
+	| 'white'
+	| 'main'
+	| 'danger'
+	| 'default'
+	| 'inherit'
+	| 'neutral'
+	| 'success';

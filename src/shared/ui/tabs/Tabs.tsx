@@ -1,35 +1,27 @@
-import { FC } from "react";
-import { TabElement, TabsPanelContainer, TabsWrapper } from "./styles";
-import { TabProps, TabsPanelProps, TabsProps } from "shared/types/tabsTypes";
+import { FC } from 'react';
+import { TabElement, TabsPanelContainer, TabsWrapper } from './styles';
+import { TabProps, TabsPanelProps, TabsProps } from 'shared/types/tabsTypes';
 
-export const Tabs: FC<TabsProps> = ({children}) => {
-    return (
-        <TabsWrapper>{children}</TabsWrapper>
-    );
-}
+export const Tabs: FC<TabsProps> = ({ children }) => {
+	return <TabsWrapper>{children}</TabsWrapper>;
+};
 
-export const Tab: FC<TabProps> = ({children, currentTab, value, onClick}) => {
+export const Tab: FC<TabProps> = ({ children, currentTab, value, onClick }) => {
+	const clickByTab = () => {
+		onClick(value);
+	};
 
-    const clickByTab = () => {
-        onClick(value);
-    }
+	return (
+		<TabElement $isHighlighted={currentTab === value} onClick={clickByTab}>
+			{children}
+		</TabElement>
+	);
+};
 
-    return (
-        <TabElement 
-            $isHighlighted={currentTab === value} 
-            onClick={clickByTab}
-        >
-            {children}
-        </TabElement>
-    );
-}
-
-export const TabPanel: FC<TabsPanelProps> = ({value, state, children}) => {
-    return (
-        <TabsPanelContainer>
-            {value === state && (
-                <>{children}</>
-            )}
-        </TabsPanelContainer>
-    );
-}
+export const TabPanel: FC<TabsPanelProps> = ({ value, state, children }) => {
+	return (
+		<TabsPanelContainer>
+			{value === state && <>{children}</>}
+		</TabsPanelContainer>
+	);
+};

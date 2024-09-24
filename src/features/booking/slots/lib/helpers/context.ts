@@ -1,7 +1,9 @@
-import { createContext } from "react";
+import { createContext } from 'react';
 export interface BookingSlotsContextType {
-    setCurrentActive: (current: string) => void
-    currentActive: string
+	setCurrentActive: (current: string) => void;
+	currentActive: string;
 }
 
-export const BookingSlotsContext = createContext<BookingSlotsContextType| undefined>(undefined);
+export const BookingSlotsContext = createContext<
+	BookingSlotsContextType | undefined
+>(undefined);

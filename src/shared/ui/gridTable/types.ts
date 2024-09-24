@@ -1,54 +1,70 @@
-import { ReactNode } from "react";
-import { WithPreloaderHOC } from "../spinner";
+import { ReactNode } from 'react';
+import { WithPreloaderHOC } from '../spinner';
 
 export interface GridRowsProps extends WithPreloaderHOC {
-    tableRows: GridRows[];
-    onClickOnCard?: (rowIndex: number) => void;
-    specificColumnSizes?: ColumnSize[];
-    gridSettings?: GridSetting;
-    columnCount: number;
+	tableRows: GridRows[];
+	onClickOnCard?: (rowIndex: number) => void;
+	onScrollEnd?: () => void;
+	specificColumnSizes?: ColumnSize[];
+	gridSettings?: GridSetting;
+	gridStyles?: GridStyles;
+	columnCount: number;
+	selectedRowId?: number;
+	isLoadingBottom: boolean;
+	notFoundText?: string;
 }
 
 export interface GridTableProps extends GridRowsProps {
-    headers?: string[];
-    onScrollEnd?: () => void;
-    isLoading: boolean;
+	headers?: string[];
+	isLoading: boolean;
+}
+
+interface GridStyles {
+	rowsHeight?: string;
+	rowCardColor?: string;
+	rowPadding?: string;
 }
 
 interface GridSetting {
-    moreSpaceForLastColumn: boolean,
-    columnSize: number,
-    trackSize?: number
+	moreSpaceForLastColumn?: boolean;
+	columnSize: number;
+	trackSize?: number;
 }
 
 type Field = string | ReactNode | JSX.Element;
 
 export interface Row {
-    header?: Field,
-    cells: {
-        id?: number,
-        fields: Field[]
-    }[]
+	header?: Field;
+	cells: {
+		id: number;
+		fields: Field[];
+	}[];
 }
 
 export interface GridRows {
-    header?: Field,
-    rows: Row[]
+	header?: Field;
+	rows: Row[];
 }
 
 interface ColumnSize {
-    index: number,
-    size: number
+	index: number;
+	size: number;
 }
 
 export interface RowContainerProps {
-    $columns: number,
-    $columnSize: number,
-    $trackSize?: number,
-    $specificColumnSizes?: ColumnSize[]
+	$columns: number;
+	$columnSize: number;
+	$trackSize?: number;
+	$specificColumnSizes?: ColumnSize[];
+	$padding?: string;
 }
 
 export interface TableHeaderProps {
-    headers: string[],
-    gridSettings?: GridSetting
+	headers: string[];
+	gridSettings?: GridSetting;
+}
+
+export interface CardProps {
+	$selected: boolean;
+	$bgColor?: string;
 }

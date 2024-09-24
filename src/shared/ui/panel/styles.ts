@@ -1,19 +1,42 @@
-import { SECONDARY_BG_COLOR } from "shared/consts";
-import styled, { css } from "styled-components";
+import { SECONDARY_BG_COLOR } from 'shared/consts';
+import styled, { css } from 'styled-components';
 
-export const PanelStyles = styled.div<{$isOpen: boolean, $height?: string }>`
-    background: ${SECONDARY_BG_COLOR};
-    padding: 12px;
-    padding-top: 16px;
-    z-index: 0;
-    display: flex;
-    flex-direction: column;
+interface PanelStylesProps {
+	$isOpen: boolean;
+	$height?: string;
+	$mediaHeight?: boolean;
+	$maxHeight?: string;
+	$includePadding?: boolean;
+}
 
-    ${props => props.$height && css`
-        height: ${props.$height};
-    `}
+export const PanelStyles = styled.div<PanelStylesProps>`
+	background: ${SECONDARY_BG_COLOR};
+	z-index: 0;
+	display: flex;
+	flex-direction: column;
+	max-height: ${props => props.$maxHeight || 'initial'};
+	height: ${props => props.$height || '82vh'};
 
-    ${props => !props.$isOpen && css`
-        display: none;
-    `}
+	${props =>
+		!props.$isOpen &&
+		css`
+			display: none;
+		`}
+
+	${props =>
+		props.$includePadding &&
+		css`
+			padding: 12px;
+			padding-top: 16px;
+		`}
+
+	@media screen and (max-height: 700px) {
+		max-height: 100vh;
+		height: 76vh;
+	}
+
+	@media screen and (max-height: 600px) {
+		max-height: 100vh;
+		height: 70vh;
+	}
 `;

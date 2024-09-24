@@ -1,111 +1,168 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { getHallmapResources, getResourcesFree, getResourcesState } from './hallmapThunk';
-import { mapResourcesHallmap } from '../lib/mappingHallmapResources';
-import { HallmapResources, HallmapState, ResourcesFree, ResourcesState } from './types';
+import {
+	getHallmapResources,
+	getResources,
+	getResourcesFree,
+	getResourcesState,
+} from './hallmapThunk';
+import { mapResourcesHallmap } from '../lib/helpers/resources/mappingHallmapResources';
+import {
+	HallmapResources,
+	HallmapState,
+	Resource,
+	ResourcesFree,
+	ResourcesState,
+} from './types';
 import { Table } from 'shared/lib/core';
+import { CustomError } from 'shared/api';
 
 const initialState: HallmapState = {
-    resources: [],
-    resourceTypes: [],
-    layoutItems: [],
-    hallmapTables: [],
-    resourcesState: [],
-    selectedTables: [],
-    conflictedTables: [],
-    isConflict: false,
-    resourcesFree: [],
-    loading: false,
-    error: null
+	resources: [],
+	resourceTypes: [],
+	layoutItems: [],
+	hallmapTables: [],
+	resourcesState: [],
+	selectedTables: [],
+	conflictedTables: [],
+	isConflict: false,
+	resourcesFree: [],
+	loading: false,
+	error: null,
 };
 
 const hallmapSlice = createSlice({
-    name: 'resources',
-    initialState,
-    reducers: {
-        selectTable: (state, action: PayloadAction<{table: Table}>) => {
-            state.selectedTables.push(action.payload.table);
-            state.selectedTables = state.selectedTables.sort((a, b) => a.id - b.id);
-        },
-        deselectTable: (state, action: PayloadAction<{table: Table}>) => {
-            state.selectedTables = state.selectedTables.filter(table => table.options.name !== action.payload.table.options.name);
-            state.conflictedTables = state.conflictedTables.filter(table => table !== action.payload.table.options.name);
-            if (!state.conflictedTables.length) {
-                state.isConflict = false;
-            }
-        },
-        setConflitedTable: (state, action: PayloadAction<{table: Table}>) => {
-            if (!state.conflictedTables.includes(action.payload.table.options.name)) {
-                state.conflictedTables.push(action.payload.table.options.name);
-                state.isConflict = true;
-            }
-        },
-        setConflitResolvedTable: (state, action: PayloadAction<{table: Table}>) => {
-            state.conflictedTables = state.conflictedTables.filter(table => table !== action.payload.table.options.name);
-            if (!state.conflictedTables.length) {
-                state.isConflict = false;
-            }
-        },
-        resetTables: (state) => {
-            state.conflictedTables = [];
-            state.selectedTables = [];
-            state.isConflict = false;
-        }
-    },
-    extraReducers: (builder) => {
-        builder.addCase(getHallmapResources.pending, (state) => {
-            state.loading = true;
-            state.error = null;
-        }).
-        addCase(getHallmapResources.fulfilled, (state, action: PayloadAction<HallmapResources>) => {
-            state.resources = action.payload.resources;
-            state.resourceTypes = action.payload.resourceTypes;
-            state.layoutItems = action.payload.layoutItems;
+	name: 'resources',
+	initialState,
+	reducers: {
+		selectTable: (state, action: PayloadAction<{ table: Table }>) => {
+			state.selectedTables.push(action.payload.table);
+			state.selectedTables = state.selectedTables.sort(
+				(a, b) => a.id - b.id,
+			);
+		},
+		deselectTable: (state, action: PayloadAction<{ table: Table }>) => {
+			state.selectedTables = state.selectedTables.filter(
+				table =>
+					table.options.name !== action.payload.table.options.name,
+			);
+			state.conflictedTables = state.conflictedTables.filter(
+				table => table !== action.payload.table.options.name,
+			);
+			if (!state.conflictedTables.length) {
+				state.isConflict = false;
+			}
+		},
+		setConflitedTable: (state, action: PayloadAction<{ table: Table }>) => {
+			if (
+				!state.conflictedTables.includes(
+					action.payload.table.options.name,
+				)
+			) {
+				state.conflictedTables.push(action.payload.table.options.name);
+				state.isConflict = true;
+			}
+		},
+		setConflitResolvedTable: (
+			state,
+			action: PayloadAction<{ table: Table }>,
+		) => {
+			state.conflictedTables = state.conflictedTables.filter(
+				table => table !== action.payload.table.options.name,
+			);
+			if (!state.conflictedTables.length) {
+				state.isConflict = false;
+			}
+		},
+		resetTables: state => {
+			state.conflictedTables = [];
+			state.selectedTables = [];
+			state.isConflict = false;
+		},
+	},
+	extraReducers: builder => {
+		builder
+			.addCase(getHallmapResources.pending, state => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(
+				getHallmapResources.fulfilled,
+				(state, action: PayloadAction<HallmapResources>) => {
+					state.resources = action.payload.resources;
+					state.resourceTypes = action.payload.resourceTypes;
+					state.layoutItems = action.payload.layoutItems;
 
-            const hallmapTables = mapResourcesHallmap({
-                resources: state.resources,
-                resourceTypes: state.resourceTypes,
-                layoutItems: state.layoutItems
-            });
+					const hallmapTables = mapResourcesHallmap({
+						resources: state.resources,
+						resourceTypes: state.resourceTypes,
+						layoutItems: state.layoutItems,
+					});
 
-            if (hallmapTables) {
-                state.hallmapTables = hallmapTables;
-            }
+					if (hallmapTables) {
+						state.hallmapTables = hallmapTables;
+					}
 
-            state.loading = false;
-        })  
-        .addCase(getHallmapResources.rejected, (state, action) => {
-            state.loading = false;
-            state.error = action.payload ?? null;
-        })
-        
-        
-        .addCase(getResourcesState.pending, (state) => {
-            state.loading = true;
-            state.error = null;
-        })
-        .addCase(getResourcesState.fulfilled, (state, action: PayloadAction<ResourcesState[]>) => {
-            state.resourcesState = action.payload;
-        })
-        .addCase(getResourcesState.rejected, (state, action) => {
-            state.loading = false;
-            state.error = action.payload ?? null;
-        })
+					state.loading = false;
+				},
+			)
+			.addCase(getHallmapResources.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload as CustomError;
+			})
 
-        .addCase(getResourcesFree.pending, (state) => {
-            state.loading = true;
-            state.error = null;
-        })
-        .addCase(getResourcesFree.fulfilled, (state, action: PayloadAction<ResourcesFree[]>) => {
-            state.resourcesFree = action.payload;
-        })
-        .addCase(getResourcesFree.rejected, (state, action) => {
-            state.loading = false;
-            state.error = action.payload ?? null;
-        })
+			.addCase(getResourcesState.pending, state => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(
+				getResourcesState.fulfilled,
+				(state, action: PayloadAction<ResourcesState[]>) => {
+					state.resourcesState = action.payload;
+				},
+			)
+			.addCase(getResourcesState.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload as CustomError;
+			})
 
-    }
+			.addCase(getResourcesFree.pending, state => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(
+				getResourcesFree.fulfilled,
+				(state, action: PayloadAction<ResourcesFree[]>) => {
+					state.resourcesFree = action.payload;
+				},
+			)
+			.addCase(getResourcesFree.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload as CustomError;
+			})
+
+			.addCase(getResources.pending, state => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(
+				getResources.fulfilled,
+				(state, action: PayloadAction<Resource[]>) => {
+					state.resources = action.payload;
+				},
+			)
+			.addCase(getResources.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload as CustomError;
+			});
+	},
 });
 
 export const { actions, reducer } = hallmapSlice;
 export const hallmapReducer = reducer;
-export const { selectTable, deselectTable, setConflitedTable, setConflitResolvedTable, resetTables } = actions;
+export const {
+	selectTable,
+	deselectTable,
+	setConflitedTable,
+	setConflitResolvedTable,
+	resetTables,
+} = actions;

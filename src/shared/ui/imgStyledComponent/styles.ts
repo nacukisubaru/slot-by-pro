@@ -1,5 +1,27 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
-export const Img = styled.img`
-    height: 24px;
+type ImgProps = {
+	$size?: 'small' | 'medium' | 'large';
+};
+
+const getSize = (size: string) => {
+	switch (size) {
+		case 'small':
+			return '21px';
+		case 'medium':
+			return '24px';
+		case 'large':
+			return '32px';
+		default:
+			return '24px';
+	}
+};
+
+export const Img = styled.img<ImgProps>`
+	height: ${({ $size }) => getSize($size || 'medium')};
+	width: ${({ $size }) => getSize($size || 'medium')};
+
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
 `;

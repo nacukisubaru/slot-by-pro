@@ -1,32 +1,37 @@
-import { FC } from "react";
-import { Typography } from "shared/ui/typography";
-import { BasicCard } from "../basicCard";
-import { TagContainer } from "./styles";
-import { SmallCloseIconButton } from "shared/ui/buttons/iconButtons/smallCloseButton";
+import { FC } from 'react';
+import { Typography } from 'shared/ui/typography';
+import { BasicCard } from '../basicCard';
+import { TagContainer } from './styles';
+import { SmallCloseIconButton } from 'shared/ui/buttons/iconButtons/smallCloseButton';
+import { TagCardProps } from './types';
 
-interface TagCardProps {
-    name: string,
-    border?: string,
-    onClick?: () => void,
-    outputCloseButton?: boolean,
-    background?: string
-}
-
-export const TagCard: FC<TagCardProps> = ({ 
-    name, 
-    border, 
-    outputCloseButton = true,
-    background,
-    onClick 
+export const TagCard: FC<TagCardProps> = ({
+	name,
+	border,
+	outputCloseButton = true,
+	outputCloseButtonVariant,
+	onClick,
+	typographyProps,
+	variant,
 }) => {
-    return (
-        <BasicCard fitContent={true} border={border} isRoundedCorners={true} >
-            <TagContainer $background={background}>
-                <Typography>{name}</Typography>
-                {outputCloseButton && (
-                     <SmallCloseIconButton onClick={onClick} />
-                )}
-            </TagContainer>
-        </BasicCard>
-    );
-}
+	return (
+		<BasicCard
+			fitContent={true}
+			styles={{ border }}
+			variant={variant}
+			isRoundedCorners={true}
+		>
+			<TagContainer $variant={variant}>
+				<Typography {...typographyProps} colorVariant={'inherit'}>
+					{name}
+				</Typography>
+				{outputCloseButton && (
+					<SmallCloseIconButton
+						onClick={onClick}
+						variant={outputCloseButtonVariant}
+					/>
+				)}
+			</TagContainer>
+		</BasicCard>
+	);
+};

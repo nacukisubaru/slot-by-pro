@@ -1,5 +1,5 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
-export const NameContainer = styled.div`
-    width: 12vw;
+export const NameContainer = styled.div<{ $width: string }>`
+	width: ${props => props.$width || '12vw'};
 `;

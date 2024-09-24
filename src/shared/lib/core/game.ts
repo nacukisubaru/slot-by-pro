@@ -31,7 +31,7 @@ const loadImages = () => {
 	}
 
 	return assets;
-}
+};
 
 export const assets = loadImages();
 // export const stageControls = new Controls(stage);
@@ -58,7 +58,7 @@ export class Game {
 		if (onReady) {
 			this.onReady = onReady;
 		}
-		
+
 		if (onSelectTable) {
 			this.onSelectTable = onSelectTable;
 		}
@@ -97,15 +97,24 @@ export class Game {
 	}
 
 	getTablesBounds(resources: Table[]) {
-		let minX = Infinity, minY = Infinity, maxX = 0, maxY = 0;
+		let minX = Infinity,
+			minY = Infinity,
+			maxX = 0,
+			maxY = 0;
 
 		// Перебор всех столов для вычисления границ
 		resources.forEach(table => {
 			const tableElement = table.element;
 			minX = Math.min(minX, tableElement.x());
 			minY = Math.min(minY, tableElement.y());
-			maxX = Math.max(maxX, tableElement.x() + table.shape.width() * this.stage.scaleX());
-			maxY = Math.max(maxY, tableElement.y() + table.shape.height() * this.stage.scaleY());
+			maxX = Math.max(
+				maxX,
+				tableElement.x() + table.shape.width() * this.stage.scaleX(),
+			);
+			maxY = Math.max(
+				maxY,
+				tableElement.y() + table.shape.height() * this.stage.scaleY(),
+			);
 		});
 
 		return { minX, minY, maxX, maxY };
@@ -124,7 +133,7 @@ export class Game {
 
 		this.stage.position({
 			x: this.stage.width() / 2 - (bounds.minX + width / 2) * scale,
-			y: this.stage.height() / 2 - (bounds.minY + height / 2) * scale
+			y: this.stage.height() / 2 - (bounds.minY + height / 2) * scale,
 		});
 
 		if (this.layer) {
@@ -233,7 +242,7 @@ export class Game {
 		this.createTables();
 
 		if (this.onReady) {
-			this.onReady(this)
+			this.onReady(this);
 		}
 	}
 
@@ -249,7 +258,7 @@ export class Game {
 		const config: ImageConfig = {
 			x: 0,
 			y: 0,
-			image: undefined
+			image: undefined,
 		};
 		const bg = new Konva.Image(config);
 		this.backgroundImage = bg;
@@ -262,7 +271,7 @@ export class Game {
 		this.initStage();
 		this.initBg();
 
-		this.tables.map((table) => {
+		this.tables.map(table => {
 			const form = table.resourceType.form;
 			const capacity = table.resourceType.capacity;
 			const name = table.resource.name;
@@ -272,9 +281,9 @@ export class Game {
 			const isActive = table.resource.is_active;
 			const place = table.resource.place;
 
-			let coord: { x: number, y: number } = {
+			let coord: { x: number; y: number } = {
 				x: 0,
-				y: 0
+				y: 0,
 			};
 
 			if (table.config && table.config.x) {
@@ -295,27 +304,30 @@ export class Game {
 					name,
 					size: tableSizes[size],
 					booked: 0,
-					config: table
+					config: table,
 				});
-				
+
 				newTable.onSelect = (table: Table) => {
 					if (this.onSelectTable) {
 						this.onSelectTable(table);
 					}
-				}
+				};
 
 				newTable.onDeselectTable = (table: Table) => {
 					if (this.onDeselectTable) {
 						this.onDeselectTable(table);
 					}
-				}
+				};
 
-				newTable.onConflictTable = (table: Table, resolved: boolean) => {
+				newTable.onConflictTable = (
+					table: Table,
+					resolved: boolean,
+				) => {
 					if (this.onConflictTable) {
 						this.onConflictTable(table, resolved);
 					}
-				}
-				
+				};
+
 				newTable.element.x(coord.x);
 				newTable.element.y(coord.y);
 
@@ -330,7 +342,7 @@ export class Game {
 					this.resourcesMap.set(place, [newTable]);
 				}
 			}
-		})	
+		});
 	}
 
 	private attachEventsTable(table: Table) {
@@ -340,11 +352,9 @@ export class Game {
 					table.deselect();
 					table.setInactiveAppearence();
 				}
-
 			}
-		})
+		});
 	}
 }
-
 
 export default Game;

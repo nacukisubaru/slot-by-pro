@@ -1,1 +1,1 @@
-export { GuestsIcon } from "./guests";
+export { GuestsIcon } from './guests';

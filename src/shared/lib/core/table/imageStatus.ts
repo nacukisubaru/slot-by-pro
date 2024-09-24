@@ -112,7 +112,7 @@ class ImageStatus {
 		icon.y(this.getTableCenter().y - (icon.height() / 2) + 15);
 
 		icon.hide();
-		if(state){
+		if (state) {
 			icon.show();
 		}
 

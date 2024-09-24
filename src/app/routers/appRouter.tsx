@@ -1,66 +1,101 @@
-import { PreloaderContainer } from "app/routers/styles";
-import { HallmapGameLab } from "pages/hallmapGameLab";
-import { lazy, Suspense } from "react";
-import { RouterProvider, createBrowserRouter } from "react-router-dom";
-import { Preloader } from "shared/ui/spinner";
+import { PreloaderContainer } from 'app/routers/styles';
+import { ContactBook } from 'pages/contactBook';
+import { WaitingList } from 'pages/waitingList';
+import { lazy, Suspense } from 'react';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { Preloader } from 'shared/ui/spinner';
 
-const HomePage = lazy(() => import('pages/homePage').then(module => ({ 
-    default: module.HomePage
-})));
+const HomePage = lazy(() =>
+	import('pages/homePage').then(module => ({
+		default: module.HomePage,
+	})),
+);
 
-const Reservations = lazy(() => import('pages/reservations').then(module => ({ 
-    default: module.Reservations
-})));
+const Bookings = lazy(() =>
+	import('pages/bookings').then(module => ({
+		default: module.Bookings,
+	})),
+);
 
-const Applications = lazy(() => import('pages/applications').then(module => ({ 
-    default: module.Applications
-})));
+const Applications = lazy(() =>
+	import('pages/applications').then(module => ({
+		default: module.Applications,
+	})),
+);
 
 export const AppRouter = () => {
-    const router = createBrowserRouter([
-        {
-            path: "/",
-            element: (
-                <Suspense fallback={
-                    <PreloaderContainer>
-                        <Preloader />
-                    </PreloaderContainer>
-                }>
-                    <HomePage />
-                </Suspense>
-            ),
-        },
-        {
-            path: "/booking",
-            element: (
-                <Suspense fallback={
-                    <PreloaderContainer>
-                        <Preloader />
-                    </PreloaderContainer>
-                }> 
-                    <Reservations />
-                </Suspense>
-            ),
-        },
-        {
-            path: "/applications",
-            element: (  
-            <Suspense fallback={
-                <PreloaderContainer>
-                    <Preloader />
-                </PreloaderContainer>
-            }> 
-                <Applications />
-            </Suspense>
-            ),
-        },
+	const router = createBrowserRouter([
 		{
-			path: '/hallmap-game-lab',
+			path: '/',
 			element: (
-				<HallmapGameLab />
-			)
-		}
-    ]);
+				<Suspense
+					fallback={
+						<PreloaderContainer>
+							<Preloader />
+						</PreloaderContainer>
+					}
+				>
+					<HomePage />
+				</Suspense>
+			),
+		},
+		{
+			path: '/bookings',
+			element: (
+				<Suspense
+					fallback={
+						<PreloaderContainer>
+							<Preloader />
+						</PreloaderContainer>
+					}
+				>
+					<Bookings />
+				</Suspense>
+			),
+		},
+		{
+			path: '/applications',
+			element: (
+				<Suspense
+					fallback={
+						<PreloaderContainer>
+							<Preloader />
+						</PreloaderContainer>
+					}
+				>
+					<Applications />
+				</Suspense>
+			),
+		},
+		{
+			path: '/waiting-list',
+			element: (
+				<Suspense
+					fallback={
+						<PreloaderContainer>
+							<Preloader />
+						</PreloaderContainer>
+					}
+				>
+					<WaitingList />
+				</Suspense>
+			),
+		},
+		{
+			path: '/contact-book',
+			element: (
+				<Suspense
+					fallback={
+						<PreloaderContainer>
+							<Preloader />
+						</PreloaderContainer>
+					}
+				>
+					<ContactBook />
+				</Suspense>
+			),
+		},
+	]);
 
-    return <RouterProvider router={router} />;
-}
+	return <RouterProvider router={router} />;
+};

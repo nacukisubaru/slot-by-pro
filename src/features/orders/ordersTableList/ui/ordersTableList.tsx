@@ -1,93 +1,81 @@
-import { OrderParticipants, OrderPerson, OrderResources, OrderTags, OrderTime, useOrderInfo } from "entities/orders";
-import { getOrder, getOrdersByDatesRange } from "entities/orders/model/ordersThunk";
-import { selectOrdersError, selectOrdersGroups, selectOrdersGroupsLoader } from "entities/orders/model/selectors";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useAppDispatch, useAppSelector } from "shared/lib/store";
-import { GridTable } from "shared/ui/gridTable";
-import { GridRows } from "shared/ui/gridTable/types";
-import { OrderTimeHeader } from "./headers/orderTimeHeader/orderTimeHeader";
-import { OrderDateHeader } from "./headers/orderDateHeader/orderDateHeader";
-import { OrderNotesMarker } from "entities/orders";
+import {
+	OrderGridTable,
+	OrderParticipants,
+	OrderPerson,
+	OrderResources,
+	OrderTime,
+} from 'entities/orders';
+import {
+	selectOrdersError,
+	selectOrdersGroups,
+	selectOrdersGroupsLoader,
+} from 'entities/orders/model/selectors';
+import { useEffect, useState } from 'react';
+import { useAppSelector } from 'shared/lib/store';
+import { GridRows } from 'shared/ui/gridTable/types';
+import { OrderTimeHeader } from './headers/orderTimeHeader/orderTimeHeader';
+import { OrderDateHeader } from './headers/orderDateHeader/orderDateHeader';
+import { OrderNotesMarker } from 'entities/orders';
+import { Tags } from 'entities/tags';
 
 export const OrdersTableList = () => {
-    const ordersGroups = useAppSelector(selectOrdersGroups);
-    const loader = useAppSelector(selectOrdersGroupsLoader);
-    const error = useAppSelector(selectOrdersError);
-    const dispatch = useAppDispatch();
-    const {open} = useOrderInfo();
+	const ordersGroups = useAppSelector(selectOrdersGroups);
+	const loader = useAppSelector(selectOrdersGroupsLoader);
+	const error = useAppSelector(selectOrdersError);
 
-    const [rows, setRows] = useState<GridRows[]>([]);
-    const isCalledGetOrderFunc = useRef(false);
+	const [rows, setRows] = useState<GridRows[]>([]);
 
-    useEffect(() => {
-        if (ordersGroups.length) {
-            const rowsArray = ordersGroups.map(orderGroup => {
-                return {
-                    header: <OrderDateHeader date={orderGroup.date} />,
-                    rows: orderGroup.orders.map(order => {
-                        return {
-                            header: <OrderTimeHeader time={order.time} />,
-                            cells: order.ordersList.map(order => {
-                                return {
-                                    id: order.id,
-                                    fields: [
-                                        <OrderPerson person={order.person} />,
-                                        <OrderTime order={order} />,
-                                        <OrderParticipants order={order} />,
-                                        <OrderResources order={order} />,
-                                        <OrderTags order={order} />,
-                                        <OrderNotesMarker order={order} />
-                                    ]
-                                }
-                            })
-                        }
-                    })
-                }
-            });
-            setRows(rowsArray);
-        }
-    }, [ordersGroups]);
+	useEffect(() => {
+		if (ordersGroups.length) {
+			const rowsArray = ordersGroups.map(orderGroup => {
+				return {
+					header: <OrderDateHeader date={orderGroup.date} />,
+					rows: orderGroup.orders.map(order => {
+						return {
+							header: <OrderTimeHeader time={order.time} />,
+							cells: order?.ordersList?.map(order => {
+								return {
+									id: order.id,
+									fields: [
+										<OrderPerson person={order.person} />,
+										<OrderTime order={order} />,
+										<OrderParticipants order={order} />,
+										<OrderResources order={order} />,
+										<Tags
+											tags={order.tags}
+											tagsFor={'order'}
+											currentEntityId={order.id}
+										/>,
+										<OrderNotesMarker order={order} />,
+									],
+								};
+							}),
+						};
+					}),
+				};
+			});
+			setRows(rowsArray);
+		} else {
+			setRows([]);
+		}
+	}, [ordersGroups]);
 
-    const getOrdersByCurrentDate = useCallback(() => {
-        if (!isCalledGetOrderFunc.current) {
-            const today = new Date();
-            today.setUTCHours(0, 0, 0, 0);
-
-            const dayAfterTomorrow = new Date(today);
-            dayAfterTomorrow.setUTCDate(dayAfterTomorrow.getUTCDate() + 2);
-            dayAfterTomorrow.setUTCHours(0, 0, 0, 0);
-
-            dispatch(getOrdersByDatesRange({
-                dt_start__lte: today.toISOString(),
-                dt_end__lte: dayAfterTomorrow.toISOString(),
-            }));
-            isCalledGetOrderFunc.current = true;
-        }
-    }, [dispatch, isCalledGetOrderFunc]);
-
-    useEffect(() => {
-        getOrdersByCurrentDate();
-    }, [getOrdersByCurrentDate]);
-
-    const selectOrder = (id: number) => {
-        dispatch(getOrder({id}));
-        open();
-    }
-
-    return (
-        <GridTable
-            tableRows={rows}
-            columnCount={6}
-            gridSettings={{
-                moreSpaceForLastColumn: false,
-                columnSize: 8
-            }}
-            onClickOnCard={selectOrder}
-            specificColumnSizes={[
-                { index: 5, size: 26 }
-            ]}
-            isLoading={loader}
-            error={error}
-        />
-    );
-}
+	return (
+		<OrderGridTable
+			tableRows={rows}
+			columnCount={6}
+			gridSettings={{
+				moreSpaceForLastColumn: false,
+				columnSize: 8,
+			}}
+			specificColumnSizes={[
+				{ index: 2, size: 25 },
+				{ index: 3, size: 12 },
+				{ index: 4, size: 42 },
+				{ index: 5, size: 82 },
+			]}
+			isLoading={loader}
+			error={error}
+		/>
+	);
+};

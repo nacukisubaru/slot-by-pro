@@ -1,1 +1,5 @@
-export { capitalizeFirstLetter, unmaskPhone } from "./stringHelper";
+export {
+	capitalizeFirstLetter,
+	unmaskPhone,
+	formatPhoneNumber,
+} from './stringHelper';

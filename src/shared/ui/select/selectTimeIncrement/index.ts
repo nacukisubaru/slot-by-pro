@@ -1,1 +1,1 @@
-export { SelectTimeIncrement } from "./selectTimeIncrement";
+export { SelectTimeIncrement } from './selectTimeIncrement';

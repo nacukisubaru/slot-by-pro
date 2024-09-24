@@ -1,16 +1,23 @@
-import { FC, ReactNode } from "react";
-import { Button } from "./styles";
-import { TColorText } from "shared/types";
+import { FC } from 'react';
+import { Button } from './styles';
+import { ButtonOutlinedProps } from './types';
 
-interface ButtonOutlined {
-    children: ReactNode
-    onClick?: () => void
-    isFullWidth?: boolean
-    color: TColorText
-}
-
-export const ButtonOutlined: FC<ButtonOutlined> = ({children, isFullWidth = false, color, onClick}) => {
-    return (
-        <Button role="button-outlined" $isFullWidth={isFullWidth} $color={color} onClick={onClick}>{children}</Button>
-    );
-}
+export const ButtonOutlined: FC<ButtonOutlinedProps> = ({
+	children,
+	isFullWidth = false,
+	color,
+	onClick,
+	hideButton = false,
+}) => {
+	return (
+		<Button
+			role="button-outlined"
+			$isFullWidth={isFullWidth}
+			$color={color}
+			$hide={hideButton}
+			onClick={onClick}
+		>
+			{children}
+		</Button>
+	);
+};

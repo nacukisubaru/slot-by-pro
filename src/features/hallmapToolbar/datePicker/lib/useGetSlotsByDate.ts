@@ -1,16 +1,16 @@
-import { getTimeslots } from "entities/toolbar/timeslots";
-import { formatWithLocale } from "shared/lib/datepicker/dateHelper";
-import { useAppDispatch } from "shared/lib/store";
+import { getTimeslots } from 'entities/toolbar/timeslots';
+import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
+import { useAppDispatch } from 'shared/lib/store';
 
 export const useGetSlotsByDate = () => {
-    const dispatch = useAppDispatch();
-    const getSlotsByDate = (date: Date) => {
-        const asyncTimeslots = getTimeslots({
-            date_slot: formatWithLocale(date, 'yyyy-MM-dd')
-        });
-        
-        return dispatch(asyncTimeslots);
-    }
+	const dispatch = useAppDispatch();
+	const getSlotsByDate = (date: Date) => {
+		const asyncTimeslots = getTimeslots({
+			date_slot: formatWithLocale(date, 'yyyy-MM-dd'),
+		});
 
-    return {getSlotsByDate};
-}
+		return dispatch(asyncTimeslots);
+	};
+
+	return { getSlotsByDate };
+};

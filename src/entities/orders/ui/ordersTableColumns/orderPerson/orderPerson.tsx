@@ -1,27 +1,44 @@
-import { Person } from "entities/person";
-import { FC } from "react";
-import { Flex } from "shared/ui/flex";
-import { Truncate } from "shared/ui/truncate";
-import { Typography } from "shared/ui/typography";
-import { NameContainer } from "./styles";
+import { Person } from 'entities/person';
+import { FC } from 'react';
+import { Flex } from 'shared/ui/flex';
+import { Truncate } from 'shared/ui/truncate';
+import { Typography } from 'shared/ui/typography';
+import { NameContainer } from './styles';
+import { formatPhoneNumber } from 'shared/lib/string';
 
 interface OrderPersonProps {
-    person: Person
+	person: Person;
+	textBold?: boolean;
+	width?: string;
 }
 
-export const OrderPerson: FC<OrderPersonProps> = ({ person }) => {
-    return (
-        <Flex $direction="column">
-            <Truncate>
-                <NameContainer>
-                    <Typography truncate={true}>
-                        {person.name}
-                    </Typography>
-                    <Typography truncate={true}>
-                        {person.phone}
-                    </Typography>
-                </NameContainer>
-            </Truncate>
-        </Flex>
-    );
-}
+export const OrderPerson: FC<OrderPersonProps> = ({
+	person,
+	textBold = false,
+	width = '',
+}) => {
+	return (
+		<Flex $direction="column" $cursor="pointer">
+			<Truncate>
+				<NameContainer $width={width}>
+					<Typography
+						truncate={true}
+						isBold={textBold}
+						pointer={true}
+					>
+						{person.name}
+					</Typography>
+					{person.phone && (
+						<Typography
+							truncate={true}
+							isBold={textBold}
+							pointer={true}
+						>
+							{formatPhoneNumber(person.phone)}
+						</Typography>
+					)}
+				</NameContainer>
+			</Truncate>
+		</Flex>
+	);
+};

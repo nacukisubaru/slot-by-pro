@@ -23,23 +23,28 @@ export function useDebounce(value: unknown, delay: number) {
 	return debouncedValue;
 }
 
-
 /**
  * Хук для создания дебаунсенной версии функции
  * @param callback - Функция, которую нужно дебаунсить
  * @param delay - Задержка в миллисекундах
  * @returns Дебаунсенная функция
  */
-export function useDebounceCallback(callback: (...args: any[]) => void, delay: number) {
+export function useDebounceCallback(
+	callback: (...args: any[]) => void,
+	delay: number,
+) {
 	const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-	return useCallback((...args: any[]) => {
-		if (timerRef.current) {
-			clearTimeout(timerRef.current);
-		}
+	return useCallback(
+		(...args: any[]) => {
+			if (timerRef.current) {
+				clearTimeout(timerRef.current);
+			}
 
-		timerRef.current = setTimeout(() => {
-			callback(...args);
-		}, delay);
-	}, [callback, delay]);
+			timerRef.current = setTimeout(() => {
+				callback(...args);
+			}, delay);
+		},
+		[callback, delay],
+	);
 }

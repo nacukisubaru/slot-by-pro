@@ -1,70 +1,69 @@
-import axios from "axios";
-import $api from "./axios.middlewares";
-import { HTTP_HOST } from "shared/consts/https";
-
-interface Params {
-    [key: string]: string | number | boolean | Array<string | number | boolean>;
-}
-
-interface ThunkAxiosParams<T extends Params = any> {
-    path: string, 
-    params?: T, 
-    isApi?: boolean,
-    headers?: { [key: string]: string },
-    method?: 'get' | 'post' | 'put' | 'patch'
-    rejectWithValue: (value: any) => void;
-}
+import axios from 'axios';
+import $api from './axios.middlewares';
+import { HTTP_HOST } from 'shared/consts/https';
+import { Params, ThunkAxiosParams } from './types';
 
 export const queryBuilder = (path: string, params: Params): string => {
-    let url: string = HTTP_HOST + path;
-    if (params) {
-        url += '?';
-    }
+	let url: string = HTTP_HOST + path;
+	if (params) {
+		url += '?';
+	}
 
-    for (const inc in params) {
-        if (Array.isArray(params[inc])) {
-            (params[inc] as Array<string | number | boolean>).forEach((item) => {
-                url += `${inc}[]=${item}&`;
-            });
-        } else {
-            url += `${inc}=${params[inc]}&`;
-        }
-    }
+	for (const inc in params) {
+		if (Array.isArray(params[inc])) {
+			const values = (
+				params[inc] as Array<string | number | boolean>
+			).join(', ');
+			url += `${inc}=${values}&`;
+		} else {
+			url += `${inc}=${params[inc]}&`;
+		}
+	}
 
-    return url.slice(0, -1);
-}
+	return url.slice(0, -1);
+};
 
 export const thunkAxiosRequest = async ({
-    path = "",
-    params = {},
-    isApi = true,
-    rejectWithValue,
-    headers = {},
-    method = 'get',
+	path = '',
+	params = {},
+	isApi = true,
+	rejectWithValue,
+	headers = {},
+	method = 'get',
 }: ThunkAxiosParams) => {
-    if (method) {
-        const url = method === 'get' ? queryBuilder(path, params) : HTTP_HOST + path;
+	if (method) {
+		const url =
+			method === 'get' ? queryBuilder(path, params) : HTTP_HOST + path;
 
-        const axiosMethod = axios[method];
-        const apiMethod = $api[method];
+		const axiosMethod = axios[method];
+		const apiMethod = $api[method];
 
-        const request = isApi ? apiMethod : axiosMethod;
+		const request = isApi ? apiMethod : axiosMethod;
+		try {
+			if (!navigator.onLine) {
+				return rejectWithValue({
+					status: 0,
+					message: 'Ошибка сети',
+					code: 'ERR_NETWORK',
+				});
+			}
 
-        try {
-            const response = await request(
-                url, 
-                method === 'get' ? { headers } : params, 
-                method === 'get' ? undefined : { headers }
-            );
-            
-            if (!response || !response.data) {
-                throw new Error('error');
-            }
+			const response = await request(
+				url,
+				method === 'get' ? { headers } : params,
+				method === 'get' ? undefined : { headers },
+			);
 
-            return response.data;
+			if (!response || !response.data) {
+				throw new Error('error');
+			}
 
-        } catch (error: any) {
-            return rejectWithValue(error);
-        }
-    }
+			return response.data;
+		} catch (error: any) {
+			const status = error.request.status;
+			const message = error.message;
+			const code = error.code;
+			return rejectWithValue({ status, message, code });
+		}
+	}
 };

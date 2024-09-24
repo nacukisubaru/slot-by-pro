@@ -1,16 +1,16 @@
 export interface IUserCredentials {
-    username: string
-    password: string
+	username: string;
+	password: string;
 }
 
 export interface IAuthState {
-    access: string
-    refresh: string
-    loading: boolean
-    error: any
+	access: string;
+	refresh: string;
+	loading: boolean;
+	error: any;
 }
 
 export interface IAuthResponse {
-    access: string
-    refresh: string
+	access: string;
+	refresh: string;
 }

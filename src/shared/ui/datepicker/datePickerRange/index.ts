@@ -1,1 +1,1 @@
-export {DatePickerRange} from './datePickerRange';
+export { DatePickerRange } from './datePickerRange';

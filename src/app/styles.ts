@@ -1,5 +1,5 @@
-import { MAIN_BG_COLOR, MAIN_COLOR, MAIN_HOVER_COLOR } from "shared/consts";
-import { createGlobalStyle } from "styled-components";
+import { MAIN_BG_COLOR, MAIN_COLOR, MAIN_HOVER_COLOR } from 'shared/consts';
+import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`
    
@@ -19,7 +19,7 @@ export const GlobalStyle = createGlobalStyle`
         margin: 0;
         background: ${MAIN_BG_COLOR};
         color: black;
-        overflow: hidden; 
+        overflow: hidden;
     }
 
     .rdp {
@@ -83,20 +83,18 @@ export const GlobalStyle = createGlobalStyle`
         }
     }
 
-    ::-webkit-scrollbar {
-        width: 5px;
-        height: 5px;
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: ${MAIN_COLOR} #f1f1f1;
     }
 
-    /* Track */
-    ::-webkit-scrollbar-track {
-        border-radius: 10px;
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
     }
-    
-    /* Handle */
-    ::-webkit-scrollbar-thumb {
-        background: ${MAIN_COLOR}; 
-        border-radius: 10px;
+
+    input[type="number"] {
+        -moz-appearance: textfield;
     }
-   
 `;

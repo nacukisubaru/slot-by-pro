@@ -1,38 +1,24 @@
-import { BasicCard } from "shared/ui/cards/basicCard";
-import { Typography, withTypographyContainer } from "shared/ui/typography";
-import { FC } from "react";
-import { OrderPersonInfoProps } from "../../types/props";
-import { AdditionalContent, Content, SubContent } from "./styles";
-
-const EnhancedTypography = withTypographyContainer(Typography);
+import { FC } from 'react';
+import { OrderPersonInfoProps } from '../../types/props';
+import { OrderPersonInfoCard } from './OrderPersonInfoCard';
+import { OrderPersonInfoContent } from './OrderPersonInfoContent';
+import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
+import { useModal } from 'shared/lib/modal';
+import { setSelectedPerson } from 'entities/person';
+import { useAppDispatch } from 'shared/lib/store';
 
 export const OrderPersonInfo: FC<OrderPersonInfoProps> = ({ person }) => {
-    return (
-        <BasicCard>
-            <Content>
-                <SubContent>
-                    <EnhancedTypography mode="small">Имя</EnhancedTypography >
-                    <EnhancedTypography isBold={true}>{person.name}</EnhancedTypography >
-                </SubContent>
+	const { openModal } = useModal();
+	const dispatch = useAppDispatch();
 
-                <SubContent>
-                    <EnhancedTypography mode="small">Номер телефона</EnhancedTypography >
-                    <EnhancedTypography isBold={true}>{person.phone}</EnhancedTypography >
-                </SubContent>
+	const openPerson = () => {
+		dispatch(setSelectedPerson(person));
+		openModal();
+	};
 
-                {person.notes && (
-                    <>
-                        <EnhancedTypography mode="small">Комментарий из карточки гостя</EnhancedTypography >
-                        <BasicCard variant="main">
-                            <AdditionalContent>
-                                <Typography>
-                                    {person.notes}
-                                </Typography>
-                            </AdditionalContent>
-                        </BasicCard>
-                    </>
-                )}
-            </Content>
-        </BasicCard>
-    );
-}
+	return (
+		<OrderPersonInfoCard buttons={[<PenIconButton onClick={openPerson} />]}>
+			<OrderPersonInfoContent person={person} />
+		</OrderPersonInfoCard>
+	);
+};

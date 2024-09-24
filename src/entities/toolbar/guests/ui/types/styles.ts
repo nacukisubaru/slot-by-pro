@@ -1,3 +1,3 @@
 export interface CardContentProps {
-    $paddingBottom?: boolean 
+	$paddingBottom?: boolean;
 }
