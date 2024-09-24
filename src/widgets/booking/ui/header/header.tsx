@@ -12,6 +12,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	resetBookingData,
 	resetOrderDetail,
+	resetOrderVisit,
 	selectOrderDetail,
 	useOrderInfoWithoutError,
 } from 'entities/orders';
@@ -61,6 +62,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 		closeModal();
 		dispatch(resetBookingData());
 		dispatch(resetOrderDetail());
+		dispatch(resetOrderVisit());
 		setPerson(null);
 	};
 

@@ -1,5 +1,6 @@
 import {
 	selectOrderDetail,
+	selectOrderVisit,
 	updateBookingDate,
 	updateBookingDuration,
 	updateBookingParticipants,
@@ -25,6 +26,7 @@ export const useBookingDateTime = () => {
 	const timeslotTime = useAppSelector(selectTime);
 	const timesOptions = useAppSelector(selectTimesOptions);
 	const order = useAppSelector(selectOrderDetail);
+	const orderVisit = useAppSelector(selectOrderVisit);
 
 	const [date, setDate] = useState(!order ? timeslotDate : '');
 	const [guestCount, setGuest] = useState(0);
@@ -34,15 +36,15 @@ export const useBookingDateTime = () => {
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
-		if (order) {
-			const date = order.dt_start;
+		if (order || orderVisit) {
+			const date = orderVisit?.dt_start || order?.dt_start;
 			const formattedTime = formatTime({ time: date, byUtc: true });
 			if (formattedTime) {
 				setTimeString(formattedTime.time);
 			}
-			setDate(date);
+			setDate(date as string);
 		}
-	}, [order]);
+	}, [order, orderVisit]);
 
 	const setSlotDate = useCallback(
 		(date: TDay) => {

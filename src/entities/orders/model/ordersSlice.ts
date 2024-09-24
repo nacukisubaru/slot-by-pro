@@ -167,6 +167,9 @@ export const ordersSlice = createSlice({
 		deselectOrderId: state => {
 			state.selectedOrderId = 0;
 		},
+		resetOrderVisit: state => {
+			state.orderVisit = null;
+		}
 	},
 	extraReducers: builder => {
 		builder
@@ -375,4 +378,5 @@ export const {
 	resetBookingPerson,
 	deselectOrderId,
 	updateByPass,
+	resetOrderVisit,
 } = ordersSlice.actions;

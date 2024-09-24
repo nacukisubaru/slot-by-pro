@@ -44,7 +44,10 @@ export {
 	selectOrdersByPersonError,
 	selectOrdersByPersonLoader
 } from './model/selectors';
-export { ordersReducer } from './model/ordersSlice';
+export { 
+	ordersReducer, 
+	resetOrderVisit 
+} from './model/ordersSlice';
 
 // actions
 export {

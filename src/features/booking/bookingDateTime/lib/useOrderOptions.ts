@@ -1,5 +1,5 @@
 import { formatTime, minutesToTime } from 'shared/lib/time';
-import { selectOrderDetail, updateBookingDate } from 'entities/orders';
+import { resetOrderVisit, selectOrderDetail, selectOrderVisit, updateBookingDate } from 'entities/orders';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useEffect, useState } from 'react';
 import { Option } from 'shared/types';
@@ -10,6 +10,7 @@ import {
 
 export const useOrderOptions = (timeslotDate: string) => {
 	const orderDetail = useAppSelector(selectOrderDetail);
+	const orderVisit = useAppSelector(selectOrderVisit);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const timesOptions = useAppSelector(selectTimesOptions);
 
@@ -27,8 +28,8 @@ export const useOrderOptions = (timeslotDate: string) => {
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
-		if (orderDetail) {
-			const dateTime = orderDetail.dt_start;
+		if (orderDetail || orderVisit) {
+			const dateTime = orderVisit?.dt_start || orderDetail?.dt_start as string;
 			const formattedTime = formatTime({
 				time: dateTime,
 				byUtc: true,
@@ -43,31 +44,33 @@ export const useOrderOptions = (timeslotDate: string) => {
 				dispatch(updateBookingDate({ date: dateTime }));
 			}
 
-			const guests = orderDetail.participants_count;
+			const guests = orderVisit?.participants_count || orderDetail?.participants_count as number;
 			setGuestsOption({
 				label: guests.toString(),
 				value: guests.toString(),
 			});
 
-			const duration = orderDetail.duration;
+			const duration = orderVisit?.duration || orderDetail?.duration as number;
 			const durationTime = minutesToTime(duration);
 			setDurationOption({ value: durationTime, label: durationTime });
 		} else if (timesOptions.length) {
 			setTimeOption(timesOptions[0]);
 		}
-	}, [orderDetail, timesOptions, dispatch]);
+	}, [orderDetail, orderVisit, timesOptions, dispatch]);
 
 	useEffect(() => {
-		if (selectedTimeslot) {
-			setTimeOption({
-				label: selectedTimeslot.time,
-				value: selectedTimeslot.time,
-			});
-			dispatch(updateBookingDate({ date: selectedTimeslot.dt_start }));
-		} else if (timesOptions.length) {
-			setTimeOption(timesOptions[0]);
+		if (!orderVisit) {
+			if (selectedTimeslot) {
+				setTimeOption({
+					label: selectedTimeslot.time,
+					value: selectedTimeslot.time,
+				});
+				dispatch(updateBookingDate({ date: selectedTimeslot.dt_start }));
+			} else if (timesOptions.length) {
+				setTimeOption(timesOptions[0]);
+			}
 		}
-	}, [selectedTimeslot, timesOptions, dispatch]);
+	}, [selectedTimeslot, orderVisit, timesOptions, dispatch]);
 
 	return {
 		dateOption,

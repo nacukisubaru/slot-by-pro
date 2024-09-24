@@ -6,7 +6,9 @@ import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
+	Order,
 	selectOrderDetail,
+	selectOrderVisit,
 	updateBookingNotes,
 	updateBookingTags,
 } from 'entities/orders';
@@ -26,6 +28,7 @@ export const BookingForm = () => {
 	const [tagsOption, setTagsOption] = useState<string[] | []>([]);
 
 	const orderDetail = useAppSelector(selectOrderDetail);
+	const orderVisit = useAppSelector(selectOrderVisit);
 	const dispatch = useAppDispatch();
 
 	const selectTag = (values: MultiValue<Option>) => {
@@ -43,9 +46,10 @@ export const BookingForm = () => {
 	};
 
 	useEffect(() => {
-		if (orderDetail) {
-			const notes = orderDetail.notes;
-			const tags = orderDetail.tags;
+		let order: Order | null = orderDetail || orderVisit;
+		if (order) {
+			const notes = order.notes;
+			const tags = order.tags;
 
 			if (notes) {
 				setValue('notes', notes);
@@ -56,7 +60,7 @@ export const BookingForm = () => {
 				setTagsOption(tags);
 			}
 		}
-	}, [orderDetail, setValue, dispatch]);
+	}, [orderDetail, orderVisit, setValue, dispatch]);
 
 	return (
 		<>
