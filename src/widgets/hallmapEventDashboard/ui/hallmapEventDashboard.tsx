@@ -1,4 +1,4 @@
-import { OrderDetail } from 'features/orders/orderDetail';
+import { OrderDetail } from 'widgets/orderDetail';
 import { Container } from './styles';
 import { Guests } from 'features/hallmapToolbar/guests';
 import { HallmapManager } from 'features/hallmapManager';

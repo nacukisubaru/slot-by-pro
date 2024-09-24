@@ -1,4 +1,4 @@
-import { OrderDetail } from 'features/orders/orderDetail';
+import { OrderDetail } from 'widgets/orderDetail';
 import { Container, MarginLeft } from './styles';
 import { OrderInfoProvider } from 'entities/orders';
 import { FC } from 'react';

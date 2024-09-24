@@ -73,8 +73,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	);
 
 	return (
-		<ModalProvider>
-			<PersonModalCard />
+		
 			<Panel
 				isOpen={isOpen}
 				mediaHeight={true}
@@ -91,15 +90,18 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					title={title}
 					roundedBorders={softDesign}
 				/>
-
-				<OrderInfoWithLoader
-					order={order}
-					includeContactInfo={includeContactInfo}
-					isLoading={loadingState}
-					error={error}
-					title={infoTitle}
-				/>
-
+				
+				<ModalProvider>
+					<PersonModalCard />
+					<OrderInfoWithLoader
+						order={order}
+						includeContactInfo={includeContactInfo}
+						isLoading={loadingState}
+						error={error}
+						title={infoTitle}
+					/>
+				</ModalProvider>
+				
 				{includeButtons && (
 					<OrderDetailButtons
 						order={order}
@@ -108,6 +110,6 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					/>
 				)}
 			</Panel>
-		</ModalProvider>
+	
 	);
 };
