@@ -5,7 +5,7 @@ import { FC } from 'react';
 import {
 	getOrdersByFilter,
 	OrderPersonNotes,
-	resetOrderDetail,
+	useOrderInfo,
 } from 'entities/orders';
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -13,7 +13,6 @@ import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { ButtonsContainer, Container, Content, MarginBottom } from './styles';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 import { useModal } from 'shared/lib/modal';
-import { useAppDispatch } from 'shared/lib/store';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
 
 interface PersonModalCardContentProps extends WithPreloaderHOC {
@@ -30,10 +29,10 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 	onBooking,
 }) => {
 	const { openModal } = useModal();
-	const dispatch = useAppDispatch();
+	const {close} = useOrderInfo();
 
 	const openBook = async () => {
-		await dispatch(resetOrderDetail());
+		close();
 		openModal();
 	};
 

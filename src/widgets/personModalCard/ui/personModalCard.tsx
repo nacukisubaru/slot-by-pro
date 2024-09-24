@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
 import { FC, useEffect, useRef } from 'react';
-import { getOrdersByPerson, selectOrders } from 'entities/orders';
+import { getOrdersByPerson, selectOrderBookingData } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { withPreloader } from 'shared/ui/spinner';
 import { PersonModalCardContent } from './personModalCardContent';
@@ -31,7 +31,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
 	const personError = useAppSelector(selectPersonError);
-	const orders = useAppSelector(selectOrders);
+	const bookingData = useAppSelector(selectOrderBookingData);
 
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
@@ -40,18 +40,21 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 
 	useEffect(() => {
 		if (person && !personModalCardIsLoaded.current) {
-			if (
-				(orders.length && orders[0].person.id !== person.id) ||
-				!orders.length
-			) {
-				dispatch(getOrdersByPerson({ 
-					person: person.id, 
-					ordering: '-dt_start' 
-				}));
-			}
+			dispatch(getOrdersByPerson({
+				person: person.id,
+				ordering: '-dt_start'
+			}));
+
 			personModalCardIsLoaded.current = true;
 		}
-	}, [person, dispatch, orders]);
+	}, [person, dispatch, personModalCardIsLoaded]);
+
+
+	useEffect(() => {
+		if (bookingData && !bookingData.dt_start) {
+			closeModal();
+		}
+	}, [bookingData]);
 
 	const onCloseModal = () => {
 		closeModal();

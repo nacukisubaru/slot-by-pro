@@ -40,6 +40,9 @@ export {
 	selectLoaderWaitingOrders,
 	selectOrderVisit,
 	selectOrderVisitLoader,
+	selectOrdersByPerson,
+	selectOrdersByPersonError,
+	selectOrdersByPersonLoader
 } from './model/selectors';
 export { ordersReducer } from './model/ordersSlice';
 

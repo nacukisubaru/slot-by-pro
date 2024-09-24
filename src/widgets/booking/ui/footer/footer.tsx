@@ -10,6 +10,7 @@ import {
 	editBooking,
 	getOrdersByDateTime,
 	getWaitingOrders,
+	resetBookingData,
 	selectOrderBookingData,
 	selectOrderDetail,
 	toBook,
@@ -149,6 +150,7 @@ export const Footer: FC<FooterProps> = ({
 		}
 
 		closeModal();
+		dispatch(resetBookingData());
 	}, [bookingData, closeModal, dispatch, pathname]);
 
 	const onErrorBookingActions = useCallback(

@@ -8,6 +8,7 @@ import {
 	getOrderVisit,
 	OrderInfo,
 	resetOrderDetail,
+	selectOrderBookingData,
 	selectOrderDetail,
 	selectOrderLoader,
 	selectOrdersError,
@@ -36,10 +37,11 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	softDesign = false,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
-	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
+	const { isOpen, selectedId, close } = useOrderInfo();
 
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const orderVisit = useAppSelector(selectOrderVisit);
+	const orderBookingData = useAppSelector(selectOrderBookingData);
 
 	const isLoading = useAppSelector(selectOrderLoader);
 	const isLoadingVisit = useAppSelector(selectOrderVisitLoader);
@@ -58,8 +60,14 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		}
 	}, [isOpen, selectedId, orderIsVisit, dispatch]);
 
-	const close = () => {
-		toggleOpen();
+	useEffect(() => {
+		if (orderBookingData && !orderBookingData.dt_start) {
+			close();
+		}
+	}, [orderBookingData]);
+
+	const closeDetail = () => {
+		close();
 		dispatch(resetOrderDetail());
 	};
 
@@ -73,43 +81,41 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	);
 
 	return (
-		
-			<Panel
-				isOpen={isOpen}
-				mediaHeight={true}
-				maxHeight={maxHeightPanel}
-				includePadding={false}
-				background={softDesign ? MAIN_BG_COLOR : undefined}
+		<Panel
+			isOpen={isOpen}
+			mediaHeight={true}
+			maxHeight={maxHeightPanel}
+			includePadding={false}
+			background={softDesign ? MAIN_BG_COLOR : undefined}
+			roundedBorders={softDesign}
+		>
+			<OrderDetailHeader
+				includeCloseButton={includeCloseButton}
+				includePenButton={includePenButton}
+				open={openModal}
+				close={closeDetail}
+				title={title}
 				roundedBorders={softDesign}
-			>
-				<OrderDetailHeader
-					includeCloseButton={includeCloseButton}
-					includePenButton={includePenButton}
-					open={openModal}
-					close={close}
-					title={title}
-					roundedBorders={softDesign}
+			/>
+			
+			<ModalProvider>
+				<PersonModalCard />
+				<OrderInfoWithLoader
+					order={order}
+					includeContactInfo={includeContactInfo}
+					isLoading={loadingState}
+					error={error}
+					title={infoTitle}
 				/>
-				
-				<ModalProvider>
-					<PersonModalCard />
-					<OrderInfoWithLoader
-						order={order}
-						includeContactInfo={includeContactInfo}
-						isLoading={loadingState}
-						error={error}
-						title={infoTitle}
-					/>
-				</ModalProvider>
-				
-				{includeButtons && (
-					<OrderDetailButtons
-						order={order}
-						goToBookingBtn={goToBookingBtn}
-						fetchData={fetchData}
-					/>
-				)}
-			</Panel>
-	
+			</ModalProvider>
+			
+			{includeButtons && (
+				<OrderDetailButtons
+					order={order}
+					goToBookingBtn={goToBookingBtn}
+					fetchData={fetchData}
+				/>
+			)}
+		</Panel>
 	);
 };

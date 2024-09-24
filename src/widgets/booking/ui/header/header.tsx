@@ -57,9 +57,8 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 		if (prohibitToClose) {
 			return;
 		}
-
-		closeModal();
 		orderInfo?.close();
+		closeModal();
 		dispatch(resetBookingData());
 		dispatch(resetOrderDetail());
 		setPerson(null);

@@ -3,9 +3,9 @@ import {
 	OrderStatus,
 	OrderTime,
 	OrderVisitDate,
-	selectOrders,
-	selectOrdersError,
-	selectOrdersLoader,
+	selectOrdersByPerson,
+	selectOrdersByPersonError,
+	selectOrdersByPersonLoader,
 } from 'entities/orders';
 import { FC, Fragment, useEffect, useState } from 'react';
 import { SECONDARY_BG_COLOR } from 'shared/consts';
@@ -21,10 +21,10 @@ interface PersonVisitOrdersProps {
 }
 
 export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
-	const orders = useAppSelector(selectOrders);
-	const loader = useAppSelector(selectOrdersLoader);
+	const orders = useAppSelector(selectOrdersByPerson);
+	const loader = useAppSelector(selectOrdersByPersonLoader);
 	const [rows, setRows] = useState<GridRows[]>([]);
-	const error = useAppSelector(selectOrdersError);
+	const error = useAppSelector(selectOrdersByPersonError);
 
 	useEffect(() => {
 		if (orders.length) {

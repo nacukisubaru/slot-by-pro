@@ -21,6 +21,7 @@ const initialState: OrdersState = {
 	orderVisit: null,
 	ordersDelayed: [],
 	ordersByVisit: [],
+	ordersByPerson: [],
 	orderBookingData: {
 		dt_start: '',
 		duration: 0,
@@ -47,7 +48,9 @@ const initialState: OrdersState = {
 	loadingDetail: true,
 	loadingWaitingOrders: true,
 	loadingOrderVisit: true,
+	loadingOrdersByPerson: true,
 	error: null,
+	errorOrdersByPerson: null,
 };
 
 export const ordersSlice = createSlice({
@@ -287,7 +290,7 @@ export const ordersSlice = createSlice({
 
 			.addCase(getOrder.pending, (state, action) => {
 				state.loadingDetail = true;
-				state.orderDetail = null;
+				//state.orderDetail = null;
 				state.selectedOrderId = action.meta.arg.id;
 			})
 			.addCase(
@@ -331,23 +334,23 @@ export const ordersSlice = createSlice({
 			)
 
 			.addCase(getOrdersByPerson.pending, state => {
-				state.orders = [];
-				state.loading = true;
+				state.ordersByPerson = [];
+				state.loadingOrdersByPerson = true;
 			})
 			.addCase(getOrdersByPerson.fulfilled, (state, action) => {
 				const results = action.payload.results;
-				state.orders = results;
-				state.error = null;
-				state.loading = false;
+				state.ordersByPerson = results;
+				state.errorOrdersByPerson = null;
+				state.loadingOrdersByPerson = false;
 			})
 
 			.addCase(
 				getOrdersByPerson.rejected,
 				(state, action: PayloadAction<CustomError | undefined>) => {
 					if (action.payload) {
-						state.error = action.payload;
+						state.errorOrdersByPerson = action.payload;
 					}
-					state.loading = false;
+					state.loadingOrdersByPerson = false;
 				},
 			);
 	},

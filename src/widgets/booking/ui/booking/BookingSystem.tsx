@@ -18,7 +18,7 @@ import { useAppSelector } from 'shared/lib/store';
 export const BookingSystem: FC<BookingProps> = props => {
 	const { isOpenPersonBook, setPerson, setOpenPersonBook } = usePerson();
 	const selectedPerson = useAppSelector(selectPerson);
-
+	
 	const selectPersonAndBook = () => {
 		setOpenPersonBook(false);
 		setPerson(selectedPerson);
