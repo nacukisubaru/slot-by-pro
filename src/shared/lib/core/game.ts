@@ -224,6 +224,7 @@ export class Game {
 			this.layer.add(table.element);
 		}
 		this.attachEventsTable(table);
+		// this.controls.checkBoundings(table.element.x(), table.element.y());
 		this.setMode(this.mode);
 		return table;
 	}
@@ -317,6 +318,7 @@ export class Game {
 				
 				newTable.element.x(coord.x);
 				newTable.element.y(coord.y);
+
 				newTable.isActive = isActive;
 
 				this.resourcesMapByName.set(name, newTable);

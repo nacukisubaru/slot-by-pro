@@ -126,7 +126,12 @@ export class Table{
 		this.shape = table.shape;
 		this.table = table;
 
-		
+		this.element.on('xChange', () => {
+			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
+		})
+		this.element.on('yChange', () => {
+			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
+		})
 
 		if(this.options.hasOwnProperty('isSelectable')){
 			this.isSelectable = this.options.isSelectable;
@@ -148,17 +153,8 @@ export class Table{
 		});
 
 		this.element.on('dragend', (_: any) => {
-			// bbBox optimization
-			const absX = Math.abs(this.element.x());
-			const absY = Math.abs(this.element.y());
-			const bbBox = this.controlsRef.getBoundingBox();
-	  
-			if(absX > bbBox.maxX){
-			  this.controlsRef.updateBoundingBox(absX);
-			}
-			if(absY > bbBox.maxY){
-			  this.controlsRef.updateBoundingBox(undefined, absY);
-			}
+			// bBox optimization
+			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
 
 			if(self.onUpdate){
 				self.onUpdate(self);

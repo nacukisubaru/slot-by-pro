@@ -357,7 +357,7 @@ export class SandboxGame {
 
 		const t25 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
-			capacity: 2,
+			capacity: 22,
 			name: 'm7!!!',
 			booked: 0,
 			size: TABLE.SIZES.M,

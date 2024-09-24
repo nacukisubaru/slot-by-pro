@@ -9,10 +9,10 @@ export default class Controls {
 	private isAlreadyScaling = false;
 	private tl = gsap.timeline();
 	private boundingBox = {
-		maxX: 1000,
-		maxY: 1000,
-		extraX: window.innerWidth / 2,
-		extraY: window.innerHeight / 2,
+		maxX: 0,
+		maxY: 0,
+		extraX: 0,
+		extraY: 0,
 	};
 
 	private tables: Table[];
@@ -53,17 +53,16 @@ export default class Controls {
 		const {extraX, extraY} = this.boundingBox;
 
 		this.stage.on('dragmove', () => {
-			const bb = {maxX: this.boundingBox.maxX + extraX, maxY: this.boundingBox.maxY + extraY};
-
+			const bb = {maxX: this.boundingBox.maxX, maxY: this.boundingBox.maxY};
+			
 			if(this.stage.x() > bb.maxX){
 				this.stage.x(bb.maxX);
 			}
 			if(this.stage.x() < -bb.maxX){
 				this.stage.x(-bb.maxX);
 			}
-
-			if(this.stage.y() > bb.maxY){
-				this.stage.y(bb.maxY);
+			if(this.stage.y() > bb.maxY + (window.innerHeight / 2)){
+				this.stage.y(bb.maxY + (window.innerHeight / 2));
 			}
 			if(this.stage.y() < -bb.maxY){
 				this.stage.y(-bb.maxY);
@@ -73,6 +72,23 @@ export default class Controls {
 
 	getBoundingBox(){
 		return this.boundingBox;
+	}
+
+	checkBoundings(x: number, y: number){
+		const absX = Math.abs(x);
+		const absY = Math.abs(y);
+		const bbBox = this.boundingBox;
+		
+		const xMoreThenMax = absX > bbBox.maxX;
+		const yMoreThenMax = absY > bbBox.maxY;
+		// console.log(this.boundingBox);
+		console.log(this.boundingBox, absX, absY);
+		if(xMoreThenMax){
+			this.updateBoundingBox(absX);
+		}
+		if(yMoreThenMax){
+			this.updateBoundingBox(undefined, absY);
+		}
 	}
 
 	updateBoundingBox(maxX?: number, maxY?: number){
