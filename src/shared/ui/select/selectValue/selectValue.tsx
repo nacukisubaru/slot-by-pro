@@ -31,8 +31,12 @@ export const SelectValue: FC<SelectValueProps> = ({
 	const changedByDefault = useRef(false);
 	const [menuIsOpen, setMenuOpen] = useState(false);
 
-	const toggle = () => {
-		setMenuOpen(!menuIsOpen);
+	const openMenu = () => {
+		setMenuOpen(true);
+	};
+
+	const closeMenu = () => {
+		setMenuOpen(false);
 	};
 
 	const changeHandler = useCallback(
@@ -74,8 +78,8 @@ export const SelectValue: FC<SelectValueProps> = ({
 					</ArrowContainer>
 				)
 			}}
-			onMenuOpen={toggle}
-			onMenuClose={toggle}
+			onMenuOpen={openMenu}
+			onMenuClose={closeMenu}
 			menuIsOpen={menuIsOpen}
 		/>
 	);
