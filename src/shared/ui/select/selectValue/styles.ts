@@ -4,6 +4,7 @@ import {
 	SHADOW_COLOR,
 	TEXT_COLOR,
 } from 'shared/consts';
+import styled from 'styled-components';
 
 export const selectStylesOption = (state: any) => {
 	return {
@@ -52,4 +53,13 @@ export const selectStyles = {
 		width: '70%',
 		paddingTop: '12px',
 	}),
+	indicatorSeparator: (provided: any) => ({
+		...provided,
+		display: 'none',
+	}),
 };
+
+export const ArrowContainer = styled.div`
+	margin-top: 6px;
+	margin-right: 10px;
+`;
