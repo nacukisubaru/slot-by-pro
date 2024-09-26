@@ -105,3 +105,8 @@ export const selectOrdersByPersonError = createSelector(
 	selectBase,
 	(state: OrdersState) => state.errorOrdersByPerson,
 );
+
+export const selectOrderForBooking = createSelector(
+	selectBase,
+	(state: OrdersState) => state.orderVisit || state.orderDetail,
+);

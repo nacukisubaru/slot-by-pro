@@ -9,10 +9,9 @@ import {
 	OrderInfo,
 	resetOrderDetail,
 	selectOrderBookingData,
-	selectOrderDetail,
+	selectOrderForBooking,
 	selectOrderLoader,
 	selectOrdersError,
-	selectOrderVisit,
 	selectOrderVisitLoader,
 	useOrderInfo,
 } from 'entities/orders';
@@ -39,8 +38,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 	const { isOpen, selectedId, close } = useOrderInfo();
 
-	const orderDetail = useAppSelector(selectOrderDetail);
-	const orderVisit = useAppSelector(selectOrderVisit);
+	const order = useAppSelector(selectOrderForBooking);
 	const orderBookingData = useAppSelector(selectOrderBookingData);
 
 	const isLoading = useAppSelector(selectOrderLoader);
@@ -71,10 +69,6 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		dispatch(resetOrderDetail());
 	};
 
-	const order = useMemo(
-		() => (orderIsVisit ? orderVisit : orderDetail),
-		[orderIsVisit, orderVisit, orderDetail],
-	);
 	const loadingState = useMemo(
 		() => (orderIsVisit ? isLoadingVisit : isLoading),
 		[orderIsVisit, isLoadingVisit, isLoading],

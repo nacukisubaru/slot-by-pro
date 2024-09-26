@@ -1,5 +1,5 @@
 import { formatTime, minutesToTime } from 'shared/lib/time';
-import { resetOrderVisit, selectOrderDetail, selectOrderVisit, updateBookingDate } from 'entities/orders';
+import { selectOrderDetail, selectOrderVisit, updateBookingDate } from 'entities/orders';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useEffect, useState } from 'react';
 import { Option } from 'shared/types';

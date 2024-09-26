@@ -28,7 +28,6 @@ export const SelectValue: FC<SelectValueProps> = ({
 	customInput,
 }) => {
 	const [selectedOption, setSelectedOption] = useState(defaultValue);
-	const changedByDefault = useRef(false);
 	const [menuIsOpen, setMenuOpen] = useState(false);
 
 	const openMenu = () => {
@@ -52,11 +51,10 @@ export const SelectValue: FC<SelectValueProps> = ({
 	);
 
 	useEffect(() => {
-		if (defaultValue && !changedByDefault.current) {
-			changeHandler(defaultValue);
-			changedByDefault.current = true;
+		if (defaultValue) {
+			setSelectedOption(defaultValue);
 		}
-	}, [defaultValue, changeHandler]);
+	}, [defaultValue]);
 
 	return (
 		<Select

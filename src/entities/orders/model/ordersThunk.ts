@@ -203,7 +203,7 @@ export const editBooking = createAsyncThunk<
 
 	return await thunkAxiosRequest({
 		path: `/api/v1/orders/book`,
-		params: { ...params, bypass: false },
+		params: { ...params },
 		method: 'put',
 		rejectWithValue,
 		headers: { 'X-Idempotency-Key': cryptoKey },

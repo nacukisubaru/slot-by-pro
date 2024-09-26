@@ -42,7 +42,8 @@ export {
 	selectOrderVisitLoader,
 	selectOrdersByPerson,
 	selectOrdersByPersonError,
-	selectOrdersByPersonLoader
+	selectOrdersByPersonLoader,
+	selectOrderForBooking,
 } from './model/selectors';
 export { 
 	ordersReducer, 
