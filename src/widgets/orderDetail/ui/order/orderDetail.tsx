@@ -1,6 +1,6 @@
-import { FC, useEffect, useMemo } from 'react';
+import { FC, Fragment, ReactNode, useEffect, useMemo } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { withPreloader } from 'shared/ui/spinner';
+import { withPreloader, WithPreloaderHOC } from 'shared/ui/spinner';
 import { Panel } from 'shared/ui/panel';
 import { useModal } from 'shared/lib/modal';
 import {
@@ -35,7 +35,9 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	infoTitle = 'Детали бронирования',
 	softDesign = false,
 }) => {
-	const OrderInfoWithLoader = withPreloader(OrderInfo);
+	interface Component extends WithPreloaderHOC {children: ReactNode};
+	const FragmentWithLoader: FC<Component> = withPreloader(Fragment);
+	
 	const { isOpen, selectedId, close } = useOrderInfo();
 
 	const order = useAppSelector(selectOrderForBooking);
@@ -75,6 +77,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	);
 
 	return (
+		
 		<Panel
 			isOpen={isOpen}
 			mediaHeight={true}
@@ -83,33 +86,36 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 			background={softDesign ? MAIN_BG_COLOR : undefined}
 			roundedBorders={softDesign}
 		>
-			<OrderDetailHeader
-				includeCloseButton={includeCloseButton}
-				includePenButton={includePenButton}
-				open={openModal}
-				close={closeDetail}
-				title={title}
-				roundedBorders={softDesign}
-			/>
-			
-			<ModalProvider>
-				<PersonModalCard />
-				<OrderInfoWithLoader
-					order={order}
-					includeContactInfo={includeContactInfo}
-					isLoading={loadingState}
-					error={error}
-					title={infoTitle}
+			<FragmentWithLoader
+				isLoading={loadingState}
+				error={error}
+			>
+				<OrderDetailHeader
+					includeCloseButton={includeCloseButton}
+					includePenButton={includePenButton}
+					open={openModal}
+					close={closeDetail}
+					title={title}
+					roundedBorders={softDesign}
 				/>
-			</ModalProvider>
-			
-			{includeButtons && (
-				<OrderDetailButtons
-					order={order}
-					goToBookingBtn={goToBookingBtn}
-					fetchData={fetchData}
-				/>
-			)}
+				
+				<ModalProvider>
+					<PersonModalCard />
+					<OrderInfo
+						order={order}
+						includeContactInfo={includeContactInfo}
+						title={infoTitle}
+					/>
+				</ModalProvider>
+				
+				{includeButtons && (
+					<OrderDetailButtons
+						order={order}
+						goToBookingBtn={goToBookingBtn}
+						fetchData={fetchData}
+					/>
+				)}
+			</FragmentWithLoader>
 		</Panel>
 	);
 };

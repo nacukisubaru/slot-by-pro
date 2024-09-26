@@ -1,7 +1,6 @@
 import { Order } from 'entities/orders/model/types';
 import { FC } from 'react';
 import { OrderPersonInfo } from '../PersonInfo/OrderPersonInfo';
-import { WithPreloaderHOC } from 'shared/ui/spinner';
 import { OrderTags } from './OrderTags';
 import { OrderInfoContent } from './styles';
 import { OrderTimeInfo } from './OrderTimeInfo';
@@ -9,7 +8,7 @@ import { OrderResourcesInfo } from './OrderResourcesInfo';
 import { OrderNotesInfo } from './OrderNotesInfo';
 import { OrderTitleInfo } from './OrderTitleInfo';
 
-interface OrderInfoProps extends WithPreloaderHOC {
+interface OrderInfoProps {
 	order: Order | null;
 	includeContactInfo?: boolean;
 	title?: string;
