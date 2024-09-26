@@ -1,5 +1,5 @@
 import { formatTime, minutesToTime } from 'shared/lib/time';
-import { selectOrderDetail, selectOrderVisit, updateBookingDate } from 'entities/orders';
+import { selectOrderForBooking, updateBookingDate } from 'entities/orders';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useEffect, useState } from 'react';
 import { Option } from 'shared/types';
@@ -9,27 +9,26 @@ import {
 } from 'entities/toolbar/timeslots';
 
 export const useOrderOptions = (timeslotDate: string) => {
-	const orderDetail = useAppSelector(selectOrderDetail);
-	const orderVisit = useAppSelector(selectOrderVisit);
+	const order = useAppSelector(selectOrderForBooking);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const timesOptions = useAppSelector(selectTimesOptions);
 
 	const [dateOption, setDateOption] = useState(
-		!orderDetail ? timeslotDate : '',
+		!order ? timeslotDate : '',
 	);
 	const [timeOption, setTimeOption] = useState<Option | null>(null);
 	const [guestsOption, setGuestsOption] = useState(
-		!orderDetail ? { value: '1', label: '1' } : null,
+		!order ? { value: '1', label: '1' } : null,
 	);
 	const [durationOption, setDurationOption] = useState(
-		!orderDetail ? { value: '02:30', label: '02:30' } : null,
+		!order ? { value: '02:30', label: '02:30' } : null,
 	);
 
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
-		if (orderDetail || orderVisit) {
-			const dateTime = orderVisit?.dt_start || orderDetail?.dt_start as string;
+		if (order) {
+			const dateTime = order?.dt_start;
 			const formattedTime = formatTime({
 				time: dateTime,
 				byUtc: true,
@@ -44,22 +43,22 @@ export const useOrderOptions = (timeslotDate: string) => {
 				dispatch(updateBookingDate({ date: dateTime }));
 			}
 
-			const guests = orderVisit?.participants_count || orderDetail?.participants_count as number;
+			const guests = order.participants_count;
 			setGuestsOption({
 				label: guests.toString(),
 				value: guests.toString(),
 			});
 
-			const duration = orderVisit?.duration || orderDetail?.duration as number;
+			const duration = order.duration;
 			const durationTime = minutesToTime(duration);
 			setDurationOption({ value: durationTime, label: durationTime });
 		} else if (timesOptions.length) {
 			setTimeOption(timesOptions[0]);
 		}
-	}, [orderDetail, orderVisit, timesOptions, dispatch]);
+	}, [order, timesOptions, dispatch]);
 
 	useEffect(() => {
-		if (!orderVisit) {
+		if (!order) {
 			if (selectedTimeslot) {
 				setTimeOption({
 					label: selectedTimeslot.time,
@@ -70,7 +69,7 @@ export const useOrderOptions = (timeslotDate: string) => {
 				setTimeOption(timesOptions[0]);
 			}
 		}
-	}, [selectedTimeslot, orderVisit, timesOptions, dispatch]);
+	}, [selectedTimeslot, order, timesOptions, dispatch]);
 
 	return {
 		dateOption,

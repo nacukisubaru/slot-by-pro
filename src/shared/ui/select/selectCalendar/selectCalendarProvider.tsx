@@ -30,9 +30,6 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({
 		setOpenCalendar(!isOpenCalendar);
 	};
 
-	useEffect(() => {
-		setDate && setDate(selectedDate);
-	}, [selectedDate, setDate]);
 
 	useEffect(() => {
 		if (date) {
@@ -51,6 +48,7 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({
 				isOpenCalendar,
 				dateString,
 				selectedDate,
+				setDate,
 			}}
 		>
 			{children}

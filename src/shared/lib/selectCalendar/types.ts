@@ -8,6 +8,7 @@ export interface MenuCalendarContextType {
 	setDateString: (dateString: string) => void;
 	setSelectedDate: (day: TDay) => void;
 	toggleCalendarMenu: () => void;
+	setDate?: (day: TDay) => void;
 	isOpenCalendar: boolean;
 }
 
