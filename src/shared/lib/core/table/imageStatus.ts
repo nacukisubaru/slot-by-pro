@@ -1,127 +1,321 @@
-import Konva from 'konva';
-import { assets } from '../game';
+import Konva from "konva";
+import { assets } from "../game";
+import { COLORS, DIAGRAM_STATE, FONT } from "../constants";
 
 class ImageStatus {
 	options: any = {
 		booked: 0,
 		name: '',
 		soon: false,
-	};
-
+		guestName: '',
+	}
+	
 	element = new Konva.Group();
 	nameNode: any;
-	bookedTextNode: any;
-	bookedBGNode: any;
-	bookedGroupNode: any;
-	soonNode: any;
+	bookedNode: any;
+	iconNode: any;
+	guestNameNode: any;
+	diagramNode: any;
 
-	private nameWidth: any;
+	private tableShapeNode: any;
+	
+	private isIconVisible = false; 
+	private nameWidth: any; 
 
-	constructor(options = {}) {
+	constructor(options = {}, tableShapeNode: any){
 		this.options = options;
+		this.tableShapeNode = tableShapeNode;
 
+		this.initDiagram();
+		this.setDiagram('free', 0);
 		this.initName(this.options.name);
+		this.initGuestName(this.options.guestName);
 		this.initBooked(this.options.booked);
-		this.initSoon(this.options.soon);
-		this.updatePositions();
+		this.initIcon(this.options.soon);
+		// this.updatePositions();
+		
 	}
 
-	initName(name: string) {
+	private initName(name: string){
+		const group = new Konva.Group();
 		const text = new Konva.Text({
 			x: 0,
-			y: 14,
+			y: 0,
 			text: name,
-			fontSize: 14,
-			fontFamily: 'Arial',
+			fontSize: 10,
+			fontFamily: FONT.REGULAR,
 			fill: 'black',
+			fontStyle: '600',
+			align: 'center',
+			name: 'text',
+		});
+		var bg = new Konva.Rect({
+			x: 0,
+			y: 0,
+			width: 24,
+			height: 12,
+			fill: '#F3F4F7',
+			cornerRadius: 20,
 		});
 
 		this.nameWidth = text.width();
-		this.nameNode = text;
-		this.element.add(text);
-	}
+		this.nameNode = group;
 
-	initBooked(number: number) {
-		const group = new Konva.Group();
+		text.width(bg.width());
+		// bg.y(text.y() - ((bg.height() - text.height()) / 2) - 1);
+		group.x(this.getTableCenter().x - (bg.width() / 2));
+		group.y(this.getTableCenter().y - (bg.height() / 2));
+		text.y(2)
+
+		group.add(bg);
+		group.add(text);
+		this.element.add(group);
+	}
+	
+	private initBooked(number: number){
+		const group = new Konva.Group(
+			{width: 14,}
+		);
 		const text = new Konva.Text({
 			x: 0,
 			y: 1,
 			text: `${number}`,
 			fontSize: 12,
-			fontFamily: 'Arial',
-			fill: 'white',
+			fontFamily: FONT.SUBFACE,
+			fill: 'black',
+			fontStyle: '600',
+			name: 'booked',
+			align: 'center',
+			width: 14,
 		});
-		var bg = new Konva.Rect({
-			x: 0,
-			y: 0,
-			width: 20,
-			height: 12,
-			fill: '#2D9BF0',
-			cornerRadius: 4,
-		});
-
-		text.x(bg.width() / 2 - text.width() / 2);
-
-		group.add(bg);
+		
 		group.add(text);
 
-		// group.x(this.nameWidth / 2 - bg.width() / 2);
-		this.bookedBGNode = bg;
-		this.bookedTextNode = text;
-		this.bookedGroupNode = group;
+
+		group.x(this.getTableCenter().x - text.width() / 2);
+		group.y(this.getTableCenter().y - text.height() / 2 + 15);
+
+		this.bookedNode = group
 		this.element.add(group);
 	}
 
-	initSoon(state: boolean) {
+	private initIcon(state: boolean){
 		const icon = new Konva.Image({
 			x: 0,
-			y: 28,
+			y: 0,
 			image: assets.iconClock,
-			width: 15,
-			height: 15,
+			width: 12,
+			height: 12,
 		});
-
-		icon.x(this.nameWidth / 2 - icon.width() / 2);
+  
+		icon.x(this.getTableCenter().x - icon.width() / 2);
+		icon.y(this.getTableCenter().y - (icon.height() / 2) + 15);
 
 		icon.hide();
 		if (state) {
 			icon.show();
 		}
 
-		this.soonNode = icon;
+		this.iconNode = icon;
 		this.element.add(icon);
 	}
 
-	private updatePositions() {
-		this.bookedTextNode.x(
-			this.bookedBGNode.width() / 2 - this.bookedTextNode.width() / 2,
-		);
-		this.nameNode.x(
-			this.bookedBGNode.width() / 2 - this.nameNode.width() / 2,
-		);
-		this.soonNode.x(
-			this.bookedBGNode.width() / 2 - this.soonNode.width() / 2,
-		);
+	private initGuestName(name: string){
+		const tableShape = this.tableShapeNode
+		const tableWidth = tableShape.constructor.name == 'Circle' ? tableShape.radius() * 2 : tableShape.width();
+		
+		const guestName = new Konva.Text({
+            x: 0,
+            y: 0,
+            text: name,
+            fontSize: 10,
+            fontFamily: FONT.SUBFACE,
+            fill: 'black',
+			ellipsis: true,
+			width: tableWidth,
+			wrap: 'none'
+        });
+		
+        this.guestNameNode = guestName;
+		this.element.add(guestName);
 	}
 
-	setName(name: string) {
-		this.nameNode.text(name);
-		this.updatePositions();
+	private initDiagram(){
+		const group = new Konva.Group();
+		const arcFront = new Konva.Arc({
+			innerRadius: 0,
+			outerRadius: 23,
+			angle: 360,
+			fill: COLORS.DIAGRAM.EXCEEDING,
+			stroke: 'white',
+			strokeWidth: 0,
+			name: 'arcFront',
+		});
+		
+		const arcBack = new Konva.Arc({
+			innerRadius: 0,
+			outerRadius: 23,
+			angle: 360,
+			fill: COLORS.DIAGRAM.DELAY,
+			stroke: 'white',
+			strokeWidth: 0,
+			name: 'arcBack',
+		});
+
+		
+		arcFront.x(this.getTableCenter().x);
+		arcFront.y(this.getTableCenter().y);
+		arcBack.x(this.getTableCenter().x);
+		arcBack.y(this.getTableCenter().y);
+		arcFront.rotate(-90);
+		arcBack.rotate(-90);
+		
+		this.diagramNode = group;
+		
+		group.add(arcBack);
+		group.add(arcFront);
+		this.element.add(group);
+
 	}
 
-	setBooked(number: number) {
-		if (number <= 0) {
-			this.bookedGroupNode.hide();
+	private getTableCenter(){
+		const tableShape = this.tableShapeNode;
+        const tableWidth = tableShape.width();
+        const tableHeight = tableShape.height();
+		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
+
+		let res = {x: 0, y: 0};
+
+		if(isCircle){
+			res.x = 0;
+			res.y = 0;
+		} else {
+			res.x = tableShape.x() + (tableWidth / 2);
+            res.y = tableShape.y() + (tableHeight / 2);
+		}
+        
+        return res;
+	}
+
+	private updatePositions(){
+		const icon = this.iconNode;
+		const booked = this.bookedNode;
+		const iconX = (this.getTableCenter().x - icon.width() / 2) - 5;
+		const bookedAndIconShow = this.isIconVisible && this.options.booked > 0;
+		const bookedOrIconShow = this.isIconVisible || this.options.booked > 0;
+
+
+		if(bookedAndIconShow){
+			icon.x(iconX);
+			icon.y(this.getTableCenter().y - (icon.height() / 2) + 15);
+			booked.x(iconX + booked.width() - 5);
+			return;
+		} 
+		if (bookedOrIconShow){
+			icon.x(this.getTableCenter().x - icon.width() / 2);
+			booked.x(this.getTableCenter().x - booked.width() / 2);
 			return;
 		}
-		this.bookedGroupNode.show();
-		this.bookedTextNode.text(`${number}`);
-		this.updatePositions();
 	}
 
-	setSoon(state: boolean) {
-		state == true ? this.soonNode.show() : this.soonNode.hide();
+	private updateGuestNamePosition(){
+		const tableAbsolutePosition = this.tableShapeNode.absolutePosition();
+		const guestNameNode = this.guestNameNode;
+		const textWidth = guestNameNode.getTextWidth();
+		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
+		
+		guestNameNode.absolutePosition(tableAbsolutePosition);
+		
+		if(isCircle){
+			guestNameNode.x(-(textWidth / 2))
+			guestNameNode.y(-(this.tableShapeNode.radius() + 21))
+		} else {
+			guestNameNode.x(this.getTableCenter().x - (textWidth / 2))
+			guestNameNode.y(guestNameNode.y() - 21);
+		}
+	}
+
+	setName(name: string){
+		const text = this.nameNode.find('.text')[0];
+		text.text(name);
+	}
+	
+	setBooked(number: number){
+		this.options.booked = number;
+		const node = this.bookedNode.find('.booked')[0];
+
+		if(number <= 0){
+			this.bookedNode.hide();
+			return;
+		}
+
 		this.updatePositions();
+		this.bookedNode.show();
+		node.text(`${number}`);
+	}
+	
+	setIcon(iconName: string){		
+		if(iconName == '') {
+			this.iconNode.hide();
+			this.isIconVisible = false;
+			this.updatePositions();
+			return;
+		}
+
+		this.iconNode.image(assets[`${iconName}`], iconName);
+		this.isIconVisible = true;
+		this.updatePositions();
+		this.iconNode.show();
+	}
+
+	setDiagram(state: string, progress: number){
+		const arcFront = this.diagramNode.find('.arcFront')[0];
+		const arcBack = this.diagramNode.find('.arcBack')[0];
+		const hasCorrectState = Object.keys(DIAGRAM_STATE).some(s => s.toLocaleLowerCase() == state);
+
+		if(!hasCorrectState){
+			throw new Error(`Invalid diagram state: ${state}`);
+			return;
+		};
+
+		if(state == DIAGRAM_STATE.FREE){
+            arcFront.hide();
+            arcBack.hide();
+            return;
+        }
+
+		if(progress < 0 || progress > 1){
+            throw new Error(`Invalid diagram progress: ${progress}`);
+            return;
+        };
+
+		if(state == 'exceeding'){
+            arcFront.angle(360 * progress);
+			arcFront.show();
+            arcFront.fill(COLORS.DIAGRAM.EXCEEDING);
+			
+			arcBack.show();
+            arcBack.angle(360);
+            arcBack.fill(COLORS.DIAGRAM.VISIT);
+            return;
+		}
+
+		arcBack.show();
+		arcFront.hide();
+		arcBack.angle(progress * 360);
+		arcBack.fill(DIAGRAM_STATE[state.toLocaleUpperCase()]);
+	}
+
+	setGuestName(name: string, posY?: number){
+		this.options.guestName = name;
+		if(name == ''){
+            this.guestNameNode.hide();
+            return;
+        }
+
+		this.guestNameNode.text(name);
+		this.updateGuestNamePosition();
+		this.guestNameNode.show();
 	}
 }
 

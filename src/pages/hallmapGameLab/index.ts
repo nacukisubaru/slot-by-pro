@@ -1,0 +1,1 @@
+export { HallmapGameLab } from "./HallmapGameLab";

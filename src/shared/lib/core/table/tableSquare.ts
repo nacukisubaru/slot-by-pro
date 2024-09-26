@@ -33,6 +33,7 @@ class TableSquare {
 			fill: 'white',
 			stroke: 'black',
 			strokeWidth: 2,
+			cornerRadius: 2,
 		});
 
 		this.element.add(this.shape);

@@ -1,20 +1,25 @@
-import { MODES, TABLE } from './constants';
+import { MODES, TABLE} from './constants';
 import { GameConstructorParams, TSize } from './types';
 import { HallmapTable } from 'entities/hallmap';
 import { Layer } from 'konva/lib/Layer';
 import Table from './table/table';
 import Zone from './zone';
+import Controls from './controls'
 import { Stage } from 'konva/lib/Stage';
 import { KonvaEventObject } from 'konva/lib/Node';
 import Konva from 'konva';
 import { ImageConfig } from 'konva/lib/shapes/Image';
 
+type StringKeysAndValues = {
+	[key: string]: string;
+};
+
 const loadImages = () => {
-	const urls: any = {
-		iconClock: 'bg/bg.jpg',
-		bgMob: 'bg/bg-mob.jpg',
-		car: 'cars/black.png',
-	};
+	const urls: StringKeysAndValues = {
+		iconClock: '/hallmap/icons/natural.png',
+		iconTimer: '/hallmap/icons/timer.svg',
+		iconPerson: '/hallmap/icons/person.svg',
+	}
 
 	let assets: any = {};
 
@@ -29,7 +34,7 @@ const loadImages = () => {
 };
 
 export const assets = loadImages();
-
+// export const stageControls = new Controls(stage);
 export class Game {
 	resources: Table[] = [];
 	resourcesMap = new Map();
@@ -41,19 +46,15 @@ export class Game {
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 	private mode = '';
 	private backgroundImage: any;
+	private controls: Controls;
 
 	private layer: Layer | undefined;
 	private stage: Stage;
 	private tables: HallmapTable[] = [];
 
-	constructor({
-		onReady,
-		onSelectTable,
-		onDeselectTable,
-		onConflictTable,
-		stage,
-		tables,
-	}: GameConstructorParams) {
+	constructor({ onReady, onSelectTable, onDeselectTable, onConflictTable, stage, tables }: GameConstructorParams) {
+		this.controls = new Controls(stage);
+
 		if (onReady) {
 			this.onReady = onReady;
 		}
@@ -69,12 +70,15 @@ export class Game {
 		if (onConflictTable) {
 			this.onConflictTable = onConflictTable;
 		}
-
+		
 		this.stage = stage;
 		this.tables = tables;
 		this.init();
-		this.stage.on('wheel', this.scaling);
+		this.stage.on('wheel', (e: any) => this.controls.scaling(e));
+    	this.controls.initialize(this.resources);
 		this.setMode(MODES.EDITOR);
+
+		window.game = this;
 	}
 
 	getStageContent() {
@@ -125,7 +129,6 @@ export class Game {
 		const scaleY = this.stage.height() / height;
 
 		const scale = Math.min(scaleX, scaleY) * 0.7;
-
 		this.stage.scale({ x: scale, y: scale });
 
 		this.stage.position({
@@ -136,6 +139,103 @@ export class Game {
 		if (this.layer) {
 			this.layer.batchDraw();
 		}
+	}
+
+	setBg(image: typeof Image) {
+		if (this.backgroundImage) {
+			this.backgroundImage.image(image);
+		}
+	}
+
+	setScale(factor: number) {
+		this.controls.setScale(factor);
+	}
+
+	setMode(state: string) {
+		this.mode = state;
+		this.deselect();
+
+		if (state == MODES.STATIC) {
+			this.resources.forEach(table => {
+				table.draggable = false;
+				if (!table.isActive) {
+					table.setActive(false);
+				}
+				table.canSelect = false;
+				table.setStatus(table.status);
+				table.setBooked(table.options.booked);
+			});
+			this.zones.forEach(zone => zone.show());
+		}
+		if (state == MODES.EDITOR) {
+
+			this.resources.forEach(table => {
+				table.draggable = true
+				if (!table.isActive) {
+					table.setActive(false);
+				}
+				else {
+					table.setActiveAppearence();
+				}
+				table.canSelect = true;
+			});
+			this.zones.forEach(zone => zone.show());
+
+		}
+		if (state == MODES.SELECT) {
+			this.resources.forEach(table => {
+				table.draggable = false;
+				table.setActiveAppearence();
+				if (table.isActive == false) {
+					table.setInactiveAppearence();
+				}
+
+				if (table.isSelectable == false) {
+					table.setInactiveAppearence();
+				}
+
+				table.canSelect = true;
+			});
+			this.zones.forEach(zone => zone.hide());
+		}
+	}
+
+	selectResources(resources: Table[]) {
+		for (let i = 0; i < resources.length; i++) {
+			resources[i].select();
+		}
+	}
+
+	deselect() {
+		for (let i = 0; i < this.resources.length; i++) {
+			this.resources[i].deselect();
+		}
+	}
+
+	addZone(tables: Table[], color: string, title: string) {
+		const zone = new Zone(tables, color, title);
+		this.zones.push(zone);
+
+		return zone;
+	}
+
+	removeZones(ids: number[]) {
+		const selected = this.zones.filter(z => {
+			return ids.find(zoneId => zoneId == z.id);
+		});
+		selected.forEach(selectedZone => selectedZone.remove());
+		this.zones = this.zones.filter((z) => !selected.includes(z));
+	}
+	addTable(options = {}) {
+		const table = new Table(options, this.controls);
+		this.resources.push(table);
+		if (this.layer) {
+			this.layer.add(table.element);
+		}
+		this.attachEventsTable(table);
+		// this.controls.checkBoundings(table.element.x(), table.element.y());
+		this.setMode(this.mode);
+		return table;
 	}
 
 	private init() {
@@ -165,14 +265,6 @@ export class Game {
 		if (this.layer) {
 			this.layer.add(bg);
 		}
-	}
-
-	private scaling(event: KonvaEventObject<WheelEvent>) {
-		event.evt.preventDefault();
-		const oldScale = event.currentTarget.scaleX();
-		const wheel = event.evt.deltaY > 0 ? 1.1 : 0.9;
-		const newScale = oldScale * wheel;
-		event.currentTarget.scale({ x: newScale, y: newScale });
 	}
 
 	private createTables() {
@@ -238,6 +330,7 @@ export class Game {
 
 				newTable.element.x(coord.x);
 				newTable.element.y(coord.y);
+
 				newTable.isActive = isActive;
 
 				this.resourcesMapByName.set(name, newTable);
@@ -252,64 +345,7 @@ export class Game {
 		});
 	}
 
-	setBg(image: typeof Image) {
-		if (this.backgroundImage) {
-			this.backgroundImage.image(image);
-		}
-	}
-
-	setScale(factor: number) {
-		this.stage.scaleX(factor);
-		this.stage.scaleY(factor);
-	}
-
-	setMode(state: string) {
-		this.mode = state;
-		this.deselect();
-
-		if (state == MODES.STATIC) {
-			this.resources.forEach(table => {
-				table.draggable = false;
-				if (!table.isActive) {
-					table.setActive(false);
-				}
-				table.canSelect = false;
-				table.setStatus(table.status);
-				table.setBooked(table.options.booked);
-			});
-			this.zones.forEach(zone => zone.show());
-		}
-		if (state == MODES.EDITOR) {
-			this.resources.forEach(table => {
-				table.draggable = true;
-				if (!table.isActive) {
-					table.setActive(false);
-				} else {
-					table.setActiveAppearence();
-				}
-				table.canSelect = true;
-			});
-			this.zones.forEach(zone => zone.show());
-		}
-		if (state == MODES.SELECT) {
-			this.resources.forEach(table => {
-				table.draggable = false;
-				table.setActiveAppearence();
-				if (table.isActive == false) {
-					table.setInactiveAppearence();
-				}
-
-				if (table.isSelectable == false) {
-					table.setInactiveAppearence();
-				}
-
-				table.canSelect = true;
-			});
-			this.zones.forEach(zone => zone.hide());
-		}
-	}
-
-	attachEvents(table: Table) {
+	private attachEventsTable(table: Table) {
 		table.element.on('click', () => {
 			if (this.mode == MODES.SELECT) {
 				if (!table.isSelectable || !table.isActive) {
@@ -318,43 +354,6 @@ export class Game {
 				}
 			}
 		});
-	}
-
-	selectResources(resources: Table[]) {
-		for (let i = 0; i < resources.length; i++) {
-			resources[i].select();
-		}
-	}
-
-	deselect() {
-		for (let i = 0; i < this.resources.length; i++) {
-			this.resources[i].deselect();
-		}
-	}
-
-	addZone(tables: Table[], color: string, title: string) {
-		const zone = new Zone(tables, color, title);
-		this.zones.push(zone);
-
-		return zone;
-	}
-
-	removeZones(ids: number[]) {
-		const selected = this.zones.filter(z => {
-			return ids.find(zoneId => zoneId == z.id);
-		});
-		selected.forEach(selectedZone => selectedZone.remove());
-		this.zones = this.zones.filter(z => !selected.includes(z));
-	}
-	addTable(options = {}) {
-		const table = new Table(options);
-		this.resources.push(table);
-		if (this.layer) {
-			this.layer.add(table.element);
-		}
-		this.attachEvents(table);
-		this.setMode(this.mode);
-		return table;
 	}
 }
 

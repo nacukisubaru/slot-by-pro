@@ -4,7 +4,7 @@ import { createGlobalStyle } from 'styled-components';
 export const GlobalStyle = createGlobalStyle`
    
     :root {
-        font-family: Open Sans;
+		font-family: "Open Sans", sans-serif;
         font-weight: 400;
 
         font-synthesis: none;
