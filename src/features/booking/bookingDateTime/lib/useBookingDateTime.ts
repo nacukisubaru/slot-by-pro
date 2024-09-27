@@ -10,7 +10,7 @@ import {
 	selectTimeslotDate,
 } from 'entities/toolbar/timeslots';
 import { getBookingTimeslots } from 'entities/toolbar/timeslots';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { formatISODate } from 'shared/lib/datepicker';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
@@ -32,9 +32,10 @@ export const useBookingDateTime = () => {
 	const [time, setTimeString] = useState(!order ? timeslotTime : '');
 
 	const dispatch = useAppDispatch();
-
+	const dataIsLoaded = useRef(false);
+	
 	useEffect(() => {
-		if (order) {
+		if (order && !dataIsLoaded.current) {
 			const date = order.dt_start;
 			const formattedTime = formatTime({ time: date, byUtc: true });
 			if (formattedTime) {
@@ -42,6 +43,7 @@ export const useBookingDateTime = () => {
 			}
 			setDate(date);
 		}
+		dataIsLoaded.current = true;
 	}, [order]);
 
 	const setSlotDate = useCallback(

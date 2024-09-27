@@ -28,7 +28,10 @@ export const BookingSystem: FC<BookingProps> = props => {
 		<PaginationFilterProvider fetchData={getPersonsBookList}>
 			<ModalProvider>
 				<PersonBook />
-				<PersonModalCard onBooking={selectPersonAndBook} />
+				<PersonModalCard 
+					onBooking={selectPersonAndBook}
+					showOrderEdit={false}
+				/>
 			</ModalProvider>
 			<FlexContainer $show={!isOpenPersonBook}>
 				<ResourcesPanel />

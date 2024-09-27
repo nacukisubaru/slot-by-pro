@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
 import { FC, useEffect, useRef, useState } from 'react';
-import { getOrdersByPerson, selectOrderBookingData } from 'entities/orders';
+import { getOrdersByPerson, resetOrderVisit, selectOrderBookingData } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { withPreloader } from 'shared/ui/spinner';
 import { PersonModalCardContent } from './personModalCardContent';
@@ -21,12 +21,14 @@ interface PersonModalCardProps {
 	hideBookingBtn?: boolean;
 	resetPersonAfterClose?: boolean;
 	onBooking?: () => void;
+	showOrderEdit?: boolean;
 }
 
 export const PersonModalCard: FC<PersonModalCardProps> = ({
 	hideBookingBtn = false,
 	resetPersonAfterClose = true,
 	onBooking,
+	showOrderEdit = true,
 }) => {
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
@@ -65,6 +67,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 		if (resetPersonAfterClose) {
 			dispatch(resetPersonDetail());
 		}
+		dispatch(resetOrderVisit());
 	};
 
 	const bookingHanlder = () => {
@@ -91,6 +94,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 					orderIsVisit={true}
 					fetchDataAfterBooking={false}
 					softDesign={true}
+					includePenButtonInOrderDetail={showOrderEdit}
 				>
 					<PersonModalContent
 						isLoading={isLoading}

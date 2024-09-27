@@ -11,7 +11,7 @@ import {
 	updateBookingTags,
 } from 'entities/orders';
 import { Controller, ControllerRenderProps, useForm } from 'react-hook-form';
-import { ChangeEvent, useEffect, useState } from 'react';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
 
 type FormValues = {
 	notes: string;
@@ -26,6 +26,7 @@ export const BookingForm = () => {
 	const [tagsOption, setTagsOption] = useState<string[] | []>([]);
 
 	const order = useAppSelector(selectOrderForBooking);
+	const dataIsLoaded = useRef(false);
 	const dispatch = useAppDispatch();
 
 	const selectTag = (values: MultiValue<Option>) => {
@@ -43,7 +44,7 @@ export const BookingForm = () => {
 	};
 
 	useEffect(() => {
-		if (order) {
+		if (order && !dataIsLoaded.current) {
 			const notes = order.notes;
 			const tags = order.tags;
 
@@ -56,6 +57,7 @@ export const BookingForm = () => {
 				setTagsOption(tags);
 			}
 		}
+		dataIsLoaded.current = true;
 	}, [order, setValue, dispatch]);
 
 	return (

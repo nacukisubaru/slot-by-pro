@@ -8,6 +8,7 @@ export interface OrderDetailProps {
 	includeButtons?: boolean;
 	maxHeightPanel?: string;
 	includePenButton?: boolean;
+	includePenButtonInPerson?: boolean;
 	includeContactInfo?: boolean;
 	includeCloseButton?: boolean;
 	orderIsVisit?: boolean;

@@ -44,6 +44,7 @@ export const BookingPanel: FC<BookingProps> = props => {
 							<PersonModalCard
 								hideBookingBtn={true}
 								resetPersonAfterClose={resetPersonAfterClose}
+								showOrderEdit={false}
 							/>
 						</ModalProvider>
 						<MarginTop>
