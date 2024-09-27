@@ -20,6 +20,7 @@ export {
 	getOrdersByPerson,
 	getOrderVisit,
 	createOrder,
+	editOrder,
 } from './model/ordersThunk';
 
 // selectors

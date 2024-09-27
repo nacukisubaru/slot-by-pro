@@ -191,6 +191,27 @@ export const createOrder = createAsyncThunk<
 	});
 });
 
+export const editOrder = createAsyncThunk<
+	PostOrderResponce,
+	OrderBookingData,
+	{ rejectValue: CustomError }
+>('editOrder', async (params, { rejectWithValue }) => {
+	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+		return true;
+	}
+	
+	const cryptoKey = params.idempotencyKey || crypto.randomUUID();
+	delete params.idempotencyKey;
+
+	return await thunkAxiosRequest({
+		method: 'patch',
+		path: `/api/v1/orders/${params.id}`,
+		params: { ...params },
+		rejectWithValue,
+		headers: { 'X-Idempotency-Key': cryptoKey },
+	});
+});
+
 export const toBook = createAsyncThunk<
 	PostOrderResponce,
 	OrderBookingData,

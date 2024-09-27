@@ -9,6 +9,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	createOrder,
 	editBooking,
+	editOrder,
 	getOrdersByDateTime,
 	getWaitingOrders,
 	resetBookingData,
@@ -32,9 +33,11 @@ import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { toast } from 'react-toastify';
 import { useModal } from 'shared/lib/modal';
 import { showError } from 'shared/lib/asyncActionFeedback';
+import { ButtonText } from 'shared/ui/buttons/buttonText';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
-const WaitingListButtonWithFeedback = withAsyncActionFeedback(ButtonOutlined);
+const SaveOrderButtonWithFeedback = withAsyncActionFeedback(ButtonOutlined);
+const WaitingListButtonWithFeedback = withAsyncActionFeedback(ButtonText);
 
 interface FooterProps extends BookingProps {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -131,12 +134,25 @@ export const Footer: FC<FooterProps> = ({
 			}
 		}
 
+		return result;
+	};
+
+	const saveOrder = async () => {
+		await toProhibitClose();
+		return await dispatch(editOrder({
+			id: bookingData.id,
+			notes: bookingData.notes,
+			tags: bookingData.tags,
+			person: bookingData.person,
+		}));
+		
+	}
+
+	const successClose = () => {
 		closeModal();
 		dispatch(resetBookingData());
 		dispatch(resetOrderVisit());
-
-		return result;
-	};
+	}
 
 	useEffect(() => {
 		if (isConflict || !currentActive || !selectedResources.length) {
@@ -171,9 +187,7 @@ export const Footer: FC<FooterProps> = ({
 			);
 		}
 
-		closeModal();
-		dispatch(resetBookingData());
-		dispatch(resetOrderVisit());
+		successClose();
 	}, [bookingData, closeModal, dispatch, pathname]);
 
 	const onErrorBookingActions = useCallback(
@@ -239,12 +253,20 @@ export const Footer: FC<FooterProps> = ({
 			<ActionButtonWithFeedback disabled={isDisabled} onClick={book}>
 				Забронировать
 			</ActionButtonWithFeedback>
+			<SaveOrderButtonWithFeedback
+				color={'main'}
+				onClick={saveOrder}
+				onSuccess={successClose}
+			>
+				Сохранить
+			</SaveOrderButtonWithFeedback>
 			<WaitingListButtonWithFeedback
 				color={'main'}
 				onClick={addToWaitingList}
 				hideButton={
 					pathname === '/waiting-list' && order ? true : false
 				}
+				onSuccess={successClose}
 			>
 				В лист ожидания
 			</WaitingListButtonWithFeedback>
