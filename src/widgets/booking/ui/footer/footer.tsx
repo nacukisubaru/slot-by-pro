@@ -7,6 +7,7 @@ import {
 } from 'entities/hallmap';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
+	createOrder,
 	editBooking,
 	getOrdersByDateTime,
 	getWaitingOrders,
@@ -33,6 +34,7 @@ import { useModal } from 'shared/lib/modal';
 import { showError } from 'shared/lib/asyncActionFeedback';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
+const WaitingListButtonWithFeedback = withAsyncActionFeedback(ButtonOutlined);
 
 interface FooterProps extends BookingProps {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -110,11 +112,30 @@ export const Footer: FC<FooterProps> = ({
 		}
 	};
 
-	const addToWaitingList = () => {
+	const addToWaitingList = async () => {
+		toProhibitClose();
+		setDisable(true);
+		let result; 
 		if (order?.id) {
-			dispatch(toWaitingList({ id: order?.id }));
+			result = await dispatch(toWaitingList({ id: order?.id }));
 			getWaitingOrdersList();
+		} else {
+			const response = await dispatch(createOrder(bookingData));
+			if (isRejectedWithValue(response)) {
+				return response;
+			}
+
+			const orderId = response.payload.id;
+			if (orderId) {
+				result = await dispatch(toWaitingList({ id: orderId }));
+			}
 		}
+
+		closeModal();
+		dispatch(resetBookingData());
+		dispatch(resetOrderVisit());
+
+		return result;
 	};
 
 	useEffect(() => {
@@ -218,7 +239,7 @@ export const Footer: FC<FooterProps> = ({
 			<ActionButtonWithFeedback disabled={isDisabled} onClick={book}>
 				Забронировать
 			</ActionButtonWithFeedback>
-			<ButtonOutlined
+			<WaitingListButtonWithFeedback
 				color={'main'}
 				onClick={addToWaitingList}
 				hideButton={
@@ -226,7 +247,7 @@ export const Footer: FC<FooterProps> = ({
 				}
 			>
 				В лист ожидания
-			</ButtonOutlined>
+			</WaitingListButtonWithFeedback>
 		</Container>
 	);
 };

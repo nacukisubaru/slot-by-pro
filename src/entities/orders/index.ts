@@ -19,6 +19,7 @@ export {
 	toCancelBooking,
 	getOrdersByPerson,
 	getOrderVisit,
+	createOrder,
 } from './model/ordersThunk';
 
 // selectors
