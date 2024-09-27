@@ -1,10 +1,11 @@
 import { FULL_SLOT } from 'shared/consts';
 
 const FONT = {
-	REGULAR: 'Cervo Regular',
-	MEDIUM: 'Cervo Medium',
-	LIGHT: 'Cervo Light',
-};
+	REGULAR: 'Open Sans',
+	SUBFACE: 'PT Sans Narrow',
+	// MEDIUM: 'Cervo Medium',
+	// LIGHT: 'Cervo Light',
+}
 
 const TABLE = {
 	FORMS: {
@@ -74,15 +75,28 @@ const COLORS = {
 		},
 		DELAY: {
 			BG: '#FAC712',
+			BG2: '#F75D61'
 		},
 		BUSY: {
 			BG: '#CEE741',
 		},
 		ENDING: {
 			BG: '#F4A99A',
-		},
+		}
 	},
-};
+	DIAGRAM: {
+		DELAY: '#F75D61',
+		VISIT: '#FFB36C',
+		EXCEEDING: '#B7CFFF'
+	}
+}
+
+export const DIAGRAM_STATE = {
+    DELAY: COLORS.DIAGRAM.DELAY,
+    VISIT: COLORS.DIAGRAM.VISIT,
+    EXCEEDING: COLORS.DIAGRAM.EXCEEDING,
+	FREE: '',
+}
 
 const STATUSES = {
 	FREE: 'free',
@@ -91,7 +105,19 @@ const STATUSES = {
 	BUSY: 'busy',
 	ENDING: 'ending',
 	INACTIVE: 'inactive',
-};
+	
+	// LINGER: 'linger',
+	// LATE: 'late',
+	// COME_SOON: 'comeSoon',
+}
+
+const ICONS = {
+	WAITING: 'waiting',
+    DELAY: 'delay',
+    BUSY: 'busy',
+    ENDING: 'ending',
+    INACTIVE: 'inactive',
+}
 
 export const MODES = {
 	EDITOR: 'editor',
@@ -99,9 +125,10 @@ export const MODES = {
 	SELECT: 'select',
 };
 
-export const GRID_QUAD = 50;
+export const GRID_QUAD = 25;
 
-export const MAX_SCALE = 2;
-export const MIN_SCALE = 0.5;
+export const MAX_SCALE = 1.5
+export const MIN_SCALE = 0.5
+export const MAP_SCALES = [0.5, 1, 1.5];
 
 export { FONT, TABLE, COLORS, STATUSES, SIZE_MATRIX, SQUARE_ROTATION };
