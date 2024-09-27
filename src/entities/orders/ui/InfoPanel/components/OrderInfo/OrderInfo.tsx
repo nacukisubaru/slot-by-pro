@@ -7,8 +7,9 @@ import { OrderTimeInfo } from './OrderTimeInfo';
 import { OrderResourcesInfo } from './OrderResourcesInfo';
 import { OrderNotesInfo } from './OrderNotesInfo';
 import { OrderTitleInfo } from './OrderTitleInfo';
+import { WithPreloaderHOC } from 'shared/ui/spinner';
 
-interface OrderInfoProps {
+interface OrderInfoProps extends WithPreloaderHOC {
 	order: Order | null;
 	includeContactInfo?: boolean;
 	title?: string;

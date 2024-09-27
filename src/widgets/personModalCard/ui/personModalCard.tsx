@@ -7,7 +7,7 @@ import {
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
-import { FC, useEffect, useRef } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { getOrdersByPerson, selectOrderBookingData } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { withPreloader } from 'shared/ui/spinner';
@@ -35,6 +35,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
+	const [bookingIsOpen, setBookingOpen] = useState(false);
 
 	const personModalCardIsLoaded = useRef(false);
 
@@ -51,8 +52,11 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 
 
 	useEffect(() => {
-		if (bookingData && !bookingData.dt_start) {
+		if (bookingData.dt_start) {
+			setBookingOpen(true);
+		} else if (bookingIsOpen) {
 			closeModal();
+			setBookingOpen(false);
 		}
 	}, [bookingData]);
 

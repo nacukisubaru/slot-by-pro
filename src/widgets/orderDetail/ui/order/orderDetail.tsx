@@ -1,6 +1,6 @@
-import { FC, Fragment, ReactNode, useEffect, useMemo } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { withPreloader, WithPreloaderHOC } from 'shared/ui/spinner';
+import { withPreloader } from 'shared/ui/spinner';
 import { Panel } from 'shared/ui/panel';
 import { useModal } from 'shared/lib/modal';
 import {
@@ -35,9 +35,8 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	infoTitle = 'Детали бронирования',
 	softDesign = false,
 }) => {
-	interface Component extends WithPreloaderHOC {children: ReactNode};
-	const FragmentWithLoader: FC<Component> = withPreloader(Fragment);
-	
+	const OrderInfoWithLoader = withPreloader(OrderInfo);
+
 	const { isOpen, selectedId, close } = useOrderInfo();
 
 	const order = useAppSelector(selectOrderForBooking);
@@ -46,6 +45,8 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	const isLoading = useAppSelector(selectOrderLoader);
 	const isLoadingVisit = useAppSelector(selectOrderVisitLoader);
 	const error = useAppSelector(selectOrdersError);
+
+	const [bookingIsOpen, setBookingOpen] = useState(false);
 
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
@@ -61,8 +62,11 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	}, [isOpen, selectedId, orderIsVisit, dispatch]);
 
 	useEffect(() => {
-		if (orderBookingData && !orderBookingData.dt_start) {
+		if (orderBookingData.dt_start) {
+			setBookingOpen(true);
+		} else if (bookingIsOpen) {
 			close();
+			setBookingOpen(false);
 		}
 	}, [orderBookingData]);
 
@@ -71,13 +75,19 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		dispatch(resetOrderDetail());
 	};
 
+	const editBooking = () => {
+		if (order) {
+			openModal();
+		}
+	}
+
 	const loadingState = useMemo(
 		() => (orderIsVisit ? isLoadingVisit : isLoading),
 		[orderIsVisit, isLoadingVisit, isLoading],
 	);
 
 	return (
-		
+
 		<Panel
 			isOpen={isOpen}
 			mediaHeight={true}
@@ -86,36 +96,37 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 			background={softDesign ? MAIN_BG_COLOR : undefined}
 			roundedBorders={softDesign}
 		>
-			<FragmentWithLoader
-				isLoading={loadingState}
-				error={error}
-			>
+			{!loadingState && order && (
 				<OrderDetailHeader
 					includeCloseButton={includeCloseButton}
 					includePenButton={includePenButton}
-					open={openModal}
+					open={editBooking}
 					close={closeDetail}
 					title={title}
 					roundedBorders={softDesign}
 				/>
-				
-				<ModalProvider>
-					<PersonModalCard />
-					<OrderInfo
-						order={order}
-						includeContactInfo={includeContactInfo}
-						title={infoTitle}
-					/>
-				</ModalProvider>
-				
-				{includeButtons && (
-					<OrderDetailButtons
-						order={order}
-						goToBookingBtn={goToBookingBtn}
-						fetchData={fetchData}
-					/>
-				)}
-			</FragmentWithLoader>
+			)}
+			
+
+			<ModalProvider>
+				<PersonModalCard />
+				<OrderInfoWithLoader
+					order={order}
+					includeContactInfo={includeContactInfo}
+					title={infoTitle}
+					isLoading={loadingState}
+					error={error}
+				/>
+			</ModalProvider>
+
+			{!loadingState && order && includeButtons && (
+				<OrderDetailButtons
+					order={order}
+					goToBookingBtn={goToBookingBtn}
+					fetchData={fetchData}
+				/>
+			)}
+
 		</Panel>
 	);
 };
