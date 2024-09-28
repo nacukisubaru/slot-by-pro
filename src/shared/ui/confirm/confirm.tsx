@@ -11,17 +11,16 @@ import { FC, ReactNode } from 'react';
 interface ConfirmProps {
 	confirmButton?: ReactNode;
 	title: string;
-	canClose?: boolean
+	canClose?: boolean;
 	onClose?: () => void;
 }
 
-export const Confirm: FC<ConfirmProps> = ({ 
-	confirmButton, 
+export const Confirm: FC<ConfirmProps> = ({
+	confirmButton,
 	title,
 	canClose = true,
-	onClose 
+	onClose,
 }) => {
-
 	const { closeModal } = useModal();
 
 	const close = () => {
@@ -29,7 +28,7 @@ export const Confirm: FC<ConfirmProps> = ({
 		if (canClose) {
 			closeModal();
 		}
-	}
+	};
 
 	return (
 		<ModalCard styles={{ cardVariant: 'default' }} onClose={onClose}>

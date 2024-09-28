@@ -52,7 +52,7 @@ const initialState: OrdersState = {
 			cancelled: 0,
 			dt_last_visit: '',
 		},
-		tags: []
+		tags: [],
 	},
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,

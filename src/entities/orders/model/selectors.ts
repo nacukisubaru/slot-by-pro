@@ -113,5 +113,5 @@ export const selectOrderForBooking = createSelector(
 
 export const selectOrderEditData = createSelector(
 	selectBase,
-	(state: OrdersState) => state.orderEditData
+	(state: OrdersState) => state.orderEditData,
 );

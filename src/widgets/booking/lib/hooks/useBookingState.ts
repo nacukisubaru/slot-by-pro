@@ -1,0 +1,95 @@
+import {
+	selectHallmapSelectedTables,
+	selectisConflict,
+} from 'entities/hallmap';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import {
+	getWaitingOrders,
+	resetBookingData,
+	resetOrderVisit,
+	selectOrderDetail,
+	updateBookingId,
+} from 'entities/orders';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useBookingSlots } from 'features/booking/slots';
+
+import { getDateRangeFromToday } from 'shared/lib/datepicker';
+
+import { useModal } from 'shared/lib/modal';
+
+export const useBookingState = () => {
+	const isConflict = useAppSelector(selectisConflict);
+	const { currentActive } = useBookingSlots();
+	const selectedResources = useAppSelector(selectHallmapSelectedTables);
+	const [isDisabledBooking, setDisableBooking] = useState(false);
+	const idempotencyKey = useRef(crypto.randomUUID());
+	const [isNewBooking, setIsNewBooking] = useState(true);
+	const dispatch = useAppDispatch();
+	const order = useAppSelector(selectOrderDetail);
+	const { closeModal } = useModal();
+	const [isShowConfirm, setShowConfirm] = useState(false);
+
+	useEffect(() => {
+		if (isConflict || !currentActive || !selectedResources.length) {
+			setDisableBooking(true);
+			idempotencyKey.current = crypto.randomUUID();
+		} else {
+			setDisableBooking(false);
+		}
+	}, [isConflict, currentActive, selectedResources]);
+
+	useEffect(() => {
+		if (order) {
+			setIsNewBooking(false);
+			dispatch(updateBookingId({ id: order.id }));
+		}
+	}, [order, dispatch]);
+
+	const getWaitingOrdersList = () => {
+		const [start, end] = getDateRangeFromToday(true);
+		dispatch(
+			getWaitingOrders({
+				dt_start__gte: start.toISOString(),
+				dt_end__lte: end.toISOString(),
+			}),
+		);
+	};
+
+	const successClose = useCallback(() => {
+		closeModal();
+		dispatch(resetBookingData());
+		dispatch(resetOrderVisit());
+		getWaitingOrdersList();
+		setShowConfirm(false);
+	}, [closeModal, dispatch]);
+
+	const disableBooking = () => {
+		setDisableBooking(true);
+	};
+
+	const enableBooking = () => {
+		setDisableBooking(false);
+	};
+
+	const showConfirm = () => {
+		setShowConfirm(true);
+	};
+
+	const hideConfirm = () => {
+		setShowConfirm(false);
+	};
+
+	return {
+		getWaitingOrdersList,
+		successClose,
+		setDisableBooking,
+		disableBooking,
+		enableBooking,
+		showConfirm,
+		hideConfirm,
+		isDisabledBooking,
+		isNewBooking,
+		isShowConfirm,
+		idempotencyKey,
+	};
+};

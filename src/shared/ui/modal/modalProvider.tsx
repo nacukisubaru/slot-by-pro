@@ -6,7 +6,10 @@ interface ModalProviderProps {
 	openByDefault?: boolean;
 }
 
-export const ModalProvider: FC<ModalProviderProps> = ({ children, openByDefault = false }) => {
+export const ModalProvider: FC<ModalProviderProps> = ({
+	children,
+	openByDefault = false,
+}) => {
 	const [isOpen, setIsOpen] = useState(openByDefault);
 
 	const openModal = () => setIsOpen(true);
