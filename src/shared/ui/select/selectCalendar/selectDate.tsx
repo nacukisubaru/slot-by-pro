@@ -50,9 +50,12 @@ export const SelectDate: FC<SelectValueProps> = ({
 				Control: customControl ? customControl : components.Control,
 				DropdownIndicator: () => (
 					<ArrowContainer>
-						<Img src={isOpenCalendar? arrowTop : arrow } $size={'verySmall'}/>
+						<Img
+							src={isOpenCalendar ? arrowTop : arrow}
+							$size={'verySmall'}
+						/>
 					</ArrowContainer>
-				)
+				),
 			}}
 			onMenuOpen={toggle}
 			onMenuClose={toggle}

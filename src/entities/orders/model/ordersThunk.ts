@@ -4,6 +4,7 @@ import {
 	Filter,
 	Order,
 	OrderBookingData,
+	OrderEditData,
 	OrdersByDateTimeParams,
 	OrdersResponce,
 	PostOrderResponce,
@@ -171,44 +172,36 @@ export const toWaitingList = createAsyncThunk<
 });
 
 export const createOrder = createAsyncThunk<
-	PostOrderResponce,
+	Order,
 	OrderBookingData,
 	{ rejectValue: CustomError }
 >('createOrder', async (params, { rejectWithValue }) => {
 	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
 		return true;
 	}
-	
-	const cryptoKey = params.idempotencyKey || crypto.randomUUID();
-	delete params.idempotencyKey;
 
 	return await thunkAxiosRequest({
 		method: 'post',
 		path: `/api/v1/orders`,
 		params: { ...params },
 		rejectWithValue,
-		headers: { 'X-Idempotency-Key': cryptoKey },
 	});
 });
 
 export const editOrder = createAsyncThunk<
 	PostOrderResponce,
-	OrderBookingData,
+	OrderEditData,
 	{ rejectValue: CustomError }
 >('editOrder', async (params, { rejectWithValue }) => {
 	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
 		return true;
 	}
-	
-	const cryptoKey = params.idempotencyKey || crypto.randomUUID();
-	delete params.idempotencyKey;
 
 	return await thunkAxiosRequest({
 		method: 'patch',
 		path: `/api/v1/orders/${params.id}`,
 		params: { ...params },
 		rejectWithValue,
-		headers: { 'X-Idempotency-Key': cryptoKey },
 	});
 });
 
@@ -275,7 +268,7 @@ export const getWaitingOrders = createAsyncThunk<OrdersResponce, Filter>(
 
 export const getOrdersByPerson = createAsyncThunk<
 	OrdersResponce,
-	{ person: number, ordering: string },
+	{ person: number; ordering: string },
 	{ rejectValue: CustomError }
 >(
 	'getOrdersByPerson',

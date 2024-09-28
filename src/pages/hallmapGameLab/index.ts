@@ -1,1 +1,1 @@
-export { HallmapGameLab } from "./HallmapGameLab";
+export { HallmapGameLab } from './HallmapGameLab';

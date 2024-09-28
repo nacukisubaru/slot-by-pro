@@ -169,7 +169,7 @@ export const ordersSlice = createSlice({
 		},
 		resetOrderVisit: state => {
 			state.orderVisit = null;
-		}
+		},
 	},
 	extraReducers: builder => {
 		builder

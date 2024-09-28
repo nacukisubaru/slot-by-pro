@@ -13,9 +13,7 @@ export const useOrderOptions = (timeslotDate: string) => {
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const timesOptions = useAppSelector(selectTimesOptions);
 
-	const [dateOption, setDateOption] = useState(
-		!order ? timeslotDate : '',
-	);
+	const [dateOption, setDateOption] = useState(!order ? timeslotDate : '');
 	const [timeOption, setTimeOption] = useState<Option | null>(null);
 	const [guestsOption, setGuestsOption] = useState(
 		!order ? { value: '1', label: '1' } : null,
@@ -23,7 +21,7 @@ export const useOrderOptions = (timeslotDate: string) => {
 	const [durationOption, setDurationOption] = useState(
 		!order ? { value: '02:30', label: '02:30' } : null,
 	);
-	
+
 	const dataIsLoaded = useRef(false);
 	const dispatch = useAppDispatch();
 
@@ -69,7 +67,9 @@ export const useOrderOptions = (timeslotDate: string) => {
 					label: selectedTimeslot.time,
 					value: selectedTimeslot.time,
 				});
-				dispatch(updateBookingDate({ date: selectedTimeslot.dt_start }));
+				dispatch(
+					updateBookingDate({ date: selectedTimeslot.dt_start }),
+				);
 			} else if (timesOptions.length) {
 				setTimeOption(timesOptions[0]);
 			}

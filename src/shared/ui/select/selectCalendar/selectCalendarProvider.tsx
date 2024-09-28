@@ -30,7 +30,6 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({
 		setOpenCalendar(!isOpenCalendar);
 	};
 
-
 	useEffect(() => {
 		if (date) {
 			const day = new Date(date);

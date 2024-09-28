@@ -25,7 +25,8 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 ) => {
 	return (props: Omit<P, keyof WithFeedbackProps> & WithFeedbackProps) => {
 		const [showPreloader, setShowPreloader] = useState(onlyPreloader);
-		const { onClick, onSuccess, disablePreloader, children, ...rest } = props as P;
+		const { onClick, onSuccess, disablePreloader, children, ...rest } =
+			props as P;
 
 		const submitAction = async () => {
 			if (onClick) {
@@ -63,7 +64,10 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 						</Flex>
 					</WrappedComponent>
 				) : (
-					<WrappedComponent {...(rest as P)} onClick={onlyPreloader ? onClick : submitAction}>
+					<WrappedComponent
+						{...(rest as P)}
+						onClick={onlyPreloader ? onClick : submitAction}
+					>
 						{children}
 					</WrappedComponent>
 				)}

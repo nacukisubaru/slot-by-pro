@@ -47,10 +47,7 @@ export {
 	selectOrdersByPersonLoader,
 	selectOrderForBooking,
 } from './model/selectors';
-export { 
-	ordersReducer, 
-	resetOrderVisit 
-} from './model/ordersSlice';
+export { ordersReducer, resetOrderVisit } from './model/ordersSlice';
 
 // actions
 export {

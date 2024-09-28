@@ -5,9 +5,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { usePerson } from 'entities/person';
 import { unmaskPhone } from 'shared/lib/string';
 import { useDebounceCallback } from 'shared/lib/debounce';
-import {
-	selectPersonBookList,
-} from 'entities/person/model/selector';
+import { selectPersonBookList } from 'entities/person/model/selector';
 import {
 	resetBookingPerson,
 	selectOrderDetail,

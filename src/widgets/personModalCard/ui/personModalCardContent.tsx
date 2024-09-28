@@ -29,7 +29,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 	onBooking,
 }) => {
 	const { openModal } = useModal();
-	const {close} = useOrderInfo();
+	const { close } = useOrderInfo();
 
 	const openBook = async () => {
 		close();

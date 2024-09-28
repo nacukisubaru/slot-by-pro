@@ -80,8 +80,8 @@ export const Header = () => {
 			</Column>
 			<Search />
 			<Column>
-				<ButtonWithLoader 
-					onClick={toBooking} 
+				<ButtonWithLoader
+					onClick={toBooking}
 					padding="8px 30px"
 					disablePreloader={timeslots.length ? true : false}
 				>

@@ -18,7 +18,7 @@ import { useAppSelector } from 'shared/lib/store';
 export const BookingSystem: FC<BookingProps> = props => {
 	const { isOpenPersonBook, setPerson, setOpenPersonBook } = usePerson();
 	const selectedPerson = useAppSelector(selectPerson);
-	
+
 	const selectPersonAndBook = () => {
 		setOpenPersonBook(false);
 		setPerson(selectedPerson);
@@ -28,7 +28,7 @@ export const BookingSystem: FC<BookingProps> = props => {
 		<PaginationFilterProvider fetchData={getPersonsBookList}>
 			<ModalProvider>
 				<PersonBook />
-				<PersonModalCard 
+				<PersonModalCard
 					onBooking={selectPersonAndBook}
 					showOrderEdit={false}
 				/>

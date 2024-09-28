@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useState } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
@@ -72,9 +72,12 @@ export const SelectValue: FC<SelectValueProps> = ({
 				Control: customControl ? customControl : components.Control,
 				DropdownIndicator: () => (
 					<ArrowContainer>
-						<Img src={menuIsOpen ? arrowTop : arrow } $size={'verySmall'}/>
+						<Img
+							src={menuIsOpen ? arrowTop : arrow}
+							$size={'verySmall'}
+						/>
 					</ArrowContainer>
-				)
+				),
 			}}
 			onMenuOpen={openMenu}
 			onMenuClose={closeMenu}

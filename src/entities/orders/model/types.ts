@@ -79,18 +79,23 @@ export interface OrdersState {
 	error: CustomError | null;
 }
 
-export interface OrderBookingData {
+export interface OrderEditData {
+	id: number;
+	notes: string;
+	person: OrderBookingPerson;
+	tags: string[];
+}
+
+export interface OrderBookingData extends Omit<OrderEditData, 'id'> {
 	id?: number;
 	dt_start: string;
 	duration: number;
 	participants_count: number;
-	notes: string;
-	person: OrderBookingPerson;
 	resources: number[];
-	tags: string[];
 	bypass: boolean;
 	idempotencyKey?: string;
 }
+
 interface OrderBookingPerson
 	extends Omit<Person, 'id' | 'email' | 'uid' | 'dt_created'> {
 	id?: number;

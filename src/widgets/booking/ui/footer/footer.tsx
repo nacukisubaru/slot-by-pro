@@ -35,9 +35,14 @@ import { useModal } from 'shared/lib/modal';
 import { showError } from 'shared/lib/asyncActionFeedback';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 
+//TODO any исправить
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
-const SaveOrderButtonWithFeedback = withAsyncActionFeedback(ButtonOutlined);
-const WaitingListButtonWithFeedback = withAsyncActionFeedback(ButtonText);
+const SaveOrderButtonWithFeedback = withAsyncActionFeedback(
+	ButtonOutlined as any,
+);
+const WaitingListButtonWithFeedback = withAsyncActionFeedback(
+	ButtonText as any,
+);
 
 interface FooterProps extends BookingProps {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -64,7 +69,7 @@ export const Footer: FC<FooterProps> = ({
 	const { closeModal } = useModal();
 
 	const getWaitingOrdersList = () => {
-		const [start, end] = getDateRangeFromToday();
+		const [start, end] = getDateRangeFromToday(true);
 		dispatch(
 			getWaitingOrders({
 				dt_start__gte: start.toISOString(),
@@ -118,10 +123,9 @@ export const Footer: FC<FooterProps> = ({
 	const addToWaitingList = async () => {
 		toProhibitClose();
 		setDisable(true);
-		let result; 
+		let result;
 		if (order?.id) {
 			result = await dispatch(toWaitingList({ id: order?.id }));
-			getWaitingOrdersList();
 		} else {
 			const response = await dispatch(createOrder(bookingData));
 			if (isRejectedWithValue(response)) {
@@ -138,21 +142,25 @@ export const Footer: FC<FooterProps> = ({
 	};
 
 	const saveOrder = async () => {
-		await toProhibitClose();
-		return await dispatch(editOrder({
-			id: bookingData.id,
-			notes: bookingData.notes,
-			tags: bookingData.tags,
-			person: bookingData.person,
-		}));
-		
-	}
+		if (bookingData.id) {
+			await toProhibitClose();
+			return await dispatch(
+				editOrder({
+					id: bookingData.id,
+					notes: bookingData.notes,
+					tags: bookingData.tags,
+					person: bookingData.person,
+				}),
+			);
+		}
+	};
 
-	const successClose = () => {
+	const successClose = useCallback(() => {
 		closeModal();
 		dispatch(resetBookingData());
 		dispatch(resetOrderVisit());
-	}
+		getWaitingOrdersList();
+	}, [closeModal, dispatch]);
 
 	useEffect(() => {
 		if (isConflict || !currentActive || !selectedResources.length) {
@@ -188,7 +196,7 @@ export const Footer: FC<FooterProps> = ({
 		}
 
 		successClose();
-	}, [bookingData, closeModal, dispatch, pathname]);
+	}, [bookingData, successClose, dispatch, pathname]);
 
 	const onErrorBookingActions = useCallback(
 		(errors: string) => {
@@ -227,7 +235,6 @@ export const Footer: FC<FooterProps> = ({
 					onErrorBookingActions(result.payload?.errors);
 				}
 			}
-			
 		},
 		[
 			toastAwaitId,
@@ -253,13 +260,15 @@ export const Footer: FC<FooterProps> = ({
 			<ActionButtonWithFeedback disabled={isDisabled} onClick={book}>
 				Забронировать
 			</ActionButtonWithFeedback>
-			<SaveOrderButtonWithFeedback
-				color={'main'}
-				onClick={saveOrder}
-				onSuccess={successClose}
-			>
-				Сохранить
-			</SaveOrderButtonWithFeedback>
+			{bookingData.id && (
+				<SaveOrderButtonWithFeedback
+					color={'main'}
+					onClick={saveOrder}
+					onSuccess={successClose}
+				>
+					Сохранить
+				</SaveOrderButtonWithFeedback>
+			)}
 			<WaitingListButtonWithFeedback
 				color={'main'}
 				onClick={addToWaitingList}

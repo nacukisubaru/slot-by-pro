@@ -4,11 +4,12 @@ import { TDay } from 'shared/types';
 import { CalendarDatePicker } from 'shared/ui/datepicker/calendarDatePicker';
 
 export const SelectMenu = () => {
-	const { 
-		setDateString, 
+	const {
+		setDateString,
 		setSelectedDate,
 		setDate,
-		selectedDate, isOpenCalendar 
+		selectedDate,
+		isOpenCalendar,
 	} = useCalendarDatepicker();
 
 	const handleDateChange = (date: TDay) => {

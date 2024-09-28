@@ -69,7 +69,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 			close();
 			setBookingOpen(false);
 		}
-	}, [orderBookingData]);
+	}, [orderBookingData, bookingIsOpen, close]);
 
 	const closeDetail = () => {
 		close();
@@ -80,7 +80,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		if (order) {
 			openModal();
 		}
-	}
+	};
 
 	const loadingState = useMemo(
 		() => (orderIsVisit ? isLoadingVisit : isLoading),
@@ -106,7 +106,6 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					roundedBorders={softDesign}
 				/>
 			)}
-			
 
 			<ModalProvider>
 				<PersonModalCard showOrderEdit={includePenButtonInPerson} />
@@ -126,7 +125,6 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					fetchData={fetchData}
 				/>
 			)}
-
 		</Panel>
 	);
 };

@@ -35,7 +35,9 @@ const hallmapSlice = createSlice({
 	initialState,
 	reducers: {
 		selectTable: (state, action: PayloadAction<{ table: Table }>) => {
-			state.selectedTables.push(action.payload.table);
+			//TODO поправить any
+			const table: Table = action.payload.table;
+			state.selectedTables.push(table as any);
 			state.selectedTables = state.selectedTables.sort(
 				(a, b) => a.id - b.id,
 			);
