@@ -20,6 +20,7 @@ export interface CardProps {
 	indentsCard?: boolean;
 	buttons?: ReactNode[];
 	onClose?: () => void;
+	canClose?: boolean;
 }
 
 export interface ContentContainerProps {

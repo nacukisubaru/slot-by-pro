@@ -66,6 +66,7 @@ export interface OrdersState {
 	ordersByPerson: Order[];
 	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
+	orderEditData: OrderEditData;
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
 	selectedOrderId: number;

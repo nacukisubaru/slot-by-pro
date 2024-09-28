@@ -11,12 +11,28 @@ import { FC, ReactNode } from 'react';
 interface ConfirmProps {
 	confirmButton?: ReactNode;
 	title: string;
+	canClose?: boolean
+	onClose?: () => void;
 }
 
-export const Confirm: FC<ConfirmProps> = ({ confirmButton, title }) => {
+export const Confirm: FC<ConfirmProps> = ({ 
+	confirmButton, 
+	title,
+	canClose = true,
+	onClose 
+}) => {
+
 	const { closeModal } = useModal();
+
+	const close = () => {
+		onClose?.();
+		if (canClose) {
+			closeModal();
+		}
+	}
+
 	return (
-		<ModalCard styles={{ cardVariant: 'default' }}>
+		<ModalCard styles={{ cardVariant: 'default' }} onClose={onClose}>
 			<MarginBottom>
 				<Flex $justify="center">
 					<Circle>
@@ -42,7 +58,7 @@ export const Confirm: FC<ConfirmProps> = ({ confirmButton, title }) => {
 					) : (
 						<ButtonOutlined>Да</ButtonOutlined>
 					)}
-					<ButtonOutlined onClick={closeModal}>Нет</ButtonOutlined>
+					<ButtonOutlined onClick={close}>Нет</ButtonOutlined>
 				</Flex>
 			</ButtonsContainer>
 		</ModalCard>

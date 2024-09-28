@@ -110,3 +110,8 @@ export const selectOrderForBooking = createSelector(
 	selectBase,
 	(state: OrdersState) => state.orderVisit || state.orderDetail,
 );
+
+export const selectOrderEditData = createSelector(
+	selectBase,
+	(state: OrdersState) => state.orderEditData
+);

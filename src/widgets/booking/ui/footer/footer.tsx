@@ -16,6 +16,7 @@ import {
 	resetOrderVisit,
 	selectOrderBookingData,
 	selectOrderDetail,
+	selectOrderEditData,
 	toBook,
 	toWaitingList,
 	updateBookingId,
@@ -34,12 +35,13 @@ import { toast } from 'react-toastify';
 import { useModal } from 'shared/lib/modal';
 import { showError } from 'shared/lib/asyncActionFeedback';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
+import { OrderEditData } from 'entities/orders/model/types';
+import { Confirm } from 'shared/ui/confirm';
+import { ModalProvider } from 'shared/ui/modal';
 
 //TODO any исправить
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
-const SaveOrderButtonWithFeedback = withAsyncActionFeedback(
-	ButtonOutlined as any,
-);
+const ActionSaveWithFeedback = withAsyncActionFeedback(ButtonContained);
 const WaitingListButtonWithFeedback = withAsyncActionFeedback(
 	ButtonText as any,
 );
@@ -62,6 +64,8 @@ export const Footer: FC<FooterProps> = ({
 	const [isDisabled, setDisable] = useState(false);
 	const [isNewBooking, setIsNewBooking] = useState(true);
 	const [toastAwaitId, setToastAwaitId] = useState<number | string>('');
+	const [isDisabledSaveButton, setDisableSaveButton] = useState(true);
+	const [showConfirm, setShowConfirm] = useState(false);
 
 	const { currentActive } = useBookingSlots();
 	const { formMethods } = useClientForm();
@@ -120,6 +124,14 @@ export const Footer: FC<FooterProps> = ({
 		}
 	};
 
+	const saveOrderOrBook = async () => {
+		if (bookingData.id) {
+			setShowConfirm(true);
+		} else {
+			return await book();
+		}
+	}
+
 	const addToWaitingList = async () => {
 		toProhibitClose();
 		setDisable(true);
@@ -140,17 +152,12 @@ export const Footer: FC<FooterProps> = ({
 
 		return result;
 	};
-
+	const orderEditData = useAppSelector(selectOrderEditData);
 	const saveOrder = async () => {
 		if (bookingData.id) {
 			await toProhibitClose();
 			return await dispatch(
-				editOrder({
-					id: bookingData.id,
-					notes: bookingData.notes,
-					tags: bookingData.tags,
-					person: bookingData.person,
-				}),
+				editOrder(orderEditData),
 			);
 		}
 	};
@@ -160,6 +167,7 @@ export const Footer: FC<FooterProps> = ({
 		dispatch(resetBookingData());
 		dispatch(resetOrderVisit());
 		getWaitingOrdersList();
+		setShowConfirm(false);
 	}, [closeModal, dispatch]);
 
 	useEffect(() => {
@@ -255,20 +263,59 @@ export const Footer: FC<FooterProps> = ({
 		}
 	}, [toastAwaitId, handleBookingStatusCheck]);
 
+
+	const [prevBookingData, setPrevBookingData] = useState<OrderEditData>(orderEditData);
+	const prevBookingDataIsLoaded = useRef(true);
+
+	useEffect(() => {
+		if (prevBookingDataIsLoaded.current) {
+			setPrevBookingData(orderEditData);
+			prevBookingDataIsLoaded.current = false;
+		}
+	}, [orderEditData]);
+
+    useEffect(() => {
+        if (orderEditData.id) {
+			if (prevBookingData === orderEditData) {
+				setDisableSaveButton(true);
+			} else if ( prevBookingData !== orderEditData) {
+				setDisableSaveButton(false);
+			}
+        }
+		
+    }, [orderEditData, 
+		prevBookingData
+	]);
+
 	return (
 		<Container>
-			<ActionButtonWithFeedback disabled={isDisabled} onClick={book}>
-				Забронировать
+			<ActionButtonWithFeedback 
+				disabled={bookingData.id ? isDisabledSaveButton : isDisabled} 
+				onClick={saveOrderOrBook}
+			>
+				{bookingData.id ? (
+					'Сохранить'
+				): 'Забронировать'}
 			</ActionButtonWithFeedback>
-			{bookingData.id && (
-				<SaveOrderButtonWithFeedback
-					color={'main'}
-					onClick={saveOrder}
-					onSuccess={successClose}
-				>
-					Сохранить
-				</SaveOrderButtonWithFeedback>
+
+			{bookingData.id && showConfirm && (
+				<ModalProvider openByDefault={true}>
+				<Confirm
+					title={'Вы действительно хотите сохранить бронирование?'}
+					confirmButton={
+						<ActionSaveWithFeedback 
+							onClick={saveOrder}
+							onSuccess={successClose}
+						>
+							Да
+						</ActionSaveWithFeedback >
+					}
+					canClose={false}
+					onClose={() => {setShowConfirm(false)}}
+				/>
+				</ModalProvider>
 			)}
+
 			<WaitingListButtonWithFeedback
 				color={'main'}
 				onClick={addToWaitingList}

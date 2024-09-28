@@ -46,6 +46,7 @@ export {
 	selectOrdersByPersonError,
 	selectOrdersByPersonLoader,
 	selectOrderForBooking,
+	selectOrderEditData,
 } from './model/selectors';
 export { ordersReducer, resetOrderVisit } from './model/ordersSlice';
 

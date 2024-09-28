@@ -79,6 +79,7 @@ export const useBookingDateTime = () => {
 	const setDurationTime = useCallback((option: TNewValue) => {
 		if (option) {
 			const durationTime = timeToMinutes(option.value);
+			dispatch(updateBookingDuration({ duration: durationTime }));
 			setDuration(durationTime);
 		}
 	}, []);

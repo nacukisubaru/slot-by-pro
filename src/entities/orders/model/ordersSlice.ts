@@ -40,6 +40,20 @@ const initialState: OrdersState = {
 		tags: [],
 		bypass: false,
 	},
+	orderEditData: {
+		id: 0,
+		notes: '',
+		person: {
+			tags: [],
+			name: '',
+			phone: '',
+			notes: '',
+			visits: 0,
+			cancelled: 0,
+			dt_last_visit: '',
+		},
+		tags: []
+	},
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
 	selectedOrderId: 0,
@@ -78,12 +92,14 @@ export const ordersSlice = createSlice({
 			action: PayloadAction<{ tags: string[] }>,
 		) => {
 			state.orderBookingData.tags = action.payload.tags;
+			state.orderEditData.tags = action.payload.tags;
 		},
 		updateBookingNotes: (
 			state,
 			action: PayloadAction<{ notes: string }>,
 		) => {
 			state.orderBookingData.notes = action.payload.notes;
+			state.orderEditData.notes = action.payload.notes;
 		},
 		updateBookingResources: (
 			state,
@@ -93,6 +109,7 @@ export const ordersSlice = createSlice({
 		},
 		updateBookingId: (state, action: PayloadAction<{ id: number }>) => {
 			state.orderBookingData.id = action.payload.id;
+			state.orderEditData.id = action.payload.id;
 		},
 
 		updateBookingPersonName: (
@@ -100,30 +117,35 @@ export const ordersSlice = createSlice({
 			action: PayloadAction<{ name: string }>,
 		) => {
 			state.orderBookingData.person.name = action.payload.name;
+			state.orderEditData.person.name = action.payload.name;
 		},
 		updateBookingPersonPhone: (
 			state,
 			action: PayloadAction<{ phone: string }>,
 		) => {
 			state.orderBookingData.person.phone = action.payload.phone;
+			state.orderEditData.person.phone = action.payload.phone;
 		},
 		updateBookingPersonNotes: (
 			state,
 			action: PayloadAction<{ notes: string }>,
 		) => {
 			state.orderBookingData.person.notes = action.payload.notes;
+			state.orderEditData.person.notes = action.payload.notes;
 		},
 		updateBookingPersonTags: (
 			state,
 			action: PayloadAction<{ tags: string[] }>,
 		) => {
 			state.orderBookingData.person.tags = action.payload.tags;
+			state.orderEditData.person.tags = action.payload.tags;
 		},
 		updateBookingPersonId: (
 			state,
 			action: PayloadAction<{ id: number }>,
 		) => {
 			state.orderBookingData.person.id = action.payload.id;
+			state.orderEditData.person.id = action.payload.id;
 		},
 
 		updateByPass: (state, action: PayloadAction<{ isByPass: boolean }>) => {
