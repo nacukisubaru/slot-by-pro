@@ -8,7 +8,10 @@ import {
 	selectTimesOptions,
 } from 'entities/toolbar/timeslots';
 
-export const useOrderOptions = (timeslotDate: string) => {
+export const useOrderOptions = (
+	timeslotDate: string,
+	setDate: React.Dispatch<React.SetStateAction<string>>
+) => {
 	const order = useAppSelector(selectOrderForBooking);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const timesOptions = useAppSelector(selectTimesOptions);
@@ -67,9 +70,12 @@ export const useOrderOptions = (timeslotDate: string) => {
 					label: selectedTimeslot.time,
 					value: selectedTimeslot.time,
 				});
+				
 				dispatch(
 					updateBookingDate({ date: selectedTimeslot.dt_start }),
 				);
+
+				setDate(selectedTimeslot.dt_start)
 			} else if (timesOptions.length) {
 				setTimeOption(timesOptions[0]);
 			}

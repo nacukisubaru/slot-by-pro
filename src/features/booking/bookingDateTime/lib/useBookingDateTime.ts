@@ -104,6 +104,7 @@ export const useBookingDateTime = () => {
 		setTime,
 		setDurationTime,
 		setSlotDate,
+		setDate,
 		timesOptions,
 		timeslotDate,
 	};
