@@ -33,12 +33,14 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 				setShowPreloader(true);
 				const res = await onClick();
 				setShowPreloader(false);
-				if (isRejectedWithValue(res)) {
-					showError(res.payload as CustomError);
-				} else {
-					onSuccess?.();
-					if (!disableSuccessToast) {
-						toast.success('Данные успешно отправлены');
+				if (res) {
+					if (isRejectedWithValue(res)) {
+						showError(res.payload as CustomError);
+					} else {
+						onSuccess?.();
+						if (!disableSuccessToast) {
+							toast.success('Данные успешно отправлены');
+						}
 					}
 				}
 			}
