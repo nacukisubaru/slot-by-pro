@@ -1,5 +1,5 @@
 import { FormProvider, useForm } from 'react-hook-form';
-import { FC, ReactNode, useState } from 'react';
+import { FC, ReactNode, useCallback, useState } from 'react';
 import { FormValues } from '../types';
 import { FormContext } from '../lib/helpers/context';
 
@@ -20,9 +20,9 @@ export const ClientFormProvider: FC<ClientFormProviderProps> = ({
 
 	const [bookingBtnIsActive, setActiveSaveBookingBtn] = useState(true);
 
-	const activeBookingBtn = () => {
+	const activeBookingBtn = useCallback(() => {
 		setActiveSaveBookingBtn(false);
-	}
+	}, []);
 
 	return (
 		<FormContext.Provider value={{ 

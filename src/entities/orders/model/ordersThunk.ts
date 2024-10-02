@@ -4,7 +4,6 @@ import {
 	Filter,
 	Order,
 	OrderBookingData,
-	OrderEditData,
 	OrdersByDateTimeParams,
 	OrdersResponce,
 	PostOrderResponce,
@@ -190,7 +189,7 @@ export const createOrder = createAsyncThunk<
 
 export const editOrder = createAsyncThunk<
 	PostOrderResponce,
-	OrderEditData,
+	OrderBookingData,
 	{ rejectValue: CustomError }
 >('editOrder', async (params, { rejectWithValue }) => {
 	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {

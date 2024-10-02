@@ -70,16 +70,18 @@ export const Footer: FC<FooterProps> = ({
 				</ModalProvider>
 			)}
 
-			<WaitingListButtonWithFeedback
-				color={'main'}
-				onClick={addToWaitingList}
-				hideButton={
-					pathname === '/waiting-list' && order ? true : false
-				}
-				onSuccess={successClose}
-			>
-				В лист ожидания
-			</WaitingListButtonWithFeedback>
+			{order?.status === "appointed" && (
+				<WaitingListButtonWithFeedback
+					color={'main'}
+					onClick={addToWaitingList}
+					hideButton={
+						pathname === '/waiting-list' && order ? true : false
+					}
+					onSuccess={successClose}
+				>
+					В лист ожидания
+				</WaitingListButtonWithFeedback>
+			)}
 		</Container>
 	);
 };

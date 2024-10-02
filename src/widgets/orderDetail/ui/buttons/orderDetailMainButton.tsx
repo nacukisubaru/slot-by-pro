@@ -82,7 +82,7 @@ export const OrderDetailMainButton: FC<OrderDetailMainButtonProps> = ({
 					onClick={openModal}
 					children={nameButton}
 				/>
-			) : (
+			) :  (order.status === "visit_started" || order.status === "appointed") && (
 				<ActionButtonContainedWithFeedback
 					isFullWidth={true}
 					onClick={handleActionButton}

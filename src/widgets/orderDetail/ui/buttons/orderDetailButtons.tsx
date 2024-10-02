@@ -51,7 +51,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 
 	return (
 		<Fragment>
-			{order && (
+			{order  && (
 				<Padding>
 					<ButtonContainer>
 						<OrderDetailMainButton
@@ -59,7 +59,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 							order={order}
 						/>
 					</ButtonContainer>
-					{order.status !== 'visit_started' && (
+					{order.status === "appointed" && (
 						<Flex $justify="space-between">
 							<ModalProvider>
 								<OrderDetailCancelConfirm
@@ -67,17 +67,16 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 									onSuccessFetchData={fetchData}
 								/>
 							</ModalProvider>
-							{order?.status &&
-								order?.status !== 'waiting_list' && (
-									<ActionButtonTextWithFeedback
-										color="main"
-										isFullWidth={true}
-										onClick={dispatchToWaitingList}
-										onSuccess={handleSuccess}
-									>
-										В лист ожидания
-									</ActionButtonTextWithFeedback>
-								)}
+							
+							<ActionButtonTextWithFeedback
+								color="main"
+								isFullWidth={true}
+								onClick={dispatchToWaitingList}
+								onSuccess={handleSuccess}
+							>
+								В лист ожидания
+							</ActionButtonTextWithFeedback>
+							
 						</Flex>
 					)}
 				</Padding>

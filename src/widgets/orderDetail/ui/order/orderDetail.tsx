@@ -118,7 +118,8 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 				/>
 			</ModalProvider>
 
-			{!loadingState && order && includeButtons && (
+			{!loadingState && order
+			&& includeButtons && (
 				<OrderDetailButtons
 					order={order}
 					goToBookingBtn={goToBookingBtn}

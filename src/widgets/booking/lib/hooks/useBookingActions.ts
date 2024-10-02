@@ -5,7 +5,6 @@ import {
 	editOrder,
 	selectOrderBookingData,
 	selectOrderDetail,
-	selectOrderEditData,
 	toBook,
 	toWaitingList,
 } from 'entities/orders';
@@ -43,9 +42,13 @@ export const useBookingActions = ({
 	const dispatch = useAppDispatch();
 
 	const [toastAwaitId, setToastAwaitId] = useState<number | string>('');
+	const [prevBookingData, setPrevBookingData] = useState<OrderBookingData>();
+
 	const { formMethods } = useClientForm();
 	const { pathname } = useLocation();
 
+	const prevBookingDataIsLoaded = useRef(false);
+	
 	const bookOrEdit = useCallback(async () => {
 		let result;
 		const prepareData = {
@@ -98,7 +101,7 @@ export const useBookingActions = ({
 
 	const addToWaitingList = async () => {
 		toProhibitClose();
-		setDisable(true);
+		disableBooking();
 		let result;
 		if (order?.id) {
 			result = await dispatch(toWaitingList({ id: order?.id }));
@@ -117,17 +120,12 @@ export const useBookingActions = ({
 		return result;
 	};
 
-	const orderEditData = useAppSelector(selectOrderEditData);
-
 	const saveOrder = async () => {
 		if (bookingData.id) {
 			await toProhibitClose();
-			return await dispatch(editOrder(orderEditData));
+			return await dispatch(editOrder(bookingData));
 		}
 	};
-
-	const [prevBookingData, setPrevBookingData] = useState<OrderBookingData>();
-	const prevBookingDataIsLoaded = useRef(false);
 
 	useEffect(() => {
 		if (
@@ -142,12 +140,8 @@ export const useBookingActions = ({
 	}, [bookingData]);
 
 	const saveOrderOrBooking = async () => {
-		console.log({ prevBookingData, bookingData });
 		if (
 			prevBookingData?.dt_start !== bookingData.dt_start ||
-			prevBookingData?.duration !== bookingData.duration ||
-			prevBookingData?.participants_count !==
-				bookingData.participants_count ||
 			prevBookingData?.bypass !== bookingData.bypass
 		) {
 			return await book();
@@ -157,6 +151,7 @@ export const useBookingActions = ({
 				successClose();
 				toast.success('Данные успешно отправлены');
 			}
+
 			return saveResult;
 		}
 	};
