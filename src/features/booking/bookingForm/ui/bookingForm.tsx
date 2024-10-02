@@ -6,12 +6,12 @@ import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
-	selectOrderDetail,
+	selectOrderForBooking,
 	updateBookingNotes,
 	updateBookingTags,
 } from 'entities/orders';
 import { Controller, ControllerRenderProps, useForm } from 'react-hook-form';
-import { ChangeEvent, useEffect, useState } from 'react';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
 
 type FormValues = {
 	notes: string;
@@ -25,7 +25,8 @@ export const BookingForm = () => {
 	});
 	const [tagsOption, setTagsOption] = useState<string[] | []>([]);
 
-	const orderDetail = useAppSelector(selectOrderDetail);
+	const order = useAppSelector(selectOrderForBooking);
+	const dataIsLoaded = useRef(false);
 	const dispatch = useAppDispatch();
 
 	const selectTag = (values: MultiValue<Option>) => {
@@ -43,9 +44,9 @@ export const BookingForm = () => {
 	};
 
 	useEffect(() => {
-		if (orderDetail) {
-			const notes = orderDetail.notes;
-			const tags = orderDetail.tags;
+		if (order && !dataIsLoaded.current) {
+			const notes = order.notes;
+			const tags = order.tags;
 
 			if (notes) {
 				setValue('notes', notes);
@@ -56,7 +57,8 @@ export const BookingForm = () => {
 				setTagsOption(tags);
 			}
 		}
-	}, [orderDetail, setValue, dispatch]);
+		dataIsLoaded.current = true;
+	}, [order, setValue, dispatch]);
 
 	return (
 		<>

@@ -1,44 +1,32 @@
-import { ReactNode, useState } from 'react';
+import { FC, ReactNode, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Preloader } from 'shared/ui/spinner';
 import { Flex } from 'shared/ui/flex';
 import { CustomError } from 'shared/api';
-import { ButtonContained, ButtonContainedProps } from '../buttons/buttonContained';
+import {
+	ButtonContained,
+	ButtonContainedProps,
+} from '../buttons/buttonContained';
+import { showError } from 'shared/lib/asyncActionFeedback';
+import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 
 interface WithFeedbackProps extends ButtonContainedProps {
-	onClick: () => Promise<CustomError | void>;
+	onClick: () => Promise<PayloadAction<unknown> | void>;
 	children: ReactNode;
+	disableSuccessToast?: boolean;
+	onSuccess?: () => void;
+	disablePreloader?: boolean;
 }
 
 export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
-	WrappedComponent = ButtonContained
+	WrappedComponent: FC<ButtonContainedProps> = ButtonContained,
+	disableSuccessToast = false,
+	onlyPreloader = false,
 ) => {
 	return (props: Omit<P, keyof WithFeedbackProps> & WithFeedbackProps) => {
-		const [showPreloader, setShowPreloader] = useState(false);
-		const { onClick, children, ...rest } = props as P;
-
-		const showError = (error: CustomError) => {
-			if (error) {
-				let errorText;
-				if (error.code === 'ERR_NETWORK') {
-					errorText = 'Вы не в сети!';
-					return;
-				}
-
-				switch (error.status) {
-					case 500:
-						errorText = 'Ошибка! Отправить данные не удалось.';
-						break;
-					case 401:
-						errorText = 'Ошибка Авторизации! Пожалуйста авторизуйтесь и попробуйте снова.';
-						break;
-					default:
-						errorText = 'Извините кажется произошла ошибка. Не верный запрос.';
-				}
-
-				toast.error(errorText);
-			}
-		};
+		const [showPreloader, setShowPreloader] = useState(onlyPreloader);
+		const { onClick, onSuccess, disablePreloader, children, ...rest } =
+			props as P;
 
 		const submitAction = async () => {
 			if (onClick) {
@@ -46,12 +34,23 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 				const res = await onClick();
 				setShowPreloader(false);
 				if (res) {
-					showError(res);
-				} else {
-					toast.success('Данные успешно отправлены');
+					if (isRejectedWithValue(res)) {
+						showError(res.payload as CustomError);
+					} else {
+						onSuccess?.();
+						if (!disableSuccessToast) {
+							toast.success('Данные успешно отправлены');
+						}
+					}
 				}
 			}
 		};
+
+		useEffect(() => {
+			if (disablePreloader) {
+				setShowPreloader(false);
+			}
+		}, [disablePreloader]);
 
 		return (
 			<>
@@ -67,7 +66,12 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 						</Flex>
 					</WrappedComponent>
 				) : (
-					<WrappedComponent {...(rest as P)} onClick={submitAction} >{children}</WrappedComponent>
+					<WrappedComponent
+						{...(rest as P)}
+						onClick={onlyPreloader ? onClick : submitAction}
+					>
+						{children}
+					</WrappedComponent>
 				)}
 			</>
 		);

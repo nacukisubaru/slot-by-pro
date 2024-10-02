@@ -9,6 +9,7 @@ export interface ITypography {
 	pointer?: boolean;
 	whiteSpace?: string;
 	mode?: TMode;
+	textAlignCenter?: boolean;
 }
 
 interface Icon {
@@ -31,6 +32,7 @@ export interface TypographyTextProps {
 	$whiteSpace?: string;
 	$pointer?: boolean;
 	$icon?: string;
+	$textAlignCenter?: boolean;
 }
 
 export type TMode = 'small' | 'medium' | 'large' | 'h3' | 'h2' | 'h1';

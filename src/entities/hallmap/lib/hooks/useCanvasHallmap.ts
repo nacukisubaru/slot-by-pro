@@ -1,7 +1,5 @@
-import { getHallmapResources } from 'entities/hallmap';
 import { Stage } from 'konva/lib/Stage';
 import { useCallback, useEffect, useState } from 'react';
-import { useAppDispatch } from 'shared/lib/store';
 import { HallmapProps } from '../types';
 import { useCanvasGame } from './useCanvasGame';
 
@@ -11,10 +9,7 @@ export const useCanvasHallmap = ({
 	containerId = 'hallmap-container',
 	mode = 'static',
 	order,
-	sendRequestToGetResources = true,
 }: HallmapProps) => {
-	const dispatch = useAppDispatch();
-
 	const [stage, setStage] = useState<Stage | null>(null);
 	const [mapInit, setMapInit] = useState(false);
 
@@ -72,10 +67,6 @@ export const useCanvasHallmap = ({
 
 		window.addEventListener('resize', updateLayout(stage));
 
-		if (sendRequestToGetResources) {
-			dispatch(getHallmapResources());
-		}
-
 		setStage(stage);
 
 		return () => {
@@ -86,7 +77,7 @@ export const useCanvasHallmap = ({
 				updateLayout(stage),
 			);
 		};
-	}, [sendRequestToGetResources, dispatch, createStage, updateLayout]);
+	}, [createStage, updateLayout]);
 
 	useEffect(() => {
 		if (mapInit) {

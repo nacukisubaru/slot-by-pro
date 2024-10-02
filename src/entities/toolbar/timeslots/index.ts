@@ -25,6 +25,7 @@ export {
 	toSelectTimeslot,
 	setTimeslotsState,
 	setTimeslotsMapState,
+	setOpenedSlotsByHours,
 } from './model/timeslotsSlice';
 export {
 	getTimeslotByField,
@@ -45,3 +46,4 @@ export {
 	isCurrentDateSlotDate,
 	extractBookingTimes,
 } from './lib/helpers/timeslotDateTIme/timeslotDate';
+export { executeActionByCurrentTimeSlot } from './lib/helpers/timeslotDateTIme/timeslotDate';

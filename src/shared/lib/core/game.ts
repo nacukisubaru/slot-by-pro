@@ -1,12 +1,11 @@
-import { MODES, TABLE} from './constants';
+import { MODES, TABLE } from './constants';
 import { GameConstructorParams, TSize } from './types';
 import { HallmapTable } from 'entities/hallmap';
 import { Layer } from 'konva/lib/Layer';
 import Table from './table/table';
 import Zone from './zone';
-import Controls from './controls'
+import Controls from './controls';
 import { Stage } from 'konva/lib/Stage';
-import { KonvaEventObject } from 'konva/lib/Node';
 import Konva from 'konva';
 import { ImageConfig } from 'konva/lib/shapes/Image';
 
@@ -19,7 +18,7 @@ const loadImages = () => {
 		iconClock: '/hallmap/icons/natural.png',
 		iconTimer: '/hallmap/icons/timer.svg',
 		iconPerson: '/hallmap/icons/person.svg',
-	}
+	};
 
 	let assets: any = {};
 
@@ -52,7 +51,14 @@ export class Game {
 	private stage: Stage;
 	private tables: HallmapTable[] = [];
 
-	constructor({ onReady, onSelectTable, onDeselectTable, onConflictTable, stage, tables }: GameConstructorParams) {
+	constructor({
+		onReady,
+		onSelectTable,
+		onDeselectTable,
+		onConflictTable,
+		stage,
+		tables,
+	}: GameConstructorParams) {
 		this.controls = new Controls(stage);
 
 		if (onReady) {
@@ -70,15 +76,19 @@ export class Game {
 		if (onConflictTable) {
 			this.onConflictTable = onConflictTable;
 		}
-		
+
 		this.stage = stage;
 		this.tables = tables;
 		this.init();
 		this.stage.on('wheel', (e: any) => this.controls.scaling(e));
-    	this.controls.initialize(this.resources);
+		this.controls.initialize(this.resources);
 		this.setMode(MODES.EDITOR);
+		const window2: any = window;
+		window2.game = this;
+	}
 
-		window.game = this;
+	changeStageByY(coord: number) {
+		this.stage.y(coord);
 	}
 
 	getStageContent() {
@@ -168,19 +178,16 @@ export class Game {
 			this.zones.forEach(zone => zone.show());
 		}
 		if (state == MODES.EDITOR) {
-
 			this.resources.forEach(table => {
-				table.draggable = true
+				table.draggable = true;
 				if (!table.isActive) {
 					table.setActive(false);
-				}
-				else {
+				} else {
 					table.setActiveAppearence();
 				}
 				table.canSelect = true;
 			});
 			this.zones.forEach(zone => zone.show());
-
 		}
 		if (state == MODES.SELECT) {
 			this.resources.forEach(table => {
@@ -224,7 +231,7 @@ export class Game {
 			return ids.find(zoneId => zoneId == z.id);
 		});
 		selected.forEach(selectedZone => selectedZone.remove());
-		this.zones = this.zones.filter((z) => !selected.includes(z));
+		this.zones = this.zones.filter(z => !selected.includes(z));
 	}
 	addTable(options = {}) {
 		const table = new Table(options, this.controls);

@@ -7,8 +7,12 @@ import {
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 import { PersonModalHeader } from './personModalHeader';
-import { FC, useEffect } from 'react';
-import { getOrdersByPerson } from 'entities/orders';
+import { FC, useEffect, useRef, useState } from 'react';
+import {
+	getOrdersByPerson,
+	resetOrderVisit,
+	selectOrderBookingData,
+} from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { withPreloader } from 'shared/ui/spinner';
 import { PersonModalCardContent } from './personModalCardContent';
@@ -20,30 +24,60 @@ const PersonModalContent = withPreloader(PersonModalCardContent);
 interface PersonModalCardProps {
 	hideBookingBtn?: boolean;
 	resetPersonAfterClose?: boolean;
+	onBooking?: () => void;
+	showOrderEdit?: boolean;
 }
 
 export const PersonModalCard: FC<PersonModalCardProps> = ({
 	hideBookingBtn = false,
 	resetPersonAfterClose = true,
+	onBooking,
+	showOrderEdit = true,
 }) => {
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
 	const personError = useAppSelector(selectPersonError);
+	const bookingData = useAppSelector(selectOrderBookingData);
 
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModal();
+	const [bookingIsOpen, setBookingOpen] = useState(false);
+
+	const personModalCardIsLoaded = useRef(false);
 
 	useEffect(() => {
-		if (person) {
-			dispatch(getOrdersByPerson({ person: person.id }));
+		if (person && !personModalCardIsLoaded.current) {
+			dispatch(
+				getOrdersByPerson({
+					person: person.id,
+					ordering: '-dt_start',
+				}),
+			);
+
+			personModalCardIsLoaded.current = true;
 		}
-	}, [person, dispatch]);
+	}, [person, dispatch, personModalCardIsLoaded]);
+
+	useEffect(() => {
+		if (bookingData.dt_start) {
+			setBookingOpen(true);
+		} else if (bookingIsOpen) {
+			closeModal();
+			setBookingOpen(false);
+		}
+	}, [bookingData, bookingIsOpen, closeModal]);
 
 	const onCloseModal = () => {
 		closeModal();
 		if (resetPersonAfterClose) {
 			dispatch(resetPersonDetail());
 		}
+		dispatch(resetOrderVisit());
+	};
+
+	const bookingHanlder = () => {
+		onBooking?.();
+		closeModal();
 	};
 
 	return (
@@ -64,11 +98,14 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 						чтобы вы смогли увидеть полную информацию"
 					orderIsVisit={true}
 					fetchDataAfterBooking={false}
+					softDesign={true}
+					includePenButtonInOrderDetail={showOrderEdit}
 				>
 					<PersonModalContent
 						isLoading={isLoading}
 						person={person}
 						onCloseModal={onCloseModal}
+						onBooking={onBooking && bookingHanlder}
 						error={personError}
 						hideBookingBtn={hideBookingBtn}
 					/>

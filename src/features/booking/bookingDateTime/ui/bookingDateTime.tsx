@@ -27,12 +27,13 @@ export const BookingDateTime = () => {
 		setTime,
 		setDurationTime,
 		setSlotDate,
+		setDate,
 		timesOptions,
 		timeslotDate,
 	} = useBookingDateTime();
 
 	const { dateOption, durationOption, timeOption, guestsOption } =
-		useOrderOptions(timesOptions[0], timeslotDate);
+		useOrderOptions(timeslotDate, setDate);
 
 	return (
 		<Wrapper>

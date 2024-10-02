@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { TopButtonsContainerProps } from './types';
 import { DANGER_COLOR, DEFAULT_BG_COLOR, WARNING_COLOR } from 'shared/consts';
 
@@ -29,6 +29,13 @@ export const TopButtonsContainer = styled.div<TopButtonsContainerProps>`
 	align-items: center;
 	padding-left: 20px;
 	padding-right: 20px;
+
+	${props =>
+		props.$roundedBorders &&
+		css`
+			border-top-right-radius: 24px;
+			border-top-left-radius: 24px;
+		`};
 `;
 
 export const Padding = styled.div`

@@ -1,5 +1,5 @@
 import {
-	selectOrderDetail,
+	selectOrderForBooking,
 	updateBookingDate,
 	updateBookingDuration,
 	updateBookingParticipants,
@@ -10,7 +10,7 @@ import {
 	selectTimeslotDate,
 } from 'entities/toolbar/timeslots';
 import { getBookingTimeslots } from 'entities/toolbar/timeslots';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { formatISODate } from 'shared/lib/datepicker';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
@@ -24,7 +24,7 @@ export const useBookingDateTime = () => {
 	const timeslotDate = useAppSelector(selectTimeslotDate);
 	const timeslotTime = useAppSelector(selectTime);
 	const timesOptions = useAppSelector(selectTimesOptions);
-	const order = useAppSelector(selectOrderDetail);
+	const order = useAppSelector(selectOrderForBooking);
 
 	const [date, setDate] = useState(!order ? timeslotDate : '');
 	const [guestCount, setGuest] = useState(0);
@@ -32,9 +32,10 @@ export const useBookingDateTime = () => {
 	const [time, setTimeString] = useState(!order ? timeslotTime : '');
 
 	const dispatch = useAppDispatch();
+	const dataIsLoaded = useRef(false);
 
 	useEffect(() => {
-		if (order) {
+		if (order && !dataIsLoaded.current) {
 			const date = order.dt_start;
 			const formattedTime = formatTime({ time: date, byUtc: true });
 			if (formattedTime) {
@@ -42,6 +43,7 @@ export const useBookingDateTime = () => {
 			}
 			setDate(date);
 		}
+		dataIsLoaded.current = true;
 	}, [order]);
 
 	const setSlotDate = useCallback(
@@ -77,6 +79,7 @@ export const useBookingDateTime = () => {
 	const setDurationTime = useCallback((option: TNewValue) => {
 		if (option) {
 			const durationTime = timeToMinutes(option.value);
+			dispatch(updateBookingDuration({ duration: durationTime }));
 			setDuration(durationTime);
 		}
 	}, []);
@@ -101,6 +104,7 @@ export const useBookingDateTime = () => {
 		setTime,
 		setDurationTime,
 		setSlotDate,
+		setDate,
 		timesOptions,
 		timeslotDate,
 	};

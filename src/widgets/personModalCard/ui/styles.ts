@@ -17,7 +17,6 @@ export const Container = styled.div`
 export const Content = styled.div`
 	overflow-y: auto;
 	max-height: 77vh;
-	width: 500px;
 `;
 
 export const ButtonsContainer = styled.div``;

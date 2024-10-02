@@ -22,6 +22,7 @@ export const ButtonContained: FC<ButtonContainedProps> = ({
 			$hover={hover}
 			$disabled={disabled}
 			onClick={onClick}
+			disabled={disabled}
 		>
 			{children}
 		</Button>

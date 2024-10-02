@@ -1,54 +1,86 @@
 import { formatTime, minutesToTime } from 'shared/lib/time';
-import { selectOrderDetail, updateBookingDate } from 'entities/orders';
+import { selectOrderForBooking, updateBookingDate } from 'entities/orders';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Option } from 'shared/types';
+import {
+	selectSelectedTimeslot,
+	selectTimesOptions,
+} from 'entities/toolbar/timeslots';
 
-export const useOrderOptions = (timesOption: Option, timeslotDate: string) => {
-	const orderDetail = useAppSelector(selectOrderDetail);
-	const [dateOption, setDateOption] = useState(
-		!orderDetail ? timeslotDate : '',
-	);
-	const [timeOption, setTimeOption] = useState(
-		!orderDetail ? timesOption : null,
-	);
+export const useOrderOptions = (
+	timeslotDate: string,
+	setDate: React.Dispatch<React.SetStateAction<string>>
+) => {
+	const order = useAppSelector(selectOrderForBooking);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+	const timesOptions = useAppSelector(selectTimesOptions);
+
+	const [dateOption, setDateOption] = useState(!order ? timeslotDate : '');
+	const [timeOption, setTimeOption] = useState<Option | null>(null);
 	const [guestsOption, setGuestsOption] = useState(
-		!orderDetail ? { value: '1', label: '1' } : null,
+		!order ? { value: '1', label: '1' } : null,
 	);
 	const [durationOption, setDurationOption] = useState(
-		!orderDetail ? { value: '02:30', label: '02:30' } : null,
+		!order ? { value: '02:30', label: '02:30' } : null,
 	);
 
+	const dataIsLoaded = useRef(false);
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
-		if (orderDetail) {
-			const dateTime = orderDetail.dt_start;
-			const formattedTime = formatTime({
-				time: dateTime,
-				byUtc: true,
-			});
-			setDateOption(dateTime);
-
-			if (formattedTime) {
-				setTimeOption({
-					label: formattedTime.time,
-					value: formattedTime.time,
+		if (!dataIsLoaded.current) {
+			if (order) {
+				const dateTime = order?.dt_start;
+				const formattedTime = formatTime({
+					time: dateTime,
+					byUtc: true,
 				});
-				dispatch(updateBookingDate({ date: dateTime }));
+				setDateOption(dateTime);
+
+				if (formattedTime) {
+					setTimeOption({
+						label: formattedTime.time,
+						value: formattedTime.time,
+					});
+					dispatch(updateBookingDate({ date: dateTime }));
+				}
+
+				const guests = order.participants_count;
+				setGuestsOption({
+					label: guests.toString(),
+					value: guests.toString(),
+				});
+
+				const duration = order.duration;
+				const durationTime = minutesToTime(duration);
+				setDurationOption({ value: durationTime, label: durationTime });
+				dataIsLoaded.current = true;
+			} else if (timesOptions.length) {
+				setTimeOption(timesOptions[0]);
+				dataIsLoaded.current = true;
 			}
-
-			const guests = orderDetail.participants_count;
-			setGuestsOption({
-				label: guests.toString(),
-				value: guests.toString(),
-			});
-
-			const duration = orderDetail.duration;
-			const durationTime = minutesToTime(duration);
-			setDurationOption({ value: durationTime, label: durationTime });
 		}
-	}, [orderDetail, dispatch]);
+	}, [order, timesOptions, dispatch]);
+
+	useEffect(() => {
+		if (!order) {
+			if (selectedTimeslot) {
+				setTimeOption({
+					label: selectedTimeslot.time,
+					value: selectedTimeslot.time,
+				});
+				
+				dispatch(
+					updateBookingDate({ date: selectedTimeslot.dt_start }),
+				);
+
+				setDate(selectedTimeslot.dt_start)
+			} else if (timesOptions.length) {
+				setTimeOption(timesOptions[0]);
+			}
+		}
+	}, [selectedTimeslot, order, timesOptions, dispatch]);
 
 	return {
 		dateOption,

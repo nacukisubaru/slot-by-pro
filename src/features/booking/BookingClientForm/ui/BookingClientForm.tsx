@@ -43,6 +43,7 @@ export const BookingClientForm = () => {
 
 	return (
 		<OrderPersonInfoCard
+			title={!person ? 'Новый гость' : 'Контактная информация'}
 			buttons={[
 				<PenIconButton onClick={openPersonModal} hide={!person} />,
 				<CloseIconButton

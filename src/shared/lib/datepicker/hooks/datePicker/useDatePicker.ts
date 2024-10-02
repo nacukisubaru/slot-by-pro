@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { DateRange } from 'react-day-picker';
 import { TDay, TDaysRange } from 'shared/types';
 import { formatWithLocale } from '../../helpers/dateHelper';
@@ -18,6 +18,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		from: '00:00',
 		to: '23:59',
 	});
+	const datePickerIsLoaded = useRef(false);
 
 	const closeCalendar = () => {
 		if (isOpenCalendar) {
@@ -54,9 +55,15 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		if (day) {
 			day = new Date(day);
 			setSelectedDate(day);
-			if (params && params.select) {
+			if (
+				params &&
+				params.select &&
+				datePickerIsLoaded.current === true
+			) {
 				return params.select(day);
 			}
+
+			datePickerIsLoaded.current = true;
 		}
 	};
 

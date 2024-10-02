@@ -56,6 +56,12 @@ export const TypographyText = styled.p<TypographyTextProps>`
 	margin: 0;
 
 	${props =>
+		props.$textAlignCenter &&
+		css`
+			text-align: center;
+		`};
+
+	${props =>
 		props.$truncate &&
 		css`
 			white-space: nowrap;

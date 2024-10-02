@@ -1,4 +1,4 @@
-import { OrderDetail } from 'features/orders/orderDetail';
+import { OrderDetail } from 'widgets/orderDetail';
 import { Container, MarginLeft } from './styles';
 import { OrderInfoProvider } from 'entities/orders';
 import { FC } from 'react';
@@ -20,6 +20,8 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	orderIsVisit = false,
 	fetchDataAfterBooking = true,
 	orderDetailTitle,
+	orderDetailInfoTitle,
+	softDesign = false,
 }) => {
 	const paginationFilter = usePaginationFilter();
 
@@ -45,6 +47,8 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 					includeCloseButton={includeCloseButtonInOrderDetail}
 					orderIsVisit={orderIsVisit}
 					title={orderDetailTitle}
+					infoTitle={orderDetailInfoTitle}
+					softDesign={softDesign}
 				/>
 				<OrderPlaceHolder placeholder={placeholder} />
 			</Container>

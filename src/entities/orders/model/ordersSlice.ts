@@ -21,6 +21,7 @@ const initialState: OrdersState = {
 	orderVisit: null,
 	ordersDelayed: [],
 	ordersByVisit: [],
+	ordersByPerson: [],
 	orderBookingData: {
 		dt_start: '',
 		duration: 0,
@@ -39,6 +40,20 @@ const initialState: OrdersState = {
 		tags: [],
 		bypass: false,
 	},
+	orderEditData: {
+		id: 0,
+		notes: '',
+		person: {
+			tags: [],
+			name: '',
+			phone: '',
+			notes: '',
+			visits: 0,
+			cancelled: 0,
+			dt_last_visit: '',
+		},
+		tags: [],
+	},
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
 	selectedOrderId: 0,
@@ -47,7 +62,9 @@ const initialState: OrdersState = {
 	loadingDetail: true,
 	loadingWaitingOrders: true,
 	loadingOrderVisit: true,
+	loadingOrdersByPerson: true,
 	error: null,
+	errorOrdersByPerson: null,
 };
 
 export const ordersSlice = createSlice({
@@ -75,12 +92,14 @@ export const ordersSlice = createSlice({
 			action: PayloadAction<{ tags: string[] }>,
 		) => {
 			state.orderBookingData.tags = action.payload.tags;
+			state.orderEditData.tags = action.payload.tags;
 		},
 		updateBookingNotes: (
 			state,
 			action: PayloadAction<{ notes: string }>,
 		) => {
 			state.orderBookingData.notes = action.payload.notes;
+			state.orderEditData.notes = action.payload.notes;
 		},
 		updateBookingResources: (
 			state,
@@ -90,6 +109,7 @@ export const ordersSlice = createSlice({
 		},
 		updateBookingId: (state, action: PayloadAction<{ id: number }>) => {
 			state.orderBookingData.id = action.payload.id;
+			state.orderEditData.id = action.payload.id;
 		},
 
 		updateBookingPersonName: (
@@ -97,30 +117,35 @@ export const ordersSlice = createSlice({
 			action: PayloadAction<{ name: string }>,
 		) => {
 			state.orderBookingData.person.name = action.payload.name;
+			state.orderEditData.person.name = action.payload.name;
 		},
 		updateBookingPersonPhone: (
 			state,
 			action: PayloadAction<{ phone: string }>,
 		) => {
 			state.orderBookingData.person.phone = action.payload.phone;
+			state.orderEditData.person.phone = action.payload.phone;
 		},
 		updateBookingPersonNotes: (
 			state,
 			action: PayloadAction<{ notes: string }>,
 		) => {
 			state.orderBookingData.person.notes = action.payload.notes;
+			state.orderEditData.person.notes = action.payload.notes;
 		},
 		updateBookingPersonTags: (
 			state,
 			action: PayloadAction<{ tags: string[] }>,
 		) => {
 			state.orderBookingData.person.tags = action.payload.tags;
+			state.orderEditData.person.tags = action.payload.tags;
 		},
 		updateBookingPersonId: (
 			state,
 			action: PayloadAction<{ id: number }>,
 		) => {
 			state.orderBookingData.person.id = action.payload.id;
+			state.orderEditData.person.id = action.payload.id;
 		},
 
 		updateByPass: (state, action: PayloadAction<{ isByPass: boolean }>) => {
@@ -163,6 +188,9 @@ export const ordersSlice = createSlice({
 		},
 		deselectOrderId: state => {
 			state.selectedOrderId = 0;
+		},
+		resetOrderVisit: state => {
+			state.orderVisit = null;
 		},
 	},
 	extraReducers: builder => {
@@ -252,7 +280,6 @@ export const ordersSlice = createSlice({
 				(state, action: PayloadAction<OrdersResponce>) => {
 					state.loading = false;
 					state.ordersByVisit = action.payload.results;
-					state.orders = action.payload.results;
 					state.error = null;
 				},
 			)
@@ -288,7 +315,7 @@ export const ordersSlice = createSlice({
 
 			.addCase(getOrder.pending, (state, action) => {
 				state.loadingDetail = true;
-				state.orderDetail = null;
+				//state.orderDetail = null;
 				state.selectedOrderId = action.meta.arg.id;
 			})
 			.addCase(
@@ -332,23 +359,23 @@ export const ordersSlice = createSlice({
 			)
 
 			.addCase(getOrdersByPerson.pending, state => {
-				state.orders = [];
-				state.loading = true;
+				state.ordersByPerson = [];
+				state.loadingOrdersByPerson = true;
 			})
 			.addCase(getOrdersByPerson.fulfilled, (state, action) => {
 				const results = action.payload.results;
-				state.orders = results;
-				state.error = null;
-				state.loading = false;
+				state.ordersByPerson = results;
+				state.errorOrdersByPerson = null;
+				state.loadingOrdersByPerson = false;
 			})
 
 			.addCase(
 				getOrdersByPerson.rejected,
 				(state, action: PayloadAction<CustomError | undefined>) => {
 					if (action.payload) {
-						state.error = action.payload;
+						state.errorOrdersByPerson = action.payload;
 					}
-					state.loading = false;
+					state.loadingOrdersByPerson = false;
 				},
 			);
 	},
@@ -373,4 +400,5 @@ export const {
 	resetBookingPerson,
 	deselectOrderId,
 	updateByPass,
+	resetOrderVisit,
 } = ordersSlice.actions;

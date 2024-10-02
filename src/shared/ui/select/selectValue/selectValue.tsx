@@ -1,8 +1,11 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useState } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
-
+import arrow from 'shared/assets/icons/arrow.svg';
+import arrowTop from 'shared/assets/icons/arrowTop.svg';
+import { ArrowContainer } from './styles';
+import { Img } from 'shared/ui/imgStyledComponent';
 interface SelectValueProps {
 	name?: string;
 	options?: Options<Option>;
@@ -25,7 +28,15 @@ export const SelectValue: FC<SelectValueProps> = ({
 	customInput,
 }) => {
 	const [selectedOption, setSelectedOption] = useState(defaultValue);
-	const changedByDefault = useRef(false);
+	const [menuIsOpen, setMenuOpen] = useState(false);
+
+	const openMenu = () => {
+		setMenuOpen(true);
+	};
+
+	const closeMenu = () => {
+		setMenuOpen(false);
+	};
 
 	const changeHandler = useCallback(
 		(newValue: TNewValue) => {
@@ -40,11 +51,10 @@ export const SelectValue: FC<SelectValueProps> = ({
 	);
 
 	useEffect(() => {
-		if (defaultValue && !changedByDefault.current) {
-			changeHandler(defaultValue);
-			changedByDefault.current = true;
+		if (defaultValue) {
+			setSelectedOption(defaultValue);
 		}
-	}, [defaultValue, changeHandler]);
+	}, [defaultValue]);
 
 	return (
 		<Select
@@ -60,7 +70,18 @@ export const SelectValue: FC<SelectValueProps> = ({
 					: components.ValueContainer,
 				Input: customInput ? customInput : components.Input,
 				Control: customControl ? customControl : components.Control,
+				DropdownIndicator: () => (
+					<ArrowContainer>
+						<Img
+							src={menuIsOpen ? arrowTop : arrow}
+							$size={'verySmall'}
+						/>
+					</ArrowContainer>
+				),
 			}}
+			onMenuOpen={openMenu}
+			onMenuClose={closeMenu}
+			menuIsOpen={menuIsOpen}
 		/>
 	);
 };

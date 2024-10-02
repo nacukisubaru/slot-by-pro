@@ -28,7 +28,14 @@ export const TabsWrapper = styled.div<TabsWrapperProps>`
 	display: flex;
 	gap: 10px;
 	margin-bottom: 16px;
-	overflow-x: auto;
+
+	@media only screen and (min-device-width: 768px) and (max-device-width: 768px) {
+		overflow-x: auto;
+	}
+
+	@media only screen and (min-device-width: 820px) and (max-device-width: 820px) {
+		overflow-x: auto;
+	}
 `;
 
 export const TabsPanelContainer = styled.div`

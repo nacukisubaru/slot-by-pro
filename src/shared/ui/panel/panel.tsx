@@ -8,6 +8,8 @@ interface PanelProps {
 	mediaHeight?: boolean;
 	maxHeight?: string;
 	includePadding?: boolean;
+	roundedBorders?: boolean;
+	background?: string;
 }
 
 export const Panel: FC<PanelProps> = ({
@@ -17,6 +19,8 @@ export const Panel: FC<PanelProps> = ({
 	mediaHeight = false,
 	maxHeight = '',
 	includePadding = true,
+	roundedBorders = false,
+	background,
 }) => {
 	return (
 		<PanelStyles
@@ -25,6 +29,8 @@ export const Panel: FC<PanelProps> = ({
 			$mediaHeight={mediaHeight}
 			$maxHeight={maxHeight}
 			$includePadding={includePadding}
+			$roundedBorders={roundedBorders}
+			$background={background}
 		>
 			{children}
 		</PanelStyles>

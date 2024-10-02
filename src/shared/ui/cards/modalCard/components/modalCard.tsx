@@ -8,9 +8,11 @@ import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 
 export const ModalCard: FC<CardProps> = props => {
 	const { closeModal } = useModal();
-	const { onClose, styles } = props;
+	const { onClose, styles, canClose = true } = props;
 	const handleClose = () => {
-		closeModal();
+		if (canClose) {
+			closeModal();
+		}
 		onClose && onClose();
 	};
 

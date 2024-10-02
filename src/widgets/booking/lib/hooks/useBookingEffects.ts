@@ -1,0 +1,69 @@
+import { useBookingState } from 'widgets/booking/lib/hooks/useBookingState';
+import { useBookingActions } from 'widgets/booking/lib/hooks/useBookingActions';
+import { useBookingAwaitByTimer } from 'widgets/booking/lib/hooks/useBookingAwaitByTimer';
+import { useBookingEvents } from 'widgets/booking/lib/hooks/useBookingEvents';
+import { Filters } from 'shared/lib/pagination';
+
+export const useBookingEffects = (
+	toProhibitClose: (isClose?: boolean) => void,
+	fetchDataAfterBooking?: (filtersParam?: Filters) => void,
+) => {
+	const {
+		successClose,
+		showConfirm,
+		isDisabledBooking,
+		isNewBooking,
+		disableBooking,
+		enableBooking,
+		isShowConfirm,
+		hideConfirm,
+		idempotencyKey,
+	} = useBookingState();
+
+	const {
+		removeRestrictions,
+		onSuccessBookingActions,
+		onErrorBookingActions,
+	} = useBookingEvents({
+		toProhibitClose,
+		enableBooking,
+		successClose,
+	});
+
+	const {
+		bookOrEdit,
+		toastAwaitId,
+		addToWaitingList,
+		setToastAwaitId,
+		saveOrderOrBook,
+		saveOrderOrBooking,
+	} = useBookingActions({
+		toProhibitClose,
+		isNewBooking,
+		onErrorBookingActions,
+		disableBooking,
+		fetchDataAfterBooking,
+		showConfirm,
+		successClose,
+		idempotencyKey: idempotencyKey.current,
+	});
+
+	useBookingAwaitByTimer({
+		bookOrEdit,
+		removeRestrictions,
+		setToastAwaitId,
+		onSuccessBookingActions,
+		onErrorBookingActions,
+		toastAwaitId,
+	});
+
+	return {
+		isDisabledBooking,
+		addToWaitingList,
+		saveOrderOrBook,
+		saveOrderOrBooking,
+		hideConfirm,
+		successClose,
+		isShowConfirm,
+	};
+};

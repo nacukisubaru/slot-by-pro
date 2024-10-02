@@ -1,39 +1,29 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { getTimeslots, getBookingTimeslots } from './timeslotsThunk';
 import { mappingTimeslots } from '../lib/helpers/mapping/mappingTimeslots';
+import { changeOpenFieldByHour } from '../lib/helpers/changeFields/changeFields';
 import {
-	changeOpenFieldByHour,
-	changeSelectedFieldBySlotTime,
-} from '../lib/helpers/changeFields/changeFields';
-import { BookingSlot, Timeslot, TimeslotMapItem, TimeslotState } from './types';
+	BookingSlot,
+	Timeslot,
+	TimeslotMapItem,
+	TimeslotsMap,
+	TimeslotState,
+} from './types';
 import {
 	createTimesOptions,
+	executeActionByCurrentTimeSlot,
 	extractBookingTimes,
+	isCurrentDateSlotDate,
 } from '../lib/helpers/timeslotDateTIme/timeslotDate';
 import { CustomError } from 'shared/api';
+import { getTimeslotByHours } from '../lib/helpers/find/findTimeslots';
 
 const initialState: TimeslotState = {
 	timeslots: [],
 	timeslotsMap: [],
 	bookingTimes: [],
 	timesOptions: [],
-	selectedTimeslot: {
-		time: '',
-		is_open: false,
-		color: '#80ED76',
-		selected: false,
-		dt_start: '',
-		dt_end: '',
-		max_capacity: 0,
-		max_excess: 0,
-		booked: 0,
-		vacancies: 0,
-		is_overbooked: false,
-		minuteBeginSlot: 0,
-		minuteEndSlot: 0,
-		base_duration: 0,
-		min_duration: 0,
-	},
+	selectedTimeslot: null,
 	openedTimeslots: [],
 	lastTimeUsed: new Date(),
 	loading: true,
@@ -51,14 +41,33 @@ const timeslotsSlice = createSlice({
 			action: PayloadAction<{ hours: string; isAuto?: boolean }>,
 		) => {
 			const hours = action.payload.hours;
-			const changedSlots = changeOpenFieldByHour(
-				state.timeslotsMap,
-				hours,
-				true,
-			);
-			state.openedTimeslots = changedSlots;
-			if (!action.payload.isAuto) {
-				state.lastTimeUsed = new Date();
+			const slots = getTimeslotByHours(state.timeslotsMap, hours);
+
+			if (slots && slots.length && !slots[0].is_open) {
+				const changedSlots = changeOpenFieldByHour(
+					state.timeslotsMap,
+					hours,
+					true,
+				);
+				state.openedTimeslots = changedSlots;
+				if (!action.payload.isAuto) {
+					state.lastTimeUsed = new Date();
+				}
+			}
+		},
+		setOpenedSlotsByHours: (
+			state,
+			action: PayloadAction<{ hours: string }>,
+		) => {
+			const hours = action.payload.hours;
+			if (hours) {
+				const slots = getTimeslotByHours(
+					state.timeslotsMap,
+					action.payload.hours,
+				);
+				if (slots) {
+					state.openedTimeslots = slots;
+				}
 			}
 		},
 		closeSlots: (state, action: PayloadAction<{ hours: string }>) => {
@@ -67,30 +76,35 @@ const timeslotsSlice = createSlice({
 		},
 		toSelectTimeslot: (
 			state,
-			action: PayloadAction<{ slot: TimeslotMapItem }>,
+			action: PayloadAction<{
+				slot: TimeslotMapItem;
+				resetIfSlotMatches?: boolean;
+			}>,
 		) => {
 			const slot = action.payload.slot;
-			let selected = true;
-			if (slot.selected) {
-				selected = false;
+
+			if (
+				state.selectedTimeslot?.dt_start === slot.dt_start &&
+				action.payload.resetIfSlotMatches
+			) {
+				state.selectedTimeslot = null;
+			} else {
+				state.selectedTimeslot = slot;
 			}
 
-			if (slot.is_open) {
-				changeSelectedFieldBySlotTime(
-					state.timeslotsMap,
-					slot,
-					state.selectedTimeslot,
-					selected,
-				);
-				state.selectedTimeslot = slot;
-				state.lastTimeUsed = new Date();
-			}
+			state.lastTimeUsed = new Date();
 		},
 		setTimeslotsState(state, action) {
 			state.timeslots = action.payload;
 		},
 		setTimeslotsMapState(state, action) {
 			state.timeslotsMap = action.payload;
+		},
+		setSeletedTimeslot(
+			state,
+			action: PayloadAction<{ slot: TimeslotMapItem }>,
+		) {
+			state.selectedTimeslot = action.payload.slot;
 		},
 	},
 	extraReducers: builder =>
@@ -109,6 +123,23 @@ const timeslotsSlice = createSlice({
 
 					state.timeslotsMap = timeslotsMap;
 					state.timeslots = action.payload;
+
+					if (isCurrentDateSlotDate(timeslots[0])) {
+						state.selectedTimeslot = null;
+						executeActionByCurrentTimeSlot(
+							timeslotsMap as TimeslotsMap,
+							(slot: TimeslotMapItem) => {
+								state.selectedTimeslot = slot;
+								const changedSlots = changeOpenFieldByHour(
+									state.timeslotsMap,
+									new Date().getHours().toString(),
+									true,
+								);
+
+								state.openedTimeslots = changedSlots;
+							},
+						);
+					}
 
 					state.loading = false;
 					state.error = null;
@@ -144,6 +175,8 @@ export const {
 	openSlots,
 	closeSlots,
 	toSelectTimeslot,
+	setSeletedTimeslot,
 	setTimeslotsState,
 	setTimeslotsMapState,
+	setOpenedSlotsByHours,
 } = timeslotsSlice.actions;

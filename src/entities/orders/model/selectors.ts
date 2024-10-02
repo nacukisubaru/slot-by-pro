@@ -90,3 +90,28 @@ export const selectOrderVisitLoader = createSelector(
 	selectBase,
 	(state: OrdersState) => state.loadingOrderVisit,
 );
+
+export const selectOrdersByPerson = createSelector(
+	selectBase,
+	(state: OrdersState) => state.ordersByPerson,
+);
+
+export const selectOrdersByPersonLoader = createSelector(
+	selectBase,
+	(state: OrdersState) => state.loadingOrdersByPerson,
+);
+
+export const selectOrdersByPersonError = createSelector(
+	selectBase,
+	(state: OrdersState) => state.errorOrdersByPerson,
+);
+
+export const selectOrderForBooking = createSelector(
+	selectBase,
+	(state: OrdersState) => state.orderVisit || state.orderDetail,
+);
+
+export const selectOrderEditData = createSelector(
+	selectBase,
+	(state: OrdersState) => state.orderEditData,
+);

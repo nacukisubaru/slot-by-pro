@@ -13,4 +13,6 @@ export interface OrderDashboardProps {
 	orderIsVisit?: boolean;
 	fetchDataAfterBooking?: boolean;
 	orderDetailTitle?: ReactNode | string;
+	orderDetailInfoTitle?: string;
+	softDesign?: boolean;
 }

@@ -18,12 +18,8 @@ import {
 	setSelectedGuestsTab,
 	TGuestsTab,
 } from 'entities/toolbar/guests';
-import {
-	selectOpenedTimeslots,
-	TimeslotMapItem,
-} from 'entities/toolbar/timeslots';
 import { Timebar } from 'features/hallmapToolbar/timebar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FULL_SLOT, MAIN_COLOR } from 'shared/consts/styleValues';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { SmallCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
@@ -31,6 +27,7 @@ import { Flex } from 'shared/ui/flex';
 import { Tab, TabPanel, Tabs } from 'shared/ui/tabs';
 import { TabContainer, TabCounter } from './styles';
 import { withPreloader } from 'shared/ui/spinner';
+import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 
 const GuestsCardsListWithPreloader = withPreloader(GuestsCardsList);
 
@@ -39,25 +36,14 @@ export const Guests = () => {
 	const ordersDelayed = useAppSelector(selectOrdersDelayed);
 	const ordersByVisit = useAppSelector(selectOrdersByVisit);
 	const currentTab = useAppSelector(selectGuestsTab);
-	const openedTimeslots = useAppSelector(selectOpenedTimeslots);
 	const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
 	const quanOrders = useAppSelector(selectQuanOrdersDelayed);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const error = useAppSelector(selectOrdersError);
 	const isLoading = useAppSelector(selectOrdersLoader);
 	const dispatch = useAppDispatch();
 	const { toggleOpen, setSelectedId, isOpen } = useOrderInfo();
 	const [isGuestsInit, setGuestsInit] = useState(false);
-
-	const getWaitingGuests = (timeslot: TimeslotMapItem) => {
-		if (timeslot) {
-			const dt_start = timeslot.dt_start;
-			if (dt_start) {
-				dispatch(
-					getOrdersByDateTime({ dt_start, status: 'appointed' }),
-				);
-			}
-		}
-	};
 
 	const selectTab = (selectedTab: TGuestsTab | any) => {
 		dispatch(setSelectedGuestsTab({ selectedTab }));
@@ -66,14 +52,8 @@ export const Guests = () => {
 			case 'Опаздывают':
 				dispatch(getOrdersDelayed({}));
 				break;
-			case 'Ожидание':
-				getWaitingGuests(openedTimeslots[0]);
-				break;
 			case 'Зал':
 				dispatch(getOrdersByVisit({}));
-				break;
-			default:
-				dispatch(getOrdersDelayed({}));
 				break;
 		}
 	};
@@ -89,6 +69,25 @@ export const Guests = () => {
 		}
 		setGuestsInit(true);
 	}, [isGuestsInit, dispatch]);
+
+	const guestsIsLoaded = useRef(false);
+
+	useEffect(() => {
+		if (
+			selectedTimeslot &&
+			currentTab !== 'Ожидание' &&
+			!guestsIsLoaded.current
+		) {
+			dispatch(
+				getOrdersByDateTime({
+					dt_start: selectedTimeslot?.dt_start,
+					status: 'appointed',
+				}),
+			);
+
+			guestsIsLoaded.current = true;
+		}
+	}, [dispatch, selectedTimeslot, currentTab]);
 
 	return (
 		<>

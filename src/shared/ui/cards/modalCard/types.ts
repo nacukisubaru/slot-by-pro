@@ -4,7 +4,7 @@ import { TMode } from 'shared/ui/typography';
 
 export interface CardProps {
 	children: ReactNode;
-	headerContent: ReactNode;
+	headerContent?: ReactNode;
 	styles?: {
 		height?: string;
 		width?: string;
@@ -20,6 +20,7 @@ export interface CardProps {
 	indentsCard?: boolean;
 	buttons?: ReactNode[];
 	onClose?: () => void;
+	canClose?: boolean;
 }
 
 export interface ContentContainerProps {

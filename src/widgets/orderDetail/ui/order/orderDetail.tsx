@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { withPreloader } from 'shared/ui/spinner';
 import { Panel } from 'shared/ui/panel';
@@ -8,18 +8,19 @@ import {
 	getOrderVisit,
 	OrderInfo,
 	resetOrderDetail,
-	selectOrderDetail,
+	selectOrderBookingData,
+	selectOrderForBooking,
 	selectOrderLoader,
 	selectOrdersError,
-	selectOrderVisit,
 	selectOrderVisitLoader,
 	useOrderInfo,
 } from 'entities/orders';
-import { OrderDetailButtons } from './orderDetailButtons';
-import { OrderDetailProps } from './types';
+import { OrderDetailButtons } from '../buttons/orderDetailButtons';
+import { OrderDetailProps } from '../types';
 import { PersonModalCard } from 'widgets/personModalCard';
 import { ModalProvider } from 'shared/ui/modal';
 import { OrderDetailHeader } from './orderDetailHeader';
+import { MAIN_BG_COLOR } from 'shared/consts';
 
 export const OrderDetail: FC<OrderDetailProps> = ({
 	goToBookingBtn = false,
@@ -31,16 +32,22 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	includeCloseButton = true,
 	orderIsVisit = false,
 	title,
+	infoTitle = 'Детали бронирования',
+	softDesign = false,
+	includePenButtonInPerson = true,
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
-	const { isOpen, selectedId, toggleOpen } = useOrderInfo();
 
-	const orderDetail = useAppSelector(selectOrderDetail);
-	const orderVisit = useAppSelector(selectOrderVisit);
+	const { isOpen, selectedId, close } = useOrderInfo();
+
+	const order = useAppSelector(selectOrderForBooking);
+	const orderBookingData = useAppSelector(selectOrderBookingData);
 
 	const isLoading = useAppSelector(selectOrderLoader);
 	const isLoadingVisit = useAppSelector(selectOrderVisitLoader);
 	const error = useAppSelector(selectOrdersError);
+
+	const [bookingIsOpen, setBookingOpen] = useState(false);
 
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
@@ -55,52 +62,69 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		}
 	}, [isOpen, selectedId, orderIsVisit, dispatch]);
 
-	const close = () => {
-		toggleOpen();
+	useEffect(() => {
+		if (orderBookingData.dt_start) {
+			setBookingOpen(true);
+		} else if (bookingIsOpen) {
+			close();
+			setBookingOpen(false);
+		}
+	}, [orderBookingData, bookingIsOpen, close]);
+
+	const closeDetail = () => {
+		close();
 		dispatch(resetOrderDetail());
 	};
 
-	const order = useMemo(
-		() => (orderIsVisit ? orderVisit : orderDetail),
-		[orderIsVisit, orderVisit, orderDetail],
-	);
+	const editBooking = () => {
+		if (order) {
+			openModal();
+		}
+	};
+
 	const loadingState = useMemo(
 		() => (orderIsVisit ? isLoadingVisit : isLoading),
 		[orderIsVisit, isLoadingVisit, isLoading],
 	);
 
 	return (
-		<ModalProvider>
-			<PersonModalCard />
-			<Panel
-				isOpen={isOpen}
-				mediaHeight={true}
-				maxHeight={maxHeightPanel}
-				includePadding={false}
-			>
+		<Panel
+			isOpen={isOpen}
+			mediaHeight={true}
+			maxHeight={maxHeightPanel}
+			includePadding={false}
+			background={softDesign ? MAIN_BG_COLOR : undefined}
+			roundedBorders={softDesign}
+		>
+			{!loadingState && order && (
 				<OrderDetailHeader
 					includeCloseButton={includeCloseButton}
 					includePenButton={includePenButton}
-					open={openModal}
-					close={close}
+					open={editBooking}
+					close={closeDetail}
 					title={title}
+					roundedBorders={softDesign}
 				/>
+			)}
 
+			<ModalProvider>
+				<PersonModalCard showOrderEdit={includePenButtonInPerson} />
 				<OrderInfoWithLoader
 					order={order}
 					includeContactInfo={includeContactInfo}
+					title={infoTitle}
 					isLoading={loadingState}
 					error={error}
 				/>
+			</ModalProvider>
 
-				{includeButtons && (
-					<OrderDetailButtons
-						order={order}
-						goToBookingBtn={goToBookingBtn}
-						fetchData={fetchData}
-					/>
-				)}
-			</Panel>
-		</ModalProvider>
+			{!loadingState && order && includeButtons && (
+				<OrderDetailButtons
+					order={order}
+					goToBookingBtn={goToBookingBtn}
+					fetchData={fetchData}
+				/>
+			)}
+		</Panel>
 	);
 };

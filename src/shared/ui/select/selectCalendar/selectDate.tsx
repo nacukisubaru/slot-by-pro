@@ -1,7 +1,11 @@
 import { FC, useState } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from '../selectValue';
-
+import { Img } from 'shared/ui/imgStyledComponent';
+import arrow from 'shared/assets/icons/arrow.svg';
+import arrowTop from 'shared/assets/icons/arrowTop.svg';
+import { ArrowContainer } from './styles';
+import { useCalendarDatepicker } from 'shared/lib/selectCalendar';
 interface Option {
 	value: string;
 	label: string;
@@ -24,6 +28,7 @@ export const SelectDate: FC<SelectValueProps> = ({
 	customControl,
 	customInput,
 }) => {
+	const { isOpenCalendar } = useCalendarDatepicker();
 	const [isOpen, setOpen] = useState(true);
 
 	const toggle = () => {
@@ -43,6 +48,14 @@ export const SelectDate: FC<SelectValueProps> = ({
 					: components.ValueContainer,
 				Input: customInput ? customInput : components.Input,
 				Control: customControl ? customControl : components.Control,
+				DropdownIndicator: () => (
+					<ArrowContainer>
+						<Img
+							src={isOpenCalendar ? arrowTop : arrow}
+							$size={'verySmall'}
+						/>
+					</ArrowContainer>
+				),
 			}}
 			onMenuOpen={toggle}
 			onMenuClose={toggle}

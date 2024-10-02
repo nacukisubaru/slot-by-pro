@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { ExoticComponent, useEffect, useState } from 'react';
 import { Preloader, PreloaderContainer } from './styles';
 import { WithPreloaderHOC } from '.';
 
 export function withPreloader<P extends WithPreloaderHOC>(
-	Component: React.ComponentType<P>,
+	Component: React.ComponentType<P> | ExoticComponent,
 	PreloaderSpinnerContainer = PreloaderContainer,
 	PreloaderSpinner: React.ComponentType = Preloader,
 ) {

@@ -7,15 +7,23 @@ interface PanelStylesProps {
 	$mediaHeight?: boolean;
 	$maxHeight?: string;
 	$includePadding?: boolean;
+	$roundedBorders?: boolean;
+	$background?: string;
 }
 
 export const PanelStyles = styled.div<PanelStylesProps>`
-	background: ${SECONDARY_BG_COLOR};
+	background: ${props => props.$background || SECONDARY_BG_COLOR};
 	z-index: 0;
 	display: flex;
 	flex-direction: column;
 	max-height: ${props => props.$maxHeight || 'initial'};
 	height: ${props => props.$height || '82vh'};
+
+	${props =>
+		props.$roundedBorders &&
+		css`
+			border-radius: 24px;
+		`};
 
 	${props =>
 		!props.$isOpen &&

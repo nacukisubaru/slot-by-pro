@@ -1,15 +1,14 @@
-import Konva from "konva";
-import Game from "./game";
-import { MAP_SCALES, MODES, STATUSES, TABLE } from "./constants";
+import Konva from 'konva';
+import Game from './game';
+import { MAP_SCALES, MODES, STATUSES, TABLE } from './constants';
 
 export class SandboxGame {
-	game: Game | null = null;
-	constructor(stage: Konva.Stage | null) {
-		if (stage) {
-			this.game = new Game({ stage, tables: [] });
-			this.game.stage
-			this.createGameField();
-		}
+	game: Game;
+	constructor(stage: Konva.Stage) {
+		//if (stage) {
+		this.game = new Game({ stage, tables: [] });
+		this.createGameField();
+		//}
 	}
 
 	createGameField() {
@@ -19,20 +18,20 @@ export class SandboxGame {
 			name: 's2',
 			booked: 4,
 			size: TABLE.SIZES.S,
-		})
-		t1.setStatus(STATUSES.FREE)
-		t1.isActive = false
-		t1.element.y(-500)
-		t1.setInactiveAppearence()
+		});
+		t1.setStatus(STATUSES.FREE);
+		t1.isActive = false;
+		t1.element.y(-500);
+		t1.setInactiveAppearence();
 
 		console.log(this.game);
 
 		t1.onClick = () => {
-			console.log('click handler')
-		}
+			console.log('click handler');
+		};
 		t1.onUpdate = () => {
-			console.log('position update')
-		}
+			console.log('position update');
+		};
 
 		const t2 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -40,11 +39,11 @@ export class SandboxGame {
 			name: 's4',
 			booked: 2,
 			size: TABLE.SIZES.S,
-		})
-		t2.setStatus(STATUSES.WAITING)
-		t2.element.x(100)
-		t2.element.y(-500)
-		t2.setSelectable(false)
+		});
+		t2.setStatus(STATUSES.WAITING);
+		t2.element.x(100);
+		t2.element.y(-500);
+		t2.setSelectable(false);
 
 		const t3 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -52,12 +51,12 @@ export class SandboxGame {
 			name: 'm4',
 			booked: 2,
 			size: TABLE.SIZES.M,
-		})
+		});
 
-		t3.setStatus(STATUSES.DELAY)
-		t3.element.x(0)
-		t3.element.y(-400)
-		t3.isActive = false
+		t3.setStatus(STATUSES.DELAY);
+		t3.element.x(0);
+		t3.element.y(-400);
+		t3.isActive = false;
 
 		const t4 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -65,10 +64,10 @@ export class SandboxGame {
 			name: 'm6',
 			booked: 2,
 			size: TABLE.SIZES.M,
-		})
-		t4.setStatus(STATUSES.BUSY)
-		t4.element.x(100)
-		t4.element.y(-400)
+		});
+		t4.setStatus(STATUSES.BUSY);
+		t4.element.x(100);
+		t4.element.y(-400);
 
 		const t5 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -76,9 +75,9 @@ export class SandboxGame {
 			name: 'l6',
 			booked: 2,
 			size: TABLE.SIZES.L,
-		})
-		t5.setStatus(STATUSES.ENDING)
-		t5.element.y(-300)
+		});
+		t5.setStatus(STATUSES.ENDING);
+		t5.element.y(-300);
 
 		const t6 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -86,11 +85,11 @@ export class SandboxGame {
 			name: 'l8',
 			booked: 5,
 			size: TABLE.SIZES.L,
-		})
-		t6.isSelectable = false
-		t6.setStatus(STATUSES.WAITING)
-		t6.element.y(-300)
-		t6.element.x(150)
+		});
+		t6.isSelectable = false;
+		t6.setStatus(STATUSES.WAITING);
+		t6.element.y(-300);
+		t6.element.x(150);
 
 		const t71 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -99,9 +98,9 @@ export class SandboxGame {
 			booked: 5,
 			size: TABLE.SIZES.L,
 			rotation: TABLE.ROTATIONS.RECTV,
-		})
-		t71.element.y(-300)
-		t71.element.x(350)
+		});
+		t71.element.y(-300);
+		t71.element.x(350);
 
 		const t72 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -109,9 +108,10 @@ export class SandboxGame {
 			name: 'xl8',
 			booked: 5,
 			size: TABLE.SIZES.XL,
-		})
-		t72.element.y(-200)
-		window.tXl8 = t72
+		});
+		t72.element.y(-200);
+		const window2: any = window;
+		window2.tXl8 = t72;
 
 		const t73 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -119,9 +119,9 @@ export class SandboxGame {
 			name: 'xl10',
 			booked: 5,
 			size: TABLE.SIZES.XL,
-		})
-		t73.element.y(-200)
-		t73.element.x(200)
+		});
+		t73.element.y(-200);
+		t73.element.x(200);
 
 		const t74 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -131,11 +131,11 @@ export class SandboxGame {
 			size: TABLE.SIZES.XL,
 			isSelectable: false,
 			isActive: false,
-		})
-		t74.element.y(-200)
-		t74.element.x(450)
+		});
+		t74.element.y(-200);
+		t74.element.x(450);
 
-		this.game.stage.y(500)
+		this.game.changeStageByY(500);
 
 		const t7 = this.game.addTable({
 			form: TABLE.FORMS.QUAD,
@@ -143,12 +143,12 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.L,
-		})
-		t7.setStatus(STATUSES.WAITING)
-		t7.setName('1010')
-		t7.setBooked(3)
-		t7.element.x(50)
-		t7.element.y(200)
+		});
+		t7.setStatus(STATUSES.WAITING);
+		t7.setName('1010');
+		t7.setBooked(3);
+		t7.element.x(50);
+		t7.element.y(200);
 
 		const t8 = this.game.addTable({
 			form: TABLE.FORMS.QUAD,
@@ -156,11 +156,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.L,
-		})
-		t8.setStatus(STATUSES.WAITING)
-		t8.setName('1011')
-		t8.element.x(200)
-		t8.element.y(200)
+		});
+		t8.setStatus(STATUSES.WAITING);
+		t8.setName('1011');
+		t8.element.x(200);
+		t8.element.y(200);
 
 		const t9 = this.game.addTable({
 			form: TABLE.FORMS.QUAD,
@@ -168,11 +168,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.L,
-		})
-		t9.setStatus(STATUSES.WAITING)
-		t9.setName('1012')
-		t9.element.x(350)
-		t9.element.y(200)
+		});
+		t9.setStatus(STATUSES.WAITING);
+		t9.setName('1012');
+		t9.element.x(350);
+		t9.element.y(200);
 
 		// circle
 		const t10 = this.game.addTable({
@@ -181,11 +181,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.S,
-		})
-		t10.setName('s2')
-		t10.element.x(100)
-		t10.element.y(400)
-		t10.setStatus(STATUSES.WAITING)
+		});
+		t10.setName('s2');
+		t10.element.x(100);
+		t10.element.y(400);
+		t10.setStatus(STATUSES.WAITING);
 
 		const t11 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -193,11 +193,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.S,
-		})
-		t11.setName('s3')
-		t11.element.x(200)
-		t11.element.y(400)
-		t11.setStatus(STATUSES.WAITING)
+		});
+		t11.setName('s3');
+		t11.element.x(200);
+		t11.element.y(400);
+		t11.setStatus(STATUSES.WAITING);
 
 		const t12 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -205,11 +205,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.S,
-		})
-		t12.setName('s4')
-		t12.element.x(300)
-		t12.element.y(400)
-		t12.setStatus(STATUSES.WAITING)
+		});
+		t12.setName('s4');
+		t12.element.x(300);
+		t12.element.y(400);
+		t12.setStatus(STATUSES.WAITING);
 		//
 		const t13 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -217,11 +217,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.M,
-		})
-		t13.setName('m3')
-		t13.element.x(100)
-		t13.element.y(500)
-		t13.setStatus(STATUSES.WAITING)
+		});
+		t13.setName('m3');
+		t13.element.x(100);
+		t13.element.y(500);
+		t13.setStatus(STATUSES.WAITING);
 
 		const t14 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -229,11 +229,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.M,
-		})
-		t14.setName('m4')
-		t14.element.x(250)
-		t14.element.y(500)
-		t14.setStatus(STATUSES.WAITING)
+		});
+		t14.setName('m4');
+		t14.element.x(250);
+		t14.element.y(500);
+		t14.setStatus(STATUSES.WAITING);
 
 		const t15 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -241,11 +241,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.M,
-		})
-		t15.setName('m5')
-		t15.element.x(400)
-		t15.element.y(500)
-		t15.setStatus(STATUSES.WAITING)
+		});
+		t15.setName('m5');
+		t15.element.x(400);
+		t15.element.y(500);
+		t15.setStatus(STATUSES.WAITING);
 
 		const t16 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -253,11 +253,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.M,
-		})
-		t16.setName('m6')
-		t16.element.x(550)
-		t16.element.y(500)
-		t16.setStatus(STATUSES.WAITING)
+		});
+		t16.setName('m6');
+		t16.element.x(550);
+		t16.element.y(500);
+		t16.setStatus(STATUSES.WAITING);
 		//
 		const t17 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -265,11 +265,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.L,
-		})
-		t17.setName('l4')
-		t17.element.x(100)
-		t17.element.y(600)
-		t17.setStatus(STATUSES.WAITING)
+		});
+		t17.setName('l4');
+		t17.element.x(100);
+		t17.element.y(600);
+		t17.setStatus(STATUSES.WAITING);
 
 		const t18 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -277,11 +277,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.L,
-		})
-		t18.setName('l6')
-		t18.element.x(250)
-		t18.element.y(600)
-		t18.setStatus(STATUSES.WAITING)
+		});
+		t18.setName('l6');
+		t18.element.x(250);
+		t18.element.y(600);
+		t18.setStatus(STATUSES.WAITING);
 
 		const t19 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -289,11 +289,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.L,
-		})
-		t19.setName('l6')
-		t19.element.x(400)
-		t19.element.y(600)
-		t19.setStatus(STATUSES.WAITING)
+		});
+		t19.setName('l6');
+		t19.element.x(400);
+		t19.element.y(600);
+		t19.setStatus(STATUSES.WAITING);
 
 		const t20 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -301,11 +301,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.L,
-		})
-		t20.setName('l8')
-		t20.element.x(550)
-		t20.element.y(600)
-		t20.setStatus(STATUSES.WAITING)
+		});
+		t20.setName('l8');
+		t20.element.x(550);
+		t20.element.y(600);
+		t20.setStatus(STATUSES.WAITING);
 		//
 		const t21 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -313,11 +313,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.XL,
-		})
-		t21.setName('xl6')
-		t21.element.x(100)
-		t21.element.y(750)
-		t21.setStatus(STATUSES.WAITING)
+		});
+		t21.setName('xl6');
+		t21.element.x(100);
+		t21.element.y(750);
+		t21.setStatus(STATUSES.WAITING);
 
 		const t22 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -325,11 +325,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.XL,
-		})
-		t22.setName('xl8')
-		t22.element.x(250)
-		t22.element.y(750)
-		t22.setStatus(STATUSES.WAITING)
+		});
+		t22.setName('xl8');
+		t22.element.x(250);
+		t22.element.y(750);
+		t22.setStatus(STATUSES.WAITING);
 
 		const t23 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -337,11 +337,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.XL,
-		})
-		t23.setName('xl10')
-		t23.element.x(400)
-		t23.element.y(750)
-		t23.setStatus(STATUSES.WAITING)
+		});
+		t23.setName('xl10');
+		t23.element.x(400);
+		t23.element.y(750);
+		t23.setStatus(STATUSES.WAITING);
 
 		const t24 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -349,11 +349,11 @@ export class SandboxGame {
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.XL,
-		})
-		t24.setName('xl12')
-		t24.element.x(550)
-		t24.element.y(750)
-		t24.setStatus(STATUSES.WAITING)
+		});
+		t24.setName('xl12');
+		t24.element.x(550);
+		t24.element.y(750);
+		t24.setStatus(STATUSES.WAITING);
 
 		const t25 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
@@ -362,9 +362,9 @@ export class SandboxGame {
 			booked: 0,
 			size: TABLE.SIZES.M,
 			status: 'ending',
-		})
-		t25.element.x(700)
-		t25.element.y(750)
+		});
+		t25.element.x(700);
+		t25.element.y(750);
 
 		// const z1 = this.game.addZone([t1, t2, t4, t6], '#E9F6DB')
 		// const z2 = this.game.addZone([t3], 'pink')
@@ -376,64 +376,61 @@ export class SandboxGame {
 
 		// this.game?.setMode(MODES.EDITOR);
 		// this.game?.setMode(MODES.SELECT);
-		
+
 		this.game?.setMode(MODES.STATIC);
-		this.game?.resources.forEach(r => r.setActive())
+		this.game?.resources.forEach(r => r.setActive(true));
 		this.game?.setScale(MAP_SCALES[2]);
 
 		t1.setStatus(STATUSES.FREE);
 		t1.setBooked(4);
-		t1.setGuestName('ALLLA')
-		t1.setDiagram('visit', .5);
-		
+		t1.setGuestName('ALLLA');
+		t1.setDiagram('visit', 0.5);
+
 		t2.setStatus(STATUSES.BUSY);
 		t2.setBooked(4);
-		t2.setGuestName('ALLLA')
-		t2.setDiagram('delay', .6);
-		
+		t2.setGuestName('ALLLA');
+		t2.setDiagram('delay', 0.6);
+
 		t3.setStatus(STATUSES.DELAY);
 		t3.setBooked(4);
-		t3.setGuestName('ALLLA')
-		t3.setDiagram('exceeding', .4);
-		
+		t3.setGuestName('ALLLA');
+		t3.setDiagram('exceeding', 0.4);
+
 		t4.setStatus(STATUSES.WAITING);
 		t4.setBooked(4);
-		t4.setGuestName('Sergey')
+		t4.setGuestName('Sergey');
 
 		t5.setStatus(STATUSES.WAITING);
 		t5.setBooked(4);
-		t5.setGuestName('Sergey')
-		t5.setDiagram('exceeding', .4);
+		t5.setGuestName('Sergey');
+		t5.setDiagram('exceeding', 0.4);
 
-		t71.setGuestName('Sergey')
-		t8.setGuestName('Sergey')
+		t71.setGuestName('Sergey');
+		t8.setGuestName('Sergey');
 
-		
 		//circles
 		t10.setStatus(STATUSES.WAITING);
 		t10.setBooked(4);
-		t10.setGuestName('Sergey')
+		t10.setGuestName('Sergey');
 
 		t11.setStatus(STATUSES.WAITING);
 		t11.setBooked(4);
-		t11.setGuestName('Sergey')
+		t11.setGuestName('Sergey');
 
 		t12.setStatus(STATUSES.WAITING);
 		t12.setBooked(4);
-		t12.setGuestName('Sergey')
+		t12.setGuestName('Sergey');
 
 		t13.setStatus(STATUSES.WAITING);
 		t13.setBooked(4);
-		t13.setGuestName('Sergey')
+		t13.setGuestName('Sergey');
 
 		t17.setStatus(STATUSES.WAITING);
 		t17.setBooked(4);
-		t17.setGuestName('Sergey')
+		t17.setGuestName('Sergey');
 
 		t21.setStatus(STATUSES.WAITING);
 		t21.setBooked(4);
-		t21.setGuestName('Sergey')
+		t21.setGuestName('Sergey');
 	}
-
-
 }

@@ -1,8 +1,9 @@
+import { useAppInit } from 'app/lib/hooks/useAppInit';
 import { PreloaderContainer } from 'app/routers/styles';
 import { ContactBook } from 'pages/contactBook';
 import { WaitingList } from 'pages/waitingList';
 import { lazy, Suspense } from 'react';
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Preloader } from 'shared/ui/spinner';
 
 const HomePage = lazy(() =>
@@ -23,79 +24,87 @@ const Applications = lazy(() =>
 	})),
 );
 
-export const AppRouter = () => {
-	const router = createBrowserRouter([
-		{
-			path: '/',
-			element: (
-				<Suspense
-					fallback={
-						<PreloaderContainer>
-							<Preloader />
-						</PreloaderContainer>
-					}
-				>
-					<HomePage />
-				</Suspense>
-			),
-		},
-		{
-			path: '/bookings',
-			element: (
-				<Suspense
-					fallback={
-						<PreloaderContainer>
-							<Preloader />
-						</PreloaderContainer>
-					}
-				>
-					<Bookings />
-				</Suspense>
-			),
-		},
-		{
-			path: '/applications',
-			element: (
-				<Suspense
-					fallback={
-						<PreloaderContainer>
-							<Preloader />
-						</PreloaderContainer>
-					}
-				>
-					<Applications />
-				</Suspense>
-			),
-		},
-		{
-			path: '/waiting-list',
-			element: (
-				<Suspense
-					fallback={
-						<PreloaderContainer>
-							<Preloader />
-						</PreloaderContainer>
-					}
-				>
-					<WaitingList />
-				</Suspense>
-			),
-		},
-		{
-			path: '/contact-book',
-			element: (
-				<Suspense
-					fallback={
-						<PreloaderContainer>
-							<Preloader />
-						</PreloaderContainer>
-					}
-				>
-					<ContactBook />
-				</Suspense>
-			),
-		},
-	]);
+const AppInit = () => {
+	useAppInit();
+	return <></>;
+};
 
-	return <RouterProvider router={router} />;
+export const AppRouter = () => {
+	return (
+		<BrowserRouter>
+			<AppInit />
+			<Routes>
+				<Route
+					path="/"
+					element={
+						<Suspense
+							fallback={
+								<PreloaderContainer>
+									<Preloader />
+								</PreloaderContainer>
+							}
+						>
+							<HomePage />
+						</Suspense>
+					}
+				/>
+				<Route
+					path="/bookings"
+					element={
+						<Suspense
+							fallback={
+								<PreloaderContainer>
+									<Preloader />
+								</PreloaderContainer>
+							}
+						>
+							<Bookings />
+						</Suspense>
+					}
+				/>
+				<Route
+					path="/applications"
+					element={
+						<Suspense
+							fallback={
+								<PreloaderContainer>
+									<Preloader />
+								</PreloaderContainer>
+							}
+						>
+							<Applications />
+						</Suspense>
+					}
+				/>
+				<Route
+					path="/waiting-list"
+					element={
+						<Suspense
+							fallback={
+								<PreloaderContainer>
+									<Preloader />
+								</PreloaderContainer>
+							}
+						>
+							<WaitingList />
+						</Suspense>
+					}
+				/>
+				<Route
+					path="/contact-book"
+					element={
+						<Suspense
+							fallback={
+								<PreloaderContainer>
+									<Preloader />
+								</PreloaderContainer>
+							}
+						>
+							<ContactBook />
+						</Suspense>
+					}
+				/>
+			</Routes>
+		</BrowserRouter>
+	);
 };

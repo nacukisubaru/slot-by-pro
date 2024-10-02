@@ -2,7 +2,7 @@ import { Resource } from 'entities/hallmap/model/types';
 import { Person } from 'entities/person';
 import { CustomError } from 'shared/api';
 
-type Status =
+export type Status =
 	| 'new'
 	| 'appointed'
 	| 'visit_started'
@@ -15,8 +15,8 @@ type Status =
 type SortBy = 'dt_start';
 
 export interface OrdersByDateTimeParams {
-	dt_start: string;
-	status: Status;
+	dt_start?: string;
+	status?: Status;
 }
 
 export interface Filter {
@@ -42,6 +42,12 @@ export interface OrdersResponce {
 	results: Order[];
 }
 
+export interface PostOrderResponce {
+	order: Order[];
+	status: number;
+	errors: string;
+}
+
 export interface OrderGroup {
 	date: string;
 	orders: {
@@ -57,8 +63,10 @@ export interface OrdersState {
 	orderDetail: Order | null;
 	ordersDelayed: Order[];
 	ordersByVisit: Order[];
+	ordersByPerson: Order[];
 	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
+	orderEditData: OrderEditData;
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
 	selectedOrderId: number;
@@ -67,20 +75,28 @@ export interface OrdersState {
 	loadingOrderGroups: boolean;
 	loadingWaitingOrders: boolean;
 	loadingOrderVisit: boolean;
+	loadingOrdersByPerson: boolean;
+	errorOrdersByPerson: CustomError | null;
 	error: CustomError | null;
 }
 
-export interface OrderBookingData {
+export interface OrderEditData {
+	id: number;
+	notes: string;
+	person: OrderBookingPerson;
+	tags: string[];
+}
+
+export interface OrderBookingData extends Omit<OrderEditData, 'id'> {
 	id?: number;
 	dt_start: string;
 	duration: number;
 	participants_count: number;
-	notes: string;
-	person: OrderBookingPerson;
 	resources: number[];
-	tags: string[];
 	bypass: boolean;
+	idempotencyKey?: string;
 }
+
 interface OrderBookingPerson
 	extends Omit<Person, 'id' | 'email' | 'uid' | 'dt_created'> {
 	id?: number;

@@ -1,5 +1,11 @@
-import { icon } from './../types';
-import { COLORS, GRID_QUAD, SIZE_MATRIX, SQUARE_ROTATION, STATUSES, TABLE } from '../constants';
+import {
+	COLORS,
+	GRID_QUAD,
+	SIZE_MATRIX,
+	SQUARE_ROTATION,
+	STATUSES,
+	TABLE,
+} from '../constants';
 import TableSquare from './tableSquare';
 import ImageStatus from './imageStatus';
 import TableQuad from './tableQuad';
@@ -7,7 +13,8 @@ import TableCircle from './tableCircle';
 import { Rect } from 'konva/lib/shapes/Rect';
 import Controls from '../controls';
 import { icon } from '../types';
-export class Table{
+
+export class Table {
 	options: any = {
 		id: 0,
 		form: '',
@@ -40,7 +47,7 @@ export class Table{
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 
-	constructor(options = {}, controlsRef: Controls){
+	constructor(options = {}, controlsRef: Controls) {
 		this.options = options;
 		this.controlsRef = controlsRef;
 		this.validate();
@@ -142,12 +149,12 @@ export class Table{
 
 		this.element.on('xChange', () => {
 			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
-		})
+		});
 		this.element.on('yChange', () => {
 			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
-		})
+		});
 
-		if(this.options.hasOwnProperty('isSelectable')){
+		if (this.options.hasOwnProperty('isSelectable')) {
 			this.isSelectable = this.options.isSelectable;
 		}
 		if (this.options.hasOwnProperty('isActive')) {
@@ -170,7 +177,7 @@ export class Table{
 			// bBox optimization
 			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
 
-			if(self.onUpdate){
+			if (self.onUpdate) {
 				self.onUpdate(self);
 			}
 		});
@@ -196,7 +203,7 @@ export class Table{
 			name: this.options.name,
 			state: this.options.state,
 			guestName: this.options.guestName,
-		}
+		};
 		const imageStatus = new ImageStatus(options, this.shape);
 		this.imageStatus = imageStatus;
 
@@ -205,10 +212,12 @@ export class Table{
 
 	private updatePositionImageStatus(type: string) {
 		const imageStatus: any = this.imageStatus;
-		const imageStatusRect = imageStatus.element.getClientRect();
+		//const imageStatusRect = imageStatus.element.getClientRect();
 
-		if(type == TABLE.FORMS.SQUARE){
-			imageStatus.element.rotate(-imageStatus.element.getAbsoluteRotation())
+		if (type == TABLE.FORMS.SQUARE) {
+			imageStatus.element.rotate(
+				-imageStatus.element.getAbsoluteRotation(),
+			);
 
 			if (this.table.rotation == SQUARE_ROTATION.VERTICAL) {
 				imageStatus.element.rotation(-90);
@@ -218,12 +227,12 @@ export class Table{
 			}
 		}
 
-		if(type == TABLE.FORMS.QUAD){
+		if (type == TABLE.FORMS.QUAD) {
 			// console.log(this);
 			// imageStatus.element.x((this.shape.width()) / 2 - imageStatus.bookedBGNode.width() / 2)
 			// imageStatus.element.y((this.shape.height()) / 2 - imageStatusRect.height / 2 - 5)
 		}
-		if(type == TABLE.FORMS.CIRCLE){
+		if (type == TABLE.FORMS.CIRCLE) {
 			// console.log(this);
 			// imageStatus.element.x(0 - imageStatus.bookedBGNode.width() / 2)
 			// imageStatus.element.y(0 - imageStatusRect.height / 2 - 5)
@@ -239,10 +248,10 @@ export class Table{
 		});
 	}
 
-	private setIcon(iconAsset: icon){
+	private setIcon(iconAsset: icon) {
 		if (this.imageStatus) {
-            this.imageStatus.setIcon(iconAsset);
-        }
+			this.imageStatus.setIcon(iconAsset);
+		}
 	}
 
 	rotate(rType: string) {
@@ -330,12 +339,12 @@ export class Table{
 	}
 
 	setGuestName(name: string) {
-        if (this.imageStatus) {
-            this.imageStatus.setGuestName(name);
-        }
-    }
+		if (this.imageStatus) {
+			this.imageStatus.setGuestName(name);
+		}
+	}
 
-	setInactiveAppearence(){
+	setInactiveAppearence() {
 		let colorBorder = COLORS.SEATS.INACTIVE;
 
 		if (this.isSelected) {
@@ -345,7 +354,12 @@ export class Table{
 			}
 		}
 
-		this.changeAppearence(COLORS.SEATS.INACTIVE, colorBorder, COLORS.SEATS.INACTIVE, .5);
+		this.changeAppearence(
+			COLORS.SEATS.INACTIVE,
+			colorBorder,
+			COLORS.SEATS.INACTIVE,
+			0.5,
+		);
 		this.setIcon('');
 		this.setBooked(0);
 	}
@@ -359,7 +373,11 @@ export class Table{
 			}
 		}
 
-		this.changeAppearence(COLORS.TABLE.FREE.BG, colorBorder, COLORS.SEATS.ACTIVE);
+		this.changeAppearence(
+			COLORS.TABLE.FREE.BG,
+			colorBorder,
+			COLORS.SEATS.ACTIVE,
+		);
 		this.setIcon('');
 		this.setBooked(0);
 	}
@@ -377,11 +395,11 @@ export class Table{
 		this.isSelectable = state;
 	}
 
-	setDiagram(state: string, progress: number){
-		this.imageStatus.setDiagram(state, progress);
+	setDiagram(state: string, progress: number) {
+		this.imageStatus?.setDiagram(state, progress);
 	}
 
-	setStatus(status: string){
+	setStatus(status: string) {
 		this.status = status;
 
 		this.setIcon('');
@@ -397,18 +415,34 @@ export class Table{
 				COLORS.SEATS.ACTIVE,
 			);
 		}
-		if(status == STATUSES.WAITING){
-			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.WAITING) {
+			this.changeAppearence(
+				COLORS.TABLE.FREE.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 			this.setIcon('iconPerson');
 		}
-		if(status == STATUSES.DELAY){
-			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.DELAY) {
+			this.changeAppearence(
+				COLORS.TABLE.FREE.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 		}
-		if(status == STATUSES.BUSY){
-			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.BUSY) {
+			this.changeAppearence(
+				COLORS.TABLE.FREE.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 		}
-		if(status == STATUSES.ENDING){
-			this.changeAppearence(COLORS.TABLE.FREE.BG, COLORS.BORDER, COLORS.SEATS.ACTIVE);
+		if (status == STATUSES.ENDING) {
+			this.changeAppearence(
+				COLORS.TABLE.FREE.BG,
+				COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
 			this.setIcon('iconTimer');
 		}
 	}

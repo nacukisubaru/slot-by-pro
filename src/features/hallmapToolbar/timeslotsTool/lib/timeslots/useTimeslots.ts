@@ -17,6 +17,7 @@ import { addDays, subDays } from 'date-fns';
 import { getResourcesState } from 'entities/hallmap';
 import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
+import { selectGuestsTab } from 'entities/toolbar/guests';
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
@@ -32,6 +33,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 			first: true,
 			last: false,
 		});
+	const currentTab = useAppSelector(selectGuestsTab);
 
 	const changeDayCallback = useCallback(
 		(day: Date) => {
@@ -53,11 +55,18 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		if (!timeslotItem[0].is_open) {
 			dispatch(openSlots({ hours }));
 			dispatch(
-				getOrdersByDateTime({
-					dt_start: timeslotItem[0].dt_start,
-					status: 'appointed',
+				toSelectTimeslot({
+					slot: timeslotItem[0],
 				}),
 			);
+			if (currentTab !== 'Ожидание') {
+				dispatch(
+					getOrdersByDateTime({
+						dt_start: timeslotItem[0].dt_start,
+						status: 'appointed',
+					}),
+				);
+			}
 		}
 	};
 
@@ -109,7 +118,16 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	};
 
 	const selectSlot = (slot: TimeslotMapItem) => {
-		dispatch(toSelectTimeslot({ slot }));
+		dispatch(toSelectTimeslot({ slot, resetIfSlotMatches: true }));
+		if (currentTab !== 'Ожидание') {
+			dispatch(
+				getOrdersByDateTime({
+					dt_start: slot.dt_start,
+					status: 'appointed',
+				}),
+			);
+		}
+
 		dispatch(getResourcesState({ dt_requested: slot.dt_start }));
 	};
 

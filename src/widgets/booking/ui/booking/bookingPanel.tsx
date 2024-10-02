@@ -11,7 +11,7 @@ import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
 import { Checkbox } from 'shared/ui/checkbox';
 import { Typography } from 'shared/ui/typography';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { BookingProps } from '../types';
 import { updateByPass } from 'entities/orders';
 import { useAppDispatch } from 'shared/lib/store';
@@ -23,11 +23,16 @@ export const BookingPanel: FC<BookingProps> = props => {
 	const handleBookingChange = (isChecked: boolean) => {
 		dispatch(updateByPass({ isByPass: isChecked }));
 	};
+	const [prohibitToClose, setProhibitToClose] = useState(false);
 	const { resetPersonAfterClose } = props;
+
+	const toProhibitClose = (isClose: boolean = true) => {
+		setProhibitToClose(isClose);
+	};
 
 	return (
 		<Panel height={'97vh'}>
-			<Header />
+			<Header prohibitToClose={prohibitToClose} />
 			<BookingSlotsProvider>
 				<ClientFormProvider>
 					<Content>
@@ -39,6 +44,7 @@ export const BookingPanel: FC<BookingProps> = props => {
 							<PersonModalCard
 								hideBookingBtn={true}
 								resetPersonAfterClose={resetPersonAfterClose}
+								showOrderEdit={false}
 							/>
 						</ModalProvider>
 						<MarginTop>
@@ -47,7 +53,7 @@ export const BookingPanel: FC<BookingProps> = props => {
 							</Checkbox>
 						</MarginTop>
 					</Content>
-					<Footer {...props} />
+					<Footer {...props} toProhibitClose={toProhibitClose} />
 				</ClientFormProvider>
 			</BookingSlotsProvider>
 		</Panel>

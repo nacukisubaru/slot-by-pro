@@ -4,7 +4,7 @@ import { TimeLine } from 'widgets/timeLine';
 
 export const HomePage = () => {
 	return (
-		<DashboardContainer fetchTimeslotsOnInit={false}>
+		<DashboardContainer>
 			<TimeLine />
 			<HallmapEventDashboard />
 		</DashboardContainer>

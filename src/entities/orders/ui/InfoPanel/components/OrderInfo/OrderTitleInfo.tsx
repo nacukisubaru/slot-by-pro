@@ -5,13 +5,21 @@ import { MarginBottom } from './styles';
 import { Order } from 'entities/orders';
 import { FC } from 'react';
 
-export const OrderTitleInfo: FC<{ order: Order | null }> = ({ order }) => {
+interface OrderTitleInfoProps {
+	order: Order | null;
+	title?: string;
+}
+
+export const OrderTitleInfo: FC<OrderTitleInfoProps> = ({
+	order,
+	title = 'Детали бронирования',
+}) => {
 	return (
 		<MarginBottom>
 			{order && (
 				<Flex $justify="space-between" $alignItems="baseline">
 					<Typography mode="large" colorVariant={'main'}>
-						Детали бронирования
+						{title}
 					</Typography>
 					<BasicCard
 						fitContent={true}

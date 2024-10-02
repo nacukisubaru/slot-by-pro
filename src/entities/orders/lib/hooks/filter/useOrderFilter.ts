@@ -17,7 +17,6 @@ import {
 	selectTagsForOrderMap,
 } from 'entities/tags';
 import { TCheckbox } from 'shared/ui/checkbox';
-import { getPlaces } from 'entities/toolbar/places';
 import { selectPlaces } from 'entities/toolbar/places';
 import { Filter, statusesMap } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
@@ -30,7 +29,6 @@ interface UseOrderFilterParams {
 
 export const useOrderFilter = ({
 	useResources = true,
-	usePlaces = true,
 }: UseOrderFilterParams) => {
 	const dispatch = useAppDispatch();
 	const resourcesOptions: Option[] = useAppSelector(selectResourcesOptions);
@@ -239,12 +237,6 @@ export const useOrderFilter = ({
 			}
 		}
 	}, [filters, resourcesNames, tagsForOrderMap, tagsNamesBySlug]);
-
-	useEffect(() => {
-		if (usePlaces) {
-			dispatch(getPlaces());
-		}
-	}, [dispatch, usePlaces]);
 
 	return {
 		filters,
