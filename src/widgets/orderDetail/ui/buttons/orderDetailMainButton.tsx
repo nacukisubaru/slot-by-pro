@@ -1,7 +1,6 @@
 import { FC, Fragment, useEffect, useState } from 'react';
 import {
 	getOrdersByVisit,
-	Order,
 	toEndVisitOrder,
 	toStartVisitForOrder,
 	useOrderInfo,
@@ -11,18 +10,15 @@ import { PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { useAppDispatch } from 'shared/lib/store';
-
-interface OrderDetailMainButtonProps {
-	goToBookingBtn?: boolean;
-	order: Order;
-}
+import { OrderDetailButtonsProps } from '../types';
 
 const ActionButtonContainedWithFeedback =
 	withAsyncActionFeedback(ButtonContained);
 
-export const OrderDetailMainButton: FC<OrderDetailMainButtonProps> = ({
+export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 	goToBookingBtn,
 	order,
+	fetchData,
 }) => {
 	const { openModal } = useModal();
 	const [nameButton, setNameButton] = useState('');
@@ -46,6 +42,7 @@ export const OrderDetailMainButton: FC<OrderDetailMainButtonProps> = ({
 			dispatch(getOrdersByVisit({}));
 		}
 
+		fetchData?.();
 		close();
 	};
 
@@ -82,7 +79,7 @@ export const OrderDetailMainButton: FC<OrderDetailMainButtonProps> = ({
 					onClick={openModal}
 					children={nameButton}
 				/>
-			) :  (order.status === "visit_started" || order.status === "appointed") && (
+			) :  (order?.status === "visit_started" || order?.status === "appointed") && (
 				<ActionButtonContainedWithFeedback
 					isFullWidth={true}
 					onClick={handleActionButton}

@@ -24,7 +24,7 @@ export const groupOrdersByDate = (
 
 		const orderDate = formatWithLocale(new Date(date), 'dd MMMM yyyy');
 		const orderTime = formattedTime.time;
-
+		
 		if (
 			state.ordersGroups.length > 1 &&
 			lastOrderTable?.date === orderDate
