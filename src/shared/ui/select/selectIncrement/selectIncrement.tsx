@@ -83,7 +83,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 				<MinusButton onClick={handleDecrement} />
 				<div
 					onClick={openMenu}
-					style={{ flex: 1, textAlign: 'center', cursor: 'pointer' }} // Центрируем текст и делаем его кликабельным
+					style={{ flex: 1, textAlign: 'center', cursor: 'pointer' }}
 				>
 					{children}
 				</div>

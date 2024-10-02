@@ -23,7 +23,7 @@ export const useBookingEvents = ({
 	const removeRestrictions = useCallback(() => {
 		toProhibitClose(false);
 		enableBooking();
-	}, [toProhibitClose]);
+	}, [toProhibitClose, enableBooking]);
 
 	const onSuccessBookingActions = useCallback(() => {
 		toast.success('Бронирование успешно завершено');

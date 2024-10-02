@@ -1,4 +1,5 @@
 import { BookingTime } from 'entities/toolbar/timeslots';
+import { useClientForm } from 'features/booking/BookingClientForm';
 import { FC } from 'react';
 import { TEXT_COLOR } from 'shared/consts';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -16,8 +17,12 @@ export const BookingSlot: FC<SlotProps> = ({
 	bookingTime,
 	activeSlot,
 }) => {
+
+	const { activeBookingBtn } = useClientForm();
+
 	const clickBySlotHandler = () => {
 		activeSlot(bookingTime);
+		activeBookingBtn();
 	};
 
 	return (

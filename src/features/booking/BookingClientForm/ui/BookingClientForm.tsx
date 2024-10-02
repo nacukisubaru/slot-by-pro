@@ -13,6 +13,7 @@ import { useBookingClientForm } from '../lib/hooks/useBookingClientForm';
 import { useModal } from 'shared/lib/modal';
 import { Person, resetPersonDetail, setSelectedPerson } from 'entities/person';
 import { useAppDispatch } from 'shared/lib/store';
+import { useClientForm } from '../lib/hooks/useClientForm';
 
 export const BookingClientForm = () => {
 	const {
@@ -29,10 +30,12 @@ export const BookingClientForm = () => {
 	} = useBookingClientForm();
 
 	const { openModal } = useModal();
+	const { activeBookingBtn } = useClientForm();
 
 	const reset = () => {
 		resetClientData();
 		resetPersonDetail();
+		activeBookingBtn();
 	};
 
 	const dispatch = useAppDispatch();

@@ -59,7 +59,7 @@ export const useBookingActions = ({
 		}
 
 		return result;
-	}, [bookingData, dispatch, isNewBooking]);
+	}, [bookingData, dispatch, isNewBooking, idempotencyKey]);
 
 	const book = async (): Promise<PayloadAction<unknown> | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);

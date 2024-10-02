@@ -10,6 +10,7 @@ import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { Confirm } from 'shared/ui/confirm';
 import { ModalProvider } from 'shared/ui/modal';
 import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
+import { useClientForm } from 'features/booking/BookingClientForm';
 
 //TODO any исправить
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
@@ -39,10 +40,12 @@ export const Footer: FC<FooterProps> = ({
 		successClose,
 	} = useBookingEffects(toProhibitClose, fetchDataAfterBooking);
 
+	const { bookingBtnIsActive } = useClientForm();
+	
 	return (
 		<Container>
 			<ActionButtonWithFeedback
-				disabled={!bookingData.id ? isDisabledBooking : false}
+				disabled={bookingData.id ? bookingBtnIsActive: isDisabledBooking}
 				onClick={saveOrderOrBook}
 			>
 				{bookingData.id ? 'Сохранить изменения' : 'Забронировать'}

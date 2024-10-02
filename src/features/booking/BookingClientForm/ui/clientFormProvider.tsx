@@ -1,9 +1,15 @@
 import { FormProvider, useForm } from 'react-hook-form';
-import { ReactNode } from 'react';
+import { FC, ReactNode, useState } from 'react';
 import { FormValues } from '../types';
 import { FormContext } from '../lib/helpers/context';
 
-export const ClientFormProvider = ({ children }: { children: ReactNode }) => {
+interface ClientFormProviderProps {
+	children: ReactNode;
+}
+
+export const ClientFormProvider: FC<ClientFormProviderProps> = ({ 
+	children,
+}) => {
 	const formMethods = useForm<FormValues>({
 		defaultValues: {
 			phone: '',
@@ -12,8 +18,18 @@ export const ClientFormProvider = ({ children }: { children: ReactNode }) => {
 		},
 	});
 
+	const [bookingBtnIsActive, setActiveSaveBookingBtn] = useState(true);
+
+	const activeBookingBtn = () => {
+		setActiveSaveBookingBtn(false);
+	}
+
 	return (
-		<FormContext.Provider value={{ formMethods }}>
+		<FormContext.Provider value={{ 
+			formMethods,
+			activeBookingBtn,
+			bookingBtnIsActive,
+		}}>
 			<FormProvider {...formMethods}>{children}</FormProvider>
 		</FormContext.Provider>
 	);

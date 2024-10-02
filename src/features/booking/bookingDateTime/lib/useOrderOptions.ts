@@ -80,7 +80,7 @@ export const useOrderOptions = (
 				setTimeOption(timesOptions[0]);
 			}
 		}
-	}, [selectedTimeslot, order, timesOptions, dispatch]);
+	}, [selectedTimeslot, order, timesOptions, dispatch, setDate]);
 
 	return {
 		dateOption,
