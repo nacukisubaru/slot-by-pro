@@ -50,7 +50,7 @@ export const thunkAxiosRequest = async ({
 			});
 		}
 
-		const requestKey = `${method}-${url}`;
+		const requestKey = `${method}-${HTTP_HOST + path}`;
 
 		if (abortControllers[requestKey]) {
 			abortControllers[requestKey].abort();
