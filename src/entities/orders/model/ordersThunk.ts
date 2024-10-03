@@ -39,6 +39,7 @@ export const getOrdersByFilter = createAsyncThunk<OrdersResponce, Filter>(
 
 		return await thunkAxiosRequest({
 			path: `/api/v1/orders`,
+			abortWithParams: true,
 			params,
 			rejectWithValue,
 		});

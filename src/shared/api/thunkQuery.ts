@@ -32,10 +32,12 @@ export const thunkAxiosRequest = async ({
 	rejectWithValue,
 	headers = {},
 	method = 'get',
+	abortWithParams = false,
 }: ThunkAxiosParams) => {
 	if (method) {
+		const queryUrl = queryBuilder(path, params);
 		const url =
-			method === 'get' ? queryBuilder(path, params) : HTTP_HOST + path;
+			method === 'get' ? queryUrl : HTTP_HOST + path;
 
 		const axiosMethod = axios[method];
 		const apiMethod = $api[method];
@@ -50,7 +52,13 @@ export const thunkAxiosRequest = async ({
 			});
 		}
 
-		const requestKey = `${method}-${HTTP_HOST + path}`;
+		let requestKey = `${method}-`;
+
+		if (abortWithParams) {
+			requestKey += queryUrl
+		} else {
+			requestKey += HTTP_HOST + path;
+		}
 
 		if (abortControllers[requestKey]) {
 			abortControllers[requestKey].abort();

@@ -20,6 +20,9 @@ import { durationObjects } from 'shared/lib/time';
 import { SelectTimeIncrement } from 'shared/ui/select/selectTimeIncrement';
 import { SelectIncrement } from 'shared/ui/select/selectIncrement';
 import { useOrderOptions } from '../lib/useOrderOptions';
+import { useAppSelector } from 'shared/lib/store';
+import { selectOrderForBooking } from 'entities/orders';
+import { useRef } from 'react';
 
 export const BookingDateTime = () => {
 	const guestsOptions = [
@@ -53,6 +56,9 @@ export const BookingDateTime = () => {
 	const { dateOption, durationOption, timeOption, guestsOption } =
 		useOrderOptions(timeslotDate, setDate);
 
+	const order = useAppSelector(selectOrderForBooking);
+	const prohibitUseSelect = useRef(order?.status === "visit_started" ? true : false);
+	
 	return (
 		<Wrapper>
 			<DateContainer>
@@ -62,11 +68,13 @@ export const BookingDateTime = () => {
 						<SelectCalendarProvider
 							setDate={setSlotDate}
 							date={dateOption}
+							prohibitOpening={prohibitUseSelect.current}
 						>
 							<SelectDate
 								customMenu={SelectMenu}
 								customValue={SelectDateValue}
 								customControl={SelectControl}
+								isDisabled={prohibitUseSelect.current}
 							/>
 						</SelectCalendarProvider>
 					</InputDateContainer>
@@ -77,6 +85,7 @@ export const BookingDateTime = () => {
 							options={timesOptions}
 							onChange={setTime}
 							defaultValue={timeOption}
+							prohibitOpening={prohibitUseSelect.current}
 						/>
 					</InputTimeContainer>
 				</Flex>
