@@ -2,8 +2,9 @@ import { selectOrderForBooking } from 'entities/orders';
 import { BookingTime } from 'entities/toolbar/timeslots';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { FC, useEffect, useState } from 'react';
-import { FULL_SLOT, TEXT_COLOR } from 'shared/consts';
+import { FULL_SLOT } from 'shared/consts';
 import { useAppSelector } from 'shared/lib/store';
+import { TColorText } from 'shared/types';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
 interface SlotProps {
@@ -21,7 +22,7 @@ export const BookingSlot: FC<SlotProps> = ({
 	activeSlot,
 	changeSlotsLabelText,
 }) => {
-	const [colorText, setColorText] = useState(TEXT_COLOR);
+	const [colorText, setColorText] = useState<TColorText>('basic');
 	const [borderColor, setBorderColor] = useState('');
 	const { activeBookingBtn } = useClientForm();
 	const order = useAppSelector(selectOrderForBooking);
@@ -35,14 +36,14 @@ export const BookingSlot: FC<SlotProps> = ({
 
 	useEffect(() => {
 		if (bookingTime.time === disabledSlot) {
-			setColorText(FULL_SLOT);
+			setColorText('danger');
 			setBorderColor(FULL_SLOT);
 			changeSlotsLabelText('Выберете доступный слот');
 		} else if (currentSlot !== bookingTime.time) {
-			setColorText(TEXT_COLOR);
+			setColorText('basic');
 			setBorderColor('');
 		} else {
-			setColorText('white');
+			setColorText('default');
 		}
 	}, [bookingTime, disabledSlot, currentSlot, changeSlotsLabelText]);
 

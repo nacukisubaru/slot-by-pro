@@ -17,8 +17,7 @@ import { ModalProvider } from 'shared/ui/modal';
 import { OrderDetailMainButton } from './orderDetailMainButton';
 import { useLocation } from 'react-router-dom';
 
-//TO DO доделать и исправить типизацию по компоненту
-const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonText as any);
+const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonText);
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
