@@ -15,6 +15,7 @@ import { Container, TimeText } from './styles';
 import { formatTime } from 'shared/lib/time';
 import { subHours } from 'date-fns';
 import { getOrdersByDateTime, selectOrderBookingData } from 'entities/orders';
+import { useDebounceCallback } from 'shared/lib/debounce';
 
 export const Timebar: FC = () => {
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
@@ -129,6 +130,8 @@ export const Timebar: FC = () => {
 		[dispatch],
 	);
 
+	const debounceGetOrders = useDebounceCallback(getOrderByDate, 300);
+
 	const setSelectedSlot = useCallback(
 		(selectedTimeslot: TimeslotMapItem) => {
 			if (selectedTimeslot && selectedTimeslot.dt_start && !bookingData.dt_start) {
@@ -136,7 +139,7 @@ export const Timebar: FC = () => {
 					item => item.dt_start === selectedTimeslot.dt_start,
 				);
 				if (index != -1) {
-					getOrderByDate(slots[index]);
+					debounceGetOrders(slots[index]);
 					setSelectedSlotIndex(index);
 				} else {
 					setSelectedSlotIndex(0);
