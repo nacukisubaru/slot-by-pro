@@ -18,6 +18,7 @@ export const useBookingEffects = (
 		isShowConfirm,
 		hideConfirm,
 		idempotencyKey,
+		getWaitingOrdersList,
 	} = useBookingState();
 
 	const {
@@ -64,6 +65,7 @@ export const useBookingEffects = (
 		saveOrderOrBooking,
 		hideConfirm,
 		successClose,
+		getWaitingOrdersList,
 		isShowConfirm,
 	};
 };

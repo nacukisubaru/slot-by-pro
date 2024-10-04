@@ -1,7 +1,7 @@
 import { selectOrderForBooking } from 'entities/orders';
 import { BookingTime } from 'entities/toolbar/timeslots';
 import { useClientForm } from 'features/booking/BookingClientForm';
-import { FC, useRef } from 'react';
+import { FC } from 'react';
 import { TEXT_COLOR } from 'shared/consts';
 import { useAppSelector } from 'shared/lib/store';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';

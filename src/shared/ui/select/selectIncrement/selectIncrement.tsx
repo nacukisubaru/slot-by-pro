@@ -38,7 +38,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 				debounceChangeOption(option);
 			}
 		},
-		[setSelectedOption, onChangeOption],
+		[setSelectedOption, onChangeOption, debounceChangeOption],
 	);
 
 	const values = options.map(option => parseInt(option.value, 10));

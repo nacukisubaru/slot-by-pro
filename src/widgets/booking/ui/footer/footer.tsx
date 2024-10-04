@@ -38,10 +38,16 @@ export const Footer: FC<FooterProps> = ({
 		hideConfirm,
 		addToWaitingList,
 		successClose,
+		getWaitingOrdersList,
 	} = useBookingEffects(toProhibitClose, fetchDataAfterBooking);
 
 	const { bookingBtnIsActive } = useClientForm();
 	
+	const waitingListOnSuccess = () => {
+		successClose();
+		getWaitingOrdersList();
+	}
+
 	return (
 		<Container>
 			<ActionButtonWithFeedback
@@ -70,18 +76,17 @@ export const Footer: FC<FooterProps> = ({
 				</ModalProvider>
 			)}
 
-			{order?.status === "appointed" && (
-				<WaitingListButtonWithFeedback
-					color={'main'}
-					onClick={addToWaitingList}
-					hideButton={
-						pathname === '/waiting-list' && order ? true : false
-					}
-					onSuccess={successClose}
-				>
-					В лист ожидания
-				</WaitingListButtonWithFeedback>
-			)}
+			<WaitingListButtonWithFeedback
+				color={'main'}
+				onClick={addToWaitingList}
+				hideButton={
+					pathname === '/waiting-list' && order ? true : false
+				}
+				onSuccess={waitingListOnSuccess}
+			>
+				В лист ожидания
+			</WaitingListButtonWithFeedback>
+			
 		</Container>
 	);
 };

@@ -43,9 +43,8 @@ export const useBookingState = () => {
 		closeModal();
 		dispatch(resetBookingData());
 		dispatch(resetOrderVisit());
-		getWaitingOrdersList();
 		setShowConfirm(false);
-	}, [closeModal, dispatch, getWaitingOrdersList]);
+	}, [closeModal, dispatch]);
 
 	const disableBooking = () => {
 		setDisableBooking(true);

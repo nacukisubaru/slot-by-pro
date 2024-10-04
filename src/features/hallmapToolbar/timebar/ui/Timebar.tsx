@@ -14,7 +14,7 @@ import { ArrowRightIconButton } from 'shared/ui/buttons/iconButtons/arrowRightIc
 import { Container, TimeText } from './styles';
 import { formatTime } from 'shared/lib/time';
 import { subHours } from 'date-fns';
-import { getOrdersByDateTime } from 'entities/orders';
+import { getOrdersByDateTime, selectOrderBookingData } from 'entities/orders';
 
 export const Timebar: FC = () => {
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
@@ -23,6 +23,7 @@ export const Timebar: FC = () => {
 	const [selectedSlotIndex, setSelectedSlotIndex] = useState(0);
 	const dispatch = useAppDispatch();
 	const timebarInit = useRef(false);
+	const bookingData = useAppSelector(selectOrderBookingData);
 
 	const previousSlot = () => {
 		if (selectedSlotIndex - 1 < 0) {
@@ -130,7 +131,7 @@ export const Timebar: FC = () => {
 
 	const setSelectedSlot = useCallback(
 		(selectedTimeslot: TimeslotMapItem) => {
-			if (selectedTimeslot && selectedTimeslot.dt_start) {
+			if (selectedTimeslot && selectedTimeslot.dt_start && !bookingData.dt_start) {
 				const index = slots.findIndex(
 					item => item.dt_start === selectedTimeslot.dt_start,
 				);
@@ -142,7 +143,7 @@ export const Timebar: FC = () => {
 				}
 			}
 		},
-		[slots, getOrderByDate],
+		[slots, getOrderByDate, bookingData],
 	);
 
 	useEffect(() => {

@@ -1,9 +1,10 @@
-import { CurrentTimeSwitch, TimeslotsTool } from 'features/hallmapToolbar';
+import { TimeslotsTool } from 'features/hallmapToolbar';
 import { SlotsContainer } from './styles';
 import { Flex } from 'shared/ui/flex';
 import { useRef } from 'react';
 import { DatePicker } from 'features/hallmapToolbar/datePicker';
 import { SelectDayFunction } from 'features/hallmapToolbar/datePicker';
+import { CurrentTimeSwitch } from 'features/hallmapToolbar/currentTimeSwitch';
 
 export const TimeLine = () => {
 	const selectDayRef = useRef<SelectDayFunction>(() => {});

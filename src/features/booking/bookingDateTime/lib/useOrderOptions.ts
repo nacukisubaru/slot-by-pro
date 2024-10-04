@@ -63,8 +63,10 @@ export const useOrderOptions = (
 		}
 	}, [order, timesOptions, dispatch]);
 
+	const optionBySelectedSlotIsLoaded = useRef(false);
+	
 	useEffect(() => {
-		if (!order) {
+		if (!order && !optionBySelectedSlotIsLoaded.current) {
 			if (selectedTimeslot) {
 				setTimeOption({
 					label: selectedTimeslot.time,
@@ -79,6 +81,8 @@ export const useOrderOptions = (
 			} else if (timesOptions.length) {
 				setTimeOption(timesOptions[0]);
 			}
+
+			optionBySelectedSlotIsLoaded.current = true;
 		}
 	}, [selectedTimeslot, order, timesOptions, dispatch, setDate]);
 

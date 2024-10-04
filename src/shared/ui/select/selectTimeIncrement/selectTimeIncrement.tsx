@@ -39,7 +39,7 @@ export const SelectTimeIncrement: FC<SelectValueProps> = ({
 				debounceChangeOption(option);
 			}
 		},
-		[setSelectedOption, onChangeOption],
+		[setSelectedOption, onChangeOption, debounceChangeOption],
 	);
 
 	const timeToMinutes = (time: string) => {
