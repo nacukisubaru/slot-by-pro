@@ -146,7 +146,7 @@ export const Timebar: FC = () => {
 				}
 			}
 		},
-		[slots, getOrderByDate, bookingData],
+		[slots, debounceGetOrders, bookingData],
 	);
 
 	useEffect(() => {

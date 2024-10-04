@@ -1,7 +1,7 @@
 import { getResourcesFree } from 'entities/hallmap';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { getOrdersByDateTime, selectOrderBookingData } from 'entities/orders';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
@@ -19,6 +19,7 @@ export const useBookingEvents = ({
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const dispatch = useAppDispatch();
 	const { pathname } = useLocation();
+	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
 
 	const removeRestrictions = useCallback(() => {
 		toProhibitClose(false);
@@ -51,13 +52,21 @@ export const useBookingEvents = ({
 					dt_requested_start: bookingData.dt_start,
 				}),
 			);
+
+			setProhibitBookingAgain(false);
 		},
 		[bookingData, dispatch, removeRestrictions],
 	);
+
+	const toProhibitBooking = () => {
+		setProhibitBookingAgain(true);
+	}
 
 	return {
 		removeRestrictions,
 		onSuccessBookingActions,
 		onErrorBookingActions,
+		toProhibitBooking,
+		prohibitBookingAgain,
 	};
 };

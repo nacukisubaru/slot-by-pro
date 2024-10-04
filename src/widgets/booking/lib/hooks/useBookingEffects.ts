@@ -25,6 +25,8 @@ export const useBookingEffects = (
 		removeRestrictions,
 		onSuccessBookingActions,
 		onErrorBookingActions,
+		toProhibitBooking,
+		prohibitBookingAgain,
 	} = useBookingEvents({
 		toProhibitClose,
 		enableBooking,
@@ -41,11 +43,13 @@ export const useBookingEffects = (
 	} = useBookingActions({
 		toProhibitClose,
 		isNewBooking,
+		prohibitBookingAgain,
 		onErrorBookingActions,
 		disableBooking,
 		fetchDataAfterBooking,
 		showConfirm,
 		successClose,
+		toProhibitBooking,
 		idempotencyKey: idempotencyKey.current,
 	});
 

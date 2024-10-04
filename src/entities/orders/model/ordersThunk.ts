@@ -261,6 +261,7 @@ export const getWaitingOrders = createAsyncThunk<OrdersResponce, Filter>(
 		return await thunkAxiosRequest({
 			path: `/api/v1/orders`,
 			params: filterParams,
+			abortWithParams: true,
 			rejectWithValue,
 		});
 	},

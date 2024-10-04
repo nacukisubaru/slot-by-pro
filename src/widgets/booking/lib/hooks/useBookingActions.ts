@@ -18,6 +18,7 @@ import { Filters } from 'shared/lib/pagination';
 
 interface UseBookingActionsParams {
 	toProhibitClose: (isClose?: boolean) => void;
+	toProhibitBooking: () => void;
 	onErrorBookingActions: (errors: string) => void;
 	disableBooking: () => void;
 	isNewBooking: boolean;
@@ -25,17 +26,20 @@ interface UseBookingActionsParams {
 	showConfirm: () => void;
 	successClose: () => void;
 	idempotencyKey: string;
+	prohibitBookingAgain?: boolean;
 }
 
 export const useBookingActions = ({
 	toProhibitClose,
 	isNewBooking,
 	idempotencyKey,
+	prohibitBookingAgain = false,
 	onErrorBookingActions,
 	disableBooking,
 	fetchDataAfterBooking,
 	showConfirm,
 	successClose,
+	toProhibitBooking,
 }: UseBookingActionsParams) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const order = useAppSelector(selectOrderDetail);
@@ -61,12 +65,13 @@ export const useBookingActions = ({
 			result = await dispatch(editBooking(prepareData));
 		}
 
+		toProhibitBooking();
 		return result;
-	}, [bookingData, dispatch, isNewBooking, idempotencyKey]);
+	}, [bookingData, dispatch, toProhibitBooking, isNewBooking, idempotencyKey]);
 
 	const book = async (): Promise<PayloadAction<unknown> | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
-		if (isValid) {
+		if (isValid && !prohibitBookingAgain) {
 			const result = await bookOrEdit();
 			const responseStatus = result.payload?.status;
 			if (pathname === '/waiting-list') {
