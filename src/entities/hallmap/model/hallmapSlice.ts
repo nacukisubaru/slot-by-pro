@@ -113,7 +113,6 @@ const hallmapSlice = createSlice({
 			})
 
 			.addCase(getResourcesState.pending, state => {
-				state.loading = true;
 				state.error = null;
 			})
 			.addCase(
@@ -123,7 +122,6 @@ const hallmapSlice = createSlice({
 				},
 			)
 			.addCase(getResourcesState.rejected, (state, action) => {
-				state.loading = false;
 				state.error = action.payload as CustomError;
 			})
 
@@ -135,6 +133,7 @@ const hallmapSlice = createSlice({
 				getResourcesFree.fulfilled,
 				(state, action: PayloadAction<ResourcesFree[]>) => {
 					state.resourcesFree = action.payload;
+					state.loading = false;
 				},
 			)
 			.addCase(getResourcesFree.rejected, (state, action) => {

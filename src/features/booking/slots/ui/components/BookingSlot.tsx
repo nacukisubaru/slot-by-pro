@@ -45,7 +45,7 @@ export const BookingSlot: FC<SlotProps> = ({
 		} else {
 			setColorText('white');
 		}
-	}, [bookingTime, disabledSlot, currentSlot])
+	}, [bookingTime, disabledSlot, currentSlot, changeSlotsLabelText])
 
 
 	return (
