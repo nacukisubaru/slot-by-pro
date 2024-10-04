@@ -8,5 +8,6 @@ export interface ButtonContainedProps {
 	background?: string | false;
 	color?: string | false;
 	hover?: boolean;
+	borderColor?: string;
 	disabled?: boolean;
 }

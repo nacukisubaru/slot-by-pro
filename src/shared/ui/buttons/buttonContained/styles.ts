@@ -12,6 +12,7 @@ interface Button {
 	$color?: string | false;
 	$hover?: boolean;
 	$disabled?: boolean;
+	$borderColor?: string;
 }
 
 export const Button = styled.button<Button>`
@@ -20,6 +21,7 @@ export const Button = styled.button<Button>`
 	padding: ${props => props.$padding || '8px'};
 	color: ${props => props.$color || 'white'};
 	border-radius: 48px;
+	border-color: ${props => props.$borderColor};
 
 	${props =>
 		props.$isFullWidth &&

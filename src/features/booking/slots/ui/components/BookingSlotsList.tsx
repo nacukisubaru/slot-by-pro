@@ -1,10 +1,22 @@
 import { Flex } from 'shared/ui/flex';
 import { useSlots } from '../../lib/hooks/useSlots';
 import { BookingSlot } from './BookingSlot';
+import { FC } from 'react';
+import { WithPreloaderHOC } from 'shared/ui/spinner';
 
-export const BookingSlotsList = () => {
-	const { currentActive, bookingTimes, disabledBookingTime, activeSlot } =
-		useSlots();
+interface BookingSlotsListProps extends WithPreloaderHOC {
+	changeSlotsLabelText: (text: string) => void;
+}
+
+export const BookingSlotsList: FC<BookingSlotsListProps> = ({
+	changeSlotsLabelText
+}) => {
+	const { 
+		currentActive, 
+		bookingTimes, 
+		disabledBookingTime, 
+		activeSlot 
+	} = useSlots();
 
 	return (
 		<Flex $gap="5px" $wrap="wrap">
@@ -16,6 +28,7 @@ export const BookingSlotsList = () => {
 						disabledSlot={disabledBookingTime}
 						bookingTime={bookingTime}
 						activeSlot={activeSlot}
+						changeSlotsLabelText={changeSlotsLabelText}
 					/>
 				);
 			})}
