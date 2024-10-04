@@ -71,12 +71,7 @@ export const useCanvasGame = ({
 			setHallmap(game);
 			setGame(game);
 		},
-		[
-			mode,
-			setHallmap,
-			dispatch,
-			setResourcesByOrder,
-		],
+		[mode, setHallmap, dispatch, setResourcesByOrder],
 	);
 
 	useEffect(() => {
@@ -90,7 +85,7 @@ export const useCanvasGame = ({
 			if (isLoading) {
 				game?.resources.map(resource => {
 					resource.setActive(false);
-				});	
+				});
 			}
 		}
 	}, [isLoading, game]);

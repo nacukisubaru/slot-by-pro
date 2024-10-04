@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-	selectResourcesNames,
-	selectResourcesOptions,
-} from 'entities/hallmap';
+import { selectResourcesNames, selectResourcesOptions } from 'entities/hallmap';
 import { useAppSelector } from 'shared/lib/store';
 import { Option } from 'shared/types';
 

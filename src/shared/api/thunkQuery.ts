@@ -36,8 +36,7 @@ export const thunkAxiosRequest = async ({
 }: ThunkAxiosParams) => {
 	if (method) {
 		const queryUrl = queryBuilder(path, params);
-		const url =
-			method === 'get' ? queryUrl : HTTP_HOST + path;
+		const url = method === 'get' ? queryUrl : HTTP_HOST + path;
 
 		const axiosMethod = axios[method];
 		const apiMethod = $api[method];
@@ -55,7 +54,7 @@ export const thunkAxiosRequest = async ({
 		let requestKey = `${method}-`;
 
 		if (abortWithParams) {
-			requestKey += queryUrl
+			requestKey += queryUrl;
 		} else {
 			requestKey += HTTP_HOST + path;
 		}
@@ -75,7 +74,7 @@ export const thunkAxiosRequest = async ({
 					: params,
 				method === 'get'
 					? undefined
-					: { headers, signal: controller.signal }
+					: { headers, signal: controller.signal },
 			);
 
 			if (!response || !response.data) {
@@ -86,7 +85,6 @@ export const thunkAxiosRequest = async ({
 
 			return response.data;
 		} catch (error: any) {
-
 			if (axios.isAxiosError(error) && error.code === 'ERR_CANCELED') {
 				console.log('Request aborted:', error.message);
 			} else {

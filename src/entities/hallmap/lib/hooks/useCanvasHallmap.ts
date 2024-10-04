@@ -12,7 +12,7 @@ export const useCanvasHallmap = ({
 }: HallmapProps) => {
 	const [stage, setStage] = useState<Stage | null>(null);
 	const [mapInit, setMapInit] = useState(false);
-	
+
 	const getHallmapContainer = useCallback(() => {
 		return document.getElementById(containerId);
 	}, [containerId]);

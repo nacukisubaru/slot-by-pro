@@ -7,7 +7,6 @@ export class SandboxGame {
 	constructor(stage: Konva.Stage) {
 		this.game = new Game({ stage, tables: [] });
 		this.createGameField();
-
 	}
 
 	createGameField() {

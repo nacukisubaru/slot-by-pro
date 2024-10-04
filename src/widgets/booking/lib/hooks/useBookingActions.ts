@@ -52,7 +52,7 @@ export const useBookingActions = ({
 	const { pathname } = useLocation();
 
 	const prevBookingDataIsLoaded = useRef(false);
-	
+
 	const bookOrEdit = useCallback(async () => {
 		let result;
 		const prepareData = {
@@ -67,7 +67,13 @@ export const useBookingActions = ({
 
 		toProhibitBooking();
 		return result;
-	}, [bookingData, dispatch, toProhibitBooking, isNewBooking, idempotencyKey]);
+	}, [
+		bookingData,
+		dispatch,
+		toProhibitBooking,
+		isNewBooking,
+		idempotencyKey,
+	]);
 
 	const book = async (): Promise<PayloadAction<unknown> | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);

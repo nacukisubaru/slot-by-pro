@@ -60,7 +60,7 @@ export const useBookingEvents = ({
 
 	const toProhibitBooking = () => {
 		setProhibitBookingAgain(true);
-	}
+	};
 
 	return {
 		removeRestrictions,

@@ -21,14 +21,13 @@ export const BookingSlot: FC<SlotProps> = ({
 	activeSlot,
 	changeSlotsLabelText,
 }) => {
-
 	const [colorText, setColorText] = useState(TEXT_COLOR);
 	const [borderColor, setBorderColor] = useState('');
 	const { activeBookingBtn } = useClientForm();
 	const order = useAppSelector(selectOrderForBooking);
 
 	const clickBySlotHandler = () => {
-		if (order?.status !== "visit_started") {
+		if (order?.status !== 'visit_started') {
 			activeSlot(bookingTime);
 			activeBookingBtn();
 		}
@@ -45,8 +44,7 @@ export const BookingSlot: FC<SlotProps> = ({
 		} else {
 			setColorText('white');
 		}
-	}, [bookingTime, disabledSlot, currentSlot, changeSlotsLabelText])
-
+	}, [bookingTime, disabledSlot, currentSlot, changeSlotsLabelText]);
 
 	return (
 		<ButtonContained

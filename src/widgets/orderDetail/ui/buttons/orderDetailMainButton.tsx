@@ -79,13 +79,16 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 					onClick={openModal}
 					children={nameButton}
 				/>
-			) :  (order?.status === "visit_started" || order?.status === "appointed") && (
-				<ActionButtonContainedWithFeedback
-					isFullWidth={true}
-					onClick={handleActionButton}
-					onSuccess={handleSuccess}
-					children={nameButton}
-				/>
+			) : (
+				(order?.status === 'visit_started' ||
+					order?.status === 'appointed') && (
+					<ActionButtonContainedWithFeedback
+						isFullWidth={true}
+						onClick={handleActionButton}
+						onSuccess={handleSuccess}
+						children={nameButton}
+					/>
+				)
 			)}
 		</Fragment>
 	);

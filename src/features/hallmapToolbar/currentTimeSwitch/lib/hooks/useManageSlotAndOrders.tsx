@@ -14,21 +14,21 @@ import { selectGuestsTab } from 'entities/toolbar/guests';
 import { getOrdersByDateTime } from 'entities/orders';
 
 type SetCurrentSlotAndGetOrdersProps = {
-	hours: string, 
-	fetchOrders?: boolean, 
-	day?: Date
-}
+	hours: string;
+	fetchOrders?: boolean;
+	day?: Date;
+};
 
 export const useManageSlotAndOrders = () => {
 	const dispatch = useAppDispatch();
 	const timeslotsMap = useAppSelector(selectTimeslotsMap);
 	const currentTab = useAppSelector(selectGuestsTab);
 	const timeslots = useAppSelector(selectTimeslots);
-	
+
 	const scrollByHours = (hours: string) => {
 		scrollToSlot(hours);
 	};
-	
+
 	const checkCurrentDateSlotDate = useCallback(() => {
 		if (timeslots.length) {
 			return isCurrentDateSlotDate(timeslots[0]);
@@ -36,10 +36,13 @@ export const useManageSlotAndOrders = () => {
 	}, [timeslots]);
 
 	const setCurrentSlotAndGetOrders = useCallback(
-		async ({hours, fetchOrders, day}: SetCurrentSlotAndGetOrdersProps) => {
+		async ({
+			hours,
+			fetchOrders,
+			day,
+		}: SetCurrentSlotAndGetOrdersProps) => {
 			const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
 			if (openedTimeslots) {
-			
 				const findedSlot = getTimeslotByMinutesRange(
 					openedTimeslots,
 					day || new Date(),
@@ -66,10 +69,14 @@ export const useManageSlotAndOrders = () => {
 	);
 
 	const openSlotsAndScrollTimeline = useCallback(
-		async ({hours, fetchOrders, day}: SetCurrentSlotAndGetOrdersProps) => {
+		async ({
+			hours,
+			fetchOrders,
+			day,
+		}: SetCurrentSlotAndGetOrdersProps) => {
 			if (checkCurrentDateSlotDate()) {
 				await dispatch(openSlots({ hours, isAuto: true }));
-				await setCurrentSlotAndGetOrders({hours, fetchOrders, day});
+				await setCurrentSlotAndGetOrders({ hours, fetchOrders, day });
 				scrollByHours(hours);
 			}
 		},
@@ -81,5 +88,5 @@ export const useManageSlotAndOrders = () => {
 		setCurrentSlotAndGetOrders,
 		checkCurrentDateSlotDate,
 		scrollByHours,
-	}
-}
+	};
+};

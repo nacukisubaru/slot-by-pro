@@ -20,15 +20,12 @@ import { useLocation } from 'react-router-dom';
 //TO DO доделать и исправить типизацию по компоненту
 const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonText as any);
 
-export const OrderDetailButtons: FC<OrderDetailButtonsProps> = (props) => {
+export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
 	const { selectedId, close } = useOrderInfo();
 	const { pathname } = useLocation();
 
-	const {
-		order,
-		fetchData,
-	} = props;
+	const { order, fetchData } = props;
 
 	const getDateParams = () => {
 		const [todayStart, todayEnd] = getDateRangeFromToday(true);
@@ -57,7 +54,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = (props) => {
 		if (pathname !== '/') {
 			fetchData?.();
 		}
-	}
+	};
 
 	return (
 		<Fragment>
@@ -66,7 +63,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = (props) => {
 					<ButtonContainer>
 						<OrderDetailMainButton {...props} />
 					</ButtonContainer>
-					{order.status === "appointed" && (
+					{order.status === 'appointed' && (
 						<Flex $justify="space-between">
 							<ModalProvider>
 								<OrderDetailCancelConfirm
@@ -80,11 +77,9 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = (props) => {
 								isFullWidth={true}
 								onClick={dispatchToWaitingList}
 								onSuccess={handleSuccess}
-								
 							>
 								В лист ожидания
 							</ActionButtonTextWithFeedback>
-
 						</Flex>
 					)}
 				</Padding>

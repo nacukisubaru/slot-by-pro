@@ -5,7 +5,11 @@ import { TagsOptions } from 'entities/tags';
 import { unmaskPhone } from 'shared/lib/string';
 import { Input, InputText } from 'shared/ui/Inputs/Input';
 import { Textarea } from 'shared/ui/Inputs/textarea';
-import { OrderPersonInfoCard, OrderPersonInfoContent, selectOrderForBooking } from 'entities/orders';
+import {
+	OrderPersonInfoCard,
+	OrderPersonInfoContent,
+	selectOrderForBooking,
+} from 'entities/orders';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { Typography } from 'shared/ui/typography';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
@@ -34,7 +38,7 @@ export const BookingClientForm = () => {
 	const order = useAppSelector(selectOrderForBooking);
 
 	const reset = () => {
-		if (order?.status !== "visit_started") {
+		if (order?.status !== 'visit_started') {
 			resetClientData();
 			resetPersonDetail();
 			activeBookingBtn();

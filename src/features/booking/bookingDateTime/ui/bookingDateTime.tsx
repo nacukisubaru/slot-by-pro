@@ -57,8 +57,10 @@ export const BookingDateTime = () => {
 		useOrderOptions(timeslotDate, setDate);
 
 	const order = useAppSelector(selectOrderForBooking);
-	const prohibitUseSelect = useRef(order?.status === "visit_started" ? true : false);
-	
+	const prohibitUseSelect = useRef(
+		order?.status === 'visit_started' ? true : false,
+	);
+
 	return (
 		<Wrapper>
 			<DateContainer>

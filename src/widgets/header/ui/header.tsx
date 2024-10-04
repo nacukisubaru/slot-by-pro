@@ -26,7 +26,10 @@ import {
 } from 'entities/orders';
 import { resetPersonDetail } from 'entities/person';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
-import { selectSelectedTimeslot, selectTimeslots } from 'entities/toolbar/timeslots';
+import {
+	selectSelectedTimeslot,
+	selectTimeslots,
+} from 'entities/toolbar/timeslots';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -55,7 +58,7 @@ export const Header = () => {
 		} else {
 			setDisableBookingBtn(false);
 		}
-	}, [selectedSlot, pathname])
+	}, [selectedSlot, pathname]);
 
 	return (
 		<Wrapper>

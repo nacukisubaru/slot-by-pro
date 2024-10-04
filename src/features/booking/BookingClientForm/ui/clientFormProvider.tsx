@@ -7,7 +7,7 @@ interface ClientFormProviderProps {
 	children: ReactNode;
 }
 
-export const ClientFormProvider: FC<ClientFormProviderProps> = ({ 
+export const ClientFormProvider: FC<ClientFormProviderProps> = ({
 	children,
 }) => {
 	const formMethods = useForm<FormValues>({
@@ -25,11 +25,13 @@ export const ClientFormProvider: FC<ClientFormProviderProps> = ({
 	}, []);
 
 	return (
-		<FormContext.Provider value={{ 
-			formMethods,
-			activeBookingBtn,
-			bookingBtnIsActive,
-		}}>
+		<FormContext.Provider
+			value={{
+				formMethods,
+				activeBookingBtn,
+				bookingBtnIsActive,
+			}}
+		>
 			<FormProvider {...formMethods}>{children}</FormProvider>
 		</FormContext.Provider>
 	);

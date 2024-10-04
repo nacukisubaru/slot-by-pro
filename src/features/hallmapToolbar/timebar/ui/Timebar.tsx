@@ -134,7 +134,11 @@ export const Timebar: FC = () => {
 
 	const setSelectedSlot = useCallback(
 		(selectedTimeslot: TimeslotMapItem) => {
-			if (selectedTimeslot && selectedTimeslot.dt_start && !bookingData.dt_start) {
+			if (
+				selectedTimeslot &&
+				selectedTimeslot.dt_start &&
+				!bookingData.dt_start
+			) {
 				const index = slots.findIndex(
 					item => item.dt_start === selectedTimeslot.dt_start,
 				);

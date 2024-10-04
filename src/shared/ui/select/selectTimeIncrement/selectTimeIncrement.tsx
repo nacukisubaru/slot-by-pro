@@ -28,9 +28,12 @@ export const SelectTimeIncrement: FC<SelectValueProps> = ({
 		defaultValue || null,
 	);
 	const [isOpen, setOpen] = useState(false);
-	const debounceChangeOption = useDebounceCallback((option: Option | null) => {
-		onChangeOption?.(option);
-	}, 500);
+	const debounceChangeOption = useDebounceCallback(
+		(option: Option | null) => {
+			onChangeOption?.(option);
+		},
+		500,
+	);
 
 	const selectOption = useCallback(
 		(option: Option | null) => {

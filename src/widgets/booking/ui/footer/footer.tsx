@@ -42,16 +42,18 @@ export const Footer: FC<FooterProps> = ({
 	} = useBookingEffects(toProhibitClose, fetchDataAfterBooking);
 
 	const { bookingBtnIsActive } = useClientForm();
-	
+
 	const waitingListOnSuccess = () => {
 		successClose();
 		getWaitingOrdersList();
-	}
+	};
 
 	return (
 		<Container>
 			<ActionButtonWithFeedback
-				disabled={bookingData.id ? bookingBtnIsActive: isDisabledBooking}
+				disabled={
+					bookingData.id ? bookingBtnIsActive : isDisabledBooking
+				}
 				onClick={saveOrderOrBook}
 			>
 				{bookingData.id ? 'Сохранить изменения' : 'Забронировать'}
@@ -86,7 +88,6 @@ export const Footer: FC<FooterProps> = ({
 			>
 				В лист ожидания
 			</WaitingListButtonWithFeedback>
-			
 		</Container>
 	);
 };

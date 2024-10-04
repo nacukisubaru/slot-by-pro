@@ -51,7 +51,7 @@ export const useBookingAwaitByTimer = ({
 			removeRestrictions,
 			onSuccessBookingActions,
 			onErrorBookingActions,
-			setToastAwaitId
+			setToastAwaitId,
 		],
 	);
 

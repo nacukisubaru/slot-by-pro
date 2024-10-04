@@ -22,17 +22,23 @@ export const useSlots = () => {
 	const prevActiveBookingTimeRef = useRef<BookingTime | null>(null);
 	const { openSlotsAndScrollTimeline } = useManageSlotAndOrders();
 
-	const updateBookingDataAndChangeSlot = useCallback((bookingTime: BookingTime) => {
-		dispatch(updateBookingDate({ date: bookingTime.date }));
-		const formattedTime = formatTime({ time: bookingTime.date, byUtc: true });
-		if (formattedTime) {
-			openSlotsAndScrollTimeline({
-				hours: formattedTime.hours, 
-				fetchOrders: false, 
-				day: new Date(bookingTime.date)
+	const updateBookingDataAndChangeSlot = useCallback(
+		(bookingTime: BookingTime) => {
+			dispatch(updateBookingDate({ date: bookingTime.date }));
+			const formattedTime = formatTime({
+				time: bookingTime.date,
+				byUtc: true,
 			});
-		}
-	}, [dispatch, openSlotsAndScrollTimeline]);
+			if (formattedTime) {
+				openSlotsAndScrollTimeline({
+					hours: formattedTime.hours,
+					fetchOrders: false,
+					day: new Date(bookingTime.date),
+				});
+			}
+		},
+		[dispatch, openSlotsAndScrollTimeline],
+	);
 
 	const setResourcesByBookingTime = useCallback(
 		(bookingTime: BookingTime, updateDateOfBooking: boolean = false) => {

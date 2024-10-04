@@ -22,7 +22,6 @@ import {
 import { TDay, TNewValue } from 'shared/types';
 
 export const useBookingDateTime = () => {
-
 	const timeslotDate = useAppSelector(selectTimeslotDate);
 	const timeslotTime = useAppSelector(selectTime);
 	const timesOptions = useAppSelector(selectTimesOptions);
@@ -55,7 +54,7 @@ export const useBookingDateTime = () => {
 				let isoDate = formatISODate(date);
 				isoDate = replaceTimeInISODate(isoDate, time);
 				setDate(isoDate);
-				
+
 				if (isoDate !== order?.dt_start) {
 					activeBookingBtn();
 				}
@@ -64,16 +63,19 @@ export const useBookingDateTime = () => {
 		[time, order, activeBookingBtn],
 	);
 
-	const setGuests = useCallback((option: TNewValue) => {
-		if (option) {
-			const participants = Number(option.value);
-			setGuest(participants);
+	const setGuests = useCallback(
+		(option: TNewValue) => {
+			if (option) {
+				const participants = Number(option.value);
+				setGuest(participants);
 
-			if (option.value !== order?.participants_count.toString()) {
-				activeBookingBtn();
+				if (option.value !== order?.participants_count.toString()) {
+					activeBookingBtn();
+				}
 			}
-		}
-	}, [activeBookingBtn, order]);
+		},
+		[activeBookingBtn, order],
+	);
 
 	const setTime = useCallback(
 		(option: TNewValue) => {
@@ -82,10 +84,10 @@ export const useBookingDateTime = () => {
 				const dt_slot = replaceTimeInISODate(date, timeValue);
 				setTimeString(timeValue);
 				setDate(dt_slot);
-				
+
 				const formattedTime = formatTime({
 					time: order?.dt_start,
-					byUtc: true
+					byUtc: true,
 				});
 
 				if (formattedTime && timeValue !== formattedTime.time) {
@@ -96,17 +98,20 @@ export const useBookingDateTime = () => {
 		[date, activeBookingBtn, order],
 	);
 
-	const setDurationTime = useCallback((option: TNewValue) => {
-		if (option) {
-			const durationTime = timeToMinutes(option.value);
-			dispatch(updateBookingDuration({ duration: durationTime }));
-			setDuration(durationTime);
-			
-			if (durationTime !== order?.duration) {
-				activeBookingBtn();
+	const setDurationTime = useCallback(
+		(option: TNewValue) => {
+			if (option) {
+				const durationTime = timeToMinutes(option.value);
+				dispatch(updateBookingDuration({ duration: durationTime }));
+				setDuration(durationTime);
+
+				if (durationTime !== order?.duration) {
+					activeBookingBtn();
+				}
 			}
-		}
-	}, [activeBookingBtn, order, dispatch]);
+		},
+		[activeBookingBtn, order, dispatch],
+	);
 
 	useEffect(() => {
 		if (date && duration && guestCount) {

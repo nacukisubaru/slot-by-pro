@@ -27,9 +27,12 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 	);
 	const [isOpen, setOpen] = useState(false);
 
-	const debounceChangeOption = useDebounceCallback((option: Option | null) => {
-		onChangeOption?.(option);
-	}, 500);
+	const debounceChangeOption = useDebounceCallback(
+		(option: Option | null) => {
+			onChangeOption?.(option);
+		},
+		500,
+	);
 
 	const selectOption = useCallback(
 		(option: Option | null) => {
@@ -61,7 +64,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 
 		const currentValue = parseInt(selectedOption.value, 10);
 		const nextValue = Math.min(currentValue + 1, max);
-		updateSelection(nextValue)
+		updateSelection(nextValue);
 	}, [selectedOption, max, updateSelection]);
 
 	const handleDecrement = useCallback(() => {
@@ -69,7 +72,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 
 		const currentValue = parseInt(selectedOption.value, 10);
 		const prevValue = Math.max(currentValue - 1, min);
-		updateSelection(prevValue)
+		updateSelection(prevValue);
 	}, [selectedOption, min, updateSelection]);
 
 	const openMenu = useCallback(() => {

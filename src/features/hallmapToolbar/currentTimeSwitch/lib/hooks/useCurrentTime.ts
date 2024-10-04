@@ -39,7 +39,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 		checkCurrentDateSlotDate,
 		scrollByHours,
 	} = useManageSlotAndOrders();
-	
+
 	const setCurrentTime = async () => {
 		if (timeslots.length) {
 			if (formattedTime) {
@@ -52,7 +52,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 					scrollByHours(hours);
 				}
 
-				setCurrentSlotAndGetOrders({hours});
+				setCurrentSlotAndGetOrders({ hours });
 			}
 		}
 	};
@@ -113,7 +113,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 				(diffTimes.minutes >= 10 || prevTimeText.current === '');
 
 			if (prevTimeText.current !== currentTimeText && diffMinutes) {
-				openSlotsAndScrollTimeline({hours});
+				openSlotsAndScrollTimeline({ hours });
 			}
 		}
 

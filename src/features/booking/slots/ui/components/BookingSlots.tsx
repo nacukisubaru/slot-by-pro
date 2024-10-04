@@ -18,21 +18,21 @@ export const BookingSlots = () => {
 
 	const changeSlotsLabelTextHandler = (text: string) => {
 		setLabelText(text);
-	}
+	};
 
 	useEffect(() => {
 		if (isLoading) {
 			setLabelText('Доступные слоты');
 		}
-	}, [isLoading])
+	}, [isLoading]);
 
 	return (
 		<Container>
 			<LabelText>{labelText}</LabelText>
 			<SlotsListEnchanced
 				changeSlotsLabelText={changeSlotsLabelTextHandler}
-				isLoading={isLoading} 
-				error={error} 
+				isLoading={isLoading}
+				error={error}
 			/>
 		</Container>
 	);

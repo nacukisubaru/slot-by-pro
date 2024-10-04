@@ -9,14 +9,10 @@ interface BookingSlotsListProps extends WithPreloaderHOC {
 }
 
 export const BookingSlotsList: FC<BookingSlotsListProps> = ({
-	changeSlotsLabelText
+	changeSlotsLabelText,
 }) => {
-	const { 
-		currentActive, 
-		bookingTimes, 
-		disabledBookingTime, 
-		activeSlot 
-	} = useSlots();
+	const { currentActive, bookingTimes, disabledBookingTime, activeSlot } =
+		useSlots();
 
 	return (
 		<Flex $gap="5px" $wrap="wrap">

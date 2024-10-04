@@ -50,14 +50,17 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		setComponentInit(true);
 	}, [isComponentInit, changeDayCallback]);
 
-	const debounceGetOrdersByDateTime = useDebounceCallback((dt_start: string) => {
-		dispatch(
-			getOrdersByDateTime({
-				dt_start,
-				status: 'appointed',
-			}),
-		);
-	}, 300);
+	const debounceGetOrdersByDateTime = useDebounceCallback(
+		(dt_start: string) => {
+			dispatch(
+				getOrdersByDateTime({
+					dt_start,
+					status: 'appointed',
+				}),
+			);
+		},
+		300,
+	);
 
 	const openSlotsList = (timeslot: TimeslotsMap) => {
 		const hours = timeslot[0];
