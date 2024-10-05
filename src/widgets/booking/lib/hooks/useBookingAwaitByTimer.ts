@@ -6,7 +6,9 @@ import { showError } from 'shared/lib/asyncActionFeedback';
 import { PostOrderResponce } from 'entities/orders/model/types';
 
 interface UseBookingAwaitByTimerParams {
-	bookOrEdit: () => Promise<PayloadAction<PostOrderResponce | CustomError | undefined>>;
+	bookOrEdit: () => Promise<
+		PayloadAction<PostOrderResponce | CustomError | undefined>
+	>;
 	removeRestrictions: () => void;
 	setToastAwaitId: (id: number) => void;
 	onSuccessBookingActions: () => void;
@@ -25,7 +27,7 @@ export const useBookingAwaitByTimer = ({
 	const handleBookingStatusCheck = useCallback(
 		async (intervalId: NodeJS.Timeout) => {
 			const result = await bookOrEdit();
-			
+
 			if (isRejectedWithValue(result)) {
 				showError(result.payload as CustomError);
 				removeRestrictions();

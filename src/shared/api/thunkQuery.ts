@@ -88,7 +88,7 @@ export const thunkAxiosRequest = async ({
 			if (axios.isAxiosError(error) && error.code === 'ERR_CANCELED') {
 				delete abortControllers[requestKey];
 			}
-			
+
 			const status = error.request?.status;
 			const message = error.message;
 			const code = error.code;

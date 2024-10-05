@@ -13,7 +13,10 @@ import { useClientForm } from 'features/booking/BookingClientForm';
 import { useLocation } from 'react-router-dom';
 import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
-import { OrderBookingData, PostOrderResponce } from 'entities/orders/model/types';
+import {
+	OrderBookingData,
+	PostOrderResponce,
+} from 'entities/orders/model/types';
 import { Filters } from 'shared/lib/pagination';
 import { CustomError } from 'shared/api';
 
@@ -54,7 +57,9 @@ export const useBookingActions = ({
 
 	const prevBookingDataIsLoaded = useRef(false);
 
-	const bookOrEdit = useCallback(async (): Promise<PayloadAction<PostOrderResponce | CustomError | undefined>> => {
+	const bookOrEdit = useCallback(async (): Promise<
+		PayloadAction<PostOrderResponce | CustomError | undefined>
+	> => {
 		let result;
 		const prepareData = {
 			...bookingData,
@@ -76,7 +81,9 @@ export const useBookingActions = ({
 		idempotencyKey,
 	]);
 
-	const book = async (): Promise<PayloadAction<PostOrderResponce | CustomError | undefined> | void> => {
+	const book = async (): Promise<PayloadAction<
+		PostOrderResponce | CustomError | undefined
+	> | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
 		if (isValid && !prohibitBookingAgain) {
 			const result = await bookOrEdit();
@@ -86,7 +93,7 @@ export const useBookingActions = ({
 
 			const response = result?.payload as PostOrderResponce;
 			const responseStatus = response?.status;
-			
+
 			if (pathname === '/waiting-list') {
 				fetchDataAfterBooking?.();
 			}
