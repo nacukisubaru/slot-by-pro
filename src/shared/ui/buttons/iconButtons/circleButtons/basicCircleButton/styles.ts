@@ -24,6 +24,16 @@ const getVariantStyles = (variant: TVariant | undefined) => {
 				background: INFO_COLOR,
 				color: DARK_TEXT_COLOR,
 			};
+		case 'danger-light':
+			return {
+				background: DEFAULT_BG_COLOR,
+				color: DANGER_COLOR,
+			};
+		case 'warning-light':
+			return {
+				background: DEFAULT_BG_COLOR,
+				color: WARNING_COLOR,
+			};
 		default:
 			return {
 				background: DEFAULT_BG_COLOR,
@@ -34,7 +44,8 @@ const getVariantStyles = (variant: TVariant | undefined) => {
 
 export const Button = styled.div<ButtonProps>`
 	height: fit-content;
-	padding: 1px ${props => props.$variant === 'default' ? '10px' : '4px'};
+	padding: 1px 4px;
+	min-width: 34px;
 	box-sizing: border-box;
 	border-radius: 24px;
 	background: ${props => getVariantStyles(props.$variant).background};

@@ -1,1 +1,1 @@
-export type TVariant = 'danger' | 'warning' | 'info' | 'default';
+export type TVariant = 'danger' | 'danger-light' | 'warning' | 'warning-light' | 'info' | 'default';

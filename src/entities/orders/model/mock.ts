@@ -57,6 +57,7 @@ export const ordersByDate: any = {
 			has_preorder: false,
 			notes: '',
 			status: 'new',
+			state: 'late'
 		},
 	],
 	'2024-06-14T18:00:00Z': [
@@ -117,6 +118,7 @@ export const ordersByDate: any = {
 			has_preorder: false,
 			notes: '',
 			status: 'new',
+			state: 'late'
 		},
 	],
 	'2024-06-14T18:15:00Z': [
@@ -177,6 +179,7 @@ export const ordersByDate: any = {
 			has_preorder: false,
 			notes: '',
 			status: 'new',
+			state: 'late'
 		},
 	],
 };
@@ -239,6 +242,7 @@ export const orders: any = [
 		has_preorder: false,
 		notes: '',
 		status: 'new',
+		state: 'late'
 	},
 	{
 		id: 1,
@@ -287,6 +291,7 @@ export const orders: any = [
 		has_preorder: false,
 		notes: '',
 		status: 'new',
+		state: 'late'
 	},
 ];
 
@@ -350,6 +355,7 @@ export const ordersDelayed = [
 		has_preorder: true,
 		notes: 'Customer prefers a window seat',
 		status: 'confirmed',
+		state: 'late'
 	},
 	{
 		id: 2,
@@ -410,6 +416,7 @@ export const ordersDelayed = [
 		has_preorder: false,
 		notes: 'Customer prefers a quiet corner',
 		status: 'pending',
+		state: 'late'
 	},
 	{
 		id: 3,
@@ -428,6 +435,26 @@ export const ordersDelayed = [
 				},
 				{
 					id: 106,
+					uid: 'g8h9i0j1-5717-4562-b3fc-2c963f66afa6',
+					name: '106',
+					is_active: true,
+					notes: 'Rooftop seating',
+					use_by: '2024-07-31T08:29:50.333Z',
+					resource_type: 1,
+					place: 1,
+				},
+				{
+					id: 107,
+					uid: 'g8h9i0j1-5717-4562-b3fc-2c963f66afa6',
+					name: '106',
+					is_active: true,
+					notes: 'Rooftop seating',
+					use_by: '2024-07-31T08:29:50.333Z',
+					resource_type: 1,
+					place: 1,
+				},
+				{
+					id: 108,
 					uid: 'g8h9i0j1-5717-4562-b3fc-2c963f66afa6',
 					name: '106',
 					is_active: true,
@@ -470,5 +497,6 @@ export const ordersDelayed = [
 		has_preorder: false,
 		notes: 'First-time customer',
 		status: 'confirmed',
+		state: 'late'
 	},
 ];

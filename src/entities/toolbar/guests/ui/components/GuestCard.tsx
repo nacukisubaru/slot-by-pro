@@ -16,10 +16,9 @@ import { GuestsCardProps } from '../types/components';
 import { TimeIcon } from 'shared/ui/icons/time';
 import { GuestsIcon } from 'shared/ui/icons/guests';
 import { Truncate } from 'shared/ui/truncate';
-import { stateUIMap } from 'entities/orders';
-import { OrderUIState } from 'entities/orders/model/types';
+import { TableButton } from '../buttons/tableButton';
 
-const MAX_TABLES_SHOW = 3;
+const MAX_SHOW_TABLES = 3;
 
 export const GuestsCard: FC<GuestsCardProps> = ({
 	id,
@@ -28,21 +27,21 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 	guestQuantity,
 	tables,
 	select,
-	status,
+	orderState,
 }) => {
 	const [visitStart, setVisitStart] = useState('');
 	const [visitEnd, setVisitEnd] = useState('');
-	const [tablesVariant, setTablesVariant] = useState<OrderUIState>(OrderUIState.DEFAULT);
 	const [isShowAllTables, setShowAllTables] = useState(false);
 
-	const isOverflowTables = tables.length > MAX_TABLES_SHOW && !isShowAllTables;
+	const isOverflowTables = tables.length > MAX_SHOW_TABLES && !isShowAllTables;
+	const overflowTablesCount = tables.length - MAX_SHOW_TABLES;
 
 	const showTables = useMemo(() => {
 		if (isShowAllTables) {
 			return tables;
 		}
 
-		return tables.slice(0, MAX_TABLES_SHOW);
+		return tables.slice(0, MAX_SHOW_TABLES);
 	}, [tables, isShowAllTables])
 
 	const selectCardId = () => {
@@ -60,8 +59,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 			setVisitStart(start.time);
 			setVisitEnd(end.time);
 		}
-		setTablesVariant(stateUIMap.get(status) || OrderUIState.DEFAULT);
-	}, [guestVisit.visitStart, guestVisit.visitEnd, status]);
+	}, [guestVisit.visitStart, guestVisit.visitEnd]);
 
 	return (
 		<CardContainer>
@@ -87,17 +85,15 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 						</div>
 						<TablesList>
 							{isOverflowTables && (
-								<BasicCircleButton variant="default" onClick={toggleShowAllTables}>
-									+{tables.length - MAX_TABLES_SHOW}
-								</BasicCircleButton>
+								<TableButton onClick={toggleShowAllTables}>
+									+{overflowTablesCount}
+								</TableButton>
 							)}
-							{showTables?.map(table => {
-								return (
-									<BasicCircleButton key={table} variant={tablesVariant}>
-										{table}
-									</BasicCircleButton>
-								);
-							})}
+							{showTables?.map(table => (
+								<TableButton key={table} orderState={orderState}>
+									{table}
+								</TableButton>
+							))}
 						</TablesList>
 					</CardInfo>
 				</CardContent>

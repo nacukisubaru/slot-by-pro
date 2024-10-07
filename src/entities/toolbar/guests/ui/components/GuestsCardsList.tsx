@@ -13,6 +13,7 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 		<GuestCardContainer>
 			{orders.length ? (
 				orders.map(order => {
+					console.log('orderorder', order)
 					return (
 						<GuestsCard
 							id={order.id}
@@ -27,7 +28,7 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 								resource => resource.name,
 							)}
 							select={select}
-							status={order.status}
+							orderState={order.state}
 						/>
 					);
 				})

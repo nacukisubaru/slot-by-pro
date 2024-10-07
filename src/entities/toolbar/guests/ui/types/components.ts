@@ -1,4 +1,4 @@
-import { Order, Status } from 'entities/orders';
+import { Order, State, Status } from 'entities/orders';
 import { ReactNode } from 'react';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 
@@ -14,7 +14,7 @@ export interface GuestsCardProps {
 	guestQuantity: number;
 	tables: string[];
 	select?: (selectedId: number) => void;
-	status: Status;
+	orderState: State;
 }
 
 export interface GuestsPanelProps {

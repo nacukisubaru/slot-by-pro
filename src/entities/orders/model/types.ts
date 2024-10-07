@@ -12,11 +12,13 @@ export type Status =
 	| 'canceled'
 	| 'in_progress';
 
-export enum OrderUIState {
-	DANGER = 'danger',
-	WARNING = 'warning',
-	INFO = 'info',
-	DEFAULT = 'default',
+// TODO add current properties
+export enum State {
+	WAIT = 'wait',
+	LATE = 'late',
+	ARCHIVE = 'archive',
+	HALL = 'hall',
+	LIST = 'list'
 }
 
 type SortBy = 'dt_start';
@@ -139,5 +141,6 @@ export type Order = {
 	has_preorder: boolean;
 	notes: string;
 	status: Status;
+	state: State; // TODO add correct name
 	tags: string[];
 };
