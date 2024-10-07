@@ -13,5 +13,9 @@ export const BasicCircleButton: FC<BasicCircleButtonProps> = ({
 	children,
 	variant = 'warning',
 }) => {
-	return <Button onClick={onClick} $variant={variant}>{children}</Button>;
+	return (
+		<Button onClick={onClick} $variant={variant}>
+			{children}
+		</Button>
+	);
 };

@@ -10,7 +10,7 @@ import { State, stateTextMap } from 'entities/orders';
 import timer from 'assets/icons/timer-icon-white.svg';
 import menComing from 'assets/icons/men-coming-icon.svg';
 import document from 'assets/icons/document-icon.svg';
-import table from 'assets/icons/table-icon-white.svg'
+import table from 'assets/icons/table-icon-white.svg';
 import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 
 export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
@@ -60,7 +60,7 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 		[State.HALL]: table,
 		[State.ARCHIVE]: document,
 		[State.LIST]: '',
-	}
+	};
 
 	const isLightIcon = color === 'white';
 	const hasEditButton = includePenButton && orderState !== State.ARCHIVE;
@@ -72,10 +72,13 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 			$roundedBorders={roundedBorders}
 		>
 			<Flex $gap="4px" $alignItems="center">
-				<Typography colorVariant={color} icon={{
-					src: iconMap[orderState],
-					size: 'medium'
-				}}>
+				<Typography
+					colorVariant={color}
+					icon={{
+						src: iconMap[orderState],
+						size: 'medium',
+					}}
+				>
 					{stateTextMap.get(orderState)}
 				</Typography>
 				{hasRestTime && (
@@ -86,8 +89,12 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 				)}
 			</Flex>
 			<Flex>
-				{hasEditButton && <PenIconButton onClick={open} light={isLightIcon} />}
-				{includeCloseButton && <CloseIconButton onClick={close} light={isLightIcon} />}
+				{hasEditButton && (
+					<PenIconButton onClick={open} light={isLightIcon} />
+				)}
+				{includeCloseButton && (
+					<CloseIconButton onClick={close} light={isLightIcon} />
+				)}
 			</Flex>
 		</TopButtonsContainer>
 	);

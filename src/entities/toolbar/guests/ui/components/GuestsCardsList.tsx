@@ -13,7 +13,6 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 		<GuestCardContainer>
 			{orders.length ? (
 				orders.map(order => {
-					console.log('orderorder', order)
 					return (
 						<GuestsCard
 							id={order.id}

@@ -1,7 +1,5 @@
 import { FC, ReactNode, useMemo } from 'react';
-import {
-	State,
-} from 'entities/orders';
+import { State } from 'entities/orders';
 import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 
 interface TableButtonProps {
@@ -24,9 +22,9 @@ export const TableButton: FC<TableButtonProps> = ({
 			case State.WAIT:
 				return 'info';
 			default:
-				return 'default'
+				return 'default';
 		}
-	}, [orderState])
+	}, [orderState]);
 
 	return (
 		<BasicCircleButton variant={variant} onClick={onClick}>

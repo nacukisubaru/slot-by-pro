@@ -96,7 +96,7 @@ export type {
 	OrdersByDateTimeParams,
 } from './model/types';
 
-export { State } from './model/types'
+export { State } from './model/types';
 
 // data
 export { statusesMap, stateTextMap } from './lib/helpers/data/map';

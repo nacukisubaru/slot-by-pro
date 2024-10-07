@@ -18,7 +18,7 @@ export enum State {
 	LATE = 'late',
 	ARCHIVE = 'archive',
 	HALL = 'hall',
-	LIST = 'list'
+	LIST = 'list',
 }
 
 type SortBy = 'dt_start';

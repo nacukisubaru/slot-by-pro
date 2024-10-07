@@ -1,4 +1,4 @@
-import { State } from "entities/orders/model/types";
+import { State } from 'entities/orders/model/types';
 
 export const statusesMap = new Map([
 	['appointed', 'Забронировано'],

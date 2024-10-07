@@ -1,7 +1,11 @@
-import { BasicCard } from 'shared/ui/cards/basicCard';
 import { FC, useEffect, useMemo, useState } from 'react';
-import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 import { formatTime } from 'shared/lib/time';
+import { BasicCard } from 'shared/ui/cards/basicCard';
+import { GuestsIcon } from 'shared/ui/icons/guests';
+import { TimeIcon } from 'shared/ui/icons/time';
+import { Truncate } from 'shared/ui/truncate';
+import { TableButton } from '../buttons/tableButton';
+
 import {
 	CardContainer,
 	CardContent,
@@ -13,10 +17,6 @@ import {
 	Title,
 } from '../styles/card';
 import { GuestsCardProps } from '../types/components';
-import { TimeIcon } from 'shared/ui/icons/time';
-import { GuestsIcon } from 'shared/ui/icons/guests';
-import { Truncate } from 'shared/ui/truncate';
-import { TableButton } from '../buttons/tableButton';
 
 const MAX_SHOW_TABLES = 3;
 
@@ -33,7 +33,8 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 	const [visitEnd, setVisitEnd] = useState('');
 	const [isShowAllTables, setShowAllTables] = useState(false);
 
-	const isOverflowTables = tables.length > MAX_SHOW_TABLES && !isShowAllTables;
+	const isOverflowTables =
+		tables.length > MAX_SHOW_TABLES && !isShowAllTables;
 	const overflowTablesCount = tables.length - MAX_SHOW_TABLES;
 
 	const showTables = useMemo(() => {
@@ -42,7 +43,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 		}
 
 		return tables.slice(0, MAX_SHOW_TABLES);
-	}, [tables, isShowAllTables])
+	}, [tables, isShowAllTables]);
 
 	const selectCardId = () => {
 		select && select(id);
@@ -90,7 +91,10 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 								</TableButton>
 							)}
 							{showTables?.map(table => (
-								<TableButton key={table} orderState={orderState}>
+								<TableButton
+									key={table}
+									orderState={orderState}
+								>
 									{table}
 								</TableButton>
 							))}

@@ -1,7 +1,12 @@
 import { DANGER_COLOR, DEFAULT_BG_COLOR, WARNING_COLOR } from 'shared/consts';
 import styled from 'styled-components';
 import { TVariant } from './types';
-import { DARK_TEXT_COLOR, INFO_COLOR, MAIN_COLOR, MAIN_TEXT_COLOR } from 'shared/consts/styleValues';
+import {
+	DARK_TEXT_COLOR,
+	INFO_COLOR,
+	MAIN_COLOR,
+	MAIN_TEXT_COLOR,
+} from 'shared/consts/styleValues';
 
 interface ButtonProps {
 	$variant?: TVariant;
@@ -57,7 +62,8 @@ export const Button = styled.div<ButtonProps>`
 	color: ${props => getVariantStyles(props.$variant).color};
 	border-width: 1px;
 	border-style: solid;
-	border-color: ${props => props.$variant === 'default' ? MAIN_COLOR : 'transparent'};
+	border-color: ${props =>
+		props.$variant === 'default' ? MAIN_COLOR : 'transparent'};
 	font-weight: 600;
-	cursor: ${props => props.onClick ? 'pointer' : 'default'};
+	cursor: ${props => (props.onClick ? 'pointer' : 'default')};
 `;
