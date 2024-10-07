@@ -86,13 +86,17 @@ export const thunkAxiosRequest = async ({
 			return response.data;
 		} catch (error: any) {
 			if (axios.isAxiosError(error) && error.code === 'ERR_CANCELED') {
-				delete abortControllers[requestKey];
+				console.log('Request aborted:', error.message);
+			} else {
+				const status = error.request?.status;
+				const message = error.message;
+				const code = error.code;
+				return rejectWithValue({ status, message, code });
 			}
 
-			const status = error.request?.status;
-			const message = error.message;
-			const code = error.code;
-			return rejectWithValue({ status, message, code });
+			delete abortControllers[requestKey];
+
+			throw error;
 		}
 	}
 };

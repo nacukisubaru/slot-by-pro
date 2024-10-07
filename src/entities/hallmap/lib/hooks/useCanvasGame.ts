@@ -44,8 +44,8 @@ export const useCanvasGame = ({
 			const game = new Game({ stage, tables });
 
 			game.setMode(mode);
-			game.onSelectTable = (table: Table) => {
-				dispatch(selectTable({ table }));
+			game.onSelectTable = (table: Table, selected: boolean) => {
+				dispatch(selectTable({ table, earlySelected: selected }));
 			};
 
 			game.onDeselectTable = (table: Table) => {
