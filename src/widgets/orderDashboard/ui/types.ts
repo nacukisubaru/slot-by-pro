@@ -12,7 +12,6 @@ export interface OrderDashboardProps {
 	includeCloseButtonInOrderDetail?: boolean;
 	orderIsVisit?: boolean;
 	fetchDataAfterBooking?: boolean;
-	orderDetailTitle?: ReactNode | string;
 	orderDetailInfoTitle?: string;
 	softDesign?: boolean;
 }

@@ -1,5 +1,5 @@
 import { BasicCard } from 'shared/ui/cards/basicCard';
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 import { formatTime } from 'shared/lib/time';
 import {
@@ -16,6 +16,10 @@ import { GuestsCardProps } from '../types/components';
 import { TimeIcon } from 'shared/ui/icons/time';
 import { GuestsIcon } from 'shared/ui/icons/guests';
 import { Truncate } from 'shared/ui/truncate';
+import { stateUIMap } from 'entities/orders';
+import { OrderUIState } from 'entities/orders/model/types';
+
+const MAX_TABLES_SHOW = 3;
 
 export const GuestsCard: FC<GuestsCardProps> = ({
 	id,
@@ -24,9 +28,30 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 	guestQuantity,
 	tables,
 	select,
+	status,
 }) => {
 	const [visitStart, setVisitStart] = useState('');
 	const [visitEnd, setVisitEnd] = useState('');
+	const [tablesVariant, setTablesVariant] = useState<OrderUIState>(OrderUIState.DEFAULT);
+	const [isShowAllTables, setShowAllTables] = useState(false);
+
+	const isOverflowTables = tables.length > MAX_TABLES_SHOW && !isShowAllTables;
+
+	const showTables = useMemo(() => {
+		if (isShowAllTables) {
+			return tables;
+		}
+
+		return tables.slice(0, MAX_TABLES_SHOW);
+	}, [tables, isShowAllTables])
+
+	const selectCardId = () => {
+		select && select(id);
+	};
+
+	const toggleShowAllTables = () => {
+		setShowAllTables(prev => !prev);
+	};
 
 	useEffect(() => {
 		const start = formatTime({ time: guestVisit.visitStart });
@@ -35,11 +60,8 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 			setVisitStart(start.time);
 			setVisitEnd(end.time);
 		}
-	}, [guestVisit.visitStart, guestVisit.visitEnd]);
-
-	const selectCardId = () => {
-		select && select(id);
-	};
+		setTablesVariant(stateUIMap.get(status) || OrderUIState.DEFAULT);
+	}, [guestVisit.visitStart, guestVisit.visitEnd, status]);
 
 	return (
 		<CardContainer>
@@ -52,21 +74,26 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 							</Title>
 							<TimeContent>
 								<Icon>
-									<TimeIcon />
+									<TimeIcon size="verySmall" />
 								</Icon>
 								<TimeText>
 									{visitStart} - {visitEnd}
 								</TimeText>
 								<div>
-									<GuestsIcon />
+									<GuestsIcon size="verySmall" />
 								</div>
 								<TimeText>{guestQuantity}</TimeText>
 							</TimeContent>
 						</div>
 						<TablesList>
-							{tables?.map(table => {
+							{isOverflowTables && (
+								<BasicCircleButton variant="default" onClick={toggleShowAllTables}>
+									+{tables.length - MAX_TABLES_SHOW}
+								</BasicCircleButton>
+							)}
+							{showTables?.map(table => {
 								return (
-									<BasicCircleButton key={table}>
+									<BasicCircleButton key={table} variant={tablesVariant}>
 										{table}
 									</BasicCircleButton>
 								);

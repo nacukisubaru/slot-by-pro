@@ -19,7 +19,6 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	includeContactInfo = true,
 	orderIsVisit = false,
 	fetchDataAfterBooking = true,
-	orderDetailTitle,
 	orderDetailInfoTitle,
 	softDesign = false,
 }) => {
@@ -46,7 +45,6 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 					includeContactInfo={includeContactInfo}
 					includeCloseButton={includeCloseButtonInOrderDetail}
 					orderIsVisit={orderIsVisit}
-					title={orderDetailTitle}
 					infoTitle={orderDetailInfoTitle}
 					softDesign={softDesign}
 				/>

@@ -1,4 +1,4 @@
-import { Order } from 'entities/orders';
+import { Order, Status } from 'entities/orders';
 import { ReactNode } from 'react';
 import { Filters } from 'shared/lib/pagination';
 
@@ -12,7 +12,6 @@ export interface OrderDetailProps {
 	includeContactInfo?: boolean;
 	includeCloseButton?: boolean;
 	orderIsVisit?: boolean;
-	title?: ReactNode | string;
 	infoTitle?: string;
 	softDesign?: boolean;
 }
@@ -24,15 +23,15 @@ export interface OrderDetailButtonsProps {
 }
 
 export interface TopButtonsContainerProps {
-	$colorVariant?: 'danger' | 'warning' | 'default';
+	$colorVariant?: 'danger' | 'warning' | 'default' | 'info';
 	$roundedBorders?: boolean;
 }
 
 export interface OrderDetailHeaderProps {
 	includePenButton?: boolean;
 	includeCloseButton?: boolean;
-	title?: ReactNode | string;
 	roundedBorders?: boolean;
+	status: Status;
 	open: () => void;
 	close: () => void;
 }

@@ -18,7 +18,7 @@ export const PersonModalEdit = () => {
 
 	return (
 		<>
-			<PenIconButton onClick={openEditModal} backgroundMain={true} />
+			<PenIconButton onClick={openEditModal} backgroundMain light />
 			<ModalCard
 				headerContent={'Отредактируйте данные'}
 				styles={{ width: '326px', height: '565px', fontSize: 'medium' }}

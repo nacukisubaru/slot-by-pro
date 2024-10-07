@@ -1,0 +1,1 @@
+export type TVariant = 'danger' | 'warning' | 'info' | 'default';

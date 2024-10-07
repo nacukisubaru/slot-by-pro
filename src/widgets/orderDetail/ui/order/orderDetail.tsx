@@ -31,7 +31,6 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	includeContactInfo = true,
 	includeCloseButton = true,
 	orderIsVisit = false,
-	title,
 	infoTitle = 'Детали бронирования',
 	softDesign = false,
 	includePenButtonInPerson = true,
@@ -102,7 +101,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					includePenButton={includePenButton}
 					open={editBooking}
 					close={closeDetail}
-					title={title}
+					status={order.status}
 					roundedBorders={softDesign}
 				/>
 			)}

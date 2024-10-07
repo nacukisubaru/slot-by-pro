@@ -97,7 +97,7 @@ export type {
 } from './model/types';
 
 // data
-export { statusesMap } from './lib/helpers/data/map';
+export { statusesMap, stateMap, stateUIMap } from './lib/helpers/data/map';
 
 //hooks
 export { useOrderFilter } from './lib/hooks/filter/useOrderFilter';

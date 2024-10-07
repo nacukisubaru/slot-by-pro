@@ -12,6 +12,13 @@ export type Status =
 	| 'canceled'
 	| 'in_progress';
 
+export enum OrderUIState {
+	DANGER = 'danger',
+	WARNING = 'warning',
+	INFO = 'info',
+	DEFAULT = 'default',
+}
+
 type SortBy = 'dt_start';
 
 export interface OrdersByDateTimeParams {

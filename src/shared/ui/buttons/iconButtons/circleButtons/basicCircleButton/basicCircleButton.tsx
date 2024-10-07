@@ -1,15 +1,17 @@
 import { FC, ReactNode } from 'react';
 import { Button } from './styles';
+import { TVariant } from './types';
 
 interface BasicCircleButtonProps {
 	onClick?: () => void;
 	children: ReactNode;
-	color?: string;
+	variant?: TVariant;
 }
 
 export const BasicCircleButton: FC<BasicCircleButtonProps> = ({
 	onClick,
 	children,
+	variant = 'warning',
 }) => {
-	return <Button onClick={onClick}>{children}</Button>;
+	return <Button onClick={onClick} $variant={variant}>{children}</Button>;
 };
