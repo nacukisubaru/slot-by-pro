@@ -6,9 +6,10 @@ interface ButtonProps {
 }
 
 export const Button = styled.div<ButtonProps>`
-	width: 32px;
 	height: 32px;
-	border-radius: 100%;
+	padding: 4px 8px;
+	box-sizing: border-box;
+	border-radius: 24px;
 	background: ${props => props.$bgcolor || '#FBA351'};
 	display: flex;
 	align-items: center;
