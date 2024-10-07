@@ -9,8 +9,6 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useBookingSlots } from './useBookingSlots';
 import { getResourcesFree } from 'entities/hallmap';
-import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
-import { formatTime } from 'shared/lib/time';
 
 export const useSlots = () => {
 	const bookingTimes = useAppSelector(selectBookingTimes);
@@ -20,24 +18,12 @@ export const useSlots = () => {
 	const dispatch = useAppDispatch();
 
 	const prevActiveBookingTimeRef = useRef<BookingTime | null>(null);
-	const { openSlotsAndScrollTimeline } = useManageSlotAndOrders();
 
 	const updateBookingDataAndChangeSlot = useCallback(
 		(bookingTime: BookingTime) => {
 			dispatch(updateBookingDate({ date: bookingTime.date }));
-			const formattedTime = formatTime({
-				time: bookingTime.date,
-				byUtc: true,
-			});
-			if (formattedTime) {
-				openSlotsAndScrollTimeline({
-					hours: formattedTime.hours,
-					fetchOrders: false,
-					day: new Date(bookingTime.date),
-				});
-			}
 		},
-		[dispatch, openSlotsAndScrollTimeline],
+		[dispatch],
 	);
 
 	const setResourcesByBookingTime = useCallback(
