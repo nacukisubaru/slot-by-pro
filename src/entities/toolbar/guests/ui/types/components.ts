@@ -1,4 +1,4 @@
-import { Order, State, Status } from 'entities/orders';
+import { Order, State } from 'entities/orders';
 import { ReactNode } from 'react';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 
