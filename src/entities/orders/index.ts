@@ -99,7 +99,7 @@ export type {
 export { State } from './model/types';
 
 // data
-export { statusesMap, stateTextMap } from './lib/helpers/data/map';
+export { statusesMap, stateMap } from './lib/helpers/data/map';
 
 //hooks
 export { useOrderFilter } from './lib/hooks/filter/useOrderFilter';

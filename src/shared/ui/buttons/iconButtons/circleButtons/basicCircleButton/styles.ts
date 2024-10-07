@@ -29,12 +29,12 @@ const getVariantStyles = (variant: TVariant | undefined) => {
 				background: INFO_COLOR,
 				color: DARK_TEXT_COLOR,
 			};
-		case 'danger-light':
+		case 'light-danger':
 			return {
 				background: DEFAULT_BG_COLOR,
 				color: DANGER_COLOR,
 			};
-		case 'warning-light':
+		case 'light-warning':
 			return {
 				background: DEFAULT_BG_COLOR,
 				color: WARNING_COLOR,

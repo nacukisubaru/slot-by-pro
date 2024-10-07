@@ -11,7 +11,7 @@ interface BasicCircleButtonProps {
 export const BasicCircleButton: FC<BasicCircleButtonProps> = ({
 	onClick,
 	children,
-	variant = 'warning',
+	variant = 'default',
 }) => {
 	return (
 		<Button onClick={onClick} $variant={variant}>

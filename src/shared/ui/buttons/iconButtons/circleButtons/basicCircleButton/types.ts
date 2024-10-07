@@ -1,7 +1,7 @@
 export type TVariant =
 	| 'danger'
-	| 'danger-light'
 	| 'warning'
-	| 'warning-light'
+	| 'light-danger'
+	| 'light-warning'
 	| 'info'
 	| 'default';

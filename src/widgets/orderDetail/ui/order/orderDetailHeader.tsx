@@ -4,67 +4,29 @@ import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { TopButtonsContainer } from '../styles';
 import { Typography } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
-import { FC, useMemo } from 'react';
+import { FC } from 'react';
 import { OrderDetailHeaderProps } from '../types';
-import { State, stateTextMap } from 'entities/orders';
-import timer from 'assets/icons/timer-icon-white.svg';
-import menComing from 'assets/icons/men-coming-icon.svg';
-import document from 'assets/icons/document-icon.svg';
-import table from 'assets/icons/table-icon-white.svg';
+import { stateMap } from 'entities/orders';
 import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
+import { useOrderDetailHeaderSettings } from 'widgets/orderDetail/lib/hooks/useOrderDetailHeaderSettings';
 
 export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
-	includeCloseButton,
-	includePenButton,
+	includeCloseButton = false,
+	includePenButton = false,
 	roundedBorders = false,
 	open,
 	close,
 	orderState,
 }) => {
-	const color = useMemo(() => {
-		switch (orderState) {
-			case State.LATE:
-				return 'white';
-			case State.HALL:
-				return 'white';
-			default:
-				return 'main';
-		}
-	}, [orderState]);
-
-	const variant = useMemo(() => {
-		switch (orderState) {
-			case State.LATE:
-				return 'danger';
-			case State.HALL:
-				return 'warning';
-			default:
-				return 'default';
-		}
-	}, [orderState]);
-
-	const restTimeVariant = useMemo(() => {
-		switch (orderState) {
-			case State.LATE:
-				return 'danger-light';
-			case State.HALL:
-				return 'warning-light';
-			default:
-				return 'default';
-		}
-	}, [orderState]);
-
-	const iconMap = {
-		[State.LATE]: timer,
-		[State.WAIT]: menComing,
-		[State.HALL]: table,
-		[State.ARCHIVE]: document,
-		[State.LIST]: '',
-	};
-
-	const isLightIcon = color === 'white';
-	const hasEditButton = includePenButton && orderState !== State.ARCHIVE;
-	const hasRestTime = orderState === State.LATE || orderState === State.HALL;
+	const {
+		color,
+		variant,
+		restTimeVariant,
+		iconSrc,
+		isLightIcon,
+		hasEditButton,
+		hasRestTime,
+	} = useOrderDetailHeaderSettings(orderState, includePenButton);
 
 	return (
 		<TopButtonsContainer
@@ -75,11 +37,11 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 				<Typography
 					colorVariant={color}
 					icon={{
-						src: iconMap[orderState],
+						src: iconSrc,
 						size: 'medium',
 					}}
 				>
-					{stateTextMap.get(orderState)}
+					{stateMap.get(orderState)}
 				</Typography>
 				{hasRestTime && (
 					<BasicCircleButton variant={restTimeVariant}>

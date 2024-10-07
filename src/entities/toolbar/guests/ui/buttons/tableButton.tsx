@@ -1,6 +1,9 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { FC, ReactNode } from 'react';
 import { State } from 'entities/orders';
-import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
+import {
+	BasicCircleButton,
+	TVariant,
+} from 'shared/ui/buttons/iconButtons/circleButtons';
 
 interface TableButtonProps {
 	children: ReactNode;
@@ -10,24 +13,22 @@ interface TableButtonProps {
 
 export const TableButton: FC<TableButtonProps> = ({
 	children,
-	orderState = null,
+	orderState,
 	onClick,
 }) => {
-	const variant = useMemo(() => {
-		switch (orderState) {
-			case State.LATE:
-				return 'danger';
-			case State.HALL:
-				return 'warning';
-			case State.WAIT:
-				return 'info';
-			default:
-				return 'default';
-		}
-	}, [orderState]);
+	const variant = {
+		[State.LATE]: 'danger',
+		[State.HALL]: 'warning',
+		[State.WAIT]: 'info',
+		[State.ARCHIVE]: 'default',
+		[State.LIST]: 'default',
+	};
 
 	return (
-		<BasicCircleButton variant={variant} onClick={onClick}>
+		<BasicCircleButton
+			variant={orderState && (variant[orderState] as TVariant)}
+			onClick={onClick}
+		>
 			{children}
 		</BasicCircleButton>
 	);

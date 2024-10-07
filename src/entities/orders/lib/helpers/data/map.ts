@@ -11,7 +11,7 @@ export const statusesMap = new Map([
 ]);
 
 // TODO add current properties
-export const stateTextMap = new Map([
+export const stateMap = new Map([
 	[State.WAIT, 'Гость скоро придёт'],
 	[State.LATE, 'Гость задерживается'],
 	[State.ARCHIVE, 'Архивная карточка'],

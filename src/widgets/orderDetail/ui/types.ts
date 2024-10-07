@@ -21,8 +21,10 @@ export interface OrderDetailButtonsProps {
 	fetchData?: (filtersParam?: Filters) => void;
 }
 
+export type TContainerVariant = 'danger' | 'warning' | 'default';
+
 export interface TopButtonsContainerProps {
-	$colorVariant?: 'danger' | 'warning' | 'default';
+	$colorVariant?: TContainerVariant;
 	$roundedBorders?: boolean;
 }
 
