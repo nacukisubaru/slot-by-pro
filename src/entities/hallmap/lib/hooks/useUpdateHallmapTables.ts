@@ -48,7 +48,7 @@ export const useUpdateHallmapTables = ({
 						table.setGuestName(guestName);
 					}
 					
-					if (start && duration && state) {
+					if (start && duration && state !== "waiting") {
 						const currentDate = new Date();
 						const dateStart = new Date(start);
 
