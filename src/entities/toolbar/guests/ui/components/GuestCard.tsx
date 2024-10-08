@@ -5,6 +5,7 @@ import { GuestsIcon } from 'shared/ui/icons/guests';
 import { TimeIcon } from 'shared/ui/icons/time';
 import { Truncate } from 'shared/ui/truncate';
 import { TableButton } from '../buttons/tableButton';
+import menComing from 'assets/icons/men-coming-icon.svg';
 
 import {
 	CardContainer,
@@ -17,6 +18,11 @@ import {
 	Title,
 } from '../styles/card';
 import { GuestsCardProps } from '../types/components';
+import { State } from 'entities/orders';
+import { MenComingIcon } from 'shared/ui/icons/menComing';
+import { TimerIcon } from 'shared/ui/icons/timer/menComing';
+import { Tooltip } from 'shared/ui/tooltip';
+import { Flex } from 'shared/ui/flex';
 
 const MAX_SHOW_TABLES = 3;
 
@@ -71,34 +77,44 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 							<Title onClick={selectCardId}>
 								<Truncate>{guestName}</Truncate>
 							</Title>
+						</div>
+						<Flex $justify="space-between">
 							<TimeContent>
-								<Icon>
-									<TimeIcon size="verySmall" />
-								</Icon>
+								<TimeIcon size="verySmall" />
 								<TimeText>
 									{visitStart} - {visitEnd}
 								</TimeText>
-								<div>
+								<Icon>
 									<GuestsIcon size="verySmall" />
-								</div>
+								</Icon>
 								<TimeText>{guestQuantity}</TimeText>
+								{orderState === State.WAITING && (
+									<Tooltip label="Гость скоро придёт">
+										<MenComingIcon size="verySmall" />
+									</Tooltip>
+								)}
+								{orderState === State.EXCEEDING && (
+									<Tooltip label="Гость сидит дольше">
+										<TimerIcon size="verySmall" />
+									</Tooltip>
+								)}
 							</TimeContent>
-						</div>
-						<TablesList>
-							{isOverflowTables && (
-								<TableButton onClick={toggleShowAllTables}>
-									+{overflowTablesCount}
-								</TableButton>
-							)}
-							{showTables?.map(table => (
-								<TableButton
-									key={table}
-									orderState={orderState}
-								>
-									{table}
-								</TableButton>
-							))}
-						</TablesList>
+							<TablesList>
+								{isOverflowTables && (
+									<TableButton onClick={toggleShowAllTables}>
+										+{overflowTablesCount}
+									</TableButton>
+								)}
+								{showTables?.map(table => (
+									<TableButton
+										key={table}
+										orderState={orderState}
+									>
+										{table}
+									</TableButton>
+								))}
+							</TablesList>
+						</Flex>
 					</CardInfo>
 				</CardContent>
 			</BasicCard>

@@ -22,8 +22,8 @@ export const CardContainer = styled.div`
 
 export const CardInfo = styled.div`
 	display: flex;
+	flex-direction: column;
 	justify-content: space-between;
-	align-items: flex-end;
 `;
 
 export const Title = styled.div`

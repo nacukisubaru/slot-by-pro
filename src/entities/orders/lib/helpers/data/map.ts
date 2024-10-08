@@ -10,11 +10,9 @@ export const statusesMap = new Map([
 	['waiting_list', 'Лист ожидания'],
 ]);
 
-// TODO add current properties
 export const stateMap = new Map([
-	[State.WAIT, 'Гость скоро придёт'],
-	[State.LATE, 'Гость задерживается'],
-	[State.ARCHIVE, 'Архивная карточка'],
-	[State.HALL, 'В зале'],
-	[State.LIST, 'Лист ожидания'],
+	[State.WAITING, 'Гость скоро придёт'],
+	[State.DELAY, 'Гость задерживается'],
+	[State.ENDING, 'В зале'],
+	[State.EXCEEDING, 'В зале'],
 ]);

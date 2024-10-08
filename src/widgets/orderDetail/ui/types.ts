@@ -32,7 +32,7 @@ export interface OrderDetailHeaderProps {
 	includePenButton?: boolean;
 	includeCloseButton?: boolean;
 	roundedBorders?: boolean;
-	orderState: State;
+	order: Order;
 	open: () => void;
 	close: () => void;
 }

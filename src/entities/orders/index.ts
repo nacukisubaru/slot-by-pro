@@ -106,3 +106,5 @@ export { useOrderFilter } from './lib/hooks/filter/useOrderFilter';
 
 //helpers
 export { groupOrdersByDate } from './lib/helpers/manage/manageOrderState';
+export { getOrderStateIcon } from './lib/helpers/getOrderStateIcon';
+export { getOrderStateTitle } from './lib/helpers/getOrderStateTitle';

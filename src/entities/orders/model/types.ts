@@ -12,13 +12,11 @@ export type Status =
 	| 'canceled'
 	| 'in_progress';
 
-// TODO add current properties
 export enum State {
-	WAIT = 'wait',
-	LATE = 'late',
-	ARCHIVE = 'archive',
-	HALL = 'hall',
-	LIST = 'list',
+	WAITING = 'waiting',
+	DELAY = 'delay',
+	ENDING = 'ending',
+	EXCEEDING = 'exceeding',
 }
 
 type SortBy = 'dt_start';
@@ -141,6 +139,6 @@ export type Order = {
 	has_preorder: boolean;
 	notes: string;
 	status: Status;
-	state: State; // TODO add correct name
+	state: State;
 	tags: string[];
 };

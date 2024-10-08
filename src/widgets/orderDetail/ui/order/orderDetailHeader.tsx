@@ -6,7 +6,6 @@ import { Typography } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
 import { FC } from 'react';
 import { OrderDetailHeaderProps } from '../types';
-import { stateMap } from 'entities/orders';
 import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 import { useOrderDetailHeaderSettings } from 'widgets/orderDetail/lib/hooks/useOrderDetailHeaderSettings';
 
@@ -16,7 +15,7 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 	roundedBorders = false,
 	open,
 	close,
-	orderState,
+	order,
 }) => {
 	const {
 		color,
@@ -26,7 +25,9 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 		isLightIcon,
 		hasEditButton,
 		hasRestTime,
-	} = useOrderDetailHeaderSettings(orderState, includePenButton);
+		title,
+		timer,
+	} = useOrderDetailHeaderSettings(includePenButton, order);
 
 	return (
 		<TopButtonsContainer
@@ -41,12 +42,11 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 						size: 'medium',
 					}}
 				>
-					{stateMap.get(orderState)}
+					{title}
 				</Typography>
 				{hasRestTime && (
 					<BasicCircleButton variant={restTimeVariant}>
-						{/* TODO add current time */}
-						{'2:19'}
+						{timer}
 					</BasicCircleButton>
 				)}
 			</Flex>

@@ -1,0 +1,1 @@
+export { MenComingIcon } from './menComing';

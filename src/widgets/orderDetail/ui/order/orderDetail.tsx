@@ -101,7 +101,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					includePenButton={includePenButton}
 					open={editBooking}
 					close={closeDetail}
-					orderState={order.state}
+					order={order}
 					roundedBorders={softDesign}
 				/>
 			)}

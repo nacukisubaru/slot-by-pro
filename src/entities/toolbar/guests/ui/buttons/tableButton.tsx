@@ -17,11 +17,10 @@ export const TableButton: FC<TableButtonProps> = ({
 	onClick,
 }) => {
 	const variant = {
-		[State.LATE]: 'danger',
-		[State.HALL]: 'warning',
-		[State.WAIT]: 'info',
-		[State.ARCHIVE]: 'default',
-		[State.LIST]: 'default',
+		[State.DELAY]: 'danger',
+		[State.ENDING]: 'warning',
+		[State.EXCEEDING]: 'warning',
+		[State.WAITING]: 'info',
 	};
 
 	return (
