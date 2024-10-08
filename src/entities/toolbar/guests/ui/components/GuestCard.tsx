@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { formatTime } from 'shared/lib/time';
 import { BasicCard } from 'shared/ui/cards/basicCard';
 import { GuestsIcon } from 'shared/ui/icons/guests';
@@ -19,7 +19,7 @@ import {
 import { GuestsCardProps } from '../types/components';
 import { State } from 'entities/orders';
 import { MenComingIcon } from 'shared/ui/icons/menComing';
-import { TimerIcon } from 'shared/ui/icons/timer/menComing';
+import { TimerIcon } from 'shared/ui/icons/timer/timer';
 import { Tooltip } from 'shared/ui/tooltip';
 import { Flex } from 'shared/ui/flex';
 import { useGuestTables } from '../../lib/hooks/useGuestTables';

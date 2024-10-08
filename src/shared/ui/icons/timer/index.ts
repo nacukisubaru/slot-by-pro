@@ -1,1 +1,1 @@
-export { MenComingIcon } from './menComing';
+export { TimerIcon } from './timer';
