@@ -1,4 +1,4 @@
-import { Order, State } from 'entities/orders';
+import { Order } from 'entities/orders';
 import { Filters } from 'shared/lib/pagination';
 
 export interface OrderDetailProps {
@@ -21,10 +21,10 @@ export interface OrderDetailButtonsProps {
 	fetchData?: (filtersParam?: Filters) => void;
 }
 
-export type TContainerVariant = 'danger' | 'warning' | 'default';
+export type TopButtonsContainerVariants = 'danger' | 'warning' | 'default';
 
 export interface TopButtonsContainerProps {
-	$colorVariant?: TContainerVariant;
+	$colorVariant?: TopButtonsContainerVariants;
 	$roundedBorders?: boolean;
 }
 
@@ -35,4 +35,14 @@ export interface OrderDetailHeaderProps {
 	order: Order;
 	open: () => void;
 	close: () => void;
+}
+
+export interface OrderDetailHeaderTitleProps {
+	order: Order;
+	variant: TopButtonsContainerVariants;
+}
+
+export interface OrderDetailHeaderTimerProps {
+	order: Order;
+	variant: TopButtonsContainerVariants;
 }

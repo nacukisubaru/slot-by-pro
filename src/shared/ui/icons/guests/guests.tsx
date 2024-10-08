@@ -1,8 +1,8 @@
 import guests from 'assets/icons/Guests.svg';
-import { Img } from 'shared/ui/imgStyledComponent';
+import { Img, ImgSize } from 'shared/ui/imgStyledComponent';
 
 type GuestsIconProps = {
-	size?: 'small' | 'verySmall' | 'medium' | 'large' | 'giant';
+	size?: ImgSize;
 };
 
 export const GuestsIcon: React.FC<GuestsIconProps> = ({ size }) => {

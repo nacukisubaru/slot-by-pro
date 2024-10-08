@@ -1,8 +1,8 @@
 import time from 'assets/icons/time-icon.svg';
-import { Img } from 'shared/ui/imgStyledComponent';
+import { Img, ImgSize } from 'shared/ui/imgStyledComponent';
 
 type TimeIconProps = {
-	size?: 'small' | 'verySmall' | 'medium' | 'large' | 'giant';
+	size?: ImgSize;
 };
 
 export const TimeIcon: React.FC<TimeIconProps> = ({ size }) => {

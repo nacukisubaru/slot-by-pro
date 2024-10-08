@@ -2,7 +2,7 @@ import { FC, ReactNode } from 'react';
 import { State } from 'entities/orders';
 import {
 	BasicCircleButton,
-	TVariant,
+	BasicCircleButtonVariant,
 } from 'shared/ui/buttons/iconButtons/circleButtons';
 
 interface TableButtonProps {
@@ -25,7 +25,9 @@ export const TableButton: FC<TableButtonProps> = ({
 
 	return (
 		<BasicCircleButton
-			variant={orderState && (variant[orderState] as TVariant)}
+			variant={
+				orderState && (variant[orderState] as BasicCircleButtonVariant)
+			}
 			onClick={onClick}
 		>
 			{children}

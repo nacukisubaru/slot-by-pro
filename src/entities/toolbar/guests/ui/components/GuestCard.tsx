@@ -5,7 +5,6 @@ import { GuestsIcon } from 'shared/ui/icons/guests';
 import { TimeIcon } from 'shared/ui/icons/time';
 import { Truncate } from 'shared/ui/truncate';
 import { TableButton } from '../buttons/tableButton';
-import menComing from 'assets/icons/men-coming-icon.svg';
 
 import {
 	CardContainer,
@@ -23,8 +22,7 @@ import { MenComingIcon } from 'shared/ui/icons/menComing';
 import { TimerIcon } from 'shared/ui/icons/timer/menComing';
 import { Tooltip } from 'shared/ui/tooltip';
 import { Flex } from 'shared/ui/flex';
-
-const MAX_SHOW_TABLES = 3;
+import { useGuestTables } from '../../lib/hooks/useGuestTables';
 
 export const GuestsCard: FC<GuestsCardProps> = ({
 	id,
@@ -37,26 +35,12 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 }) => {
 	const [visitStart, setVisitStart] = useState('');
 	const [visitEnd, setVisitEnd] = useState('');
-	const [isShowAllTables, setShowAllTables] = useState(false);
 
-	const isOverflowTables =
-		tables.length > MAX_SHOW_TABLES && !isShowAllTables;
-	const overflowTablesCount = tables.length - MAX_SHOW_TABLES;
-
-	const showTables = useMemo(() => {
-		if (isShowAllTables) {
-			return tables;
-		}
-
-		return tables.slice(0, MAX_SHOW_TABLES);
-	}, [tables, isShowAllTables]);
+	const { isOverflowTables, overflowTablesCount, showAllTables, showTables } =
+		useGuestTables(tables);
 
 	const selectCardId = () => {
 		select && select(id);
-	};
-
-	const toggleShowAllTables = () => {
-		setShowAllTables(prev => !prev);
 	};
 
 	useEffect(() => {
@@ -101,7 +85,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 							</TimeContent>
 							<TablesList>
 								{isOverflowTables && (
-									<TableButton onClick={toggleShowAllTables}>
+									<TableButton onClick={showAllTables}>
 										+{overflowTablesCount}
 									</TableButton>
 								)}

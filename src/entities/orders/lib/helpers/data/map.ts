@@ -10,7 +10,7 @@ export const statusesMap = new Map([
 	['waiting_list', 'Лист ожидания'],
 ]);
 
-export const stateMap = new Map([
+export const stateMap = new Map<State, string>([
 	[State.WAITING, 'Гость скоро придёт'],
 	[State.DELAY, 'Гость задерживается'],
 	[State.ENDING, 'В зале'],

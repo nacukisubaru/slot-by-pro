@@ -1,6 +1,6 @@
 import { DANGER_COLOR, DEFAULT_BG_COLOR, WARNING_COLOR } from 'shared/consts';
 import styled from 'styled-components';
-import { TVariant } from './types';
+import { BasicCircleButtonVariant } from './types';
 import {
 	DARK_TEXT_COLOR,
 	INFO_COLOR,
@@ -9,10 +9,10 @@ import {
 } from 'shared/consts/styleValues';
 
 interface ButtonProps {
-	$variant?: TVariant;
+	$variant?: BasicCircleButtonVariant;
 }
 
-const getVariantStyles = (variant: TVariant | undefined) => {
+const getVariantStyles = (variant: BasicCircleButtonVariant | undefined) => {
 	switch (variant) {
 		case 'danger':
 			return {

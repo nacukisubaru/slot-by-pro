@@ -1,8 +1,8 @@
 import menComing from 'assets/icons/men-coming-icon.svg';
-import { Img } from 'shared/ui/imgStyledComponent';
+import { Img, ImgSize } from 'shared/ui/imgStyledComponent';
 
 type MenComingIconProps = {
-	size?: 'small' | 'verySmall' | 'medium' | 'large' | 'giant';
+	size?: ImgSize;
 };
 
 export const MenComingIcon: React.FC<MenComingIconProps> = ({ size }) => {
