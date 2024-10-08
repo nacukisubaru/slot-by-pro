@@ -30,14 +30,25 @@ export const useUpdateHallmapTables = ({
 			const table: Table = game.resourcesMapByName.get(resource.name);
 			if (table) {
 				if (isResourceState(resource)) {
-					if (resource.booked !== undefined) {
-						table.setBooked?.(resource.booked);
-					}
+					const guestName = resource.order?.person?.name;
+					const booked = resource.order?.participants_count;
+					
 					table.setActive(resource.is_active);
 					table.setStatus(resource.state);
-				} else {
-					table.setActive(true);
+
+					if (booked) {
+						table.setBooked?.(booked);
+					}
+
+					if (guestName) {
+						table.setGuestName(guestName);
+					}
+
+					table.setDiagram(resource.state, 0.5);
 				}
+				else {
+					table.setActive(true);
+			 	}
 			}
 		});
 	};
