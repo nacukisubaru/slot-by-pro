@@ -10,6 +10,7 @@ import {
 import { useOrderResources } from './useOrderResources';
 import { UpdateHallmapTablesProps } from '../types';
 import { selectOrderVisit } from 'entities/orders';
+import { getDiffBetweenDates } from 'shared/lib/time';
 
 export const useUpdateHallmapTables = ({
 	game,
@@ -32,9 +33,12 @@ export const useUpdateHallmapTables = ({
 				if (isResourceState(resource)) {
 					const guestName = resource.order?.person?.name;
 					const booked = resource.order?.participants_count;
-					
+					const start = resource.order?.dt_start;
+					const duration = resource.order?.duration;
+					const state = resource.state;
+
 					table.setActive(resource.is_active);
-					table.setStatus(resource.state);
+					table.setStatus(state);
 
 					if (booked) {
 						table.setBooked?.(booked);
@@ -43,10 +47,20 @@ export const useUpdateHallmapTables = ({
 					if (guestName) {
 						table.setGuestName(guestName);
 					}
+					
+					if (start && duration && state) {
+						const currentDate = new Date();
+						const dateStart = new Date(start);
 
-					table.setDiagram(resource.state, 0.5);
-				}
-				else {
+						if (currentDate.getTime() >= dateStart.getTime()) {
+							const differenceObj = getDiffBetweenDates(currentDate, dateStart);
+							if (differenceObj && differenceObj.minutes) {
+								const progress = differenceObj.minutes / duration;
+								table.setDiagram(state, progress);
+							}
+						}
+					}
+				} else {
 					table.setActive(true);
 			 	}
 			}
