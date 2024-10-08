@@ -9,6 +9,7 @@ import {
 	TimeslotMapItem,
 	TimeslotsMap,
 	UpdateTimeslotParams,
+	selectSelectedTimeslot,
 } from 'entities/toolbar/timeslots';
 import { LegacyRef, useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -24,6 +25,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const dispatch = useAppDispatch();
 	const timeslots = useAppSelector(selectTimeslotsMap);
 	const timeslotsList = useAppSelector(selectTimeslots);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const error = useAppSelector(selectErrorTimeslots);
 	const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
 	const [scrollCoord, setScrollCoord] = useState(0);
@@ -34,7 +36,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 			last: false,
 		});
 	const currentTab = useAppSelector(selectGuestsTab);
-
+	
 	const changeDayCallback = useCallback(
 		(day: Date) => {
 			changeDay(day);
@@ -144,6 +146,18 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 				scrollContainer.removeEventListener('scroll', handleScroll);
 		}
 	}, [isLoadingTimeslots]);
+
+	useEffect(() => {
+		if (selectedTimeslot?.dt_start) {
+			const intervalId = setInterval(() => {
+				dispatch(getResourcesState({ dt_requested: selectedTimeslot?.dt_start }));
+			}, 30000);
+
+			return () => {
+				clearInterval(intervalId);
+			};
+		}
+	}, [selectedTimeslot]);
 
 	return {
 		timeslots,
