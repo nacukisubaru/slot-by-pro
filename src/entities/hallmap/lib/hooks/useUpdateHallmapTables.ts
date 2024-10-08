@@ -9,7 +9,7 @@ import {
 } from 'entities/hallmap/model/selectors';
 import { useOrderResources } from './useOrderResources';
 import { UpdateHallmapTablesProps } from '../types';
-import { selectOrderVisit } from 'entities/orders';
+import { selectOrderVisit, Status } from 'entities/orders';
 import { getDiffBetweenDates } from 'shared/lib/time';
 
 export const useUpdateHallmapTables = ({
@@ -22,6 +22,18 @@ export const useUpdateHallmapTables = ({
 	const orderVisit = useAppSelector(selectOrderVisit);
 
 	const { getResourcesIdsFormOrder } = useOrderResources(order);
+
+	const resetTableState = (orderStatus: Status, table: Table) => {
+		if (orderStatus === "visit_ended" || orderStatus === "canceled") {
+			table.setStatus('free');
+			table.setBooked(0);
+			table.setGuestName('');
+			table.setDiagram('free', 0);
+			return true;
+		}
+
+		return false;
+	}
 
 	const updateTableStatus = (
 		game: Game,
@@ -36,9 +48,16 @@ export const useUpdateHallmapTables = ({
 					const start = resource.order?.dt_start;
 					const duration = resource.order?.duration;
 					const state = resource.state;
+					const orderStatus = resource.order?.status;
 
+					if (resetTableState(orderStatus, table)) {
+						return;
+					}
+		
 					table.setActive(resource.is_active);
-					table.setStatus(state);
+					if (state !== "exceeding") {
+						table.setStatus(state);
+					}
 
 					if (booked) {
 						table.setBooked?.(booked);

@@ -104,13 +104,14 @@ const STATUSES = {
 	DELAY: 'delay',
 	BUSY: 'busy',
 	ENDING: 'ending',
-	INACTIVE: 'inactive',
+	//INACTIVE: 'inactive',
 
 	// LINGER: 'linger',
 	// LATE: 'late',
 	// COME_SOON: 'comeSoon',
-};
+} as const;
 
+export type TableStatusType = typeof STATUSES[keyof typeof STATUSES];
 // const ICONS = {
 // 	WAITING: 'waiting',
 // 	DELAY: 'delay',

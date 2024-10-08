@@ -5,6 +5,7 @@ import {
 	SQUARE_ROTATION,
 	STATUSES,
 	TABLE,
+	TableStatusType,
 } from '../constants';
 import TableSquare from './tableSquare';
 import ImageStatus from './imageStatus';
@@ -27,7 +28,7 @@ export class Table {
 		notes: ['note', 'note'],
 		config: {},
 	};
-	status = '';
+	status: TableStatusType = 'free';
 	isActive = false;
 	isSelectable = true;
 	isSelected = false;
@@ -399,7 +400,7 @@ export class Table {
 		this.imageStatus?.setDiagram(state, progress);
 	}
 
-	setStatus(status: string) {
+	setStatus(status: TableStatusType) {
 		this.status = status;
 
 		this.setIcon('');
@@ -407,7 +408,7 @@ export class Table {
 		if (this.isActive == false) {
 			return;
 		}
-
+		
 		if (status == STATUSES.FREE) {
 			this.changeAppearence(
 				COLORS.TABLE.FREE.BG,

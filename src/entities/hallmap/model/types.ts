@@ -81,7 +81,7 @@ export interface ResourcesState {
 	id: number;
 	name: string;
 	is_active: boolean;
-	state: "free" | "delay" | "visit" | "waiting" | "exceeding";
+	state: "free" | "delay" | "busy" | "waiting" | "exceeding";
 	order: Order;
 }
 
