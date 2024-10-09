@@ -1,9 +1,13 @@
-import { styled } from 'styled-components';
+import { css, styled } from 'styled-components';
 import icon from '../../assets/icons/magnifying-glass.png';
 import { HOST } from 'shared/consts/https';
 import { MAIN_COLOR, SHADOW_COLOR } from 'shared/consts';
 
-export const Input = styled.input`
+interface InputProps {
+	$hide: boolean;
+}
+
+export const Input = styled.input<InputProps>`
 	border-width: 1px;
 	border-radius: 20px;
 	height: 37px;
@@ -16,6 +20,10 @@ export const Input = styled.input`
 	color: black;
 	padding-right: 42px;
 
+	${props => props.$hide && css`
+		display: none;
+	`}
+
 	&:focus {
 		border-color: ${MAIN_COLOR};
 		box-shadow: 0 0 5px ${SHADOW_COLOR};
@@ -23,7 +31,7 @@ export const Input = styled.input`
 	}
 `;
 
-export const InputWrapper = styled.div`
+export const InputWrapper = styled.div<InputProps>`
 	position: relative;
 	flex-grow: 1;
 	&:before {
@@ -35,6 +43,10 @@ export const InputWrapper = styled.div`
 		width: 50px;
 		bottom: 4px;
 		left: -3px;
+
+		${props => props.$hide && css`
+			display: none;
+		`}
 	}
 `;
 

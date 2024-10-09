@@ -1,13 +1,22 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, FC } from 'react';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { PaginationHook, usePaginationFilter } from 'shared/lib/pagination';
 import { InputSearch } from 'shared/ui/inputSearch';
 
-export const Search = () => {
-	const { fetchDataWithDispatch, filters } = usePaginationFilter() as PaginationHook;
+interface SearchProps {
+	hide?: boolean
+}
+
+export const Search: FC<SearchProps> = ({
+	hide = false,
+}) => {
+	const paginationFilter = usePaginationFilter() as PaginationHook;
 	const debounceSearch = useDebounceCallback((search) => {
-		const paramsObj = {...filters, search, page: 1};
-		fetchDataWithDispatch(paramsObj);
+		if (paginationFilter) {
+			const { fetchDataWithDispatch, filters } = paginationFilter;
+			const paramsObj = {...filters, search, page: 1};
+			fetchDataWithDispatch(paramsObj);
+		}
 	}, 300);
 
 	const handleSearch = (event: ChangeEvent<HTMLInputElement>) => {
@@ -17,7 +26,10 @@ export const Search = () => {
 
 	return (
 		<>
-			<InputSearch onChange={handleSearch} />
+			<InputSearch 
+				onChange={handleSearch}
+				hide={hide}
+			/>
 		</>
 	);
 };

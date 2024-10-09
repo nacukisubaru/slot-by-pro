@@ -79,9 +79,9 @@ export const Header = () => {
 					/>
 				</Menu>
 			</Column>
-			{pathname !== '/' && (
-				<Search />
-			)}
+			
+			<Search hide={pathname === '/'} />
+			
 			<Column>
 				<ButtonWithLoader
 					onClick={toBooking}
