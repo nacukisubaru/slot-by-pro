@@ -73,7 +73,7 @@ export const getOrdersByTable = createAsyncThunk<OrdersResponce, Filter>(
 			import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES &&
 			params.dt_start__gte
 		) {
-			const response = { results: ordersByDate[params.dt_start__gte] };
+			const response = { results: orders };
 			return response;
 		}
 
