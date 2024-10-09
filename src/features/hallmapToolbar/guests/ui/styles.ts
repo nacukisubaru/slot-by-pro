@@ -17,7 +17,6 @@ export const MarginBottom = styled.div`
 	padding: 8px;
 	border-bottom: 1px solid #ccc;
 	border-radius: 24px;
-	width: fit-content;
 	margin: 0 auto;
 	margin-bottom: 16px;
 `;
