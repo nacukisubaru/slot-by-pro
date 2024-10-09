@@ -42,11 +42,10 @@ export const useCanvasGame = ({
 	});
 
 	useEffect(() => {
-		if (!loadedTable) {
+		if (!loadedTable && mode === MODES.STATIC) {
 			game?.deselect();
 		}
-		// eslint-disable-next-line
-	}, [loadedTable]);
+	}, [loadedTable, mode, game]);
 
 	const createGame = useCallback(
 		(stage: Stage, tables: HallmapTable[]) => {
