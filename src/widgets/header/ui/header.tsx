@@ -27,6 +27,7 @@ import {
 import { resetPersonDetail } from 'entities/person';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { selectTimeslots } from 'entities/toolbar/timeslots';
+import { useLocation } from 'react-router-dom';
 
 const ButtonWithLoader = withAsyncActionFeedback(ButtonContained, false, true);
 
@@ -35,6 +36,7 @@ export const Header = () => {
 	const dispatch = useAppDispatch();
 	const orders = useAppSelector(selectWaitingOrders);
 	const timeslots = useAppSelector(selectTimeslots);
+	const { pathname } = useLocation();
 
 	const toBooking = async () => {
 		await dispatch(resetBookingData());
@@ -48,7 +50,6 @@ export const Header = () => {
 			<Column>
 				<Logo />
 			</Column>
-
 			<Column>
 				<Menu>
 					<MenuItem
@@ -78,7 +79,9 @@ export const Header = () => {
 					/>
 				</Menu>
 			</Column>
-			<Search />
+			{pathname !== '/' && (
+				<Search />
+			)}
 			<Column>
 				<ButtonWithLoader
 					onClick={toBooking}

@@ -31,6 +31,7 @@ export interface Filter {
 	page?: number;
 	is_confirmed?: boolean[] | boolean;
 	ordering?: SortBy;
+	search?: string;
 	[key: string]: any;
 }
 
