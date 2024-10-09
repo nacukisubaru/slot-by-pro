@@ -12,11 +12,9 @@ export const TabCounter = styled.div<{ $left?: string }>`
 
 export const MarginBottom = styled.div`
 	top: 0;
-	background-color: white;
 	z-index: 1;
 	padding: 8px;
-	border-bottom: 1px solid #ccc;
 	border-radius: 24px;
 	margin: 0 auto;
-	margin-bottom: 16px;
+	margin-bottom: 8px;
 `;

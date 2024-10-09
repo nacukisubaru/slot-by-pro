@@ -42,10 +42,10 @@ export const useCanvasGame = ({
 	});
 
 	useEffect(() => {
-		console.log('loadedTableloadedTable', loadedTable);
 		if (!loadedTable) {
 			game?.deselect();
 		}
+		// eslint-disable-next-line
 	}, [loadedTable]);
 
 	const createGame = useCallback(

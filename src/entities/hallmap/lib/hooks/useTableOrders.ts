@@ -5,7 +5,7 @@ import {
 	selectLoadedTable,
 	setLoadedTable,
 } from 'entities/orders';
-import { selectGuestsTab, setSelectedGuestsTab } from 'entities/toolbar/guests';
+import { setSelectedGuestsTab } from 'entities/toolbar/guests';
 import { useCallback, useEffect } from 'react';
 import { Table } from 'shared/lib/core';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -33,7 +33,6 @@ export const useTableOrders = () => {
 	);
 
 	const clearTableOrders = useCallback(() => {
-		console.log('cleaar all');
 		dispatch(clearLoadedTable());
 	}, [dispatch]);
 
