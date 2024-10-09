@@ -235,7 +235,7 @@ export const toBook = createAsyncThunk<
 	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
 		return true;
 	}
-	const cryptoKey = params.idempotencyKey || 'asdas';
+	const cryptoKey = params.idempotencyKey || crypto.randomUUID();
 	delete params.idempotencyKey;
 	return await thunkAxiosRequest({
 		method: 'post',
@@ -255,7 +255,7 @@ export const editBooking = createAsyncThunk<
 		return true;
 	}
 
-	const cryptoKey = params.idempotencyKey || 'asdas';
+	const cryptoKey = params.idempotencyKey || crypto.randomUUID();
 	delete params.idempotencyKey;
 
 	return await thunkAxiosRequest({
