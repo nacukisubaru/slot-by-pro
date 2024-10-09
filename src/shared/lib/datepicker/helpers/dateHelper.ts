@@ -1,4 +1,4 @@
-import { format } from 'date-fns';
+import { format, isToday, isTomorrow } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import { TDay, TDaysRange } from 'shared/types';
 import { DateTime } from 'luxon';
@@ -60,4 +60,18 @@ export const getDateRangeFromToday = (utc: boolean = false) => {
 	}
 
 	return [today, dayAfterTomorrow];
+};
+
+export const formatDateToRelativeDate = (isoString: string) => {
+	const date = new Date(isoString);
+
+	if (isToday(date)) {
+		return 'Сегодня';
+	}
+
+	if (isTomorrow(date)) {
+		return 'Завтра';
+	}
+
+	return formatWithLocale(date, 'dd MMMM yyyy');
 };

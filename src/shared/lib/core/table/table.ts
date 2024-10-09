@@ -33,6 +33,7 @@ export class Table {
 	isSelected = false;
 	canSelect = true;
 	id = 0;
+	name: string = '';
 
 	zoneHighlight: Rect | undefined;
 	element: any;
@@ -52,7 +53,7 @@ export class Table {
 		this.controlsRef = controlsRef;
 		this.validate();
 		this.init();
-		this.initId();
+		this.initProperties();
 		this.initImageStatus();
 		this.updatePositionImageStatus(this.options.form);
 		this.setStatus(this.options.status);
@@ -124,8 +125,9 @@ export class Table {
 		}
 	}
 
-	private initId() {
+	private initProperties() {
 		this.id = this.options.id || this.shape._id;
+		this.name = this.options.name;
 	}
 
 	private init() {

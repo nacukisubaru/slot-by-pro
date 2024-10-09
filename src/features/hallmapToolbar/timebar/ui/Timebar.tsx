@@ -145,6 +145,8 @@ export const Timebar: FC = () => {
 		[slots, getOrderByDate],
 	);
 
+	// TODO fix timebar
+
 	useEffect(() => {
 		if (selectedTimeslot && timebarInit.current) {
 			setSelectedSlot(selectedTimeslot);

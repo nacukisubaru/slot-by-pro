@@ -13,6 +13,7 @@ export {
 	editBooking,
 	toBook,
 	getOrdersByFilter,
+	getOrdersByTable,
 	getWaitingOrders,
 	toWaitingList,
 	toEndVisitOrder,
@@ -47,6 +48,8 @@ export {
 	selectOrdersByPersonLoader,
 	selectOrderForBooking,
 	selectOrderEditData,
+	selectOrdersByTable,
+	selectSelectedTable,
 } from './model/selectors';
 export { ordersReducer, resetOrderVisit } from './model/ordersSlice';
 
@@ -69,6 +72,8 @@ export {
 	resetBookingPerson,
 	deselectOrderId,
 	updateByPass,
+	clearOrderByTable,
+	setSelectedTable,
 } from './model/ordersSlice';
 
 // ui
@@ -91,6 +96,7 @@ export { OrderPersonInfoContent } from './ui/InfoPanel/components/PersonInfo/Ord
 export type {
 	Filter,
 	Order,
+	OrderDayGroup,
 	Appointment,
 	Status,
 	OrdersByDateTimeParams,
@@ -103,4 +109,7 @@ export { statusesMap } from './lib/helpers/data/map';
 export { useOrderFilter } from './lib/hooks/filter/useOrderFilter';
 
 //helpers
-export { groupOrdersByDate } from './lib/helpers/manage/manageOrderState';
+export {
+	groupOrdersByDate,
+	groupOrdersByDay,
+} from './lib/helpers/manage/manageOrderState';

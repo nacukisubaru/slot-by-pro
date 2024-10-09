@@ -66,6 +66,28 @@ export const getOrdersByVisit = createAsyncThunk<
 	});
 });
 
+export const getOrdersByTable = createAsyncThunk<OrdersResponce, Filter>(
+	'getOrdersByTable',
+	async (params, { rejectWithValue }) => {
+		if (
+			import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES &&
+			params.dt_start__gte
+		) {
+			const response = { results: ordersByDate[params.dt_start__gte] };
+			return response;
+		}
+
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders`,
+			params,
+			rejectWithValue,
+		});
+	},
+	{
+		getPendingMeta: params => params,
+	},
+);
+
 export const getOrdersDelayed = createAsyncThunk<
 	Order[],
 	unknown,

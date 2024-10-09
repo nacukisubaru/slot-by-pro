@@ -3,6 +3,7 @@ export {
 	formatWithLocale,
 	JSDateFromISO,
 	getDateRangeFromToday,
+	formatDateToRelativeDate,
 } from './helpers/dateHelper';
 export { useDatePicker } from './hooks/datePicker/useDatePicker';
 export { useOutsideClickClose } from './hooks/outsideClick/useOutsideClickClose';

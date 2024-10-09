@@ -1,5 +1,6 @@
-import { Order } from 'entities/orders';
+import { Order, OrderDayGroup } from 'entities/orders';
 import { ReactNode } from 'react';
+import { CustomError } from 'shared/api';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 
 export interface GuestVisit {
@@ -20,8 +21,19 @@ export interface GuestsPanelProps {
 	children: ReactNode;
 }
 
-export interface GuestsCardsListProps extends WithPreloaderHOC {
+export interface GuestsCardsListProps {
 	orders: Order[];
 	buttonCallback?: (value: any) => void;
 	select?: (selectedId: number) => void;
+}
+
+export interface GuestsProps extends WithPreloaderHOC {
+	select?: (selectedId: number) => void;
+	error: CustomError | null;
+	isLoading: boolean;
+}
+
+export interface GroupedGuestsCardsListProps {
+	select?: (selectedId: number) => void;
+	orderGroups: OrderDayGroup[];
 }

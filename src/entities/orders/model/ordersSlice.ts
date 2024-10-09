@@ -8,15 +8,17 @@ import {
 	getWaitingOrders,
 	getOrdersByPerson,
 	getOrderVisit,
+	getOrdersByTable,
 } from './ordersThunk';
 import { Order, OrdersResponce, OrdersState } from './types';
-import { groupOrdersByDate } from 'entities/orders';
+import { groupOrdersByDate, groupOrdersByDay } from 'entities/orders';
 import { CustomError } from 'shared/api';
 
 const initialState: OrdersState = {
 	orders: [],
 	waitingOrders: [],
 	ordersGroups: [],
+	ordersByTable: [],
 	orderDetail: null,
 	orderVisit: null,
 	ordersDelayed: [],
@@ -57,8 +59,10 @@ const initialState: OrdersState = {
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
 	selectedOrderId: 0,
+	selectedTable: null,
 	loading: true,
 	loadingOrderGroups: true,
+	loadingOrdersByTable: true,
 	loadingDetail: true,
 	loadingWaitingOrders: true,
 	loadingOrderVisit: true,
@@ -192,6 +196,16 @@ export const ordersSlice = createSlice({
 		resetOrderVisit: state => {
 			state.orderVisit = null;
 		},
+		setSelectedTable: (
+			state,
+			action: PayloadAction<{ tableName: string }>,
+		) => {
+			state.selectedTable = action.payload.tableName;
+		},
+		clearOrderByTable: state => {
+			state.ordersByTable = [];
+			state.selectedTable = null;
+		},
 	},
 	extraReducers: builder => {
 		builder
@@ -241,6 +255,33 @@ export const ordersSlice = createSlice({
 
 			.addCase(getOrdersByFilter.rejected, (state, action) => {
 				state.loadingOrderGroups = false;
+				state.error = action.payload as CustomError;
+			})
+
+			.addCase(getOrdersByTable.pending, state => {
+				state.loading = true;
+				state.ordersByTable = [];
+				state.loadingOrdersByTable = true;
+			})
+			.addCase(getOrdersByTable.fulfilled, (state, action) => {
+				state.loading = false;
+				state.loadingOrdersByTable = false;
+				const results = action.payload.results;
+
+				if (!results.length) {
+					state.ordersByTable = [];
+				}
+
+				const groupedOrders = groupOrdersByDay(results);
+
+				state.ordersByTable = groupedOrders;
+
+				state.error = null;
+			})
+
+			.addCase(getOrdersByTable.rejected, (state, action) => {
+				state.loading = false;
+				state.loadingOrdersByTable = false;
 				state.error = action.payload as CustomError;
 			})
 
@@ -401,4 +442,6 @@ export const {
 	deselectOrderId,
 	updateByPass,
 	resetOrderVisit,
+	clearOrderByTable,
+	setSelectedTable,
 } = ordersSlice.actions;

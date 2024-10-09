@@ -2,9 +2,6 @@ import {
 	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
-	selectOrders,
-	selectOrdersByVisit,
-	selectOrdersDelayed,
 	selectOrdersError,
 	selectOrdersLoader,
 	selectQuanOrdersByStatus,
@@ -13,12 +10,10 @@ import {
 } from 'entities/orders';
 import {
 	GuestsPanel,
-	GuestsCardsList,
 	selectGuestsTab,
 	setSelectedGuestsTab,
 	TGuestsTab,
 } from 'entities/toolbar/guests';
-import { Timebar } from 'features/hallmapToolbar/timebar';
 import { useEffect, useRef, useState } from 'react';
 import { FULL_SLOT, MAIN_COLOR } from 'shared/consts/styleValues';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -28,13 +23,15 @@ import { Tab, TabPanel, Tabs } from 'shared/ui/tabs';
 import { TabContainer, TabCounter } from './styles';
 import { withPreloader } from 'shared/ui/spinner';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
+import { GuestsWaiting } from './tabs/GuestsWaiting';
+import { GuestsDelayed } from './tabs/GuestsDelayed';
+import { GuestsVisited } from './tabs/GuestsVisited';
 
-const GuestsCardsListWithPreloader = withPreloader(GuestsCardsList);
+export const GuestsWaitingWithPreloader = withPreloader(GuestsWaiting);
+export const GuestsDelayedWithPreloader = withPreloader(GuestsDelayed);
+export const GuestsVisitedWithPreloader = withPreloader(GuestsVisited);
 
 export const Guests = () => {
-	const orders = useAppSelector(selectOrders);
-	const ordersDelayed = useAppSelector(selectOrdersDelayed);
-	const ordersByVisit = useAppSelector(selectOrdersByVisit);
 	const currentTab = useAppSelector(selectGuestsTab);
 	const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
 	const quanOrders = useAppSelector(selectQuanOrdersDelayed);
@@ -134,8 +131,7 @@ export const Guests = () => {
 					</Tabs>
 
 					<TabPanel value="Опаздывают" state={currentTab}>
-						<GuestsCardsListWithPreloader
-							orders={ordersDelayed}
+						<GuestsDelayedWithPreloader
 							select={select}
 							isLoading={isLoading}
 							error={error}
@@ -143,9 +139,7 @@ export const Guests = () => {
 					</TabPanel>
 
 					<TabPanel value="Ожидание" state={currentTab}>
-						<Timebar />
-						<GuestsCardsListWithPreloader
-							orders={orders}
+						<GuestsWaitingWithPreloader
 							select={select}
 							isLoading={isLoading}
 							error={error}
@@ -153,8 +147,7 @@ export const Guests = () => {
 					</TabPanel>
 
 					<TabPanel value="Зал" state={currentTab}>
-						<GuestsCardsListWithPreloader
-							orders={ordersByVisit}
+						<GuestsVisitedWithPreloader
 							select={select}
 							isLoading={isLoading}
 							error={error}
