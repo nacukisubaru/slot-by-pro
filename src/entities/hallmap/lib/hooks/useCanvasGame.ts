@@ -32,13 +32,21 @@ export const useCanvasGame = ({
 	const { setResourcesByOrder, getResourcesIdsFormOrder } =
 		useOrderResources(order);
 
-	const { fetchTableOrders, clearTableOrders } = useTableOrders();
+	const { fetchTableOrders, clearTableOrders, loadedTable } =
+		useTableOrders();
 
 	useUpdateHallmapTables({
 		game,
 		order,
 		mode,
 	});
+
+	useEffect(() => {
+		console.log('loadedTableloadedTable', loadedTable);
+		if (!loadedTable) {
+			game?.deselect();
+		}
+	}, [loadedTable]);
 
 	const createGame = useCallback(
 		(stage: Stage, tables: HallmapTable[]) => {
@@ -78,19 +86,18 @@ export const useCanvasGame = ({
 			if (mode === MODES.STATIC) {
 				stage.on('click', event => {
 					if (event.target instanceof Stage) {
-						game.deselect();
 						clearTableOrders();
 					}
 				});
 
 				game.onClickTable = (table: Table) => {
 					if (table.isSelected) {
-						table.deselect();
+						clearTableOrders();
 
 						return;
 					}
 
-					game.deselect();
+					game?.deselect();
 					clearTableOrders();
 					table.select();
 					fetchTableOrders(table);

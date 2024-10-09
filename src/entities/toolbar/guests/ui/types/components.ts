@@ -21,18 +21,18 @@ export interface GuestsPanelProps {
 	children: ReactNode;
 }
 
-export interface GuestsCardsListProps {
+export interface GuestsCardsListProps extends WithPreloaderHOC {
 	orders: Order[];
 	select?: (selectedId: number) => void;
 }
 
-export interface GuestsTabProps extends WithPreloaderHOC {
+export interface GuestsTabProps {
 	select?: (selectedId: number) => void;
 	error: CustomError | null;
 	isLoading: boolean;
 }
 
-export interface GroupedGuestsCardsListProps {
+export interface GroupedGuestsCardsListProps extends WithPreloaderHOC {
 	select?: (selectedId: number) => void;
 	orderGroups: OrderGroupByDay[];
 }

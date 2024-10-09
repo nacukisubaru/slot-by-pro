@@ -18,6 +18,7 @@ import { getResourcesState } from 'entities/hallmap';
 import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
 import { selectGuestsTab } from 'entities/toolbar/guests';
+import { clearLoadedTable } from 'entities/orders';
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
@@ -50,6 +51,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	}, [isComponentInit, changeDayCallback]);
 
 	const openSlotsList = (timeslot: TimeslotsMap) => {
+		dispatch(clearLoadedTable());
 		const hours = timeslot[0];
 		const timeslotItem: TimeslotMapItem[] = timeslot[1];
 		if (!timeslotItem[0].is_open) {

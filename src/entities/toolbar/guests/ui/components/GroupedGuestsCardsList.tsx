@@ -1,12 +1,13 @@
 import { OrderDateHeader } from 'features/orders/ordersTableList/ui/headers/orderDateHeader/orderDateHeader';
 import { GuestsCard } from './GuestCard';
-import { FC } from 'react';
+import { FC, Fragment } from 'react';
 import { GroupedGuestsCardsListProps } from '../types/components';
 import { GuestCardContainer } from '../styles/card';
 import { Flex } from 'shared/ui/flex';
 import { Typography } from 'shared/ui/typography';
+import { withPreloader } from 'shared/ui/spinner';
 
-export const GroupedGuestsCardsList: FC<GroupedGuestsCardsListProps> = ({
+const GroupedGuestsCardsListComponent: FC<GroupedGuestsCardsListProps> = ({
 	select,
 	orderGroups,
 }) => {
@@ -15,7 +16,7 @@ export const GroupedGuestsCardsList: FC<GroupedGuestsCardsListProps> = ({
 			{orderGroups.length ? (
 				orderGroups.map(orderGroup => {
 					return (
-						<>
+						<Fragment key={orderGroup.date}>
 							<OrderDateHeader date={orderGroup.date} />
 							{orderGroup.orders.map(order => {
 								return (
@@ -36,7 +37,7 @@ export const GroupedGuestsCardsList: FC<GroupedGuestsCardsListProps> = ({
 									/>
 								);
 							})}
-						</>
+						</Fragment>
 					);
 				})
 			) : (
@@ -47,3 +48,7 @@ export const GroupedGuestsCardsList: FC<GroupedGuestsCardsListProps> = ({
 		</GuestCardContainer>
 	);
 };
+
+export const GroupedGuestsCardsList = withPreloader(
+	GroupedGuestsCardsListComponent,
+);

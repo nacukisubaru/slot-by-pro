@@ -22,7 +22,7 @@ export const useBookingState = () => {
 	const { currentActive } = useBookingSlots();
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const [isDisabledBooking, setDisableBooking] = useState(false);
-	const idempotencyKey = useRef(crypto.randomUUID());
+	const idempotencyKey = useRef('asdas');
 	const [isNewBooking, setIsNewBooking] = useState(true);
 	const dispatch = useAppDispatch();
 	const order = useAppSelector(selectOrderDetail);
@@ -32,7 +32,7 @@ export const useBookingState = () => {
 	useEffect(() => {
 		if (isConflict || !currentActive || !selectedResources.length) {
 			setDisableBooking(true);
-			idempotencyKey.current = crypto.randomUUID();
+			idempotencyKey.current = 'asdas';
 		} else {
 			setDisableBooking(false);
 		}

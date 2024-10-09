@@ -4,8 +4,9 @@ import { GuestsCard } from './GuestCard';
 import { GuestsCardsListProps } from '../types/components';
 import { Typography } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
+import { withPreloader } from 'shared/ui/spinner';
 
-export const GuestsCardsList: FC<GuestsCardsListProps> = ({
+const GuestsCardsListComponent: FC<GuestsCardsListProps> = ({
 	orders,
 	select,
 }) => {
@@ -38,3 +39,5 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 		</GuestCardContainer>
 	);
 };
+
+export const GuestsCardsList = withPreloader(GuestsCardsListComponent);

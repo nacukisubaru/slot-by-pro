@@ -19,7 +19,7 @@ import {
 } from 'shared/lib/time';
 import { TSwitchTimeFunction } from '../types';
 import { selectGuestsTab } from 'entities/toolbar/guests';
-import { getOrdersByDateTime } from 'entities/orders';
+import { clearLoadedTable, getOrdersByDateTime } from 'entities/orders';
 
 export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	const dispatch = useAppDispatch();
@@ -76,6 +76,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	}, [timeslots]);
 
 	const setCurrentTime = async () => {
+		dispatch(clearLoadedTable());
 		if (timeslots.length) {
 			if (formattedTime) {
 				const hours = formattedTime.hours;

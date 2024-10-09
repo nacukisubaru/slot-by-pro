@@ -195,7 +195,7 @@ export const ordersSlice = createSlice({
 		resetOrderVisit: state => {
 			state.orderVisit = null;
 		},
-		setSelectedTable: (
+		setLoadedTable: (
 			state,
 			action: PayloadAction<{ tableName: string }>,
 		) => {
@@ -211,6 +211,8 @@ export const ordersSlice = createSlice({
 			.addCase(getOrdersByDateTime.pending, state => {
 				state.loading = true;
 				state.orders = [];
+				state.loadedTable = null;
+				state.ordersByTable = [];
 			})
 			.addCase(
 				getOrdersByDateTime.fulfilled,
@@ -311,6 +313,8 @@ export const ordersSlice = createSlice({
 			.addCase(getOrdersByVisit.pending, state => {
 				state.loading = true;
 				state.orders = [];
+				state.loadedTable = null;
+				state.ordersByTable = [];
 			})
 			.addCase(
 				getOrdersByVisit.fulfilled,
@@ -330,6 +334,8 @@ export const ordersSlice = createSlice({
 			.addCase(getOrdersDelayed.pending, state => {
 				state.loading = true;
 				state.ordersDelayed = [];
+				state.loadedTable = null;
+				state.ordersByTable = [];
 			})
 			.addCase(
 				getOrdersDelayed.fulfilled,
@@ -439,5 +445,5 @@ export const {
 	updateByPass,
 	resetOrderVisit,
 	clearLoadedTable,
-	setSelectedTable,
+	setLoadedTable,
 } = ordersSlice.actions;

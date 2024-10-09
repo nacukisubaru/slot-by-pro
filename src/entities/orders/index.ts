@@ -73,7 +73,7 @@ export {
 	deselectOrderId,
 	updateByPass,
 	clearLoadedTable,
-	setSelectedTable,
+	setLoadedTable,
 } from './model/ordersSlice';
 
 // ui

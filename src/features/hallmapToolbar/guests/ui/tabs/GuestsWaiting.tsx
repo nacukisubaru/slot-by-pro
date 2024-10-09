@@ -7,14 +7,18 @@ import {
 	selectLoadedTable,
 } from 'entities/orders';
 import { useAppSelector } from 'shared/lib/store';
+import { Typography } from 'shared/ui/typography';
+import { MarginBottom } from '../styles';
 import {
 	GroupedGuestsCardsList,
 	GuestsCardsList,
 } from 'entities/toolbar/guests';
-import { Typography } from 'shared/ui/typography';
-import { MarginBottom } from '../styles';
 
-export const GuestsWaiting: FC<GuestsTabProps> = ({ select }) => {
+export const GuestsWaiting: FC<GuestsTabProps> = ({
+	select,
+	isLoading,
+	error,
+}) => {
 	const orders = useAppSelector(selectOrders);
 	const ordersByTable = useAppSelector(selectOrdersByTable);
 	const loadedTable = useAppSelector(selectLoadedTable);
@@ -30,6 +34,8 @@ export const GuestsWaiting: FC<GuestsTabProps> = ({ select }) => {
 				<GroupedGuestsCardsList
 					orderGroups={ordersByTable}
 					select={select}
+					isLoading={isLoading}
+					error={error}
 				/>
 			</>
 		);
@@ -38,7 +44,12 @@ export const GuestsWaiting: FC<GuestsTabProps> = ({ select }) => {
 	return (
 		<>
 			<Timebar />
-			<GuestsCardsList orders={orders} select={select} />
+			<GuestsCardsList
+				orders={orders}
+				select={select}
+				isLoading={isLoading}
+				error={error}
+			/>
 		</>
 	);
 };

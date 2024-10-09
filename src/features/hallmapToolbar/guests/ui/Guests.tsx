@@ -21,15 +21,10 @@ import { SmallCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 import { Flex } from 'shared/ui/flex';
 import { Tab, TabPanel, Tabs } from 'shared/ui/tabs';
 import { TabContainer, TabCounter } from './styles';
-import { withPreloader } from 'shared/ui/spinner';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { GuestsWaiting } from './tabs/GuestsWaiting';
 import { GuestsDelayed } from './tabs/GuestsDelayed';
 import { GuestsVisited } from './tabs/GuestsVisited';
-
-export const GuestsWaitingWithPreloader = withPreloader(GuestsWaiting);
-export const GuestsDelayedWithPreloader = withPreloader(GuestsDelayed);
-export const GuestsVisitedWithPreloader = withPreloader(GuestsVisited);
 
 export const Guests = () => {
 	const currentTab = useAppSelector(selectGuestsTab);
@@ -131,7 +126,7 @@ export const Guests = () => {
 					</Tabs>
 
 					<TabPanel value="Опаздывают" state={currentTab}>
-						<GuestsDelayedWithPreloader
+						<GuestsDelayed
 							select={select}
 							isLoading={isLoading}
 							error={error}
@@ -139,7 +134,7 @@ export const Guests = () => {
 					</TabPanel>
 
 					<TabPanel value="Ожидание" state={currentTab}>
-						<GuestsWaitingWithPreloader
+						<GuestsWaiting
 							select={select}
 							isLoading={isLoading}
 							error={error}
@@ -147,7 +142,7 @@ export const Guests = () => {
 					</TabPanel>
 
 					<TabPanel value="Зал" state={currentTab}>
-						<GuestsVisitedWithPreloader
+						<GuestsVisited
 							select={select}
 							isLoading={isLoading}
 							error={error}
