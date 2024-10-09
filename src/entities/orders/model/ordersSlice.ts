@@ -59,10 +59,9 @@ const initialState: OrdersState = {
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
 	selectedOrderId: 0,
-	selectedTable: null,
+	loadedTable: null,
 	loading: true,
 	loadingOrderGroups: true,
-	loadingOrdersByTable: true,
 	loadingDetail: true,
 	loadingWaitingOrders: true,
 	loadingOrderVisit: true,
@@ -200,11 +199,11 @@ export const ordersSlice = createSlice({
 			state,
 			action: PayloadAction<{ tableName: string }>,
 		) => {
-			state.selectedTable = action.payload.tableName;
+			state.loadedTable = action.payload.tableName;
 		},
-		clearOrderByTable: state => {
+		clearLoadedTable: state => {
 			state.ordersByTable = [];
-			state.selectedTable = null;
+			state.loadedTable = null;
 		},
 	},
 	extraReducers: builder => {
@@ -261,11 +260,9 @@ export const ordersSlice = createSlice({
 			.addCase(getOrdersByTable.pending, state => {
 				state.loading = true;
 				state.ordersByTable = [];
-				state.loadingOrdersByTable = true;
 			})
 			.addCase(getOrdersByTable.fulfilled, (state, action) => {
 				state.loading = false;
-				state.loadingOrdersByTable = false;
 				const results = action.payload.results;
 
 				if (!results.length) {
@@ -281,7 +278,6 @@ export const ordersSlice = createSlice({
 
 			.addCase(getOrdersByTable.rejected, (state, action) => {
 				state.loading = false;
-				state.loadingOrdersByTable = false;
 				state.error = action.payload as CustomError;
 			})
 
@@ -442,6 +438,6 @@ export const {
 	deselectOrderId,
 	updateByPass,
 	resetOrderVisit,
-	clearOrderByTable,
+	clearLoadedTable,
 	setSelectedTable,
 } = ordersSlice.actions;

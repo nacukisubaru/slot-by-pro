@@ -56,7 +56,7 @@ export interface OrderGroup {
 	}[];
 }
 
-export interface OrderDayGroup {
+export interface OrderGroupByDay {
 	date: string;
 	orders: Order[];
 }
@@ -65,7 +65,7 @@ export interface OrdersState {
 	orders: Order[];
 	waitingOrders: Order[];
 	ordersGroups: OrderGroup[];
-	ordersByTable: OrderDayGroup[];
+	ordersByTable: OrderGroupByDay[];
 	orderDetail: Order | null;
 	ordersDelayed: Order[];
 	ordersByVisit: Order[];
@@ -76,14 +76,13 @@ export interface OrdersState {
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
 	selectedOrderId: number;
-	selectedTable: string | null;
+	loadedTable: string | null;
 	loading: boolean;
 	loadingDetail: boolean;
 	loadingOrderGroups: boolean;
 	loadingWaitingOrders: boolean;
 	loadingOrderVisit: boolean;
 	loadingOrdersByPerson: boolean;
-	loadingOrdersByTable: boolean;
 	errorOrdersByPerson: CustomError | null;
 	error: CustomError | null;
 }

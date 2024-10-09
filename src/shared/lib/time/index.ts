@@ -12,4 +12,5 @@ export {
 	getDiffBetweenDates,
 	formatTime,
 	setTimeToDateObject,
+	formatDateToRelativeDate,
 } from './timeHelper';

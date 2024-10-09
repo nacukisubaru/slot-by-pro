@@ -1,10 +1,11 @@
-import { isToday, isTomorrow } from 'date-fns';
-import { Order, OrderDayGroup, OrderGroup } from 'entities/orders/model/types';
+import { Order, OrderGroup } from 'entities/orders/model/types';
+import { formatWithLocale } from 'shared/lib/datepicker';
 import {
+	extractDate,
 	formatDateToRelativeDate,
-	formatWithLocale,
-} from 'shared/lib/datepicker';
-import { extractDate, formatTime, FormatTimeObject } from 'shared/lib/time';
+	formatTime,
+	FormatTimeObject,
+} from 'shared/lib/time';
 
 export const groupOrdersByDate = (
 	ordersList: Order[],

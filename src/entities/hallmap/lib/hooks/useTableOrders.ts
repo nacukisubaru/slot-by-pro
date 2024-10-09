@@ -1,6 +1,6 @@
 import { addDays } from 'date-fns';
 import {
-	clearOrderByTable,
+	clearLoadedTable,
 	getOrdersByTable,
 	setSelectedTable,
 } from 'entities/orders';
@@ -30,16 +30,9 @@ export const useTableOrders = () => {
 		[dispatch],
 	);
 
-	const selectTable = useCallback(
-		(tableName: string) => {
-			dispatch(setSelectedTable({ tableName }));
-		},
-		[dispatch],
-	);
-
 	const clearTableOrders = useCallback(() => {
-		dispatch(clearOrderByTable());
+		dispatch(clearLoadedTable());
 	}, [dispatch]);
 
-	return { fetchTableOrders, selectTable, clearTableOrders };
+	return { fetchTableOrders, clearTableOrders };
 };

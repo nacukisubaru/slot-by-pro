@@ -21,9 +21,9 @@ export const selectOrdersByTable = createSelector(
 	(state: OrdersState) => state.ordersByTable,
 );
 
-export const selectSelectedTable = createSelector(
+export const selectLoadedTable = createSelector(
 	selectBase,
-	(state: OrdersState) => state.selectedTable,
+	(state: OrdersState) => state.loadedTable,
 );
 
 export const selectQuanOrdersByStatus = createSelector(

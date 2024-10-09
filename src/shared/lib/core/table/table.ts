@@ -53,7 +53,7 @@ export class Table {
 		this.controlsRef = controlsRef;
 		this.validate();
 		this.init();
-		this.initProperties();
+		this.initOptionProperties();
 		this.initImageStatus();
 		this.updatePositionImageStatus(this.options.form);
 		this.setStatus(this.options.status);
@@ -125,7 +125,7 @@ export class Table {
 		}
 	}
 
-	private initProperties() {
+	private initOptionProperties() {
 		this.id = this.options.id || this.shape._id;
 		this.name = this.options.name;
 	}

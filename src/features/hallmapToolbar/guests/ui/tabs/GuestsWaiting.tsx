@@ -1,10 +1,10 @@
 import { Timebar } from 'features/hallmapToolbar/timebar';
 import { FC } from 'react';
-import { GuestsProps } from 'entities/toolbar/guests/ui/types/components';
+import { GuestsTabProps } from 'entities/toolbar/guests/ui/types/components';
 import {
 	selectOrders,
 	selectOrdersByTable,
-	selectSelectedTable,
+	selectLoadedTable,
 } from 'entities/orders';
 import { useAppSelector } from 'shared/lib/store';
 import {
@@ -14,17 +14,17 @@ import {
 import { Typography } from 'shared/ui/typography';
 import { MarginBottom } from '../styles';
 
-export const GuestsWaiting: FC<GuestsProps> = ({ select }) => {
+export const GuestsWaiting: FC<GuestsTabProps> = ({ select }) => {
 	const orders = useAppSelector(selectOrders);
 	const ordersByTable = useAppSelector(selectOrdersByTable);
-	const selectedTable = useAppSelector(selectSelectedTable);
+	const loadedTable = useAppSelector(selectLoadedTable);
 
-	if (selectedTable) {
+	if (loadedTable) {
 		return (
 			<>
 				<MarginBottom>
 					<Typography textAlignCenter mode="large" isBold>
-						Стол №{selectedTable}
+						Стол №{loadedTable}
 					</Typography>
 				</MarginBottom>
 				<GroupedGuestsCardsList

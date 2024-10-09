@@ -49,7 +49,7 @@ export {
 	selectOrderForBooking,
 	selectOrderEditData,
 	selectOrdersByTable,
-	selectSelectedTable,
+	selectLoadedTable,
 } from './model/selectors';
 export { ordersReducer, resetOrderVisit } from './model/ordersSlice';
 
@@ -72,7 +72,7 @@ export {
 	resetBookingPerson,
 	deselectOrderId,
 	updateByPass,
-	clearOrderByTable,
+	clearLoadedTable,
 	setSelectedTable,
 } from './model/ordersSlice';
 
@@ -96,7 +96,7 @@ export { OrderPersonInfoContent } from './ui/InfoPanel/components/PersonInfo/Ord
 export type {
 	Filter,
 	Order,
-	OrderDayGroup,
+	OrderGroupByDay,
 	Appointment,
 	Status,
 	OrdersByDateTimeParams,
