@@ -32,6 +32,8 @@ export const useBookingClientForm = () => {
 		formState: { errors },
 	} = useClientForm().formMethods;
 
+	const { activeBookingBtn } = useClientForm();
+
 	const registerWithMask = useHookFormMask(register);
 	const dispatch = useAppDispatch();
 
@@ -77,6 +79,7 @@ export const useBookingClientForm = () => {
 		if (search) {
 			debouncedDispatch(search);
 		}
+		activeBookingBtn();
 	};
 
 	useEffect(() => {
@@ -102,6 +105,7 @@ export const useBookingClientForm = () => {
 		const name = event.target.value;
 		field.onChange(event);
 		dispatch(updateBookingPersonName({ name }));
+		activeBookingBtn();
 	};
 
 	const changeNotes = (
@@ -111,11 +115,13 @@ export const useBookingClientForm = () => {
 		const notes = event.target.value;
 		field.onChange(event);
 		dispatch(updateBookingPersonNotes({ notes }));
+		activeBookingBtn();
 	};
 
 	const selectTags = (values: MultiValue<Option>) => {
 		const tags = values.map(val => val.label);
 		dispatch(updateBookingPersonTags({ tags }));
+		activeBookingBtn();
 	};
 
 	useEffect(() => {

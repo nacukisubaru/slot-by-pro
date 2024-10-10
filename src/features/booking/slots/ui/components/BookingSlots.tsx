@@ -7,16 +7,33 @@ import {
 	selectBookingSlotsError,
 	selectBookingSlotsLoader,
 } from 'entities/toolbar/timeslots';
+import { useEffect, useState } from 'react';
 
 const SlotsListEnchanced = withPreloader(BookingSlotsList);
 export const BookingSlots = () => {
 	const isLoading = useAppSelector(selectBookingSlotsLoader);
 	const error = useAppSelector(selectBookingSlotsError);
 
+	const [labelText, setLabelText] = useState('Доступные слоты');
+
+	const changeSlotsLabelTextHandler = (text: string) => {
+		setLabelText(text);
+	};
+
+	useEffect(() => {
+		if (isLoading) {
+			setLabelText('Доступные слоты');
+		}
+	}, [isLoading]);
+
 	return (
 		<Container>
-			<LabelText>Доступные слоты</LabelText>
-			<SlotsListEnchanced isLoading={isLoading} error={error} />
+			<LabelText>{labelText}</LabelText>
+			<SlotsListEnchanced
+				changeSlotsLabelText={changeSlotsLabelTextHandler}
+				isLoading={isLoading}
+				error={error}
+			/>
 		</Container>
 	);
 };

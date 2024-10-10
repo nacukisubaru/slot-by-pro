@@ -1,17 +1,19 @@
 import { useCallback, useEffect } from 'react';
 import { CustomError } from 'shared/api';
-import { isRejectedWithValue } from '@reduxjs/toolkit';
+import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 import { showError } from 'shared/lib/asyncActionFeedback';
+import { PostOrderResponce } from 'entities/orders/model/types';
 
 interface UseBookingAwaitByTimerParams {
-	toProhibitClose: (isClose?: boolean) => void;
-	bookOrEdit: () => void;
+	bookOrEdit: () => Promise<
+		PayloadAction<PostOrderResponce | CustomError | undefined>
+	>;
 	removeRestrictions: () => void;
 	setToastAwaitId: (id: number) => void;
 	onSuccessBookingActions: () => void;
 	onErrorBookingActions: (errors: string) => void;
-	toastAwaitId: number;
+	toastAwaitId: number | string;
 }
 
 export const useBookingAwaitByTimer = ({
@@ -32,7 +34,8 @@ export const useBookingAwaitByTimer = ({
 				return;
 			}
 
-			const responseStatus = result.payload?.status;
+			const response = result.payload as PostOrderResponce;
+			const responseStatus = response?.status;
 			if (responseStatus) {
 				toast.dismiss(toastAwaitId);
 				clearInterval(intervalId);
@@ -41,7 +44,7 @@ export const useBookingAwaitByTimer = ({
 				if (responseStatus === 1) {
 					onSuccessBookingActions();
 				} else if (responseStatus === 99) {
-					onErrorBookingActions(result.payload?.errors);
+					onErrorBookingActions(response?.errors);
 				}
 			}
 		},
@@ -51,6 +54,7 @@ export const useBookingAwaitByTimer = ({
 			removeRestrictions,
 			onSuccessBookingActions,
 			onErrorBookingActions,
+			setToastAwaitId,
 		],
 	);
 

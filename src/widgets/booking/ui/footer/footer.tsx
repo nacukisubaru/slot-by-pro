@@ -1,8 +1,7 @@
 import { Container } from './styles';
 import { useAppSelector } from 'shared/lib/store';
-import { selectOrderBookingData, selectOrderDetail } from 'entities/orders';
+import { selectOrderBookingData } from 'entities/orders';
 import { FC } from 'react';
-import { useLocation } from 'react-router-dom';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -10,12 +9,10 @@ import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { Confirm } from 'shared/ui/confirm';
 import { ModalProvider } from 'shared/ui/modal';
 import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
+import { useClientForm } from 'features/booking/BookingClientForm';
 
-//TODO any исправить
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
-const WaitingListButtonWithFeedback = withAsyncActionFeedback(
-	ButtonText as any,
-);
+const WaitingListButtonWithFeedback = withAsyncActionFeedback(ButtonText);
 
 interface FooterProps extends BookingProps {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -26,8 +23,6 @@ export const Footer: FC<FooterProps> = ({
 	toProhibitClose,
 }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
-	const order = useAppSelector(selectOrderDetail);
-	const { pathname } = useLocation();
 
 	const {
 		isDisabledBooking,
@@ -37,12 +32,22 @@ export const Footer: FC<FooterProps> = ({
 		hideConfirm,
 		addToWaitingList,
 		successClose,
+		getWaitingOrdersList,
 	} = useBookingEffects(toProhibitClose, fetchDataAfterBooking);
+
+	const { bookingBtnIsActive } = useClientForm();
+
+	const waitingListOnSuccess = () => {
+		successClose();
+		getWaitingOrdersList();
+	};
 
 	return (
 		<Container>
 			<ActionButtonWithFeedback
-				disabled={!bookingData.id ? isDisabledBooking : false}
+				disabled={
+					bookingData.id ? bookingBtnIsActive : isDisabledBooking
+				}
 				onClick={saveOrderOrBook}
 			>
 				{bookingData.id ? 'Сохранить изменения' : 'Забронировать'}
@@ -70,10 +75,7 @@ export const Footer: FC<FooterProps> = ({
 			<WaitingListButtonWithFeedback
 				color={'main'}
 				onClick={addToWaitingList}
-				hideButton={
-					pathname === '/waiting-list' && order ? true : false
-				}
-				onSuccess={successClose}
+				onSuccess={waitingListOnSuccess}
 			>
 				В лист ожидания
 			</WaitingListButtonWithFeedback>

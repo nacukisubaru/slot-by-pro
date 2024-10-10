@@ -15,17 +15,16 @@ import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { OrderDetailCancelConfirm } from './orderDetailCancelConfirm';
 import { ModalProvider } from 'shared/ui/modal';
 import { OrderDetailMainButton } from './orderDetailMainButton';
+import { useLocation } from 'react-router-dom';
 
-//TO DO доделать и исправить типизацию по компоненту
-const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonText as any);
+const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonText);
 
-export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
-	order,
-	goToBookingBtn = false,
-	fetchData,
-}) => {
+export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
 	const { selectedId, close } = useOrderInfo();
+	const { pathname } = useLocation();
+
+	const { order, fetchData } = props;
 
 	const getDateParams = () => {
 		const [todayStart, todayEnd] = getDateRangeFromToday(true);
@@ -47,6 +46,13 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 	const handleSuccess = () => {
 		dispatch(getWaitingOrders(getDateParams()));
 		close();
+		fetchAfterAction();
+	};
+
+	const fetchAfterAction = () => {
+		if (pathname !== '/') {
+			fetchData?.();
+		}
 	};
 
 	return (
@@ -54,12 +60,9 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 			{order && (
 				<Padding>
 					<ButtonContainer>
-						<OrderDetailMainButton
-							goToBookingBtn={goToBookingBtn}
-							order={order}
-						/>
+						<OrderDetailMainButton {...props} />
 					</ButtonContainer>
-					{order.status !== 'visit_started' && (
+					{order.status === 'appointed' && (
 						<Flex $justify="space-between">
 							<ModalProvider>
 								<OrderDetailCancelConfirm
@@ -67,17 +70,15 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = ({
 									onSuccessFetchData={fetchData}
 								/>
 							</ModalProvider>
-							{order?.status &&
-								order?.status !== 'waiting_list' && (
-									<ActionButtonTextWithFeedback
-										color="main"
-										isFullWidth={true}
-										onClick={dispatchToWaitingList}
-										onSuccess={handleSuccess}
-									>
-										В лист ожидания
-									</ActionButtonTextWithFeedback>
-								)}
+
+							<ActionButtonTextWithFeedback
+								color="main"
+								isFullWidth={true}
+								onClick={dispatchToWaitingList}
+								onSuccess={handleSuccess}
+							>
+								В лист ожидания
+							</ActionButtonTextWithFeedback>
 						</Flex>
 					)}
 				</Padding>

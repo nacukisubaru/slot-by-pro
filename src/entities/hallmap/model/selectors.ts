@@ -61,3 +61,10 @@ export const selectResourcesNames = createSelector(
 		return map;
 	},
 );
+
+export const selectTableUsedBeforeFlag = createSelector(
+	selectBase,
+	(state: HallmapState) => {
+		return state.tableUsedBefore;
+	},
+);

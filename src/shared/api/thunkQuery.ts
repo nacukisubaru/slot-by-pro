@@ -23,6 +23,8 @@ export const queryBuilder = (path: string, params: Params): string => {
 	return url.slice(0, -1);
 };
 
+const abortControllers: Record<string, AbortController> = {};
+
 export const thunkAxiosRequest = async ({
 	path = '',
 	params = {},
@@ -30,40 +32,71 @@ export const thunkAxiosRequest = async ({
 	rejectWithValue,
 	headers = {},
 	method = 'get',
+	abortWithParams = false,
 }: ThunkAxiosParams) => {
 	if (method) {
-		const url =
-			method === 'get' ? queryBuilder(path, params) : HTTP_HOST + path;
+		const queryUrl = queryBuilder(path, params);
+		const url = method === 'get' ? queryUrl : HTTP_HOST + path;
 
 		const axiosMethod = axios[method];
 		const apiMethod = $api[method];
 
 		const request = isApi ? apiMethod : axiosMethod;
-		try {
-			if (!navigator.onLine) {
-				return rejectWithValue({
-					status: 0,
-					message: 'Ошибка сети',
-					code: 'ERR_NETWORK',
-				});
-			}
 
+		if (!navigator.onLine) {
+			return rejectWithValue({
+				status: 0,
+				message: 'Ошибка сети',
+				code: 'ERR_NETWORK',
+			});
+		}
+
+		let requestKey = `${method}-`;
+
+		if (abortWithParams) {
+			requestKey += queryUrl;
+		} else {
+			requestKey += HTTP_HOST + path;
+		}
+
+		if (abortControllers[requestKey]) {
+			abortControllers[requestKey].abort();
+		}
+
+		const controller = new AbortController();
+		abortControllers[requestKey] = controller;
+
+		try {
 			const response = await request(
 				url,
-				method === 'get' ? { headers } : params,
-				method === 'get' ? undefined : { headers },
+				method === 'get'
+					? { headers, signal: controller.signal }
+					: params,
+				method === 'get'
+					? undefined
+					: { headers, signal: controller.signal },
 			);
 
 			if (!response || !response.data) {
 				throw new Error('error');
 			}
 
+			delete abortControllers[requestKey];
+
 			return response.data;
 		} catch (error: any) {
-			const status = error.request.status;
-			const message = error.message;
-			const code = error.code;
-			return rejectWithValue({ status, message, code });
+			if (axios.isAxiosError(error) && error.code === 'ERR_CANCELED') {
+				console.log('Request aborted:', error.message);
+			} else {
+				const status = error.request?.status;
+				const message = error.message;
+				const code = error.code;
+				return rejectWithValue({ status, message, code });
+			}
+
+			delete abortControllers[requestKey];
+
+			throw error;
 		}
 	}
 };

@@ -19,6 +19,7 @@ import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
 import { selectGuestsTab } from 'entities/toolbar/guests';
 import { clearLoadedTable } from 'entities/orders';
+import { useDebounceCallback } from 'shared/lib/debounce';
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
@@ -50,6 +51,18 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		setComponentInit(true);
 	}, [isComponentInit, changeDayCallback]);
 
+	const debounceGetOrdersByDateTime = useDebounceCallback(
+		(dt_start: string) => {
+			dispatch(
+				getOrdersByDateTime({
+					dt_start,
+					status: 'appointed',
+				}),
+			);
+		},
+		300,
+	);
+
 	const openSlotsList = (timeslot: TimeslotsMap) => {
 		dispatch(clearLoadedTable());
 		const hours = timeslot[0];
@@ -62,12 +75,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 				}),
 			);
 			if (currentTab !== 'Ожидание') {
-				dispatch(
-					getOrdersByDateTime({
-						dt_start: timeslotItem[0].dt_start,
-						status: 'appointed',
-					}),
-				);
+				debounceGetOrdersByDateTime(timeslotItem[0].dt_start);
 			}
 		}
 	};
@@ -122,12 +130,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const selectSlot = (slot: TimeslotMapItem) => {
 		dispatch(toSelectTimeslot({ slot, resetIfSlotMatches: true }));
 		if (currentTab !== 'Ожидание') {
-			dispatch(
-				getOrdersByDateTime({
-					dt_start: slot.dt_start,
-					status: 'appointed',
-				}),
-			);
+			debounceGetOrdersByDateTime(slot.dt_start);
 		}
 
 		dispatch(getResourcesState({ dt_requested: slot.dt_start }));

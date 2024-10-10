@@ -4,7 +4,6 @@ import {
 	Filter,
 	Order,
 	OrderBookingData,
-	OrderEditData,
 	OrdersByDateTimeParams,
 	OrdersResponce,
 	PostOrderResponce,
@@ -40,6 +39,7 @@ export const getOrdersByFilter = createAsyncThunk<OrdersResponce, Filter>(
 
 		return await thunkAxiosRequest({
 			path: `/api/v1/orders`,
+			abortWithParams: true,
 			params,
 			rejectWithValue,
 		});
@@ -212,7 +212,7 @@ export const createOrder = createAsyncThunk<
 
 export const editOrder = createAsyncThunk<
 	PostOrderResponce,
-	OrderEditData,
+	OrderBookingData,
 	{ rejectValue: CustomError }
 >('editOrder', async (params, { rejectWithValue }) => {
 	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
@@ -283,6 +283,7 @@ export const getWaitingOrders = createAsyncThunk<OrdersResponce, Filter>(
 		return await thunkAxiosRequest({
 			path: `/api/v1/orders`,
 			params: filterParams,
+			abortWithParams: true,
 			rejectWithValue,
 		});
 	},

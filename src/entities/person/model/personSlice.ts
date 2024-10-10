@@ -106,7 +106,6 @@ const personSlice = createSlice({
 				state.loading = false;
 			})
 			.addCase(updatePerson.rejected, (state, action) => {
-				console.log({ action });
 				state.error = action.payload as CustomError;
 				state.loading = false;
 			});

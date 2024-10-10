@@ -44,13 +44,14 @@ export const selectStyles = {
 		borderRadius: '24px',
 		display: 'flex',
 		justifyContent: 'center',
-		height: '15vh',
+		height: '50vh',
 		boxShadow: `0 4px 12px ${SHADOW_COLOR}`,
 	}),
 	menuList: (provided: any, _: any) => ({
 		...provided,
 		textAlign: 'center',
 		width: '70%',
+		maxHeight: '500px',
 		paddingTop: '12px',
 	}),
 	indicatorSeparator: (provided: any) => ({

@@ -20,8 +20,29 @@ import { durationObjects } from 'shared/lib/time';
 import { SelectTimeIncrement } from 'shared/ui/select/selectTimeIncrement';
 import { SelectIncrement } from 'shared/ui/select/selectIncrement';
 import { useOrderOptions } from '../lib/useOrderOptions';
+import { useAppSelector } from 'shared/lib/store';
+import { selectOrderForBooking } from 'entities/orders';
+import { useRef } from 'react';
 
 export const BookingDateTime = () => {
+	const guestsOptions = [
+		{ value: '1', label: '1' },
+		{ value: '2', label: '2' },
+		{ value: '3', label: '3' },
+		{ value: '4', label: '4' },
+		{ value: '5', label: '5' },
+		{ value: '6', label: '6' },
+		{ value: '7', label: '7' },
+		{ value: '8', label: '8' },
+		{ value: '9', label: '9' },
+		{ value: '10', label: '10' },
+		{ value: '11', label: '11' },
+		{ value: '12', label: '12' },
+		{ value: '13', label: '13' },
+		{ value: '14', label: '14' },
+		{ value: '15', label: '15' },
+	];
+
 	const {
 		setGuests,
 		setTime,
@@ -35,6 +56,11 @@ export const BookingDateTime = () => {
 	const { dateOption, durationOption, timeOption, guestsOption } =
 		useOrderOptions(timeslotDate, setDate);
 
+	const order = useAppSelector(selectOrderForBooking);
+	const prohibitUseSelect = useRef(
+		order?.status === 'visit_started' ? true : false,
+	);
+
 	return (
 		<Wrapper>
 			<DateContainer>
@@ -44,11 +70,13 @@ export const BookingDateTime = () => {
 						<SelectCalendarProvider
 							setDate={setSlotDate}
 							date={dateOption}
+							prohibitOpening={prohibitUseSelect.current}
 						>
 							<SelectDate
 								customMenu={SelectMenu}
 								customValue={SelectDateValue}
 								customControl={SelectControl}
+								isDisabled={prohibitUseSelect.current}
 							/>
 						</SelectCalendarProvider>
 					</InputDateContainer>
@@ -59,6 +87,7 @@ export const BookingDateTime = () => {
 							options={timesOptions}
 							onChange={setTime}
 							defaultValue={timeOption}
+							prohibitOpening={prohibitUseSelect.current}
 						/>
 					</InputTimeContainer>
 				</Flex>
@@ -70,23 +99,7 @@ export const BookingDateTime = () => {
 						Количество гостей
 					</LabelText>
 					<SelectIncrement
-						options={[
-							{ value: '1', label: '1' },
-							{ value: '2', label: '2' },
-							{ value: '3', label: '3' },
-							{ value: '4', label: '4' },
-							{ value: '5', label: '5' },
-							{ value: '6', label: '6' },
-							{ value: '7', label: '7' },
-							{ value: '8', label: '8' },
-							{ value: '9', label: '9' },
-							{ value: '10', label: '10' },
-							{ value: '11', label: '11' },
-							{ value: '12', label: '12' },
-							{ value: '13', label: '13' },
-							{ value: '14', label: '14' },
-							{ value: '15', label: '15' },
-						]}
+						options={guestsOptions}
 						onChangeOption={setGuests}
 						defaultValue={guestsOption}
 					/>

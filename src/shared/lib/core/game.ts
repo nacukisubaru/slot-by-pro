@@ -41,7 +41,7 @@ export class Game {
 	zones: Zone[] = [];
 	onReady: ((game: Game) => void) | undefined;
 	onClickTable: ((table: Table) => void) | undefined;
-	onSelectTable: ((table: Table) => void) | undefined;
+	onSelectTable: ((table: Table, selected: boolean) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 	private mode = '';
@@ -326,9 +326,9 @@ export class Game {
 					}
 				};
 
-				newTable.onSelect = (table: Table) => {
+				newTable.onSelect = (table: Table, selected: boolean) => {
 					if (this.onSelectTable) {
-						this.onSelectTable(table);
+						this.onSelectTable(table, selected);
 					}
 				};
 
