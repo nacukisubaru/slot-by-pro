@@ -17,7 +17,6 @@ export const WaitingList = () => {
 					goToBooking={true}
 					placeholder="Нажмите на карточку, которая вас интересует,
 						чтобы вы смогли увидеть более полную информацию о бронировании"
-					orderDetailTitle="Лист ожидания"
 					orderDetailInfoTitle={'Детали заявки'}
 				>
 					<OrderWaitingList />

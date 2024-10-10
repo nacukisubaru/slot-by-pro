@@ -28,6 +28,7 @@ const GuestsCardsListComponent: FC<GuestsCardsListProps> = ({
 								resource => resource.name,
 							)}
 							select={select}
+							orderState={order.state}
 						/>
 					);
 				})

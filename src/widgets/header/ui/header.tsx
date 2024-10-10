@@ -67,7 +67,6 @@ export const Header = () => {
 			<Column>
 				<Logo />
 			</Column>
-
 			<Column>
 				<Menu>
 					<MenuItem
@@ -97,7 +96,9 @@ export const Header = () => {
 					/>
 				</Menu>
 			</Column>
-			<Search />
+			
+			<Search hide={pathname === '/'} />
+			
 			<Column>
 				<ButtonWithLoader
 					onClick={toBooking}

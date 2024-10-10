@@ -12,6 +12,13 @@ export type Status =
 	| 'canceled'
 	| 'in_progress';
 
+export enum State {
+	WAITING = 'waiting',
+	DELAY = 'delay',
+	ENDING = 'ending',
+	EXCEEDING = 'exceeding',
+}
+
 type SortBy = 'dt_start';
 
 export interface OrdersByDateTimeParams {
@@ -31,6 +38,7 @@ export interface Filter {
 	page?: number;
 	is_confirmed?: boolean[] | boolean;
 	ordering?: SortBy;
+	search?: string;
 	[key: string]: any;
 }
 
@@ -139,5 +147,6 @@ export type Order = {
 	has_preorder: boolean;
 	notes: string;
 	status: Status;
+	state: State;
 	tags: string[];
 };

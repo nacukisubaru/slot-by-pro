@@ -1,7 +1,11 @@
-import { BasicCard } from 'shared/ui/cards/basicCard';
 import { FC, useEffect, useState } from 'react';
-import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 import { formatTime } from 'shared/lib/time';
+import { BasicCard } from 'shared/ui/cards/basicCard';
+import { GuestsIcon } from 'shared/ui/icons/guests';
+import { TimeIcon } from 'shared/ui/icons/time';
+import { Truncate } from 'shared/ui/truncate';
+import { TableButton } from '../buttons/tableButton';
+
 import {
 	CardContainer,
 	CardContent,
@@ -13,9 +17,12 @@ import {
 	Title,
 } from '../styles/card';
 import { GuestsCardProps } from '../types/components';
-import { TimeIcon } from 'shared/ui/icons/time';
-import { GuestsIcon } from 'shared/ui/icons/guests';
-import { Truncate } from 'shared/ui/truncate';
+import { State } from 'entities/orders';
+import { MenComingIcon } from 'shared/ui/icons/menComing';
+import { TimerIcon } from 'shared/ui/icons/timer/timer';
+import { Tooltip } from 'shared/ui/tooltip';
+import { Flex } from 'shared/ui/flex';
+import { useGuestTables } from '../../lib/hooks/useGuestTables';
 
 export const GuestsCard: FC<GuestsCardProps> = ({
 	id,
@@ -24,9 +31,17 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 	guestQuantity,
 	tables,
 	select,
+	orderState,
 }) => {
 	const [visitStart, setVisitStart] = useState('');
 	const [visitEnd, setVisitEnd] = useState('');
+
+	const { isOverflowTables, overflowTablesCount, showAllTables, showTables } =
+		useGuestTables(tables);
+
+	const selectCardId = () => {
+		select && select(id);
+	};
 
 	useEffect(() => {
 		const start = formatTime({ time: guestVisit.visitStart });
@@ -37,10 +52,6 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 		}
 	}, [guestVisit.visitStart, guestVisit.visitEnd]);
 
-	const selectCardId = () => {
-		select && select(id);
-	};
-
 	return (
 		<CardContainer>
 			<BasicCard>
@@ -50,28 +61,44 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 							<Title onClick={selectCardId}>
 								<Truncate>{guestName}</Truncate>
 							</Title>
+						</div>
+						<Flex $justify="space-between">
 							<TimeContent>
-								<Icon>
-									<TimeIcon />
-								</Icon>
+								<TimeIcon size="verySmall" />
 								<TimeText>
 									{visitStart} - {visitEnd}
 								</TimeText>
-								<div>
-									<GuestsIcon />
-								</div>
+								<Icon>
+									<GuestsIcon size="verySmall" />
+								</Icon>
 								<TimeText>{guestQuantity}</TimeText>
+								{orderState === State.WAITING && (
+									<Tooltip label="Гость скоро придёт">
+										<MenComingIcon size="verySmall" />
+									</Tooltip>
+								)}
+								{orderState === State.EXCEEDING && (
+									<Tooltip label="Гость сидит дольше">
+										<TimerIcon size="verySmall" />
+									</Tooltip>
+								)}
 							</TimeContent>
-						</div>
-						<TablesList>
-							{tables?.map(table => {
-								return (
-									<BasicCircleButton key={table}>
+							<TablesList>
+								{isOverflowTables && (
+									<TableButton onClick={showAllTables}>
+										+{overflowTablesCount}
+									</TableButton>
+								)}
+								{showTables?.map(table => (
+									<TableButton
+										key={table}
+										orderState={orderState}
+									>
 										{table}
-									</BasicCircleButton>
-								);
-							})}
-						</TablesList>
+									</TableButton>
+								))}
+							</TablesList>
+						</Flex>
 					</CardInfo>
 				</CardContent>
 			</BasicCard>
