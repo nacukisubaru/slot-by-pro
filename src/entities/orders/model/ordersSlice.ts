@@ -65,6 +65,7 @@ const initialState: OrdersState = {
 	loadingDetail: true,
 	loadingWaitingOrders: true,
 	loadingOrderVisit: true,
+	loadingOrderDelayed: true,
 	loadingOrdersByPerson: true,
 	error: null,
 	errorOrdersByPerson: null,
@@ -333,7 +334,7 @@ export const ordersSlice = createSlice({
 			})
 
 			.addCase(getOrdersDelayed.pending, state => {
-				state.loading = true;
+				state.loadingOrderDelayed = true;
 				state.ordersDelayed = [];
 				state.loadedTable = null;
 				state.ordersByTable = [];
@@ -341,7 +342,7 @@ export const ordersSlice = createSlice({
 			.addCase(
 				getOrdersDelayed.fulfilled,
 				(state, action: PayloadAction<Order[]>) => {
-					state.loading = false;
+					state.loadingOrderDelayed = false;
 					state.ordersDelayed = action.payload;
 					state.quantityDelayedOrders = state.ordersDelayed.length;
 					state.error = null;
@@ -350,7 +351,7 @@ export const ordersSlice = createSlice({
 			.addCase(
 				getOrdersDelayed.rejected,
 				(state, action: PayloadAction<CustomError | undefined>) => {
-					state.loading = false;
+					state.loadingOrderDelayed = false;
 					if (action.payload) {
 						state.error = action.payload;
 					}

@@ -55,10 +55,10 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 	return (
 		<CardContainer>
 			<BasicCard>
-				<CardContent>
+				<CardContent onClick={selectCardId}>
 					<CardInfo>
 						<div>
-							<Title onClick={selectCardId}>
+							<Title>
 								<Truncate>{guestName}</Truncate>
 							</Title>
 						</div>

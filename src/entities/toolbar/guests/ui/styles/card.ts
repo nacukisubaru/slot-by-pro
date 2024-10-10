@@ -14,6 +14,7 @@ export const CardContent = styled.div<CardContentProps>`
 			padding-bottom: 0;
 		`}
 	color: black;
+	cursor: pointer;
 `;
 
 export const CardContainer = styled.div`
@@ -33,7 +34,6 @@ export const Title = styled.div`
 	margin: 0;
 	line-height: 21.6px;
 	padding-bottom: 10px;
-	cursor: pointer;
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 768px) {
 		max-width: 180px;
