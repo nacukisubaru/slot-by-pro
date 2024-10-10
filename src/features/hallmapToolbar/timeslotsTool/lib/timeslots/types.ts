@@ -11,5 +11,5 @@ export interface TimeslotsListScrollProps extends WithPreloaderHOC {
 		first?: boolean;
 		last?: boolean;
 	}) => void;
-	selectSlot: (slot: TimeslotMapItem, hours: string) => void;
+	selectSlot: (slot: TimeslotMapItem) => void;
 }
