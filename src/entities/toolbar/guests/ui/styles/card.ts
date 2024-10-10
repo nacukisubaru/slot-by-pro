@@ -34,7 +34,6 @@ export const Title = styled.div`
 	line-height: 21.6px;
 	padding-bottom: 10px;
 	cursor: pointer;
-	max-width: 275px;
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 768px) {
 		max-width: 180px;
