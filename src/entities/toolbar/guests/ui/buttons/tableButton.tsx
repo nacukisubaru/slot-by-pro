@@ -16,7 +16,7 @@ export const TableButton: FC<TableButtonProps> = ({
 	orderState,
 	onClick,
 }) => {
-	const variant = {
+	const variant: Record<State, BasicCircleButtonVariant> = {
 		[State.DELAY]: 'danger',
 		[State.ENDING]: 'warning',
 		[State.EXCEEDING]: 'warning',
@@ -25,9 +25,7 @@ export const TableButton: FC<TableButtonProps> = ({
 
 	return (
 		<BasicCircleButton
-			variant={
-				orderState && (variant[orderState] as BasicCircleButtonVariant)
-			}
+			variant={orderState && variant[orderState]}
 			onClick={onClick}
 		>
 			{children}

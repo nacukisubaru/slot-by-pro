@@ -12,7 +12,7 @@ interface ButtonProps {
 	$variant?: BasicCircleButtonVariant;
 }
 
-const getVariantStyles = (variant: BasicCircleButtonVariant | undefined) => {
+const getVariantStyles = (variant?: BasicCircleButtonVariant) => {
 	switch (variant) {
 		case 'danger':
 			return {
