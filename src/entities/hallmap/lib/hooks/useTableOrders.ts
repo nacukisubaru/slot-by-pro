@@ -19,7 +19,6 @@ export const useTableOrders = () => {
 			const currentDate = new Date();
 
 			dispatch(setSelectedGuestsTab({ selectedTab: 'Ожидание' }));
-			dispatch(setLoadedTable({ tableName: table.name }));
 
 			dispatch(
 				getOrdersByTable({
@@ -28,6 +27,8 @@ export const useTableOrders = () => {
 					dt_end__lte: addDays(currentDate, 1).toISOString(),
 				}),
 			);
+
+			dispatch(setLoadedTable({ tableName: table.name }));
 		},
 		[dispatch],
 	);

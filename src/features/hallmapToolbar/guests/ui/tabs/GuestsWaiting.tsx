@@ -27,8 +27,13 @@ export const GuestsWaiting: FC<GuestsTabProps> = ({
 		return (
 			<>
 				<MarginBottom>
-					<Typography mode="large" isBold colorVariant="main">
-						Стол №{loadedTable}
+					<Typography
+						mode="h2"
+						isBold
+						colorVariant="main"
+						textAlignCenter
+					>
+						Стол {loadedTable}
 					</Typography>
 				</MarginBottom>
 				<GroupedGuestsCardsList

@@ -97,7 +97,6 @@ export const useCanvasGame = ({
 					}
 
 					game?.deselect();
-					clearTableOrders();
 					table.select();
 					fetchTableOrders(table);
 				};

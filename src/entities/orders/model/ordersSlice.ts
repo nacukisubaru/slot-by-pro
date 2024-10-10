@@ -262,6 +262,7 @@ export const ordersSlice = createSlice({
 			.addCase(getOrdersByTable.pending, state => {
 				state.loading = true;
 				state.ordersByTable = [];
+				state.loadedTable = null;
 			})
 			.addCase(getOrdersByTable.fulfilled, (state, action) => {
 				state.loading = false;
