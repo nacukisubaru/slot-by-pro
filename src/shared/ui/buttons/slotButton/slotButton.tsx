@@ -24,7 +24,10 @@ export const SlotButton: FC<SlotButtonProps> = ({
 				$isOpen={isOpen}
 				$isSelected={isSelected}
 				$color={color}
-				onClick={onClick}
+				onClick={event => {
+					event.stopPropagation();
+					onClick?.();
+				}}
 			>
 				{isOpen && children}
 			</Button>

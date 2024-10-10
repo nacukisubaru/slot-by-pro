@@ -127,12 +127,12 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		});
 	};
 
-	const selectSlot = (slot: TimeslotMapItem) => {
+	const selectSlot = (slot: TimeslotMapItem, hours: string) => {
+		dispatch(openSlots({ hours }));
 		dispatch(toSelectTimeslot({ slot, resetIfSlotMatches: true }));
 		if (currentTab !== 'Ожидание') {
 			debounceGetOrdersByDateTime(slot.dt_start);
 		}
-
 		dispatch(getResourcesState({ dt_requested: slot.dt_start }));
 	};
 
