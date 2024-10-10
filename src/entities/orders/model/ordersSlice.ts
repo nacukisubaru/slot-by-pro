@@ -8,15 +8,17 @@ import {
 	getWaitingOrders,
 	getOrdersByPerson,
 	getOrderVisit,
+	getOrdersByTable,
 } from './ordersThunk';
 import { Order, OrdersResponce, OrdersState } from './types';
-import { groupOrdersByDate } from 'entities/orders';
+import { groupOrdersByDate, groupOrdersByDay } from 'entities/orders';
 import { CustomError } from 'shared/api';
 
 const initialState: OrdersState = {
 	orders: [],
 	waitingOrders: [],
 	ordersGroups: [],
+	ordersByTable: [],
 	orderDetail: null,
 	orderVisit: null,
 	ordersDelayed: [],
@@ -57,6 +59,7 @@ const initialState: OrdersState = {
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
 	selectedOrderId: 0,
+	loadedTable: null,
 	loading: true,
 	loadingOrderGroups: true,
 	loadingDetail: true,
@@ -192,12 +195,24 @@ export const ordersSlice = createSlice({
 		resetOrderVisit: state => {
 			state.orderVisit = null;
 		},
+		setLoadedTable: (
+			state,
+			action: PayloadAction<{ tableName: string }>,
+		) => {
+			state.loadedTable = action.payload.tableName;
+		},
+		clearLoadedTable: state => {
+			state.ordersByTable = [];
+			state.loadedTable = null;
+		},
 	},
 	extraReducers: builder => {
 		builder
 			.addCase(getOrdersByDateTime.pending, state => {
 				state.loading = true;
 				state.orders = [];
+				state.loadedTable = null;
+				state.ordersByTable = [];
 			})
 			.addCase(
 				getOrdersByDateTime.fulfilled,
@@ -244,6 +259,31 @@ export const ordersSlice = createSlice({
 				state.error = action.payload as CustomError;
 			})
 
+			.addCase(getOrdersByTable.pending, state => {
+				state.loading = true;
+				state.ordersByTable = [];
+				state.loadedTable = null;
+			})
+			.addCase(getOrdersByTable.fulfilled, (state, action) => {
+				state.loading = false;
+				const results = action.payload.results;
+
+				if (!results.length) {
+					state.ordersByTable = [];
+				}
+
+				const groupedOrders = groupOrdersByDay(results);
+
+				state.ordersByTable = groupedOrders;
+
+				state.error = null;
+			})
+
+			.addCase(getOrdersByTable.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload as CustomError;
+			})
+
 			.addCase(getWaitingOrders.pending, state => {
 				state.loadingWaitingOrders = true;
 				state.waitingOrders = [];
@@ -274,6 +314,8 @@ export const ordersSlice = createSlice({
 			.addCase(getOrdersByVisit.pending, state => {
 				state.loading = true;
 				state.orders = [];
+				state.loadedTable = null;
+				state.ordersByTable = [];
 			})
 			.addCase(
 				getOrdersByVisit.fulfilled,
@@ -293,6 +335,8 @@ export const ordersSlice = createSlice({
 			.addCase(getOrdersDelayed.pending, state => {
 				state.loading = true;
 				state.ordersDelayed = [];
+				state.loadedTable = null;
+				state.ordersByTable = [];
 			})
 			.addCase(
 				getOrdersDelayed.fulfilled,
@@ -401,4 +445,6 @@ export const {
 	deselectOrderId,
 	updateByPass,
 	resetOrderVisit,
+	clearLoadedTable,
+	setLoadedTable,
 } = ordersSlice.actions;

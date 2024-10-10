@@ -16,6 +16,16 @@ export const selectOrdersDelayed = createSelector(
 	(state: OrdersState) => state.ordersDelayed,
 );
 
+export const selectOrdersByTable = createSelector(
+	selectBase,
+	(state: OrdersState) => state.ordersByTable,
+);
+
+export const selectLoadedTable = createSelector(
+	selectBase,
+	(state: OrdersState) => state.loadedTable,
+);
+
 export const selectQuanOrdersByStatus = createSelector(
 	selectBase,
 	(state: OrdersState) => state.quantityOrdersByStatus,

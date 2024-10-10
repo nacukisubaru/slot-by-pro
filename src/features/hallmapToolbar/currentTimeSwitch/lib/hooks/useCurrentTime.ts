@@ -15,6 +15,7 @@ import {
 	useTime,
 } from 'shared/lib/time';
 import { TSwitchTimeFunction } from '../types';
+import { clearLoadedTable } from 'entities/orders';
 import { useManageSlotAndOrders } from './useManageSlotAndOrders';
 
 export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
@@ -41,6 +42,7 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	} = useManageSlotAndOrders();
 
 	const setCurrentTime = async () => {
+		dispatch(clearLoadedTable());
 		if (timeslots.length) {
 			if (formattedTime) {
 				const hours = formattedTime.hours;

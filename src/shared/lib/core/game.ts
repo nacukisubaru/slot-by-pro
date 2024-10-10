@@ -40,6 +40,7 @@ export class Game {
 	resourcesMapByName = new Map();
 	zones: Zone[] = [];
 	onReady: ((game: Game) => void) | undefined;
+	onClickTable: ((table: Table) => void) | undefined;
 	onSelectTable: ((table: Table, selected: boolean) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
@@ -53,6 +54,7 @@ export class Game {
 
 	constructor({
 		onReady,
+		onClickTable,
 		onSelectTable,
 		onDeselectTable,
 		onConflictTable,
@@ -63,6 +65,10 @@ export class Game {
 
 		if (onReady) {
 			this.onReady = onReady;
+		}
+
+		if (onClickTable) {
+			this.onClickTable = onClickTable;
 		}
 
 		if (onSelectTable) {
@@ -313,6 +319,12 @@ export class Game {
 					booked: 0,
 					config: table,
 				});
+
+				newTable.onClick = (table: Table) => {
+					if (this.onClickTable) {
+						this.onClickTable(table);
+					}
+				};
 
 				newTable.onSelect = (table: Table, selected: boolean) => {
 					if (this.onSelectTable) {

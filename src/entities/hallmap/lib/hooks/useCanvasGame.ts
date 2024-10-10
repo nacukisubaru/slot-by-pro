@@ -15,6 +15,8 @@ import { useOrderResources } from './useOrderResources';
 import { CanvasGameProps } from '../types';
 
 import { useUpdateHallmapTables } from './useUpdateHallmapTables';
+import { MODES } from 'shared/lib/core/constants';
+import { useTableOrders } from './useTableOrders';
 
 export const useCanvasGame = ({
 	setHallmap,
@@ -31,11 +33,20 @@ export const useCanvasGame = ({
 
 	const { setResourcesByOrder } = useOrderResources(order);
 
+	const { fetchTableOrders, clearTableOrders, loadedTable } =
+		useTableOrders();
+
 	useUpdateHallmapTables({
 		game,
 		order,
 		mode,
 	});
+
+	useEffect(() => {
+		if (!loadedTable && mode === MODES.STATIC) {
+			game?.deselect();
+		}
+	}, [loadedTable, mode, game]);
 
 	const createGame = useCallback(
 		(stage: Stage, tables: HallmapTable[]) => {
@@ -62,16 +73,43 @@ export const useCanvasGame = ({
 
 			setResourcesByOrder(game);
 
-			if (mode === 'select') {
+			if (mode === MODES.SELECT) {
 				game.resources.map(resource => {
 					resource.setActive(false);
 				});
 			}
 
+			if (mode === MODES.STATIC) {
+				stage.on('click', event => {
+					if (event.target instanceof Stage) {
+						clearTableOrders();
+					}
+				});
+
+				game.onClickTable = (table: Table) => {
+					if (table.isSelected) {
+						clearTableOrders();
+
+						return;
+					}
+
+					game?.deselect();
+					table.select();
+					fetchTableOrders(table);
+				};
+			}
+
 			setHallmap(game);
 			setGame(game);
 		},
-		[mode, setHallmap, dispatch, setResourcesByOrder],
+		[
+			mode,
+			setHallmap,
+			dispatch,
+			setResourcesByOrder,
+			fetchTableOrders,
+			clearTableOrders,
+		],
 	);
 
 	useEffect(() => {

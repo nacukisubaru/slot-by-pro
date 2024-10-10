@@ -1,6 +1,11 @@
 import { Order, OrderGroup } from 'entities/orders/model/types';
 import { formatWithLocale } from 'shared/lib/datepicker';
-import { extractDate, formatTime, FormatTimeObject } from 'shared/lib/time';
+import {
+	extractDate,
+	formatDateToRelativeDate,
+	formatTime,
+	FormatTimeObject,
+} from 'shared/lib/time';
 
 export const groupOrdersByDate = (
 	ordersList: Order[],
@@ -85,4 +90,29 @@ export const groupOrdersByDate = (
 	});
 
 	return newOrdersGroups;
+};
+
+export const groupOrdersByDay = (ordersList: Order[]) => {
+	const ordersMap = new Map<string, Order[]>();
+
+	ordersList.forEach(order => {
+		const [date] = extractDate(order.dt_start);
+
+		const label = formatDateToRelativeDate(date);
+
+		if (ordersMap.has(label)) {
+			const orders = ordersMap.get(label)!;
+			orders.push(order);
+			ordersMap.set(label, orders);
+		} else {
+			ordersMap.set(label, [order]);
+		}
+	});
+
+	const result = Array.from(ordersMap).map(([date, orders]) => ({
+		date,
+		orders,
+	}));
+
+	return result;
 };

@@ -64,10 +64,16 @@ export interface OrderGroup {
 	}[];
 }
 
+export interface OrderGroupByDay {
+	date: string;
+	orders: Order[];
+}
+
 export interface OrdersState {
 	orders: Order[];
 	waitingOrders: Order[];
 	ordersGroups: OrderGroup[];
+	ordersByTable: OrderGroupByDay[];
 	orderDetail: Order | null;
 	ordersDelayed: Order[];
 	ordersByVisit: Order[];
@@ -78,6 +84,7 @@ export interface OrdersState {
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
 	selectedOrderId: number;
+	loadedTable: string | null;
 	loading: boolean;
 	loadingDetail: boolean;
 	loadingOrderGroups: boolean;

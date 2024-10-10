@@ -160,6 +160,10 @@ export const Timebar: FC = () => {
 		timebarInit.current = true;
 	}, [selectedTimeslot, timebarInit, setSelectedSlot]);
 
+	if (!slots.length) {
+		return null;
+	}
+
 	return (
 		<Container>
 			<ArrowLeftIconButton onClick={previousSlot} />
