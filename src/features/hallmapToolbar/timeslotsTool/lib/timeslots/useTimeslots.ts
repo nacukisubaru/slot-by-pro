@@ -19,6 +19,7 @@ import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
 import { selectGuestsTab } from 'entities/toolbar/guests';
 import { useDebounceCallback } from 'shared/lib/debounce';
+import { formatTime } from 'shared/lib/time';
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
@@ -125,8 +126,12 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		});
 	};
 
-	const selectSlot = (slot: TimeslotMapItem, hours: string) => {
-		dispatch(openSlots({ hours }));
+	const selectSlot = (slot: TimeslotMapItem) => {
+		const formattedTime = formatTime({ time: slot.dt_start });
+
+		if (formattedTime) {
+			dispatch(openSlots({ hours: formattedTime.hours }));
+		}
 		dispatch(toSelectTimeslot({ slot, resetIfSlotMatches: true }));
 		if (currentTab !== 'Ожидание') {
 			debounceGetOrdersByDateTime(slot.dt_start);

@@ -15,7 +15,7 @@ interface TimeslotsListProps {
 	slots: TimeslotMapItem[];
 	openSlotsList: (timeslot: TimeslotsMap) => void;
 	closeSlotsList: (hours: string) => void;
-	selectSlot: (slot: TimeslotMapItem, hours: string) => void;
+	selectSlot: (slot: TimeslotMapItem) => void;
 }
 
 export const TimeslotsList: FC<TimeslotsListProps> = ({
@@ -66,7 +66,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({
 						isSelected={slot.dt_start === selectedSlot?.dt_start}
 						color={slot.color}
 						onClick={() => {
-							selectSlot(slot, time);
+							selectSlot(slot);
 						}}
 					>
 						{slot.time}
