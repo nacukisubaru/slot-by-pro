@@ -16,7 +16,7 @@ export const Panel: FC<PanelProps> = ({
 	isOpen = true,
 	children,
 	height,
-	mediaHeight = false,
+	mediaHeight = true,
 	maxHeight = '',
 	includePadding = true,
 	roundedBorders = false,

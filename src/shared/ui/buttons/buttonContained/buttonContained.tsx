@@ -8,6 +8,7 @@ export const ButtonContained: FC<ButtonContainedProps> = ({
 	onClick,
 	isFullWidth = false,
 	background = '',
+	borderColor = '',
 	color,
 	hover = true,
 	disabled = false,
@@ -21,6 +22,7 @@ export const ButtonContained: FC<ButtonContainedProps> = ({
 			$color={color}
 			$hover={hover}
 			$disabled={disabled}
+			$borderColor={borderColor}
 			onClick={onClick}
 			disabled={disabled}
 		>

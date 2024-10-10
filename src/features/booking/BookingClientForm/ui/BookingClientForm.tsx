@@ -5,14 +5,19 @@ import { TagsOptions } from 'entities/tags';
 import { unmaskPhone } from 'shared/lib/string';
 import { Input, InputText } from 'shared/ui/Inputs/Input';
 import { Textarea } from 'shared/ui/Inputs/textarea';
-import { OrderPersonInfoCard, OrderPersonInfoContent } from 'entities/orders';
+import {
+	OrderPersonInfoCard,
+	OrderPersonInfoContent,
+	selectOrderForBooking,
+} from 'entities/orders';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { Typography } from 'shared/ui/typography';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { useBookingClientForm } from '../lib/hooks/useBookingClientForm';
 import { useModal } from 'shared/lib/modal';
 import { Person, resetPersonDetail, setSelectedPerson } from 'entities/person';
-import { useAppDispatch } from 'shared/lib/store';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import { useClientForm } from '../lib/hooks/useClientForm';
 
 export const BookingClientForm = () => {
 	const {
@@ -29,10 +34,15 @@ export const BookingClientForm = () => {
 	} = useBookingClientForm();
 
 	const { openModal } = useModal();
+	const { activeBookingBtn } = useClientForm();
+	const order = useAppSelector(selectOrderForBooking);
 
 	const reset = () => {
-		resetClientData();
-		resetPersonDetail();
+		if (order?.status !== 'visit_started') {
+			resetClientData();
+			resetPersonDetail();
+			activeBookingBtn();
+		}
 	};
 
 	const dispatch = useAppDispatch();

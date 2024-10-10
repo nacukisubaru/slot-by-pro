@@ -1,10 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-	getResources,
-	selectResourcesNames,
-	selectResourcesOptions,
-} from 'entities/hallmap';
-import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import { useEffect, useState } from 'react';
+import { selectResourcesNames, selectResourcesOptions } from 'entities/hallmap';
+import { useAppSelector } from 'shared/lib/store';
 import { Option } from 'shared/types';
 
 import { usePaginationFilter } from 'shared/lib/pagination';
@@ -22,15 +18,7 @@ import { Filter, statusesMap } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
 import { PaginationHook } from 'shared/lib/pagination';
 
-interface UseOrderFilterParams {
-	useResources?: boolean;
-	usePlaces?: boolean;
-}
-
-export const useOrderFilter = ({
-	useResources = true,
-}: UseOrderFilterParams) => {
-	const dispatch = useAppDispatch();
+export const useOrderFilter = () => {
 	const resourcesOptions: Option[] = useAppSelector(selectResourcesOptions);
 	const tagsOptions = useAppSelector(selectOrderTagsOptions);
 	const tagsForOrderMap = useAppSelector(selectTagsForOrderMap);
@@ -38,7 +26,6 @@ export const useOrderFilter = ({
 	const tagsSlugMap = useAppSelector(selectOrderTagsSlugNamesMap);
 	const tagsNamesBySlug = useAppSelector(selectOrderSlugTagsMap);
 
-	const initComponentRef = useRef(false);
 	const { updateFilters, fetchDataWithDispatch, resetFilters } =
 		usePaginationFilter() as PaginationHook;
 	const { closeModal } = useModal();
@@ -175,13 +162,6 @@ export const useOrderFilter = ({
 		resetFilters({ newFilters });
 		closeModal();
 	};
-
-	useEffect(() => {
-		if (!initComponentRef.current && useResources) {
-			dispatch(getResources());
-			initComponentRef.current = true;
-		}
-	}, [dispatch, useResources]);
 
 	useEffect(() => {
 		if (filters) {

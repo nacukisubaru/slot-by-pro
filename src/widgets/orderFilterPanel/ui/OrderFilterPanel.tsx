@@ -42,7 +42,7 @@ export const OrderFilterPanel = () => {
 		changePlacesCheckbox,
 		changeConfirmed,
 		reset,
-	} = useOrderFilter({});
+	} = useOrderFilter();
 
 	const nameMap = new Map<string, TNameMapValue>([
 		[

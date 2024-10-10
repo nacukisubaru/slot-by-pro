@@ -39,11 +39,11 @@ export const OrderDetailCancelConfirm: FC<OrderDetailCancelConfirmProps> = ({
 				}),
 			);
 		}
+		closeModal();
 		onSuccessFetchData?.();
 	};
 
 	const handleClick = async () => {
-		closeModal();
 		return cancelBook();
 	};
 

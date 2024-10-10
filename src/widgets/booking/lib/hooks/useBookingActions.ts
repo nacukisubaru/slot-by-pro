@@ -5,7 +5,6 @@ import {
 	editOrder,
 	selectOrderBookingData,
 	selectOrderDetail,
-	selectOrderEditData,
 	toBook,
 	toWaitingList,
 } from 'entities/orders';
@@ -14,11 +13,16 @@ import { useClientForm } from 'features/booking/BookingClientForm';
 import { useLocation } from 'react-router-dom';
 import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
-import { OrderBookingData } from 'entities/orders/model/types';
+import {
+	OrderBookingData,
+	PostOrderResponce,
+} from 'entities/orders/model/types';
 import { Filters } from 'shared/lib/pagination';
+import { CustomError } from 'shared/api';
 
 interface UseBookingActionsParams {
 	toProhibitClose: (isClose?: boolean) => void;
+	toProhibitBooking: () => void;
 	onErrorBookingActions: (errors: string) => void;
 	disableBooking: () => void;
 	isNewBooking: boolean;
@@ -26,27 +30,36 @@ interface UseBookingActionsParams {
 	showConfirm: () => void;
 	successClose: () => void;
 	idempotencyKey: string;
+	prohibitBookingAgain?: boolean;
 }
 
 export const useBookingActions = ({
 	toProhibitClose,
 	isNewBooking,
 	idempotencyKey,
+	prohibitBookingAgain = false,
 	onErrorBookingActions,
 	disableBooking,
 	fetchDataAfterBooking,
 	showConfirm,
 	successClose,
+	toProhibitBooking,
 }: UseBookingActionsParams) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const order = useAppSelector(selectOrderDetail);
 	const dispatch = useAppDispatch();
 
 	const [toastAwaitId, setToastAwaitId] = useState<number | string>('');
+	const [prevBookingData, setPrevBookingData] = useState<OrderBookingData>();
+
 	const { formMethods } = useClientForm();
 	const { pathname } = useLocation();
 
-	const bookOrEdit = useCallback(async () => {
+	const prevBookingDataIsLoaded = useRef(false);
+
+	const bookOrEdit = useCallback(async (): Promise<
+		PayloadAction<PostOrderResponce | CustomError | undefined>
+	> => {
 		let result;
 		const prepareData = {
 			...bookingData,
@@ -58,24 +71,35 @@ export const useBookingActions = ({
 			result = await dispatch(editBooking(prepareData));
 		}
 
+		toProhibitBooking();
 		return result;
-	}, [bookingData, dispatch, isNewBooking]);
+	}, [
+		bookingData,
+		dispatch,
+		toProhibitBooking,
+		isNewBooking,
+		idempotencyKey,
+	]);
 
-	const book = async (): Promise<PayloadAction<unknown> | void> => {
+	const book = async (): Promise<PayloadAction<
+		PostOrderResponce | CustomError | undefined
+	> | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
-		if (isValid) {
+		if (isValid && !prohibitBookingAgain) {
 			const result = await bookOrEdit();
-			const responseStatus = result.payload?.status;
-			if (pathname === '/waiting-list') {
-				fetchDataAfterBooking?.();
-			}
-
 			if (isRejectedWithValue(result)) {
 				return result;
 			}
 
+			const response = result?.payload as PostOrderResponce;
+			const responseStatus = response?.status;
+
+			if (pathname === '/waiting-list') {
+				fetchDataAfterBooking?.();
+			}
+
 			if (responseStatus === 99) {
-				onErrorBookingActions(result.payload.errors);
+				onErrorBookingActions(response?.errors);
 			} else {
 				const toastId = toast.success(
 					'Пожалуйста подождите завершения бронирования...',
@@ -98,7 +122,7 @@ export const useBookingActions = ({
 
 	const addToWaitingList = async () => {
 		toProhibitClose();
-		setDisable(true);
+		disableBooking();
 		let result;
 		if (order?.id) {
 			result = await dispatch(toWaitingList({ id: order?.id }));
@@ -117,17 +141,12 @@ export const useBookingActions = ({
 		return result;
 	};
 
-	const orderEditData = useAppSelector(selectOrderEditData);
-
 	const saveOrder = async () => {
 		if (bookingData.id) {
 			await toProhibitClose();
-			return await dispatch(editOrder(orderEditData));
+			return await dispatch(editOrder(bookingData));
 		}
 	};
-
-	const [prevBookingData, setPrevBookingData] = useState<OrderBookingData>();
-	const prevBookingDataIsLoaded = useRef(false);
 
 	useEffect(() => {
 		if (
@@ -142,12 +161,8 @@ export const useBookingActions = ({
 	}, [bookingData]);
 
 	const saveOrderOrBooking = async () => {
-		console.log({ prevBookingData, bookingData });
 		if (
 			prevBookingData?.dt_start !== bookingData.dt_start ||
-			prevBookingData?.duration !== bookingData.duration ||
-			prevBookingData?.participants_count !==
-				bookingData.participants_count ||
 			prevBookingData?.bypass !== bookingData.bypass
 		) {
 			return await book();
@@ -157,6 +172,7 @@ export const useBookingActions = ({
 				successClose();
 				toast.success('Данные успешно отправлены');
 			}
+
 			return saveResult;
 		}
 	};

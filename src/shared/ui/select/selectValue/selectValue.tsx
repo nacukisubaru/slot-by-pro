@@ -16,6 +16,7 @@ interface SelectValueProps {
 	customValue?: any;
 	customInput?: any;
 	customControl?: any;
+	prohibitOpening?: boolean;
 }
 
 export const SelectValue: FC<SelectValueProps> = ({
@@ -26,11 +27,16 @@ export const SelectValue: FC<SelectValueProps> = ({
 	customValue,
 	customControl,
 	customInput,
+	prohibitOpening = false,
 }) => {
 	const [selectedOption, setSelectedOption] = useState(defaultValue);
 	const [menuIsOpen, setMenuOpen] = useState(false);
 
 	const openMenu = () => {
+		if (prohibitOpening) {
+			return;
+		}
+
 		setMenuOpen(true);
 	};
 
@@ -82,6 +88,7 @@ export const SelectValue: FC<SelectValueProps> = ({
 			onMenuOpen={openMenu}
 			onMenuClose={closeMenu}
 			menuIsOpen={menuIsOpen}
+			isDisabled={prohibitOpening}
 		/>
 	);
 };

@@ -4,6 +4,7 @@ import { selectStyles } from '../selectValue/styles';
 import { PlusButton } from 'shared/ui/buttons/iconButtons/plusButton';
 import { MinusButton } from 'shared/ui/buttons/iconButtons/minusButton';
 import { TNewValue } from 'shared/types';
+import { useDebounceCallback } from 'shared/lib/debounce';
 
 interface Option {
 	value: string;
@@ -26,14 +27,21 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 	);
 	const [isOpen, setOpen] = useState(false);
 
+	const debounceChangeOption = useDebounceCallback(
+		(option: Option | null) => {
+			onChangeOption?.(option);
+		},
+		500,
+	);
+
 	const selectOption = useCallback(
 		(option: Option | null) => {
 			if (onChangeOption) {
 				setSelectedOption(option);
-				onChangeOption(option);
+				debounceChangeOption(option);
 			}
 		},
-		[setSelectedOption, onChangeOption],
+		[setSelectedOption, onChangeOption, debounceChangeOption],
 	);
 
 	const values = options.map(option => parseInt(option.value, 10));
@@ -83,7 +91,7 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 				<MinusButton onClick={handleDecrement} />
 				<div
 					onClick={openMenu}
-					style={{ flex: 1, textAlign: 'center', cursor: 'pointer' }} // Центрируем текст и делаем его кликабельным
+					style={{ flex: 1, textAlign: 'center', cursor: 'pointer' }}
 				>
 					{children}
 				</div>

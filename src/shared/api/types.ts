@@ -14,5 +14,6 @@ export interface ThunkAxiosParams<T extends Params = any> {
 	isApi?: boolean;
 	headers?: { [key: string]: string };
 	method?: 'get' | 'post' | 'put' | 'patch';
+	abortWithParams?: boolean;
 	rejectWithValue: (value: CustomError) => void;
 }

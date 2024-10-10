@@ -23,6 +23,7 @@ const initialState: HallmapState = {
 	hallmapTables: [],
 	resourcesState: [],
 	selectedTables: [],
+	tableUsedBefore: false,
 	conflictedTables: [],
 	isConflict: false,
 	resourcesFree: [],
@@ -34,13 +35,21 @@ const hallmapSlice = createSlice({
 	name: 'resources',
 	initialState,
 	reducers: {
-		selectTable: (state, action: PayloadAction<{ table: Table }>) => {
+		selectTable: (
+			state,
+			action: PayloadAction<{ table: Table; earlySelected: boolean }>,
+		) => {
 			//TODO поправить any
-			const table: Table = action.payload.table;
+			const data = action.payload;
+			const table: Table = data.table;
 			state.selectedTables.push(table as any);
 			state.selectedTables = state.selectedTables.sort(
 				(a, b) => a.id - b.id,
 			);
+
+			if (!data.earlySelected) {
+				state.tableUsedBefore = true;
+			}
 		},
 		deselectTable: (state, action: PayloadAction<{ table: Table }>) => {
 			state.selectedTables = state.selectedTables.filter(
@@ -50,9 +59,12 @@ const hallmapSlice = createSlice({
 			state.conflictedTables = state.conflictedTables.filter(
 				table => table !== action.payload.table.options.name,
 			);
+
 			if (!state.conflictedTables.length) {
 				state.isConflict = false;
 			}
+
+			state.tableUsedBefore = true;
 		},
 		setConflitedTable: (state, action: PayloadAction<{ table: Table }>) => {
 			if (
@@ -113,7 +125,6 @@ const hallmapSlice = createSlice({
 			})
 
 			.addCase(getResourcesState.pending, state => {
-				state.loading = true;
 				state.error = null;
 			})
 			.addCase(
@@ -123,7 +134,6 @@ const hallmapSlice = createSlice({
 				},
 			)
 			.addCase(getResourcesState.rejected, (state, action) => {
-				state.loading = false;
 				state.error = action.payload as CustomError;
 			})
 
@@ -135,6 +145,7 @@ const hallmapSlice = createSlice({
 				getResourcesFree.fulfilled,
 				(state, action: PayloadAction<ResourcesFree[]>) => {
 					state.resourcesFree = action.payload;
+					state.loading = false;
 				},
 			)
 			.addCase(getResourcesFree.rejected, (state, action) => {

@@ -5,10 +5,8 @@ import { MAP_SCALES, MODES, STATUSES, TABLE } from './constants';
 export class SandboxGame {
 	game: Game;
 	constructor(stage: Konva.Stage) {
-		//if (stage) {
 		this.game = new Game({ stage, tables: [] });
 		this.createGameField();
-		//}
 	}
 
 	createGameField() {
