@@ -7,12 +7,12 @@ import { Booking } from 'widgets/booking';
 
 export const ContactBook = () => {
 	return (
-		<DashboardContainer>
-			<PaginationFilterProvider fetchData={getPersons}>
+		<PaginationFilterProvider fetchData={getPersons}>
+			<DashboardContainer>
 				<Booking resetPersonAfterClose={false} />
 				<PersonFilterPanel />
 				<PersonList />
-			</PaginationFilterProvider>
-		</DashboardContainer>
+			</DashboardContainer>
+		</PaginationFilterProvider>
 	);
 };
