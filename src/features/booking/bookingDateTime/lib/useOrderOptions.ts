@@ -10,7 +10,7 @@ import {
 
 export const useOrderOptions = (
 	timeslotDate: string,
-	setDate: React.Dispatch<React.SetStateAction<string>>
+	setDate: React.Dispatch<React.SetStateAction<string>>,
 ) => {
 	const order = useAppSelector(selectOrderForBooking);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
@@ -63,24 +63,28 @@ export const useOrderOptions = (
 		}
 	}, [order, timesOptions, dispatch]);
 
+	const optionBySelectedSlotIsLoaded = useRef(false);
+
 	useEffect(() => {
-		if (!order) {
+		if (!order && !optionBySelectedSlotIsLoaded.current) {
 			if (selectedTimeslot) {
 				setTimeOption({
 					label: selectedTimeslot.time,
 					value: selectedTimeslot.time,
 				});
-				
+
 				dispatch(
 					updateBookingDate({ date: selectedTimeslot.dt_start }),
 				);
 
-				setDate(selectedTimeslot.dt_start)
+				setDate(selectedTimeslot.dt_start);
 			} else if (timesOptions.length) {
 				setTimeOption(timesOptions[0]);
 			}
+
+			optionBySelectedSlotIsLoaded.current = true;
 		}
-	}, [selectedTimeslot, order, timesOptions, dispatch]);
+	}, [selectedTimeslot, order, timesOptions, dispatch, setDate]);
 
 	return {
 		dateOption,

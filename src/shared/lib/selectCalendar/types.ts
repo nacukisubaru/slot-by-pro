@@ -14,8 +14,9 @@ export interface MenuCalendarContextType {
 
 export interface SelectCalendarProviderProps {
 	children: ReactNode;
-	setDate?: (day: TDay) => void;
 	date?: string;
+	setDate?: (day: TDay) => void;
+	prohibitOpening?: boolean;
 }
 
 interface Option {

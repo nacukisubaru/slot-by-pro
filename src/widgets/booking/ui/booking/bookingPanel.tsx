@@ -31,7 +31,7 @@ export const BookingPanel: FC<BookingProps> = props => {
 	};
 
 	return (
-		<Panel height={'97vh'}>
+		<Panel height={'97vh'} mediaHeight={false}>
 			<Header prohibitToClose={prohibitToClose} />
 			<BookingSlotsProvider>
 				<ClientFormProvider>

@@ -18,6 +18,7 @@ interface SelectValueProps {
 	customValue?: any;
 	customInput?: any;
 	customControl?: any;
+	isDisabled?: boolean;
 }
 
 export const SelectDate: FC<SelectValueProps> = ({
@@ -27,6 +28,7 @@ export const SelectDate: FC<SelectValueProps> = ({
 	customValue,
 	customControl,
 	customInput,
+	isDisabled = false,
 }) => {
 	const { isOpenCalendar } = useCalendarDatepicker();
 	const [isOpen, setOpen] = useState(true);
@@ -60,6 +62,7 @@ export const SelectDate: FC<SelectValueProps> = ({
 			onMenuOpen={toggle}
 			onMenuClose={toggle}
 			menuIsOpen={isOpen}
+			isDisabled={isDisabled}
 		/>
 	);
 };

@@ -19,11 +19,18 @@ export const useSlots = () => {
 
 	const prevActiveBookingTimeRef = useRef<BookingTime | null>(null);
 
+	const updateBookingDataAndChangeSlot = useCallback(
+		(bookingTime: BookingTime) => {
+			dispatch(updateBookingDate({ date: bookingTime.date }));
+		},
+		[dispatch],
+	);
+
 	const setResourcesByBookingTime = useCallback(
 		(bookingTime: BookingTime, updateDateOfBooking: boolean = false) => {
 			if (bookingTime) {
 				if (updateDateOfBooking) {
-					dispatch(updateBookingDate({ date: bookingTime.date }));
+					updateBookingDataAndChangeSlot(bookingTime);
 				}
 
 				setCurrentActive(bookingTime.time);
@@ -35,7 +42,7 @@ export const useSlots = () => {
 				);
 			}
 		},
-		[dispatch, setCurrentActive],
+		[dispatch, setCurrentActive, updateBookingDataAndChangeSlot],
 	);
 
 	const activeSlot = (bookingTime: BookingTime) => {

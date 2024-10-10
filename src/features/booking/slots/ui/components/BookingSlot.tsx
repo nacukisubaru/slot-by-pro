@@ -1,6 +1,10 @@
+import { selectOrderForBooking } from 'entities/orders';
 import { BookingTime } from 'entities/toolbar/timeslots';
-import { FC } from 'react';
-import { TEXT_COLOR } from 'shared/consts';
+import { useClientForm } from 'features/booking/BookingClientForm';
+import { FC, useEffect, useState } from 'react';
+import { FULL_SLOT } from 'shared/consts';
+import { useAppSelector } from 'shared/lib/store';
+import { TColorText } from 'shared/types';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
 interface SlotProps {
@@ -8,6 +12,7 @@ interface SlotProps {
 	disabledSlot: string;
 	bookingTime: BookingTime;
 	activeSlot: (bookingTime: BookingTime) => void;
+	changeSlotsLabelText: (text: string) => void;
 }
 
 export const BookingSlot: FC<SlotProps> = ({
@@ -15,20 +20,39 @@ export const BookingSlot: FC<SlotProps> = ({
 	disabledSlot,
 	bookingTime,
 	activeSlot,
+	changeSlotsLabelText,
 }) => {
+	const [colorText, setColorText] = useState<TColorText>('basic');
+	const [borderColor, setBorderColor] = useState('');
+	const { activeBookingBtn } = useClientForm();
+	const order = useAppSelector(selectOrderForBooking);
+
 	const clickBySlotHandler = () => {
-		activeSlot(bookingTime);
+		if (order?.status !== 'visit_started') {
+			activeSlot(bookingTime);
+			activeBookingBtn();
+		}
 	};
+
+	useEffect(() => {
+		if (bookingTime.time === disabledSlot) {
+			setColorText('danger');
+			setBorderColor(FULL_SLOT);
+			changeSlotsLabelText('Выберете доступный слот');
+		} else if (currentSlot !== bookingTime.time) {
+			setColorText('basic');
+			setBorderColor('');
+		} else {
+			setColorText('default');
+		}
+	}, [bookingTime, disabledSlot, currentSlot, changeSlotsLabelText]);
 
 	return (
 		<ButtonContained
 			padding="8px 12px"
 			background={currentSlot !== bookingTime.time && 'white'}
-			color={
-				bookingTime.time === disabledSlot
-					? 'grey'
-					: currentSlot !== bookingTime.time && TEXT_COLOR
-			}
+			color={colorText}
+			borderColor={borderColor}
 			onClick={clickBySlotHandler}
 			hover={false}
 		>

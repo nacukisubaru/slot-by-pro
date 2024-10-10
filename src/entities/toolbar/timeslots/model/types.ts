@@ -38,6 +38,7 @@ export interface BookingTime {
 	duration: number;
 	isExact: boolean;
 	hasSeats: boolean;
+	slot: Timeslot;
 }
 
 export interface TimeslotMapItem extends Timeslot {

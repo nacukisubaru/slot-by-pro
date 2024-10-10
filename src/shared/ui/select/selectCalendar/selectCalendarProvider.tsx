@@ -11,6 +11,7 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({
 	children,
 	setDate,
 	date,
+	prohibitOpening = false,
 }) => {
 	const [dateString, setDateString] = useState<string>(
 		formatWithLocale(new Date(), 'dd MMMM yyyy'),
@@ -27,6 +28,10 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({
 	useOutsideClickClose(closeCalendar, 'date-select-input');
 
 	const toggleCalendarMenu = () => {
+		if (prohibitOpening) {
+			return;
+		}
+
 		setOpenCalendar(!isOpenCalendar);
 	};
 
