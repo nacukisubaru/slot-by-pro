@@ -36,3 +36,8 @@ export interface GroupedGuestsCardsListProps extends WithPreloaderHOC {
 	select?: (selectedId: number) => void;
 	orderGroups: OrderGroupByDay[];
 }
+
+export interface GuestsGroupProps {
+	select?: (selectedId: number) => void;
+	orderGroup: OrderGroupByDay;
+}
