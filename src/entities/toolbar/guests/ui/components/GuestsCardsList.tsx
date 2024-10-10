@@ -27,6 +27,7 @@ export const GuestsCardsList: FC<GuestsCardsListProps> = ({
 								resource => resource.name,
 							)}
 							select={select}
+							orderState={order.state}
 						/>
 					);
 				})
