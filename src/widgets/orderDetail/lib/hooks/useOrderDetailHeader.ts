@@ -19,7 +19,6 @@ export const useOrderDetailHeader = (
 			return 'default';
 		}
 
-		// TODO доделать после ответа
 		if (
 			(visitStart && !orderState) ||
 			orderState === State.ENDING ||

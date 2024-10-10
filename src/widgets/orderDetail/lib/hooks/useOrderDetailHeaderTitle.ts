@@ -20,7 +20,6 @@ export const useOrderDetailHeaderTitle = (order: Order) => {
 		iconSrc = document;
 	}
 
-	// TODO доделать после ответа
 	if (order.appointment.dt_visit_start && !order.state) {
 		title = 'В зале';
 		iconSrc = table;
