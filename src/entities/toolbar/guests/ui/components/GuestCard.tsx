@@ -62,7 +62,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({
 								<Truncate>{guestName}</Truncate>
 							</Title>
 						</div>
-						<Flex $justify="space-between">
+						<Flex $justify="space-between" $cursor="pointer">
 							<TimeContent>
 								<TimeIcon size="verySmall" />
 								<TimeText>
