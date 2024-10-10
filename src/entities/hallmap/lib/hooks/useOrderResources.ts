@@ -18,7 +18,7 @@ export const useOrderResources = (order: Order | null | undefined) => {
 			const resources = getResourcesIdsFormOrder();
 			game.resources.forEach(resource => {
 				if (resources.includes(resource.id)) {
-					resource.select();
+					resource.select(true);
 				}
 			});
 		},

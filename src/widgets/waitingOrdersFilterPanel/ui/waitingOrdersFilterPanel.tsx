@@ -16,7 +16,7 @@ export const WaitingOrdersFilterPanel = () => {
 		changeParticipantsStart,
 		changeParticipantsEnd,
 		reset,
-	} = useOrderFilter({ usePlaces: false, useResources: false });
+	} = useOrderFilter();
 
 	const tagsNames = useAppSelector(selectOrderTagsNames);
 

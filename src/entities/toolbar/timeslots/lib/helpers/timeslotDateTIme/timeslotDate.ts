@@ -52,6 +52,7 @@ export const extractBookingTimes = (
 				duration: slot.base_duration,
 				hasSeats,
 				isExact,
+				slot,
 			});
 		}
 	});

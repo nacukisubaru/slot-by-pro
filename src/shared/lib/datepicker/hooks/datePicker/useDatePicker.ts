@@ -5,6 +5,7 @@ import { formatWithLocale } from '../../helpers/dateHelper';
 import { useOutsideClickClose } from '../outsideClick/useOutsideClickClose';
 import { setTimeToDateObject } from '../../../time';
 import { TimeRange, useDatePickerParams } from './types';
+import { useDebounceCallback } from 'shared/lib/debounce';
 
 export const useDatePicker = (params?: useDatePickerParams) => {
 	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
@@ -51,6 +52,10 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		selectDaysRange(daysRange);
 	};
 
+	const debounceSelect = useDebounceCallback((day: Date) => {
+		params?.select?.(day);
+	}, 300);
+
 	const selectDay = (day: TDay): Promise<any> | void => {
 		if (day) {
 			day = new Date(day);
@@ -60,7 +65,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 				params.select &&
 				datePickerIsLoaded.current === true
 			) {
-				return params.select(day);
+				return debounceSelect(day);
 			}
 
 			datePickerIsLoaded.current = true;

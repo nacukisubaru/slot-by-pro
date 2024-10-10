@@ -119,7 +119,6 @@ export const AppRouter = () => {
 						</Suspense>
 					}
 				/>
-
 			</Routes>
 		</BrowserRouter>
 	);

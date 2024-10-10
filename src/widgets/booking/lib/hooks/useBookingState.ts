@@ -29,23 +29,7 @@ export const useBookingState = () => {
 	const { closeModal } = useModal();
 	const [isShowConfirm, setShowConfirm] = useState(false);
 
-	useEffect(() => {
-		if (isConflict || !currentActive || !selectedResources.length) {
-			setDisableBooking(true);
-			idempotencyKey.current = crypto.randomUUID();
-		} else {
-			setDisableBooking(false);
-		}
-	}, [isConflict, currentActive, selectedResources]);
-
-	useEffect(() => {
-		if (order) {
-			setIsNewBooking(false);
-			dispatch(updateBookingId({ id: order.id }));
-		}
-	}, [order, dispatch]);
-
-	const getWaitingOrdersList = () => {
+	const getWaitingOrdersList = useCallback(() => {
 		const [start, end] = getDateRangeFromToday(true);
 		dispatch(
 			getWaitingOrders({
@@ -53,13 +37,12 @@ export const useBookingState = () => {
 				dt_end__lte: end.toISOString(),
 			}),
 		);
-	};
+	}, [dispatch]);
 
 	const successClose = useCallback(() => {
 		closeModal();
 		dispatch(resetBookingData());
 		dispatch(resetOrderVisit());
-		getWaitingOrdersList();
 		setShowConfirm(false);
 	}, [closeModal, dispatch]);
 
@@ -78,6 +61,22 @@ export const useBookingState = () => {
 	const hideConfirm = () => {
 		setShowConfirm(false);
 	};
+
+	useEffect(() => {
+		if (isConflict || !currentActive || !selectedResources.length) {
+			setDisableBooking(true);
+			idempotencyKey.current = crypto.randomUUID();
+		} else {
+			setDisableBooking(false);
+		}
+	}, [isConflict, currentActive, selectedResources]);
+
+	useEffect(() => {
+		if (order) {
+			setIsNewBooking(false);
+			dispatch(updateBookingId({ id: order.id }));
+		}
+	}, [order, dispatch]);
 
 	return {
 		getWaitingOrdersList,

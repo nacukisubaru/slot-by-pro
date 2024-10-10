@@ -87,17 +87,17 @@ export const useUpdateHallmapTables = ({
 	};
 
 	useEffect(() => {
-		if (game) {
+		if (game && mode === 'static') {
 			updateTableStatus(game, resourcesState);
 		}
-	}, [resourcesState, game]);
+	}, [resourcesState, game, mode]);
 
 	useEffect(() => {
 		if (mode === 'select' && resourcesFree.length && game && !orderVisit) {
 			const orderResources = getResourcesIdsFormOrder();
 			game.resources.forEach(resource => {
-				if (!orderResources.includes(resource.id)) {
-					resource.setActive(false);
+				if (orderResources.includes(resource.id)) {
+					resource.setActive(true);
 				}
 			});
 

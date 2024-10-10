@@ -44,7 +44,7 @@ export class Table {
 	draggable = true;
 	onClick: ((arg: any) => void) | undefined;
 	onUpdate: ((arg: any) => undefined) | undefined;
-	onSelect: ((table: Table) => void) | undefined;
+	onSelect: ((table: Table, selected: boolean) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 
@@ -298,14 +298,14 @@ export class Table {
 		}
 	}
 
-	select() {
+	select(selected: boolean = false) {
 		this.isSelected = !this.isSelected;
 		if (this.isSelected && this.isActive) {
 			this.changeAppearence(false, COLORS.SELECTED, false);
 			this.shape.strokeWidth(4);
 
 			if (this.onSelect) {
-				this.onSelect(this);
+				this.onSelect(this, selected);
 			}
 		} else {
 			this.deselect();

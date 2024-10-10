@@ -10,4 +10,4 @@ export type TColorSlot =
 	| typeof FREE_SLOT
 	| typeof BOOKED_SLOT
 	| typeof FULL_SLOT;
-export type TColorText = 'main' | 'danger' | 'default';
+export type TColorText = 'main' | 'danger' | 'basic' | 'default';

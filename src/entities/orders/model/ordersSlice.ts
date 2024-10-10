@@ -215,7 +215,7 @@ export const ordersSlice = createSlice({
 
 			.addCase(getOrdersByFilter.pending, state => {
 				state.loading = true;
-				state.orders = [];
+				state.ordersGroups = [];
 				state.loadingOrderGroups = true;
 			})
 			.addCase(getOrdersByFilter.fulfilled, (state, action) => {
