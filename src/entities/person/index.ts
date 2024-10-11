@@ -8,6 +8,7 @@ export {
 	selectPersonBookList,
 	selectPersonListLoader,
 	selectPersonLoader,
+	selectDefaultPerson,
 } from './model/selector';
 
 //thunks

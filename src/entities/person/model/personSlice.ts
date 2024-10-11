@@ -13,6 +13,7 @@ const initialState: PersonState = {
 	personBookList: [],
 	selectedPerson: null,
 	selectedPersonId: 0,
+	defaultPerson: null,
 	loading: false,
 	isLoadingPerson: false,
 	error: null,
@@ -83,8 +84,13 @@ const personSlice = createSlice({
 			})
 			.addCase(getPerson.fulfilled, (state, action) => {
 				state.isLoadingPerson = false;
+				const isDefaultPerson = action.meta.arg.isDefaultPerson;
 				const person = action.payload;
-				state.selectedPerson = person;
+				if (isDefaultPerson) {
+					state.defaultPerson = person;
+				} else {
+					state.selectedPerson = person;
+				}
 			})
 			.addCase(getPerson.rejected, (state, action) => {
 				state.isLoadingPerson = false;
