@@ -8,6 +8,7 @@ import {
 	resetBookingData,
 	resetOrderVisit,
 	selectOrderDetail,
+	setBookingThreadMod,
 	updateBookingId,
 } from 'entities/orders';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -44,6 +45,7 @@ export const useBookingState = () => {
 		dispatch(resetBookingData());
 		dispatch(resetOrderVisit());
 		setShowConfirm(false);
+		dispatch(setBookingThreadMod({isWork: false}));
 	}, [closeModal, dispatch]);
 
 	const disableBooking = () => {

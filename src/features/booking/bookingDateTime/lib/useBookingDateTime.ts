@@ -1,5 +1,6 @@
 import {
 	selectOrderForBooking,
+	setBookingThreadMod,
 	updateBookingDate,
 	updateBookingDuration,
 	updateBookingParticipants,
@@ -57,6 +58,7 @@ export const useBookingDateTime = () => {
 
 				if (isoDate !== order?.dt_start) {
 					activeBookingBtn();
+					dispatch(setBookingThreadMod({isWork: false}));
 				}
 			}
 		},
@@ -92,6 +94,7 @@ export const useBookingDateTime = () => {
 
 				if (formattedTime && timeValue !== formattedTime.time) {
 					activeBookingBtn();
+					dispatch(setBookingThreadMod({isWork: false}));
 				}
 			}
 		},

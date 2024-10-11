@@ -35,6 +35,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Flex } from 'shared/ui/flex';
+import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
 
 const ButtonWithLoader = withAsyncActionFeedback(ButtonContained, false, true);
 
@@ -45,7 +46,7 @@ export const Header = () => {
 	const timeslots = useAppSelector(selectTimeslots);
 	const selectedSlot = useAppSelector(selectSelectedTimeslot);
 	const { pathname } = useLocation();
-
+	const { openSlotsAndScrollTimeline } = useManageSlotAndOrders();
 	const [isDisableBookingBtn, setDisableBookingBtn] = useState(false);
 
 	const toBooking = async () => {
@@ -57,6 +58,7 @@ export const Header = () => {
 	};
 
 	const accomodateGuests = async () => {
+		await openSlotsAndScrollTimeline({hours: new Date().getHours().toString()});
 		await dispatch(setBookingThreadMod({ isWork: true }));
 		toBooking();
 	}

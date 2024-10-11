@@ -1,9 +1,9 @@
-import { selectOrderForBooking } from 'entities/orders';
-import { BookingTime } from 'entities/toolbar/timeslots';
+import { selectOrderForBooking, setBookingThreadMod } from 'entities/orders';
+import { BookingTime, selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { FC, useEffect, useState } from 'react';
 import { FULL_SLOT } from 'shared/consts';
-import { useAppSelector } from 'shared/lib/store';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { TColorText } from 'shared/types';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
@@ -26,11 +26,16 @@ export const BookingSlot: FC<SlotProps> = ({
 	const [borderColor, setBorderColor] = useState('');
 	const { activeBookingBtn } = useClientForm();
 	const order = useAppSelector(selectOrderForBooking);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+	const dispatch = useAppDispatch();
 
 	const clickBySlotHandler = () => {
 		if (order?.status !== 'visit_started') {
 			activeSlot(bookingTime);
 			activeBookingBtn();
+			if (bookingTime.date !== selectedTimeslot?.dt_start) {
+				dispatch(setBookingThreadMod({isWork: false}));
+			}
 		}
 	};
 
