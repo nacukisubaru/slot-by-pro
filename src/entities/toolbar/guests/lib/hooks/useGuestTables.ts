@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
 
 const MAX_SHOW_TABLES = 3;
 
@@ -9,7 +9,8 @@ export const useGuestTables = (tables: string[]) => {
 		tables.length > MAX_SHOW_TABLES && !isShowAllTables;
 	const overflowTablesCount = tables.length - MAX_SHOW_TABLES;
 
-	const showAllTables = useCallback(() => {
+	const showAllTables = useCallback((event: SyntheticEvent) => {
+		event.stopPropagation();
 		setShowAllTables(true);
 	}, []);
 

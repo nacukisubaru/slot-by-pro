@@ -22,6 +22,7 @@ export const GuestsGroup: FC<GuestsGroupProps> = ({ orderGroup, select }) => {
 							resource => resource.name,
 						)}
 						select={select}
+						orderState={order.state}
 					/>
 				);
 			})}

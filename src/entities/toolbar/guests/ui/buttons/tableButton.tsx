@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, SyntheticEvent } from 'react';
 import { State } from 'entities/orders';
 import {
 	BasicCircleButton,
@@ -8,7 +8,7 @@ import {
 interface TableButtonProps {
 	children: ReactNode;
 	orderState?: State;
-	onClick?: () => void;
+	onClick?: (event: SyntheticEvent) => void;
 }
 
 export const TableButton: FC<TableButtonProps> = ({
