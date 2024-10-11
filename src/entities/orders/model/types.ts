@@ -81,6 +81,7 @@ export interface OrdersState {
 	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
 	orderEditData: OrderEditData;
+	bookingThreadMod?: boolean;
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
 	selectedOrderId: number;

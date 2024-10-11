@@ -24,6 +24,7 @@ import {
 	resetBookingData,
 	resetOrderDetail,
 	selectWaitingOrders,
+	setBookingThreadMod,
 } from 'entities/orders';
 import { resetPersonDetail } from 'entities/person';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
@@ -33,6 +34,7 @@ import {
 } from 'entities/toolbar/timeslots';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { Flex } from 'shared/ui/flex';
 
 const ButtonWithLoader = withAsyncActionFeedback(ButtonContained, false, true);
 
@@ -53,6 +55,11 @@ export const Header = () => {
 		await dispatch(clearLoadedTable());
 		openModal();
 	};
+
+	const accomodateGuests = async () => {
+		await dispatch(setBookingThreadMod({ isWork: true }));
+		toBooking();
+	}
 
 	useEffect(() => {
 		if (selectedSlot === null && pathname === '/') {
@@ -96,18 +103,29 @@ export const Header = () => {
 					/>
 				</Menu>
 			</Column>
-			
+
 			<Search hide={pathname === '/'} />
-			
+
 			<Column>
-				<ButtonWithLoader
-					onClick={toBooking}
-					padding="8px 30px"
-					disablePreloader={timeslots.length ? true : false}
-					disabled={isDisableBookingBtn}
-				>
-					Забронировать
-				</ButtonWithLoader>
+				<Flex $gap='10px'>
+					<ButtonWithLoader
+						onClick={toBooking}
+						padding="8px 30px"
+						disablePreloader={timeslots.length ? true : false}
+						disabled={isDisableBookingBtn}
+					>
+						Забронировать
+					</ButtonWithLoader>
+
+					<ButtonWithLoader
+						onClick={accomodateGuests}
+						padding="8px 30px"
+						disablePreloader={timeslots.length ? true : false}
+						disabled={isDisableBookingBtn}
+					>
+						Разместить
+					</ButtonWithLoader>
+				</Flex>
 			</Column>
 
 			<Column>

@@ -3,6 +3,7 @@ import {
 	createOrder,
 	editBooking,
 	editOrder,
+	selectBookingThreadMod,
 	selectOrderBookingData,
 	selectOrderDetail,
 	toBook,
@@ -47,6 +48,7 @@ export const useBookingActions = ({
 }: UseBookingActionsParams) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const order = useAppSelector(selectOrderDetail);
+	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const dispatch = useAppDispatch();
 
 	const [toastAwaitId, setToastAwaitId] = useState<number | string>('');
@@ -66,6 +68,9 @@ export const useBookingActions = ({
 			idempotencyKey,
 		};
 		if (isNewBooking) {
+			if (bookingThreadMod) {
+				prepareData.auto_start_visit = true;
+			}
 			result = await dispatch(toBook(prepareData));
 		} else {
 			result = await dispatch(editBooking(prepareData));

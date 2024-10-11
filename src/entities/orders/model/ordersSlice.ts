@@ -68,6 +68,7 @@ const initialState: OrdersState = {
 	loadingOrdersByPerson: true,
 	error: null,
 	errorOrdersByPerson: null,
+	bookingThreadMod: false,
 };
 
 export const ordersSlice = createSlice({
@@ -205,6 +206,9 @@ export const ordersSlice = createSlice({
 			state.ordersByTable = [];
 			state.loadedTable = null;
 		},
+		setBookingThreadMod: (state, action:PayloadAction<{isWork: boolean}>) => {
+			state.bookingThreadMod = action.payload.isWork;
+		}
 	},
 	extraReducers: builder => {
 		builder
@@ -447,4 +451,5 @@ export const {
 	resetOrderVisit,
 	clearLoadedTable,
 	setLoadedTable,
+	setBookingThreadMod,
 } = ordersSlice.actions;

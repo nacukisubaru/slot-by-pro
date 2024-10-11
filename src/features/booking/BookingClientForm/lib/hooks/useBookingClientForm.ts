@@ -5,9 +5,10 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { usePerson } from 'entities/person';
 import { unmaskPhone } from 'shared/lib/string';
 import { useDebounceCallback } from 'shared/lib/debounce';
-import { selectPersonBookList } from 'entities/person/model/selector';
+import { selectDefaultPerson, selectPersonBookList } from 'entities/person/model/selector';
 import {
 	resetBookingPerson,
+	selectBookingThreadMod,
 	selectOrderDetail,
 	updateBookingPersonId,
 	updateBookingPersonName,
@@ -45,6 +46,8 @@ export const useBookingClientForm = () => {
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const persons = useAppSelector(selectPersonBookList);
 	const orderDetail = useAppSelector(selectOrderDetail);
+	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
+	const defaultPerson = useAppSelector(selectDefaultPerson);
 
 	useEffect(() => {
 		if (person) {
@@ -143,6 +146,14 @@ export const useBookingClientForm = () => {
 			setPerson(personData);
 		}
 	}, [orderDetail, dispatch, setPerson]);
+
+	useEffect(() => {
+		if (bookingThreadMod && defaultPerson) {
+			setPerson(defaultPerson);
+		} else {
+			setPerson(null);
+		}
+	}, [bookingThreadMod, defaultPerson])
 
 	return {
 		control,

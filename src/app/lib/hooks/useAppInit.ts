@@ -53,11 +53,16 @@ export const useAppInit = () => {
 	}, [dispatch, pathname, tagsForOrder, tagsForPerson]);
 
 	useEffect(() => {
-		if (defaultPersonId != null) {
-			getPerson({
-				id: defaultPersonId, 
+		//TODO вернуть когда появятся settings на бэке
+		//и доделать модель настроек
+		//if (defaultPersonId != null) {
+			dispatch(getPerson({
+				//id: defaultPersonId, 
+				id: 0,
 				isDefaultPerson: true
-			});
-		}
-	}, [defaultPersonId]);
+			}));
+		//}
+	}, [
+		//defaultPersonId
+	]);
 };
