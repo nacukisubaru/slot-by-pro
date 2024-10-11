@@ -9,6 +9,7 @@ export interface HallmapProps {
 	containerId?: string;
 	mode?: TMode;
 	order: Order | null;
+	deactiveTablesOnLoadingResources?: boolean;
 }
 
 export interface CanvasGameProps

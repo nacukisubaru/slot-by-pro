@@ -23,6 +23,7 @@ export const useCanvasGame = ({
 	mode = 'static',
 	order,
 	stage,
+	deactiveTablesOnLoadingResources = false,
 }: CanvasGameProps) => {
 	const dispatch = useAppDispatch();
 	const tables = useAppSelector(selectHallmapTables);
@@ -119,14 +120,14 @@ export const useCanvasGame = ({
 	}, [tables, stage, isInitHallmap, createGame]);
 
 	useEffect(() => {
-		if (game) {
+		if (game && deactiveTablesOnLoadingResources) {
 			if (isLoading) {
 				game?.resources.map(resource => {
 					resource.setActive(false);
 				});
 			}
 		}
-	}, [isLoading, game]);
+	}, [isLoading, game, deactiveTablesOnLoadingResources]);
 
 	return { game, createGame };
 };

@@ -12,12 +12,14 @@ interface HallmapTablesProps {
 	hallmapContainerId?: string;
 	mode?: TMode;
 	height?: number;
+	deactiveTablesOnLoadingResources?: boolean;
 }
 
 export const HallmapManager: FC<HallmapTablesProps> = ({
 	hallmapId = 'hallmap',
 	hallmapContainerId = 'hallmap-container',
 	mode = 'static',
+	deactiveTablesOnLoadingResources,
 }) => {
 	const [hallmap, setHallmap] = useState<Game | undefined>();
 	const order = useAppSelector(selectOrderForBooking);
@@ -41,6 +43,7 @@ export const HallmapManager: FC<HallmapTablesProps> = ({
 				containerId={hallmapContainerId}
 				mode={mode}
 				order={order}
+				deactiveTablesOnLoadingResources={deactiveTablesOnLoadingResources}
 			/>
 		</HallmapWrapper>
 	);
