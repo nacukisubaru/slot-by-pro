@@ -1,10 +1,11 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
 import { CustomError } from 'shared/api';
 import { getSettings } from './settingsThunk';
+import { SettingsState } from './types';
 
-const initialState = {
-	settings: [],
+const initialState: SettingsState = {
+	settings: null,
 	loading: false,
 	error: null,
 };

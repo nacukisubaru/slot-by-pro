@@ -1,18 +1,12 @@
 import { createSelector } from "@reduxjs/toolkit";
+import { SettingsState } from "./types";
 
-const selectPersonBase = createSelector(
+const selectSettingsBase = createSelector(
 	(state: RootState) => state,
-	(state: RootState) => state.personReducer,
-);
-
-export const selectSettings = createSelector(
-	selectPersonBase,
-	(state) => state.settings,
+	(state: RootState) => state.settingsReducer,
 );
 
 export const selectSettingDefaultPerson = createSelector(
-	selectPersonBase,
-	(state) =>  {
-		return 0;
-	}
+	selectSettingsBase,
+	(state: SettingsState) => state.settings?.default_person_id
 );

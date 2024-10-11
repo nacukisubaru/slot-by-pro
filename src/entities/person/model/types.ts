@@ -28,6 +28,7 @@ export interface PersonState {
 	personBookList: Person[];
 	selectedPerson: Person | null;
 	selectedPersonId: number;
+	defaultPerson: Person | null;
 	isLoadingPerson: boolean;
 	loading: boolean;
 	error: CustomError | null;
