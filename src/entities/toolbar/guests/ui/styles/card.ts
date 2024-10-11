@@ -66,10 +66,3 @@ export const Icon = styled.div`
 	position: relative;
 	top: 1px;
 `;
-
-export const TablesList = styled.div`
-	display: flex;
-	gap: 5px;
-	flex-wrap: wrap;
-	flex-direction: row-reverse;
-`;

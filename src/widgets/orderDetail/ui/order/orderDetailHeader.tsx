@@ -19,7 +19,7 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 }) => {
 	const { variant } = useOrderDetailHeader(order);
 
-	const hasEditIcon = !order.appointment.dt_visit_end && includePenButton;
+	const hasEditIcon = !order.appointment?.dt_visit_end && includePenButton;
 
 	return (
 		<TopButtonsContainer

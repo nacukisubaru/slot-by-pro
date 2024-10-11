@@ -1,4 +1,4 @@
-import { Order, State } from 'entities/orders';
+import { Order, useOrderState } from 'entities/orders';
 import { useMemo } from 'react';
 
 import { TopButtonsContainerVariants } from 'widgets/orderDetail/ui/types';
@@ -10,29 +10,23 @@ interface UseOrderDetailHeaderParams {
 export const useOrderDetailHeader = (
 	order: Order,
 ): UseOrderDetailHeaderParams => {
-	const orderState = order.state;
-	const visitEnd = order.appointment?.dt_visit_end;
-	const visitStart = order.appointment?.dt_visit_start;
+	const { isVisitEnd, isVisitProgress, isVisitDelay } = useOrderState(order);
 
 	const variant = useMemo(() => {
-		if (visitEnd) {
+		if (isVisitEnd) {
 			return 'default';
 		}
 
-		if (
-			(visitStart && !orderState) ||
-			orderState === State.ENDING ||
-			orderState === State.EXCEEDING
-		) {
+		if (isVisitProgress) {
 			return 'warning';
 		}
 
-		if (orderState === State.DELAY) {
+		if (isVisitDelay) {
 			return 'danger';
 		}
 
 		return 'default';
-	}, [orderState, visitEnd, visitStart]);
+	}, [isVisitEnd, isVisitProgress, isVisitDelay]);
 
 	return {
 		variant,

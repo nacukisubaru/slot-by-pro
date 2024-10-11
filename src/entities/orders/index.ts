@@ -1,5 +1,7 @@
 //provider
 export { useOrderInfo } from './lib/hooks/order/useOrderInfo';
+export { useOrderState } from './lib/hooks/order/useOrderState';
+export { useOrderTables } from './lib/hooks/order/useOrderTables';
 export { OrderInfoProvider } from './ui/InfoPanel/components/provider/OrderProvider';
 export { useOrderInfoWithoutError } from './lib/hooks/order/useOrderInfo';
 
@@ -106,7 +108,7 @@ export type {
 export { State } from './model/types';
 
 // data
-export { statusesMap, stateMap } from './lib/helpers/data/map';
+export { statusesMap } from './lib/helpers/data/map';
 
 //hooks
 export { useOrderFilter } from './lib/hooks/filter/useOrderFilter';
