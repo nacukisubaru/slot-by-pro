@@ -11,6 +11,14 @@ import {
 import { Option } from 'shared/types';
 import { formatISODate, formatWithLocale } from '../datepicker';
 
+export const checkUtcInTime = (time: string) => {
+	const noUtcZRegex = /[+-]\d{2}:\d{2}$/;
+	if(noUtcZRegex.test(time)) {
+		return true;
+	}
+	return false;
+}
+
 export const formatTime = ({
 	time,
 	day,
@@ -20,10 +28,9 @@ export const formatTime = ({
 	if (time) {
 		date = new Date(time);
 	}
-	
+
 	if (time) {
-		const noUtcZRegex = /[+-]\d{2}:\d{2}$/;
-		if(noUtcZRegex.test(time)) {
+		if(checkUtcInTime(time)) {
 			byUtc = false;
 		}
 	}
