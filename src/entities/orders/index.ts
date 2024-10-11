@@ -30,6 +30,7 @@ export {
 export {
 	selectOrders,
 	selectOrdersDelayed,
+	selectOrdersDelayedLoader,
 	selectQuanOrdersDelayed,
 	selectQuanOrdersByStatus,
 	selectOrdersError,

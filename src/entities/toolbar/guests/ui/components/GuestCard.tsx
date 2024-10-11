@@ -41,14 +41,14 @@ export const GuestsCard: FC<GuestsCardProps> = ({ select, order }) => {
 	return (
 		<CardContainer>
 			<BasicCard>
-				<CardContent>
+				<CardContent onClick={selectCardId}>
 					<CardInfo>
 						<div>
-							<Title onClick={selectCardId}>
+							<Title>
 								<Truncate>{order.person.name}</Truncate>
 							</Title>
 						</div>
-						<Flex $justify="space-between">
+						<Flex $justify="space-between" $cursor="pointer">
 							<TimeContent>
 								<TimeIcon size="verySmall" />
 								<TimeText>

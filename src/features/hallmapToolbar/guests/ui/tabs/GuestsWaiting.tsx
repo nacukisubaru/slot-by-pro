@@ -5,6 +5,8 @@ import {
 	selectOrders,
 	selectOrdersByTable,
 	selectLoadedTable,
+	selectOrdersError,
+	selectOrdersLoader,
 } from 'entities/orders';
 import { useAppSelector } from 'shared/lib/store';
 import { Typography } from 'shared/ui/typography';
@@ -14,14 +16,13 @@ import {
 	GuestsCardsList,
 } from 'entities/toolbar/guests';
 
-export const GuestsWaiting: FC<GuestsTabProps> = ({
-	select,
-	isLoading,
-	error,
-}) => {
+export const GuestsWaiting: FC<GuestsTabProps> = ({ select }) => {
 	const orders = useAppSelector(selectOrders);
 	const ordersByTable = useAppSelector(selectOrdersByTable);
 	const loadedTable = useAppSelector(selectLoadedTable);
+
+	const error = useAppSelector(selectOrdersError);
+	const isLoading = useAppSelector(selectOrdersLoader);
 
 	if (loadedTable) {
 		return (

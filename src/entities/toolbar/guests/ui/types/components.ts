@@ -19,8 +19,6 @@ export interface GuestsCardsListProps extends WithPreloaderHOC {
 
 export interface GuestsTabProps {
 	select?: (selectedId: number) => void;
-	error: CustomError | null;
-	isLoading: boolean;
 }
 
 export interface GroupedGuestsCardsListProps extends WithPreloaderHOC {
