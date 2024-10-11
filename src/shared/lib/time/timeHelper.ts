@@ -20,6 +20,13 @@ export const formatTime = ({
 	if (time) {
 		date = new Date(time);
 	}
+	
+	if (time) {
+		const noUtcZRegex = /[+-]\d{2}:\d{2}$/;
+		if(noUtcZRegex.test(time)) {
+			byUtc = false;
+		}
+	}
 
 	if (isNaN(date.getTime())) {
 		return false;
