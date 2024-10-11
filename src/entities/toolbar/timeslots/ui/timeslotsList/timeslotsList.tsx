@@ -51,7 +51,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({
 			}}
 		>
 			<Timeslot
-				$isOpenSlot={slots[0].is_open}
+				$isOpenSlot={slots[0]?.is_open}
 				onClick={close}
 				id={`hour-${time}`}
 				role={`hour-${time}`}
