@@ -1,32 +1,44 @@
-import { Order, State, stateMap } from 'entities/orders';
+import { Order, useOrderState } from 'entities/orders';
 import timer from 'assets/icons/timer-icon-white.svg';
 import menComing from 'assets/icons/men-coming-icon.svg';
 import document from 'assets/icons/document-icon.svg';
 import table from 'assets/icons/table-icon-white.svg';
 
 export const useOrderDetailHeaderTitle = (order: Order) => {
+	const {
+		isVisitEnd,
+		isVisitProgress,
+		isVisitDelay,
+		isVisitWaiting,
+		isOrderExists,
+	} = useOrderState(order);
+
 	let title;
 	let iconSrc;
 
-	const iconStateMap = {
-		[State.DELAY]: timer,
-		[State.WAITING]: menComing,
-		[State.ENDING]: table,
-		[State.EXCEEDING]: table,
-	};
-
-	if (order.appointment.dt_visit_end) {
+	if (isVisitEnd) {
 		title = 'Архивная карточка';
 		iconSrc = document;
 	}
 
-	if (order.appointment.dt_visit_start && !order.state) {
+	if (isVisitProgress) {
 		title = 'В зале';
 		iconSrc = table;
 	}
 
-	title = stateMap.get(order.state) || 'Лист ожидания';
-	iconSrc = iconStateMap[order.state];
+	if (isVisitDelay) {
+		title = 'Гость задерживается';
+		iconSrc = timer;
+	}
+
+	if (isVisitWaiting) {
+		title = 'Гость скоро придёт';
+		iconSrc = menComing;
+	}
+
+	if (isOrderExists) {
+		title = 'Лист ожидания';
+	}
 
 	return {
 		title,

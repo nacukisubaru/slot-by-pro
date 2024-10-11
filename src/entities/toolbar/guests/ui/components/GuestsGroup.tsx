@@ -7,24 +7,9 @@ export const GuestsGroup: FC<GuestsGroupProps> = ({ orderGroup, select }) => {
 	return (
 		<>
 			<OrderDateHeader date={orderGroup.date} />
-			{orderGroup.orders.map(order => {
-				return (
-					<GuestsCard
-						id={order.id}
-						key={order.id}
-						guestName={order.person.name}
-						guestVisit={{
-							visitStart: order.appointment?.dt_start,
-							visitEnd: order.appointment?.dt_end,
-						}}
-						guestQuantity={order.participants_count}
-						tables={order?.appointment?.resources.map(
-							resource => resource.name,
-						)}
-						select={select}
-					/>
-				);
-			})}
+			{orderGroup.orders.map(order => (
+				<GuestsCard key={order.id} select={select} order={order} />
+			))}
 		</>
 	);
 };

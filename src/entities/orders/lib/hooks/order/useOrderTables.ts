@@ -1,8 +1,15 @@
+import { Order } from 'entities/orders';
 import { useCallback, useMemo, useState } from 'react';
 
 const MAX_SHOW_TABLES = 3;
 
-export const useGuestTables = (tables: string[]) => {
+export const useOrderTables = (order: Order) => {
+	const tables = useMemo(() => {
+		return (
+			order?.appointment?.resources?.map(resource => resource.name) || []
+		);
+	}, [order]);
+
 	const [isShowAllTables, setShowAllTables] = useState(false);
 
 	const isOverflowTables =
@@ -26,5 +33,6 @@ export const useGuestTables = (tables: string[]) => {
 		overflowTablesCount,
 		showAllTables,
 		showTables,
+		isShowAllTables,
 	};
 };

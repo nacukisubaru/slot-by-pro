@@ -80,7 +80,9 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 				<Flex $justify="center" $direction="column" $gap="10px">
 					{!hideBookingBtn && (
 						<ButtonContained onClick={clickHandler}>
-							Новое бронирование
+							{onBooking
+								? 'Продолжить бронирование'
+								: 'Новое бронирование'}
 						</ButtonContained>
 					)}
 					<ButtonText color={'danger'} onClick={onCloseModal}>
