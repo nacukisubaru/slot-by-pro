@@ -9,7 +9,6 @@ export const Hallmap: FC<HallmapProps> = ({
 	containerId = 'hallmap-container',
 	mode = 'static',
 	order,
-	deactiveTablesOnLoadingResources,
 }) => {
 	useCanvasHallmap({
 		setHallmap,
@@ -17,7 +16,6 @@ export const Hallmap: FC<HallmapProps> = ({
 		containerId,
 		mode,
 		order,
-		deactiveTablesOnLoadingResources,
 	});
 
 	return <HallmapContainer id={id} />;

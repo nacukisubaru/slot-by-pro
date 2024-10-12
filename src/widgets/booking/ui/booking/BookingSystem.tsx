@@ -39,7 +39,6 @@ export const BookingSystem: FC<BookingProps> = props => {
 					hallmapId="hallmap-modal"
 					hallmapContainerId="hallmap-modal-container"
 					mode="select"
-					deactiveTablesOnLoadingResources={true}
 				/>
 			</FlexContainer>
 			<BookingPanel {...props} />

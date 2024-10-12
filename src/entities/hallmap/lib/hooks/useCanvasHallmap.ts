@@ -9,7 +9,6 @@ export const useCanvasHallmap = ({
 	containerId = 'hallmap-container',
 	mode = 'static',
 	order,
-	deactiveTablesOnLoadingResources,
 }: HallmapProps) => {
 	const [stage, setStage] = useState<Stage | null>(null);
 	const [mapInit, setMapInit] = useState(false);
@@ -23,7 +22,6 @@ export const useCanvasHallmap = ({
 		stage,
 		mode,
 		order,
-		deactiveTablesOnLoadingResources,
 	});
 
 	const createStage = useCallback(() => {
