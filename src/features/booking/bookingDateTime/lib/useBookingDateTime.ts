@@ -1,4 +1,5 @@
 import {
+	selectBookingThreadMod,
 	selectOrderForBooking,
 	setBookingThreadMod,
 	updateBookingDate,
@@ -6,6 +7,7 @@ import {
 	updateBookingParticipants,
 } from 'entities/orders';
 import {
+	selectSelectedTimeslot,
 	selectTime,
 	selectTimesOptions,
 	selectTimeslotDate,
@@ -37,6 +39,10 @@ export const useBookingDateTime = () => {
 	const dispatch = useAppDispatch();
 	const dataIsLoaded = useRef(false);
 
+	const [bookingThreadModWasUsed, setUseBookingThreadMod] = useState(false);
+	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
 			const date = order.dt_start;
@@ -49,6 +55,23 @@ export const useBookingDateTime = () => {
 		dataIsLoaded.current = true;
 	}, [order]);
 
+	const toggleStreamingBookingMode = useCallback((isoDate: string) => {
+		if (bookingThreadMod) {
+			if (isoDate !== selectedTimeslot?.dt_start) {
+				dispatch(setBookingThreadMod({isWork: false}));
+			}
+			setUseBookingThreadMod(true);
+		} else if(bookingThreadModWasUsed) {
+			if (isoDate === selectedTimeslot?.dt_start) {
+				dispatch(setBookingThreadMod({isWork: true}));
+			}
+		}
+	}, [
+		bookingThreadMod, 
+		bookingThreadModWasUsed, 
+		selectedTimeslot
+	])
+
 	const setSlotDate = useCallback(
 		(date: TDay) => {
 			if (date && time) {
@@ -58,11 +81,18 @@ export const useBookingDateTime = () => {
 
 				if (isoDate !== order?.dt_start) {
 					activeBookingBtn();
-					dispatch(setBookingThreadMod({isWork: false}));
 				}
+
+				toggleStreamingBookingMode(isoDate);
 			}
 		},
-		[time, order, activeBookingBtn],
+		[
+			time, 
+			order, 
+			activeBookingBtn, 
+			bookingThreadMod,
+			selectedTimeslot
+		],
 	);
 
 	const setGuests = useCallback(
@@ -93,12 +123,18 @@ export const useBookingDateTime = () => {
 				});
 
 				if (formattedTime && timeValue !== formattedTime.time) {
-					activeBookingBtn();
-					dispatch(setBookingThreadMod({isWork: false}));
+					activeBookingBtn();	
 				}
+
+				toggleStreamingBookingMode(dt_slot);
 			}
 		},
-		[date, activeBookingBtn, order],
+		[
+			date, 
+			activeBookingBtn, 
+			order, 
+			bookingThreadMod,
+		],
 	);
 
 	const setDurationTime = useCallback(
@@ -130,6 +166,15 @@ export const useBookingDateTime = () => {
 			);
 		}
 	}, [date, duration, guestCount, dispatch]);
+
+	useEffect(() => {
+		if (selectedTimeslot) {
+			const formattedTime = formatTime({ time: selectedTimeslot.dt_start, byUtc: true });
+			if (formattedTime) {
+				setTimeString(formattedTime.time);
+			}
+		}
+	}, [selectedTimeslot]);
 
 	return {
 		setGuests,

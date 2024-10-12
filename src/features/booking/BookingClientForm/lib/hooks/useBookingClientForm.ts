@@ -150,8 +150,6 @@ export const useBookingClientForm = () => {
 	useEffect(() => {
 		if (bookingThreadMod && defaultPerson) {
 			setPerson(defaultPerson);
-		} else {
-			setPerson(null);
 		}
 	}, [bookingThreadMod, defaultPerson])
 
