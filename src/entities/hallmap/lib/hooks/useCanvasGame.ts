@@ -1,7 +1,6 @@
 import {
 	deselectTable,
 	HallmapTable,
-	selectHallmapLoader,
 	selectHallmapTables,
 	selectTable,
 	setConflitedTable,
@@ -116,7 +115,6 @@ export const useCanvasGame = ({
 			createGame(stage, tables);
 		}
 	}, [tables, stage, isInitHallmap, createGame]);
-
 
 	return { game, createGame };
 };

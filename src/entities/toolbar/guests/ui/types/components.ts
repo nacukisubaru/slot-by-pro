@@ -1,6 +1,5 @@
 import { Order, OrderGroupByDay } from 'entities/orders';
 import { ReactNode } from 'react';
-import { CustomError } from 'shared/api';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 
 export interface GuestsCardProps {

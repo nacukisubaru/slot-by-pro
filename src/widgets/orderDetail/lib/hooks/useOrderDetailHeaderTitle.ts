@@ -14,7 +14,7 @@ export const useOrderDetailHeaderTitle = (order: Order) => {
 	} = useOrderState(order);
 
 	let title;
-	let iconSrc;
+	let iconSrc = '';
 
 	if (isVisitEnd) {
 		title = 'Архивная карточка';
