@@ -129,6 +129,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	};
 
 	const selectSlot = (slot: TimeslotMapItem) => {
+		dispatch(clearLoadedTable());
 		const formattedTime = formatTime({ time: slot.dt_start });
 
 		if (formattedTime) {

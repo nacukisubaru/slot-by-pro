@@ -4,23 +4,18 @@ import { HTTP_HOST } from 'shared/consts/https';
 import { Params, ThunkAxiosParams } from './types';
 
 export const queryBuilder = (path: string, params: Params): string => {
+	const paramsMap = Object.entries(params);
 	let url: string = HTTP_HOST + path;
-	if (params) {
-		url += '?';
+
+	if (paramsMap.length) {
+		const searchParams = new URLSearchParams();
+		paramsMap.forEach(([key, value]) =>
+			searchParams.set(key, value?.toString()),
+		);
+		url += `?${searchParams.toString()}`;
 	}
 
-	for (const inc in params) {
-		if (Array.isArray(params[inc])) {
-			const values = (
-				params[inc] as Array<string | number | boolean>
-			).join(', ');
-			url += `${inc}=${values}&`;
-		} else {
-			url += `${inc}=${params[inc]}&`;
-		}
-	}
-
-	return url.slice(0, -1);
+	return url;
 };
 
 const abortControllers: Record<string, AbortController> = {};
