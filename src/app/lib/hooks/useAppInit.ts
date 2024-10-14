@@ -60,6 +60,6 @@ export const useAppInit = () => {
 			}));
 		}
 	}, [
-		defaultPersonId
+		dispatch, defaultPersonId
 	]);
 };

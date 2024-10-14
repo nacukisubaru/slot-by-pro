@@ -1,7 +1,6 @@
 import {
 	deselectTable,
 	HallmapTable,
-	selectHallmapLoader,
 	selectHallmapTables,
 	selectTable,
 	setConflitedTable,

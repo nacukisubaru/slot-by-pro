@@ -84,6 +84,7 @@ export const useBookingActions = ({
 		toProhibitBooking,
 		isNewBooking,
 		idempotencyKey,
+		bookingThreadMod,
 	]);
 
 	const book = async (): Promise<PayloadAction<

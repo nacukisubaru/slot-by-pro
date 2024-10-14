@@ -70,7 +70,8 @@ export const useBookingDateTime = () => {
 	}, [
 		bookingThreadMod, 
 		bookingThreadModWasUsed, 
-		selectedTimeslot
+		selectedTimeslot,
+		dispatch
 	])
 
 	const setSlotDate = useCallback(
@@ -91,8 +92,8 @@ export const useBookingDateTime = () => {
 			time, 
 			order, 
 			activeBookingBtn, 
-			bookingThreadMod,
-			selectedTimeslot
+			formatISODateBySlotZone,
+			toggleStreamingBookingMode,
 		],
 	);
 
@@ -109,6 +110,7 @@ export const useBookingDateTime = () => {
 		},
 		[activeBookingBtn, order],
 	);
+
 
 	const setTime = useCallback(
 		(option: TNewValue) => {
@@ -133,8 +135,8 @@ export const useBookingDateTime = () => {
 		[
 			date, 
 			activeBookingBtn, 
-			order, 
-			bookingThreadMod,
+			order,
+			toggleStreamingBookingMode
 		],
 	);
 

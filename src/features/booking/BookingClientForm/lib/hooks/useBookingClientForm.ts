@@ -151,7 +151,7 @@ export const useBookingClientForm = () => {
 		if (bookingThreadMod && defaultPerson) {
 			setPerson(defaultPerson);
 		}
-	}, [bookingThreadMod, defaultPerson])
+	}, [bookingThreadMod, defaultPerson, setPerson])
 
 	return {
 		control,

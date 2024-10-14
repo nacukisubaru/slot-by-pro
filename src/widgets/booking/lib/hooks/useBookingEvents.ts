@@ -48,7 +48,7 @@ export const useBookingEvents = ({
 				});
 			}
 		}
-	}, [bookingData, openSlotsAndScrollTimeline]);
+	}, [bookingData, selectedTimeslot, openSlotsAndScrollTimeline]);
 
 	const onSuccessBookingActions = useCallback(() => {
 		toast.success('Бронирование успешно завершено');
@@ -75,6 +75,7 @@ export const useBookingEvents = ({
 	}, [
 		bookingData,
 		pathname,
+		bookingThreadMod,
 		successClose,
 		dispatch,
 		switchTimelineAfterBooking,
