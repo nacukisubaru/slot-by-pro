@@ -114,10 +114,27 @@ export const useBookingActions = ({
 
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
-			showConfirm();
+			if (
+				prevBookingData?.dt_start === bookingData.dt_start &&
+				prevBookingData?.bypass === bookingData.bypass
+			) {
+				return await fastSaveOrder();
+			} else {
+				showConfirm();
+			}
 		} else {
 			return await book();
 		}
+	};
+
+	const fastSaveOrder = async () => {
+		const saveResult = await saveOrder();
+		if (!isRejectedWithValue(saveResult)) {
+			successClose();
+			toast.success('Изменения сохранены!');
+		}
+
+		return saveResult;
 	};
 
 	const addToWaitingList = async () => {
@@ -167,13 +184,7 @@ export const useBookingActions = ({
 		) {
 			return await book();
 		} else {
-			const saveResult = await saveOrder();
-			if (!isRejectedWithValue(saveResult)) {
-				successClose();
-				toast.success('Изменения сохранены!');
-			}
-
-			return saveResult;
+			return await fastSaveOrder();
 		}
 	};
 

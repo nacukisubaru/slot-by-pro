@@ -12,7 +12,7 @@ import { OrderDetailWaitingConfirm } from './orderDetailWaitingConfirm';
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
-	const { selectedId } = useOrderInfo();
+	const { selectedId, close } = useOrderInfo();
 	const { pathname } = useLocation();
 
 	const { order, fetchData } = props;
@@ -55,6 +55,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 									}
 									onSuccessFetchData={fetchAfterAction}
 									personName={order?.person?.name}
+									onClose={close}
 								/>
 							</ModalProvider>
 						</Flex>

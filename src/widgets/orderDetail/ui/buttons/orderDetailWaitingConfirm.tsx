@@ -19,16 +19,17 @@ interface OrderDetailWaitingConfirmProps {
 	dispatchToWaitingList: () => Promise<PayloadAction<unknown> | void>;
 	onSuccessFetchData?: (filtersParam?: Filters) => void;
 	personName: string;
+	onClose?: () => void;
 }
 
 export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 	dispatchToWaitingList,
 	onSuccessFetchData,
 	personName,
+	onClose,
 }) => {
 	const { openModal, closeModal } = useModal();
 	const dispatch = useAppDispatch();
-	const { close } = useOrderInfo();
 
 	const getDateParams = () => {
 		const [todayStart, todayEnd] = getDateRangeFromToday(true);
@@ -40,7 +41,7 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 	};
 
 	const handleSuccess = async () => {
-		await close();
+		onClose?.();
 		dispatch(getWaitingOrders(getDateParams()));
 		closeModal();
 		onSuccessFetchData?.();
