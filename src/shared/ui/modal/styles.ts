@@ -3,7 +3,7 @@ import styled from 'styled-components';
 export const Overlay = styled.div<{
 	$isOpen: boolean;
 	$background?: string;
-	$zIndex: string;
+	$zIndex?: string;
 }>`
 	display: ${props => (!props.$isOpen ? 'none' : 'flex')};
 	align-items: center;
