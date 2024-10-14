@@ -1,47 +1,32 @@
-import { selectOrderId } from 'entities/orders';
+import { useOrderTables } from 'entities/orders';
 import { Order } from 'entities/orders/model/types';
 import { FC } from 'react';
-import { MAIN_COLOR } from 'shared/consts';
-import { useAppSelector } from 'shared/lib/store';
-import { TagCard } from 'shared/ui/cards/tagCard';
 import { Flex } from 'shared/ui/flex';
+import { RecourceButton } from '../../buttons/resourceButton';
 
 export const OrderResources: FC<{
 	order: Order;
 }> = ({ order }) => {
-	const selectedOrderId = useAppSelector(selectOrderId);
+	const {
+		isOverflowTables,
+		overflowTablesCount,
+		showAllTables,
+		showTables,
+		isShowAllTables,
+	} = useOrderTables(order);
 
 	return (
-		<Flex $gap="5px" $wrap="wrap" $cursor="pointer">
-			{order.appointment?.resources?.map((resource, index) => {
-				if (index > 3) {
-					return;
-				}
-
-				return (
-					<TagCard
-						key={resource.id}
-						name={
-							index === 3
-								? `+${String(
-										order.appointment?.resources.length - 3,
-								  )}`
-								: resource.name
-						}
-						variant={'secondary'}
-						outputCloseButton={false}
-						border={selectedOrderId === order.id ? MAIN_COLOR : ''}
-						typographyProps={{
-							colorVariant:
-								index === 3 && selectedOrderId !== order.id
-									? 'main'
-									: 'default',
-							isBold: index === 3,
-							pointer: true,
-						}}
-					/>
-				);
-			})}
+		<Flex $gap="4px" $wrap={isShowAllTables ? 'wrap' : 'nowrap'}>
+			{showTables?.map(table => (
+				<RecourceButton key={table} order={order}>
+					{table}
+				</RecourceButton>
+			))}
+			{isOverflowTables && (
+				<RecourceButton onClick={showAllTables}>
+					+{overflowTablesCount}
+				</RecourceButton>
+			)}
 		</Flex>
 	);
 };

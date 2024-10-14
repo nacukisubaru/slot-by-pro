@@ -91,6 +91,7 @@ export interface OrdersState {
 	loadingOrderGroups: boolean;
 	loadingWaitingOrders: boolean;
 	loadingOrderVisit: boolean;
+	loadingOrderDelayed: boolean;
 	loadingOrdersByPerson: boolean;
 	errorOrdersByPerson: CustomError | null;
 	error: CustomError | null;

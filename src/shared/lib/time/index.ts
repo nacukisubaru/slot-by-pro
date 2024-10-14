@@ -13,4 +13,5 @@ export {
 	formatTime,
 	setTimeToDateObject,
 	formatDateToRelativeDate,
+	checkUtcInTime,
 } from './timeHelper';

@@ -1,13 +1,13 @@
 import styled from 'styled-components';
 
-export const Overlay = styled.div<{ $isOpen: boolean }>`
+export const Overlay = styled.div<{ $isOpen: boolean, $background?: string }>`
 	display: ${props => (!props.$isOpen ? 'none' : 'flex')};
 	align-items: center;
 	justify-content: center;
 	position: absolute;
 	height: 100%;
 	width: 100%;
-	background: #3b423bcc;
+	background: ${props => props.$background || '#3b423bcc'} ;
 	z-index: 999;
 `;
 

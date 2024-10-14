@@ -13,25 +13,9 @@ const GuestsCardsListComponent: FC<GuestsCardsListProps> = ({
 	return (
 		<GuestCardContainer>
 			{orders.length ? (
-				orders.map(order => {
-					return (
-						<GuestsCard
-							id={order.id}
-							key={order.id}
-							guestName={order.person.name}
-							guestVisit={{
-								visitStart: order.appointment?.dt_start,
-								visitEnd: order.appointment?.dt_end,
-							}}
-							guestQuantity={order.participants_count}
-							tables={order?.appointment?.resources.map(
-								resource => resource.name,
-							)}
-							select={select}
-							orderState={order.state}
-						/>
-					);
-				})
+				orders.map(order => (
+					<GuestsCard key={order.id} select={select} order={order} />
+				))
 			) : (
 				<Flex $justify="center" $height="100%" $alignItems="center">
 					<Typography mode={'large'}>Нет данных</Typography>

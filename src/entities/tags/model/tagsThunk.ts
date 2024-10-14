@@ -12,6 +12,7 @@ export const getTagsForPerson = createAsyncThunk(
 		return await thunkAxiosRequest({
 			path: `/api/v1/tags`,
 			params,
+			abortWithParams: true,
 			rejectWithValue,
 		});
 	},
@@ -27,6 +28,7 @@ export const getTagsForOrder = createAsyncThunk(
 		return await thunkAxiosRequest({
 			path: `/api/v1/tags`,
 			params,
+			abortWithParams: true,
 			rejectWithValue,
 		});
 	},

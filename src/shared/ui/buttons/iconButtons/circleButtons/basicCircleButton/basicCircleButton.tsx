@@ -1,9 +1,9 @@
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, SyntheticEvent } from 'react';
 import { Button } from './styles';
 import { BasicCircleButtonVariant } from './types';
 
 interface BasicCircleButtonProps {
-	onClick?: () => void;
+	onClick?: (event: SyntheticEvent) => void;
 	children: ReactNode;
 	variant?: BasicCircleButtonVariant;
 }

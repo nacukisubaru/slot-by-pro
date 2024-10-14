@@ -1,4 +1,4 @@
-import { getPersons } from 'entities/person';
+import { getPersons, PersonBookProvider } from 'entities/person';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
 import { DashboardContainer } from 'widgets/dashboardContainer';
 import { PersonFilterPanel } from 'widgets/personFilterPanel';
@@ -9,9 +9,14 @@ export const ContactBook = () => {
 	return (
 		<PaginationFilterProvider fetchData={getPersons}>
 			<DashboardContainer>
-				<Booking resetPersonAfterClose={false} />
-				<PersonFilterPanel />
-				<PersonList />
+				<PersonBookProvider>
+					<Booking 
+						resetPersonAfterClose={false} 
+						usePersonBookProvider={false}
+					/>
+					<PersonFilterPanel />
+					<PersonList />
+				</PersonBookProvider>
 			</DashboardContainer>
 		</PaginationFilterProvider>
 	);
