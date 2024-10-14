@@ -20,6 +20,7 @@ interface PersonModalCardContentProps extends WithPreloaderHOC {
 	hideBookingBtn?: boolean;
 	onCloseModal: () => void;
 	onBooking?: () => void;
+	showOrderEdit?: boolean;
 }
 
 export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
@@ -27,9 +28,12 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 	hideBookingBtn = false,
 	onCloseModal,
 	onBooking,
+	showOrderEdit,
 }) => {
 	const { openModal } = useModal();
 	const { close } = useOrderInfo();
+
+	const isContinueBooking = !showOrderEdit && onBooking;
 
 	const openBook = async () => {
 		close();
@@ -80,7 +84,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 				<Flex $justify="center" $direction="column" $gap="10px">
 					{!hideBookingBtn && (
 						<ButtonContained onClick={clickHandler}>
-							{onBooking
+							{isContinueBooking
 								? 'Продолжить бронирование'
 								: 'Новое бронирование'}
 						</ButtonContained>
