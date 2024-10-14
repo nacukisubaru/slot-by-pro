@@ -8,7 +8,7 @@ import { Confirm } from 'shared/ui/confirm';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
 import { useAppDispatch } from 'shared/lib/store';
-import { getWaitingOrders, useOrderInfo } from 'entities/orders';
+import { getWaitingOrders } from 'entities/orders';
 
 import { Filters } from 'shared/lib/pagination';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
