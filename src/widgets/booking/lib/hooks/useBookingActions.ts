@@ -1,5 +1,6 @@
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
+	compareOrderChanges,
 	createOrder,
 	editBooking,
 	editOrder,
@@ -114,10 +115,7 @@ export const useBookingActions = ({
 
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
-			if (
-				prevBookingData?.dt_start === bookingData.dt_start &&
-				prevBookingData?.bypass === bookingData.bypass
-			) {
+			if (compareOrderChanges(prevBookingData, bookingData)) {
 				return await fastSaveOrder();
 			} else {
 				showConfirm();
@@ -178,13 +176,10 @@ export const useBookingActions = ({
 	}, [bookingData]);
 
 	const saveOrderOrBooking = async () => {
-		if (
-			prevBookingData?.dt_start !== bookingData.dt_start ||
-			prevBookingData?.bypass !== bookingData.bypass
-		) {
-			return await book();
-		} else {
+		if (compareOrderChanges(prevBookingData, bookingData)) {
 			return await fastSaveOrder();
+		} else {
+			return await book();
 		}
 	};
 

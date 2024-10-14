@@ -118,3 +118,4 @@ export {
 	groupOrdersByDate,
 	groupOrdersByDay,
 } from './lib/helpers/manage/manageOrderState';
+export { compareOrderChanges } from './lib/helpers/compareOrderChanges';
