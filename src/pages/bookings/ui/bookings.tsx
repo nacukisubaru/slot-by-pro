@@ -8,11 +8,8 @@ import { OrderFilterPanel } from 'widgets/orderFilterPanel';
 
 export const Bookings = () => {
 	return (
-		<PaginationFilterProvider
-			fetchData={getOrdersByFilter}
-		>
+		<PaginationFilterProvider fetchData={getOrdersByFilter}>
 			<DashboardContainer>
-
 				<OrderFilterPanel />
 				<OrderDashboard
 					placeholder="Нажмите на карточку, которая вас интересует, 
@@ -20,7 +17,6 @@ export const Bookings = () => {
 				>
 					<OrdersTableList />
 				</OrderDashboard>
-
 			</DashboardContainer>
 		</PaginationFilterProvider>
 	);

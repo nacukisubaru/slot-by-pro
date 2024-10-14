@@ -54,12 +54,12 @@ export const useAppInit = () => {
 
 	useEffect(() => {
 		if (defaultPersonId != null) {
-			dispatch(getPerson({
-				id: defaultPersonId, 
-				isDefaultPerson: true
-			}));
+			dispatch(
+				getPerson({
+					id: defaultPersonId,
+					isDefaultPerson: true,
+				}),
+			);
 		}
-	}, [
-		dispatch, defaultPersonId
-	]);
+	}, [dispatch, defaultPersonId]);
 };

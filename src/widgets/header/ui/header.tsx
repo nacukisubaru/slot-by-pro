@@ -58,10 +58,12 @@ export const Header = () => {
 	};
 
 	const accomodateGuests = async () => {
-		await openSlotsAndScrollTimeline({hours: new Date().getHours().toString()});
+		await openSlotsAndScrollTimeline({
+			hours: new Date().getHours().toString(),
+		});
 		await dispatch(setBookingThreadMod({ isWork: true }));
 		toBooking();
-	}
+	};
 
 	useEffect(() => {
 		if (selectedSlot === null && pathname === '/') {
@@ -109,7 +111,7 @@ export const Header = () => {
 			<Search hide={pathname === '/'} />
 
 			<Column>
-				<Flex $gap='10px'>
+				<Flex $gap="10px">
 					<ButtonWithLoader
 						onClick={toBooking}
 						padding="8px 30px"

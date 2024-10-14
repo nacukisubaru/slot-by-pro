@@ -65,7 +65,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 		dispatch(resetOrderDetail());
 		dispatch(resetOrderVisit());
 		setPerson(null);
-		dispatch(setBookingThreadMod({isWork: false}));
+		dispatch(setBookingThreadMod({ isWork: false }));
 	};
 
 	useEffect(() => {

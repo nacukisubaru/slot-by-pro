@@ -13,8 +13,7 @@ const initialState: SettingsState = {
 const settingsSlice = createSlice({
 	name: 'settings',
 	initialState,
-	reducers: {
-	},
+	reducers: {},
 	extraReducers: builder => {
 		builder
 			.addCase(getSettings.pending, state => {
@@ -28,8 +27,7 @@ const settingsSlice = createSlice({
 			.addCase(getSettings.rejected, (state, action) => {
 				state.loading = false;
 				state.error = action.payload as CustomError;
-			})
-
+			});
 	},
 });
 

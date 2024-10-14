@@ -207,9 +207,12 @@ export const ordersSlice = createSlice({
 			state.ordersByTable = [];
 			state.loadedTable = null;
 		},
-		setBookingThreadMod: (state, action:PayloadAction<{isWork: boolean}>) => {
+		setBookingThreadMod: (
+			state,
+			action: PayloadAction<{ isWork: boolean }>,
+		) => {
 			state.bookingThreadMod = action.payload.isWork;
-		}
+		},
 	},
 	extraReducers: builder => {
 		builder

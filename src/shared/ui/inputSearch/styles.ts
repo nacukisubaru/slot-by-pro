@@ -20,9 +20,11 @@ export const Input = styled.input<InputProps>`
 	color: black;
 	padding-right: 42px;
 
-	${props => props.$hide && css`
-		display: none;
-	`}
+	${props =>
+		props.$hide &&
+		css`
+			display: none;
+		`}
 
 	&:focus {
 		border-color: ${MAIN_COLOR};
@@ -44,9 +46,11 @@ export const InputWrapper = styled.div<InputProps>`
 		bottom: 4px;
 		left: -3px;
 
-		${props => props.$hide && css`
-			display: none;
-		`}
+		${props =>
+			props.$hide &&
+			css`
+				display: none;
+			`}
 	}
 `;
 

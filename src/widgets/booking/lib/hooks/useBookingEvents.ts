@@ -1,6 +1,11 @@
 import { getResourcesFree } from 'entities/hallmap';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { getOrdersByDateTime, getOrdersByVisit, selectBookingThreadMod, selectOrderBookingData } from 'entities/orders';
+import {
+	getOrdersByDateTime,
+	getOrdersByVisit,
+	selectBookingThreadMod,
+	selectOrderBookingData,
+} from 'entities/orders';
 import { useCallback, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -26,7 +31,7 @@ export const useBookingEvents = ({
 	const { pathname } = useLocation();
 	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
-	
+
 	const removeRestrictions = useCallback(() => {
 		toProhibitClose(false);
 		enableBooking();

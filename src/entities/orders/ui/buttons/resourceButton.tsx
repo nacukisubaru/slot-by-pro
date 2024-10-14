@@ -1,11 +1,11 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { FC, ReactNode, SyntheticEvent, useMemo } from 'react';
 import { Order, useOrderState } from 'entities/orders';
 import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 
 interface RecourceButtonProps {
 	children: ReactNode;
 	order?: Order;
-	onClick?: () => void;
+	onClick?: (event: SyntheticEvent) => void;
 }
 
 export const RecourceButton: FC<RecourceButtonProps> = ({

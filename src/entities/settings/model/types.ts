@@ -1,4 +1,4 @@
-import { CustomError } from "shared/api";
+import { CustomError } from 'shared/api';
 
 export interface Settings {
 	default_person_id: number;

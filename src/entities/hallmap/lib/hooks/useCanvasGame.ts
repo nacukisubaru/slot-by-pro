@@ -116,6 +116,5 @@ export const useCanvasGame = ({
 		}
 	}, [tables, stage, isInitHallmap, createGame]);
 
-
 	return { game, createGame };
 };

@@ -1,6 +1,9 @@
 import { Container } from './styles';
 import { useAppSelector } from 'shared/lib/store';
-import { selectBookingThreadMod, selectOrderBookingData } from 'entities/orders';
+import {
+	selectBookingThreadMod,
+	selectOrderBookingData,
+} from 'entities/orders';
 import { FC } from 'react';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
@@ -24,7 +27,7 @@ export const Footer: FC<FooterProps> = ({
 }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
-	
+
 	const {
 		isDisabledBooking,
 		isShowConfirm,
@@ -53,7 +56,7 @@ export const Footer: FC<FooterProps> = ({
 				return 'Забронировать';
 			}
 		}
-	}
+	};
 
 	return (
 		<Container>

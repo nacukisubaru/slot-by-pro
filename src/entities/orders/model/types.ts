@@ -112,6 +112,7 @@ export interface OrderBookingData extends Omit<OrderEditData, 'id'> {
 	resources: number[];
 	bypass: boolean;
 	idempotencyKey?: string;
+	auto_start_visit?: boolean;
 }
 
 interface OrderBookingPerson

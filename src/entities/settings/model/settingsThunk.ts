@@ -1,6 +1,6 @@
-import { createAsyncThunk } from "@reduxjs/toolkit";
-import { thunkAxiosRequest } from "shared/api";
-import { Settings } from "./types";
+import { createAsyncThunk } from '@reduxjs/toolkit';
+import { thunkAxiosRequest } from 'shared/api';
+import { Settings } from './types';
 
 export const getSettings = createAsyncThunk<Settings>(
 	'getSettings',
@@ -10,5 +10,5 @@ export const getSettings = createAsyncThunk<Settings>(
 			params,
 			rejectWithValue,
 		});
-	}
+	},
 );

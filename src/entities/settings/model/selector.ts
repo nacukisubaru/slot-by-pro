@@ -1,5 +1,5 @@
-import { createSelector } from "@reduxjs/toolkit";
-import { SettingsState } from "./types";
+import { createSelector } from '@reduxjs/toolkit';
+import { SettingsState } from './types';
 
 const selectSettingsBase = createSelector(
 	(state: RootState) => state,
@@ -8,5 +8,5 @@ const selectSettingsBase = createSelector(
 
 export const selectSettingDefaultPerson = createSelector(
 	selectSettingsBase,
-	(state: SettingsState) => state.settings?.default_person_id
+	(state: SettingsState) => state.settings?.default_person_id,
 );

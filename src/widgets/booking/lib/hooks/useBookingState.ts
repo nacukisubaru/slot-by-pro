@@ -45,7 +45,7 @@ export const useBookingState = () => {
 		dispatch(resetBookingData());
 		dispatch(resetOrderVisit());
 		setShowConfirm(false);
-		dispatch(setBookingThreadMod({isWork: false}));
+		dispatch(setBookingThreadMod({ isWork: false }));
 	}, [closeModal, dispatch]);
 
 	const disableBooking = () => {
