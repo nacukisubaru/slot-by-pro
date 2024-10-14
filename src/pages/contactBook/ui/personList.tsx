@@ -9,17 +9,16 @@ import { useModal } from 'shared/lib/modal';
 export const PersonList = () => {
 	const { setPerson } = usePerson();
 	const person = useAppSelector(selectPerson);
-	const {openModal} = useModal();
+	const { openModal } = useModal();
 	const booking = async () => {
-		if (person) { 
+		if (person) {
 			await setPerson(person);
 			openModal();
 		}
-	}
+	};
 	return (
 		<Margin>
 			<ModalProvider>
-
 				<PersonTableList />
 				<PersonModalCard onBooking={booking} />
 			</ModalProvider>
