@@ -38,5 +38,5 @@ export const TagContainer = styled.div<TagContainerProps>`
 	background: ${props => getVariantStyles(props.$variant).background};
 	color: ${props => getVariantStyles(props.$variant).color};
 
-	border-radius: 24px;
+	border-radius: 50px;
 `;

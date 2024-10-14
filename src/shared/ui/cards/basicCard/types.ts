@@ -13,6 +13,7 @@ export interface CardProps {
 	$fitContent?: boolean;
 	$isRoundedCorners?: boolean;
 	$border?: string;
+	$borderRadius?: string;
 	$padding?: string;
 	$show?: boolean;
 }
@@ -26,6 +27,7 @@ export interface BasicCardProps {
 	styles?: {
 		padding?: string;
 		border?: string;
+		borderRadius?: string;
 	};
 	onClick?: () => void;
 }
