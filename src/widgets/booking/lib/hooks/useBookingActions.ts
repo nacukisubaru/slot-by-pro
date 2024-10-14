@@ -101,8 +101,8 @@ export const useBookingActions = ({
 			if (responseStatus === 99) {
 				onErrorBookingActions(response?.errors);
 			} else {
-				const toastId = toast.success(
-					'Пожалуйста подождите завершения бронирования...',
+				const toastId = toast.info(
+					'Проверяем доступность ресурсов...',
 					{ autoClose: false },
 				);
 				setToastAwaitId(toastId);
@@ -170,7 +170,7 @@ export const useBookingActions = ({
 			const saveResult = await saveOrder();
 			if (!isRejectedWithValue(saveResult)) {
 				successClose();
-				toast.success('Данные успешно отправлены');
+				toast.success('Изменения сохранены!');
 			}
 
 			return saveResult;

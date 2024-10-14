@@ -12,12 +12,14 @@ interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
 	enableBooking: () => void;
 	successClose: () => void;
+	setBookingError: (errorMessage: string) => void;
 }
 
 export const useBookingEvents = ({
 	toProhibitClose,
 	enableBooking,
 	successClose,
+	setBookingError,
 }: UseBookingEventsParams) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
@@ -49,7 +51,11 @@ export const useBookingEvents = ({
 	}, [bookingData, openSlotsAndScrollTimeline]);
 
 	const onSuccessBookingActions = useCallback(() => {
-		toast.success('Бронирование успешно завершено');
+		toast.success(
+			bookingData.id
+				? 'Бронирование изменено!'
+				: 'Бронирование успешно создано!',
+		);
 
 		if (pathname === '/') {
 			dispatch(
@@ -74,7 +80,9 @@ export const useBookingEvents = ({
 	const onErrorBookingActions = useCallback(
 		(errors: string) => {
 			removeRestrictions();
-			toast.error(`Ошибка бронирования. ${errors}`);
+			setBookingError(
+				`К сожалению, не удалось создать бронирование по следующей причине: "${errors}". Попробуйте, пожалуйста, изменить время, продолжительность или забронированные ресурсы!`,
+			);
 
 			dispatch(
 				getResourcesFree({
@@ -85,7 +93,7 @@ export const useBookingEvents = ({
 
 			setProhibitBookingAgain(false);
 		},
-		[bookingData, dispatch, removeRestrictions],
+		[bookingData, dispatch, removeRestrictions, setBookingError],
 	);
 
 	const toProhibitBooking = () => {
