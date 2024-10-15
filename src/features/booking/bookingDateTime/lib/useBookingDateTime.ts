@@ -20,7 +20,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	formatTime,
-	replaceTimeInISODate,
 	timeToMinutes,
 } from 'shared/lib/time';
 import { TDay, TNewValue } from 'shared/types';
@@ -39,7 +38,7 @@ export const useBookingDateTime = () => {
 	const { activeBookingBtn } = useClientForm();
 	const dispatch = useAppDispatch();
 	const dataIsLoaded = useRef(false);
-	const { formatISODateBySlotZone } = useTimeslotZone();
+	const { formatISODateBySlotZone, replaceTimeInISODateBySlotZone } = useTimeslotZone();
 
 	const [bookingThreadModWasUsed, setUseBookingThreadMod] = useState(false);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
@@ -79,7 +78,7 @@ export const useBookingDateTime = () => {
 		(date: TDay) => {
 			if (date && time) {
 				let isoDate = formatISODateBySlotZone(date);
-				isoDate = replaceTimeInISODate(isoDate, time);
+				isoDate = replaceTimeInISODateBySlotZone(isoDate, time);
 				setDate(isoDate);
 
 				if (isoDate !== order?.dt_start) {
@@ -96,6 +95,8 @@ export const useBookingDateTime = () => {
 			activeBookingBtn,
 			formatISODateBySlotZone,
 			toggleStreamingBookingMode,
+			replaceTimeInISODateBySlotZone,
+			setCurrentActive
 		],
 	);
 
@@ -117,7 +118,8 @@ export const useBookingDateTime = () => {
 		(option: TNewValue) => {
 			if (option) {
 				const timeValue = option.value;
-				const dt_slot = replaceTimeInISODate(date, timeValue);
+				const dt_slot = replaceTimeInISODateBySlotZone(date, timeValue);
+				console.log({dt_slot})
 				setTimeString(timeValue);
 				setDate(dt_slot);
 
@@ -134,7 +136,14 @@ export const useBookingDateTime = () => {
 				setCurrentActive('');
 			}
 		},
-		[date, activeBookingBtn, order, toggleStreamingBookingMode],
+		[
+			date, 
+				order, 
+			activeBookingBtn, 
+			toggleStreamingBookingMode,
+			replaceTimeInISODateBySlotZone,
+			setCurrentActive
+		],
 	);
 
 	const setDurationTime = useCallback(
