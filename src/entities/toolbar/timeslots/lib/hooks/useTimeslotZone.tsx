@@ -11,10 +11,12 @@ export const useTimeslotZone = () => {
 		return formatISODate(date, !isTimeslotUtc);
 	};
 
-	const replaceTimeInISODateBySlotZone = (isoDate: string, newTime: string) => {
-		console.log({isTimeslotUtc})
+	const replaceTimeInISODateBySlotZone = (
+		isoDate: string,
+		newTime: string,
+	) => {
 		return replaceTimeInISODate(isoDate, newTime, !isTimeslotUtc);
-	}
+	};
 
 	return { formatISODateBySlotZone, replaceTimeInISODateBySlotZone };
 };

@@ -152,7 +152,7 @@ export const formatDateToRelativeDate = (isoString: string) => {
 export const replaceTimeInISODate = (
 	isoDate: string,
 	newTime: string,
-	isUtc: boolean = true
+	isUtc: boolean = true,
 ): string => {
 	const [newHours, newMinutes] = newTime.split(':').map(Number);
 

@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 interface OverlayProps {
-	$isOpen: boolean; 
+	$isOpen: boolean;
 	$background?: string;
 	$zIndex?: number;
 }
