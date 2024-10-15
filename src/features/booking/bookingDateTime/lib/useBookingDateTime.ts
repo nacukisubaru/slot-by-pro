@@ -4,6 +4,7 @@ import {
 	updateBookingDate,
 	updateBookingDuration,
 	updateBookingParticipants,
+	updateByPass,
 } from 'entities/orders';
 import {
 	selectTime,
@@ -41,6 +42,7 @@ export const useBookingDateTime = () => {
 
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
+			dispatch(updateByPass({ isByPass: order.appointment.bypass }));
 			const date = order.dt_start;
 			const formattedTime = formatTime({ time: date, byUtc: true });
 			if (formattedTime) {
