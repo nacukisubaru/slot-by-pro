@@ -21,7 +21,7 @@ export const Button = styled.button<Button>`
 	border: 1px solid ${MAIN_COLOR};
 	border-radius: 24px;
 	padding: 8px;
-	font-size: 22px;
+	font-size: 15px;
 	margin-bottom: 8px;
 	font-weight: 600;
 
