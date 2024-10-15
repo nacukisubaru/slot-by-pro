@@ -26,6 +26,7 @@ interface PersonModalCardProps {
 	resetPersonAfterClose?: boolean;
 	onBooking?: () => void;
 	showOrderEdit?: boolean;
+	updatePersonBook?: boolean;
 }
 
 export const PersonModalCard: FC<PersonModalCardProps> = ({
@@ -33,6 +34,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 	resetPersonAfterClose = true,
 	onBooking,
 	showOrderEdit = true,
+	updatePersonBook = false,
 }) => {
 	const person = useAppSelector(selectPerson);
 	const isLoading = useAppSelector(selectPersonLoader);
@@ -82,7 +84,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 
 	return (
 		<ModalCard
-			headerContent={<PersonModalHeader person={person} />}
+			headerContent={<PersonModalHeader person={person} updatePersonBook={updatePersonBook} />}
 			styles={{ width: '828px' }}
 			indentsCard={false}
 			onClose={onCloseModal}

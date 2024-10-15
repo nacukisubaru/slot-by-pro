@@ -16,6 +16,7 @@ export interface Person extends PersonData {
 	visits: number;
 	cancelled: number;
 	dt_last_visit: string;
+	[key: string]: any;
 }
 
 export interface UpdatePersonParams {

@@ -7,7 +7,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { unmaskPhone } from 'shared/lib/string';
 import { Textarea } from 'shared/ui/Inputs/textarea';
 import { TagsOptions } from 'entities/tags';
-import { useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { selectPerson } from 'entities/person/model/selector';
 import { Flex } from 'shared/ui/flex';
@@ -16,7 +16,7 @@ import { updatePerson } from 'entities/person/model/personThunk';
 import { useModal } from 'shared/lib/modal';
 import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
-import { resetError } from 'entities/person';
+import { resetError, updatePersonBookItem } from 'entities/person';
 import { PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -25,7 +25,13 @@ import { useLocation } from 'react-router-dom';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
-export const PersonForm = () => {
+interface PersonFormProps {
+	updatePersonBook?: boolean;
+}
+
+export const PersonForm: FC<PersonFormProps> = ({
+	updatePersonBook
+}) => {
 	const {
 		register,
 		control,
@@ -53,13 +59,18 @@ export const PersonForm = () => {
 		if (person) {
 			const isValid = await trigger(['phone', 'name']);
 			if (isValid) {
+
+				const fields: {phone: string, name: string, notes: string} = {
+					phone: getValues('phone'),
+					name:  getValues('name'),
+					notes: getValues('notes'),
+				}
+
 				const result = await dispatch(
 					updatePerson({
 						id: person.id,
 						body: {
-							phone: getValues('phone'),
-							name: getValues('name'),
-							notes: getValues('notes'),
+							...fields,
 							tags: selectedTags,
 						},
 					}),
@@ -71,6 +82,10 @@ export const PersonForm = () => {
 							id: orderDetail.id,
 						}),
 					);
+				}
+
+				if (updatePersonBook) {
+					dispatch(updatePersonBookItem({id: person.id, updates: fields}));
 				}
 
 				return result;

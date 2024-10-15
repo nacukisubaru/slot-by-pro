@@ -1,10 +1,15 @@
 import { PersonForm, resetError } from 'entities/person';
+import { FC } from 'react';
 import { useModal } from 'shared/lib/modal';
 import { useAppDispatch } from 'shared/lib/store';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { ModalCard } from 'shared/ui/cards/modalCard';
 
-export const PersonModalEdit = () => {
+interface PersonModalEditProps {
+	updatePersonBook?: boolean;
+}
+
+export const PersonModalEdit: FC<PersonModalEditProps> = ({updatePersonBook}) => {
 	const { openModal } = useModal();
 	const dispatch = useAppDispatch();
 
@@ -25,7 +30,9 @@ export const PersonModalEdit = () => {
 				indentsCard={false}
 				onClose={onClose}
 			>
-				<PersonForm />
+				<PersonForm
+					updatePersonBook={updatePersonBook}
+				/>
 			</ModalCard>
 		</>
 	);

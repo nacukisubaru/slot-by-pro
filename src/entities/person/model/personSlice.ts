@@ -34,6 +34,18 @@ const personSlice = createSlice({
 		resetError: state => {
 			state.error = null;
 		},
+		updatePersonBookItem: (state, action: PayloadAction<{
+			id: number, 
+			updates: { phone: string, name: string, notes: string}}
+		>) => {
+			const { id, updates } = action.payload;
+			const item = state.personBookList.find((item) => item.id === id);
+			if (item) {
+				Object.entries(updates).map(([key, value]) => {
+					item[key] = value;
+				})
+			}
+		},
 	},
 	extraReducers: builder => {
 		builder
@@ -119,5 +131,5 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
-export const { resetPersonDetail, setSelectedPerson, resetError } =
+export const { resetPersonDetail, setSelectedPerson, resetError, updatePersonBookItem } =
 	personSlice.actions;

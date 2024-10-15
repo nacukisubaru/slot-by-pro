@@ -34,3 +34,5 @@ export { PersonBook } from './ui/personBook/personBook';
 //lib
 export { personReducer, resetError } from './model/personSlice';
 export { usePerson } from './lib/hooks/usePerson';
+
+export { updatePersonBookItem } from './model/personSlice';
