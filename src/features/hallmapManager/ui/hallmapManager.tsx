@@ -41,7 +41,11 @@ export const HallmapManager: FC<HallmapTablesProps> = ({
 
 	return (
 		<HallmapWrapper id={hallmapContainerId}>
-			<Overlay $isOpen={isLoading} $background="#b4bfcb4f">
+			<Overlay 
+				$isOpen={isLoading}
+				$background="#b4bfcb4f"
+				$zIndex={2}
+			>
 				{isLoading && <Preloader />}
 			</Overlay>
 			<PlacesNavigation hallmap={hallmap} />
