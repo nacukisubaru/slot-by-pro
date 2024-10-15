@@ -1,11 +1,14 @@
 import { CustomError } from 'shared/api';
 
-export interface PersonData {
-	id?: number;
+export interface PersonFields {
 	name: string;
 	phone: string;
 	notes: string;
 	tags: string[];
+}
+
+export interface PersonData extends PersonFields {
+	id?: number;
 }
 
 export interface Person extends PersonData {

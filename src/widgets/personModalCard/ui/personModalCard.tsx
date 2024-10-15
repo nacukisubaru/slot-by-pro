@@ -84,7 +84,12 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 
 	return (
 		<ModalCard
-			headerContent={<PersonModalHeader person={person} updatePersonBook={updatePersonBook} />}
+			headerContent={
+				<PersonModalHeader
+					person={person}
+					updatePersonBook={updatePersonBook}
+				/>
+			}
 			styles={{ width: '828px' }}
 			indentsCard={false}
 			onClose={onCloseModal}

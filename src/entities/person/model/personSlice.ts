@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Person, PersonState } from './types';
+import { Person, PersonFields, PersonState } from './types';
 import {
 	getPerson,
 	getPersons,
@@ -34,16 +34,19 @@ const personSlice = createSlice({
 		resetError: state => {
 			state.error = null;
 		},
-		updatePersonBookItem: (state, action: PayloadAction<{
-			id: number, 
-			updates: { phone: string, name: string, notes: string}}
-		>) => {
+		updatePersonBookItem: (
+			state,
+			action: PayloadAction<{
+				id: number;
+				updates: PersonFields;
+			}>,
+		) => {
 			const { id, updates } = action.payload;
-			const item = state.personBookList.find((item) => item.id === id);
+			const item = state.personBookList.find(item => item.id === id);
 			if (item) {
 				Object.entries(updates).map(([key, value]) => {
 					item[key] = value;
-				})
+				});
 			}
 		},
 	},
@@ -131,5 +134,9 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
-export const { resetPersonDetail, setSelectedPerson, resetError, updatePersonBookItem } =
-	personSlice.actions;
+export const {
+	resetPersonDetail,
+	setSelectedPerson,
+	resetError,
+	updatePersonBookItem,
+} = personSlice.actions;

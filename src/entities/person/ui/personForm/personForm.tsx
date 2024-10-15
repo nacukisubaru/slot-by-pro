@@ -16,7 +16,11 @@ import { updatePerson } from 'entities/person/model/personThunk';
 import { useModal } from 'shared/lib/modal';
 import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
-import { resetError, updatePersonBookItem } from 'entities/person';
+import {
+	PersonFields,
+	resetError,
+	updatePersonBookItem,
+} from 'entities/person';
 import { PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -29,9 +33,7 @@ interface PersonFormProps {
 	updatePersonBook?: boolean;
 }
 
-export const PersonForm: FC<PersonFormProps> = ({
-	updatePersonBook
-}) => {
+export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook }) => {
 	const {
 		register,
 		control,
@@ -59,20 +61,17 @@ export const PersonForm: FC<PersonFormProps> = ({
 		if (person) {
 			const isValid = await trigger(['phone', 'name']);
 			if (isValid) {
-
-				const fields: {phone: string, name: string, notes: string} = {
+				const fields: PersonFields = {
 					phone: getValues('phone'),
-					name:  getValues('name'),
+					name: getValues('name'),
 					notes: getValues('notes'),
-				}
+					tags: selectedTags,
+				};
 
 				const result = await dispatch(
 					updatePerson({
 						id: person.id,
-						body: {
-							...fields,
-							tags: selectedTags,
-						},
+						body: fields,
 					}),
 				);
 
@@ -85,7 +84,12 @@ export const PersonForm: FC<PersonFormProps> = ({
 				}
 
 				if (updatePersonBook) {
-					dispatch(updatePersonBookItem({id: person.id, updates: fields}));
+					dispatch(
+						updatePersonBookItem({
+							id: person.id,
+							updates: fields,
+						}),
+					);
 				}
 
 				return result;

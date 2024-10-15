@@ -20,7 +20,7 @@ export {
 } from './model/personThunk';
 
 //types
-export type { Person, PersonData } from './model/types';
+export type { Person, PersonData, PersonFields } from './model/types';
 
 //ui
 export { PersonBookProvider } from './ui/personBook/personBookProvider';

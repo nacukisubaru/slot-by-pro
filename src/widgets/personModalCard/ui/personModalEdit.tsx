@@ -9,7 +9,9 @@ interface PersonModalEditProps {
 	updatePersonBook?: boolean;
 }
 
-export const PersonModalEdit: FC<PersonModalEditProps> = ({updatePersonBook}) => {
+export const PersonModalEdit: FC<PersonModalEditProps> = ({
+	updatePersonBook,
+}) => {
 	const { openModal } = useModal();
 	const dispatch = useAppDispatch();
 
@@ -30,9 +32,7 @@ export const PersonModalEdit: FC<PersonModalEditProps> = ({updatePersonBook}) =>
 				indentsCard={false}
 				onClose={onClose}
 			>
-				<PersonForm
-					updatePersonBook={updatePersonBook}
-				/>
+				<PersonForm updatePersonBook={updatePersonBook} />
 			</ModalCard>
 		</>
 	);
