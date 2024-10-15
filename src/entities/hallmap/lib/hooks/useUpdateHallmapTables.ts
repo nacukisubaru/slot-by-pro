@@ -47,7 +47,7 @@ export const useUpdateHallmapTables = ({
 					const booked = resource.order?.participants_count;
 					const start = resource.order?.dt_start;
 					const duration = resource.order?.duration;
-					const state = resource.state;
+					let state = resource.state;
 					const orderStatus = resource.order?.status;
 
 					if (resetTableState(orderStatus, table)) {
@@ -67,7 +67,11 @@ export const useUpdateHallmapTables = ({
 						table.setGuestName(guestName);
 					}
 					
-					if (start && duration && state !== "waiting") {
+					if (start && duration) {
+						if (state === "waiting") {
+							state = "free";
+						}
+						
 						const currentDate = new Date();
 						const dateStart = new Date(start);
 

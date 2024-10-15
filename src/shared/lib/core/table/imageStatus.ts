@@ -294,7 +294,7 @@ class ImageStatus {
 
 			arcBack.show();
 			arcBack.angle(360);
-			arcBack.fill(COLORS.DIAGRAM.VISIT);
+			arcBack.fill(COLORS.DIAGRAM.BUSY);
 			return;
 		}
 
