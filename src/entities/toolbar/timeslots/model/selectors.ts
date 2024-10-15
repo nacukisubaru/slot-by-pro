@@ -1,6 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { BookingTime, TimeslotState } from './types';
-import { formatTime } from 'shared/lib/time';
+import { checkUtcInTime, formatTime } from 'shared/lib/time';
 
 const selectBase = createSelector(
 	(state: RootState) => state,
@@ -108,4 +108,14 @@ export const selectBookingSlotsLoader = createSelector(
 export const selectBookingSlotsError = createSelector(
 	selectBase,
 	(state: TimeslotState) => state.errorBookingSlots,
+);
+
+export const selectIsTimeslotUtc = createSelector(
+	selectBase,
+	(state: TimeslotState) => {
+		if (state.timeslots.length) {
+			return checkUtcInTime(state.timeslots[0].dt_start);
+		}
+		return false;
+	}
 );

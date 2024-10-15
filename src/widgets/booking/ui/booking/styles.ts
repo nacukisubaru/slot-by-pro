@@ -17,8 +17,6 @@ export const GridContainer = styled.div`
 	@media (min-width: 1024px) {
 		grid-template-columns: minmax(50px, auto) minmax(50px, 385px);
 	}
-
-	column-gap: 19px;
 `;
 
 export const Content = styled.div`
@@ -32,7 +30,6 @@ export const FlexContainer = styled.div<{ $show: boolean }>`
 	display: flex;
 	flex-direction: column;
 	height: 950px;
-	gap: 8px;
 
 	${props =>
 		!props.$show &&

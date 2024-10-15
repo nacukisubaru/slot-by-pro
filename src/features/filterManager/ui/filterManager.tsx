@@ -92,6 +92,13 @@ export const FilterManager: FC<FilterManagerProps> = ({
 			};
 		}
 
+		if (filter.search) {
+			newFilters = {
+				search: filter.search, 
+				...newFilters
+			};
+		}
+
 		resetFilters({ newFilters, withRequest: true });
 	};
 

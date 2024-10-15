@@ -10,6 +10,7 @@ import { FC, ReactNode } from 'react';
 
 interface ConfirmProps {
 	confirmButton?: ReactNode;
+	cancelButtonLabel?: string;
 	title: string;
 	canClose?: boolean;
 	onClose?: () => void;
@@ -17,6 +18,7 @@ interface ConfirmProps {
 
 export const Confirm: FC<ConfirmProps> = ({
 	confirmButton,
+	cancelButtonLabel = 'Нет',
 	title,
 	canClose = true,
 	onClose,
@@ -57,7 +59,9 @@ export const Confirm: FC<ConfirmProps> = ({
 					) : (
 						<ButtonOutlined>Да</ButtonOutlined>
 					)}
-					<ButtonOutlined onClick={close}>Нет</ButtonOutlined>
+					<ButtonOutlined onClick={close}>
+						{cancelButtonLabel}
+					</ButtonOutlined>
 				</Flex>
 			</ButtonsContainer>
 		</ModalCard>

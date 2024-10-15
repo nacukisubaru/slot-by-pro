@@ -102,11 +102,13 @@ export const PersonForm = () => {
 				<InputText
 					{...registerWithMask('phone', [phoneMask.current], {
 						validate: value => {
+							if (!value) {
+								return true;
+							}
 							if (unmaskPhone(value).length !== 12) {
 								return 'Некорректный номер телефона';
 							}
 						},
-						required: 'Телефон обязателен',
 					})}
 					autoComplete="off"
 					$textIndent="15px"
@@ -160,6 +162,7 @@ export const PersonForm = () => {
 					<ActionButtonWithFeedback
 						onClick={submit}
 						onSuccess={closeModal}
+						successToastLabel="Изменения карточки гостя сохранены"
 					>
 						Сохранить
 					</ActionButtonWithFeedback>

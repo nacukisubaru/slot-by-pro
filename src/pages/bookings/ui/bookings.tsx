@@ -1,4 +1,3 @@
-import { AsyncThunk } from '@reduxjs/toolkit';
 import { getOrdersByFilter } from 'entities/orders';
 import { OrdersTableList } from 'features/orders/ordersTableList';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
@@ -9,10 +8,11 @@ import { OrderFilterPanel } from 'widgets/orderFilterPanel';
 
 export const Bookings = () => {
 	return (
-		<DashboardContainer>
-			<PaginationFilterProvider
-				fetchData={getOrdersByFilter as AsyncThunk<any, any, any>}
-			>
+		<PaginationFilterProvider
+			fetchData={getOrdersByFilter}
+		>
+			<DashboardContainer>
+
 				<OrderFilterPanel />
 				<OrderDashboard
 					placeholder="Нажмите на карточку, которая вас интересует, 
@@ -20,7 +20,8 @@ export const Bookings = () => {
 				>
 					<OrdersTableList />
 				</OrderDashboard>
-			</PaginationFilterProvider>
-		</DashboardContainer>
+
+			</DashboardContainer>
+		</PaginationFilterProvider>
 	);
 };

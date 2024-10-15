@@ -5,11 +5,13 @@ import { CloseIconButton } from '../buttons/iconButtons/closeButton';
 interface InputSearchProps {
 	onChange: (event: ChangeEvent<HTMLInputElement>) => void;
 	clear?: boolean;
+	hide?: boolean;
 }
 
 export const InputSearch: FC<InputSearchProps> = ({
 	onChange,
 	clear = false,
+	hide = false,
 }) => {
 	const [inputValue, setInputValue] = useState('');
 
@@ -30,12 +32,13 @@ export const InputSearch: FC<InputSearchProps> = ({
 	}, [clear]);
 
 	return (
-		<InputWrapper>
+		<InputWrapper $hide={hide}>
 			<Input
 				role="input-search"
 				value={inputValue}
 				onChange={handleChange}
 				autoComplete="off"
+				$hide={hide}
 			/>
 			{inputValue && (
 				<Close>

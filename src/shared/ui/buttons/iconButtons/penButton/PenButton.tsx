@@ -8,17 +8,19 @@ interface PenIconButtonProps {
 	onClick: () => void;
 	backgroundMain?: boolean;
 	hide?: boolean;
+	light?: boolean;
 }
 
 export const PenIconButton: FC<PenIconButtonProps> = ({
 	onClick,
 	backgroundMain = false,
+	light = false,
 	hide = false,
 }) => {
 	return (
 		<IconButton
 			role="pen-button"
-			iconSrc={backgroundMain ? penWhiteIcon : penIcon}
+			iconSrc={light ? penWhiteIcon : penIcon}
 			hide={hide}
 			onClick={onClick}
 			styles={{

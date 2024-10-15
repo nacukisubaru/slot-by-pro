@@ -28,6 +28,7 @@ export const useBookingState = () => {
 	const order = useAppSelector(selectOrderDetail);
 	const { closeModal } = useModal();
 	const [isShowConfirm, setShowConfirm] = useState(false);
+	const [bookingError, setBookingError] = useState<string | null>(null);
 
 	const getWaitingOrdersList = useCallback(() => {
 		const [start, end] = getDateRangeFromToday(true);
@@ -62,6 +63,10 @@ export const useBookingState = () => {
 		setShowConfirm(false);
 	};
 
+	const clearError = () => {
+		setBookingError(null);
+	};
+
 	useEffect(() => {
 		if (isConflict || !currentActive || !selectedResources.length) {
 			setDisableBooking(true);
@@ -90,5 +95,8 @@ export const useBookingState = () => {
 		isNewBooking,
 		isShowConfirm,
 		idempotencyKey,
+		bookingError,
+		setBookingError,
+		clearError,
 	};
 };

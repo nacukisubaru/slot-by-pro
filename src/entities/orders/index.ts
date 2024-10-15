@@ -1,5 +1,7 @@
 //provider
 export { useOrderInfo } from './lib/hooks/order/useOrderInfo';
+export { useOrderState } from './lib/hooks/order/useOrderState';
+export { useOrderTables } from './lib/hooks/order/useOrderTables';
 export { OrderInfoProvider } from './ui/InfoPanel/components/provider/OrderProvider';
 export { useOrderInfoWithoutError } from './lib/hooks/order/useOrderInfo';
 
@@ -13,6 +15,7 @@ export {
 	editBooking,
 	toBook,
 	getOrdersByFilter,
+	getOrdersByTable,
 	getWaitingOrders,
 	toWaitingList,
 	toEndVisitOrder,
@@ -27,6 +30,7 @@ export {
 export {
 	selectOrders,
 	selectOrdersDelayed,
+	selectOrdersDelayedLoader,
 	selectQuanOrdersDelayed,
 	selectQuanOrdersByStatus,
 	selectOrdersError,
@@ -47,6 +51,8 @@ export {
 	selectOrdersByPersonLoader,
 	selectOrderForBooking,
 	selectOrderEditData,
+	selectOrdersByTable,
+	selectLoadedTable,
 } from './model/selectors';
 export { ordersReducer, resetOrderVisit } from './model/ordersSlice';
 
@@ -69,6 +75,8 @@ export {
 	resetBookingPerson,
 	deselectOrderId,
 	updateByPass,
+	clearLoadedTable,
+	setLoadedTable,
 } from './model/ordersSlice';
 
 // ui
@@ -91,10 +99,13 @@ export { OrderPersonInfoContent } from './ui/InfoPanel/components/PersonInfo/Ord
 export type {
 	Filter,
 	Order,
+	OrderGroupByDay,
 	Appointment,
 	Status,
 	OrdersByDateTimeParams,
 } from './model/types';
+
+export { State } from './model/types';
 
 // data
 export { statusesMap } from './lib/helpers/data/map';
@@ -103,4 +114,8 @@ export { statusesMap } from './lib/helpers/data/map';
 export { useOrderFilter } from './lib/hooks/filter/useOrderFilter';
 
 //helpers
-export { groupOrdersByDate } from './lib/helpers/manage/manageOrderState';
+export {
+	groupOrdersByDate,
+	groupOrdersByDay,
+} from './lib/helpers/manage/manageOrderState';
+export { compareOrderChanges } from './lib/helpers/compareOrderChanges';

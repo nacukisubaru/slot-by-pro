@@ -1,77 +1,76 @@
-import { BasicCard } from 'shared/ui/cards/basicCard';
 import { FC, useEffect, useState } from 'react';
-import { BasicCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
 import { formatTime } from 'shared/lib/time';
+import { BasicCard } from 'shared/ui/cards/basicCard';
+import { GuestsIcon } from 'shared/ui/icons/guests';
+import { TimeIcon } from 'shared/ui/icons/time';
+import { Truncate } from 'shared/ui/truncate';
+
 import {
 	CardContainer,
 	CardContent,
 	CardInfo,
 	Icon,
-	TablesList,
 	TimeContent,
 	TimeText,
 	Title,
 } from '../styles/card';
 import { GuestsCardProps } from '../types/components';
-import { TimeIcon } from 'shared/ui/icons/time';
-import { GuestsIcon } from 'shared/ui/icons/guests';
-import { Truncate } from 'shared/ui/truncate';
+import { OrderResources, State } from 'entities/orders';
+import { MenComingIcon } from 'shared/ui/icons/menComing';
+import { TimerIcon } from 'shared/ui/icons/timer/timer';
+import { Tooltip } from 'shared/ui/tooltip';
+import { Flex } from 'shared/ui/flex';
 
-export const GuestsCard: FC<GuestsCardProps> = ({
-	id,
-	guestName,
-	guestVisit,
-	guestQuantity,
-	tables,
-	select,
-}) => {
+export const GuestsCard: FC<GuestsCardProps> = ({ select, order }) => {
 	const [visitStart, setVisitStart] = useState('');
 	const [visitEnd, setVisitEnd] = useState('');
 
+	const selectCardId = () => {
+		select && select(order.id);
+	};
+
 	useEffect(() => {
-		const start = formatTime({ time: guestVisit.visitStart });
-		const end = formatTime({ time: guestVisit.visitEnd });
+		const start = formatTime({ time: order.appointment?.dt_start });
+		const end = formatTime({ time: order.appointment?.dt_end });
 		if (start && end) {
 			setVisitStart(start.time);
 			setVisitEnd(end.time);
 		}
-	}, [guestVisit.visitStart, guestVisit.visitEnd]);
-
-	const selectCardId = () => {
-		select && select(id);
-	};
+	}, [order]);
 
 	return (
 		<CardContainer>
 			<BasicCard>
-				<CardContent>
+				<CardContent onClick={selectCardId}>
 					<CardInfo>
 						<div>
-							<Title onClick={selectCardId}>
-								<Truncate>{guestName}</Truncate>
+							<Title>
+								<Truncate>{order.person.name}</Truncate>
 							</Title>
+						</div>
+						<Flex $justify="space-between" $cursor="pointer">
 							<TimeContent>
-								<Icon>
-									<TimeIcon />
-								</Icon>
+								<TimeIcon size="verySmall" />
 								<TimeText>
 									{visitStart} - {visitEnd}
 								</TimeText>
-								<div>
-									<GuestsIcon />
-								</div>
-								<TimeText>{guestQuantity}</TimeText>
+								<Icon>
+									<GuestsIcon size="verySmall" />
+								</Icon>
+								<TimeText>{order.participants_count}</TimeText>
+								{order.state === State.WAITING && (
+									<Tooltip label="Гость скоро придёт">
+										<MenComingIcon size="verySmall" />
+									</Tooltip>
+								)}
+								{order.state === State.EXCEEDING && (
+									<Tooltip label="Гость сидит дольше">
+										<TimerIcon size="verySmall" />
+									</Tooltip>
+								)}
 							</TimeContent>
-						</div>
-						<TablesList>
-							{tables?.map(table => {
-								return (
-									<BasicCircleButton key={table}>
-										{table}
-									</BasicCircleButton>
-								);
-							})}
-						</TablesList>
+							<OrderResources order={order} />
+						</Flex>
 					</CardInfo>
 				</CardContent>
 			</BasicCard>

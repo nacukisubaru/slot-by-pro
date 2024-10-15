@@ -12,6 +12,13 @@ export type Status =
 	| 'canceled'
 	| 'in_progress';
 
+export enum State {
+	WAITING = 'waiting',
+	DELAY = 'delay',
+	ENDING = 'ending',
+	EXCEEDING = 'exceeding',
+}
+
 type SortBy = 'dt_start';
 
 export interface OrdersByDateTimeParams {
@@ -31,6 +38,7 @@ export interface Filter {
 	page?: number;
 	is_confirmed?: boolean[] | boolean;
 	ordering?: SortBy;
+	search?: string;
 	[key: string]: any;
 }
 
@@ -56,10 +64,16 @@ export interface OrderGroup {
 	}[];
 }
 
+export interface OrderGroupByDay {
+	date: string;
+	orders: Order[];
+}
+
 export interface OrdersState {
 	orders: Order[];
 	waitingOrders: Order[];
 	ordersGroups: OrderGroup[];
+	ordersByTable: OrderGroupByDay[];
 	orderDetail: Order | null;
 	ordersDelayed: Order[];
 	ordersByVisit: Order[];
@@ -70,11 +84,13 @@ export interface OrdersState {
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
 	selectedOrderId: number;
+	loadedTable: string | null;
 	loading: boolean;
 	loadingDetail: boolean;
 	loadingOrderGroups: boolean;
 	loadingWaitingOrders: boolean;
 	loadingOrderVisit: boolean;
+	loadingOrderDelayed: boolean;
 	loadingOrdersByPerson: boolean;
 	errorOrdersByPerson: CustomError | null;
 	error: CustomError | null;
@@ -132,5 +148,6 @@ export type Order = {
 	has_preorder: boolean;
 	notes: string;
 	status: Status;
+	state: State;
 	tags: string[];
 };

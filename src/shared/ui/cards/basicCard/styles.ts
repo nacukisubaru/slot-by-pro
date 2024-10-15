@@ -41,7 +41,7 @@ export const Card = styled.div<CardProps>`
 	${props =>
 		props.$isRoundedCorners &&
 		css`
-			border-radius: 24px;
+			border-radius: ${props.$borderRadius || '24px'};
 		`}
 
 	
@@ -51,7 +51,7 @@ export const Card = styled.div<CardProps>`
 	${props =>
 		props.$border &&
 		css`
-			border-radius: 24px;
+			border-radius: ${props.$borderRadius || '24px'};
 		`}
 
 	padding: ${props => props.$padding || 'initial'};

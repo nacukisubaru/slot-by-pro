@@ -27,7 +27,7 @@ export const TopButtonsContainer = styled.div<TopButtonsContainerProps>`
 	background: ${props => getColor(props.$colorVariant)};
 	height: 58px;
 	align-items: center;
-	padding-left: 20px;
+	padding-left: 10px;
 	padding-right: 20px;
 
 	${props =>

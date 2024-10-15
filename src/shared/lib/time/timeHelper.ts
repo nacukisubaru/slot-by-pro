@@ -1,8 +1,23 @@
 import { pluralize } from 'numeralize-ru';
 import { FormatTimeObject, FormatTimeParams } from './types';
-import { addMinutes, differenceInMinutes, format, parse } from 'date-fns';
+import {
+	addMinutes,
+	differenceInMinutes,
+	format,
+	isToday,
+	isTomorrow,
+	parse,
+} from 'date-fns';
 import { Option } from 'shared/types';
-import { formatISODate } from '../datepicker';
+import { formatISODate, formatWithLocale } from '../datepicker';
+
+export const checkUtcInTime = (time: string) => {
+	const noUtcZRegex = /[+-]\d{2}:\d{2}$/;
+	if(noUtcZRegex.test(time)) {
+		return true;
+	}
+	return false;
+}
 
 export const formatTime = ({
 	time,
@@ -12,6 +27,12 @@ export const formatTime = ({
 	let date = new Date();
 	if (time) {
 		date = new Date(time);
+	}
+
+	if (time) {
+		if(checkUtcInTime(time)) {
+			byUtc = false;
+		}
 	}
 
 	if (isNaN(date.getTime())) {
@@ -112,6 +133,20 @@ export const formatDateTimeToISO = (date: string, time: string): string => {
 	const [hours, minutes] = time.split(':').map(Number);
 	const dateTime = new Date(Date.UTC(year, month - 1, day, hours, minutes));
 	return dateTime.toISOString();
+};
+
+export const formatDateToRelativeDate = (isoString: string) => {
+	const date = new Date(isoString);
+
+	if (isToday(date)) {
+		return 'Сегодня';
+	}
+
+	if (isTomorrow(date)) {
+		return 'Завтра';
+	}
+
+	return formatWithLocale(date, 'dd MMMM yyyy');
 };
 
 export const replaceTimeInISODate = (

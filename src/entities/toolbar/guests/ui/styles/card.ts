@@ -14,6 +14,7 @@ export const CardContent = styled.div<CardContentProps>`
 			padding-bottom: 0;
 		`}
 	color: black;
+	cursor: pointer;
 `;
 
 export const CardContainer = styled.div`
@@ -22,8 +23,8 @@ export const CardContainer = styled.div`
 
 export const CardInfo = styled.div`
 	display: flex;
+	flex-direction: column;
 	justify-content: space-between;
-	padding-bottom: 10px;
 `;
 
 export const Title = styled.div`
@@ -33,8 +34,6 @@ export const Title = styled.div`
 	margin: 0;
 	line-height: 21.6px;
 	padding-bottom: 10px;
-	cursor: pointer;
-	max-width: 275px;
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 768px) {
 		max-width: 180px;
@@ -48,28 +47,22 @@ export const Title = styled.div`
 export const TimeContent = styled.div`
 	display: flex;
 	align-items: center;
-	gap: 7px;
+	gap: 4px;
 	color: #666666;
 	font-weight: 500;
 	font-size: 14px;
-	line-height: 18px;
+	line-height: 16px;
 `;
 
 export const TimeText = styled.div`
-	font-size: 16px;
+	font-size: 14px;
 	color: #060913;
 	font-weight: 400;
 	line-height: 19.2px;
+	margin-right: 4px;
 `;
 
 export const Icon = styled.div`
 	position: relative;
 	top: 1px;
-`;
-
-export const TablesList = styled.div`
-	display: flex;
-	gap: 5px;
-	flex-wrap: wrap;
-	flex-direction: row-reverse;
 `;

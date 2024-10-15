@@ -17,6 +17,7 @@ export {
 	selectTimesOptions,
 	selectBookingSlotsLoader,
 	selectBookingSlotsError,
+	selectIsTimeslotUtc,
 } from './model/selectors';
 export {
 	timeslotsReducer,
@@ -47,3 +48,4 @@ export {
 	extractBookingTimes,
 } from './lib/helpers/timeslotDateTIme/timeslotDate';
 export { executeActionByCurrentTimeSlot } from './lib/helpers/timeslotDateTIme/timeslotDate';
+export { useTimeslotZone } from './lib/hooks/useTimeslotZone';

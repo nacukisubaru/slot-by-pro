@@ -1,5 +1,6 @@
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
+	compareOrderChanges,
 	createOrder,
 	editBooking,
 	editOrder,
@@ -101,8 +102,8 @@ export const useBookingActions = ({
 			if (responseStatus === 99) {
 				onErrorBookingActions(response?.errors);
 			} else {
-				const toastId = toast.success(
-					'Пожалуйста подождите завершения бронирования...',
+				const toastId = toast.info(
+					'Проверяем доступность ресурсов...',
 					{ autoClose: false },
 				);
 				setToastAwaitId(toastId);
@@ -114,10 +115,24 @@ export const useBookingActions = ({
 
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
-			showConfirm();
+			if (compareOrderChanges(prevBookingData, bookingData)) {
+				return await fastSaveOrder();
+			} else {
+				showConfirm();
+			}
 		} else {
 			return await book();
 		}
+	};
+
+	const fastSaveOrder = async () => {
+		const saveResult = await saveOrder();
+		if (!isRejectedWithValue(saveResult)) {
+			successClose();
+			toast.success('Изменения сохранены!');
+		}
+
+		return saveResult;
 	};
 
 	const addToWaitingList = async () => {
@@ -161,19 +176,10 @@ export const useBookingActions = ({
 	}, [bookingData]);
 
 	const saveOrderOrBooking = async () => {
-		if (
-			prevBookingData?.dt_start !== bookingData.dt_start ||
-			prevBookingData?.bypass !== bookingData.bypass
-		) {
-			return await book();
+		if (compareOrderChanges(prevBookingData, bookingData)) {
+			return await fastSaveOrder();
 		} else {
-			const saveResult = await saveOrder();
-			if (!isRejectedWithValue(saveResult)) {
-				successClose();
-				toast.success('Данные успешно отправлены');
-			}
-
-			return saveResult;
+			return await book();
 		}
 	};
 

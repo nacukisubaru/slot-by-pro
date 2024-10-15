@@ -20,6 +20,7 @@ import contactIcon from 'shared/assets/icons/contact.svg';
 import { useModal } from 'shared/lib/modal';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
+	clearLoadedTable,
 	resetBookingData,
 	resetOrderDetail,
 	selectWaitingOrders,
@@ -49,6 +50,7 @@ export const Header = () => {
 		await dispatch(resetBookingData());
 		await dispatch(resetOrderDetail());
 		await dispatch(resetPersonDetail());
+		await dispatch(clearLoadedTable());
 		openModal();
 	};
 
@@ -65,7 +67,6 @@ export const Header = () => {
 			<Column>
 				<Logo />
 			</Column>
-
 			<Column>
 				<Menu>
 					<MenuItem
@@ -95,7 +96,9 @@ export const Header = () => {
 					/>
 				</Menu>
 			</Column>
-			<Search />
+			
+			<Search hide={pathname === '/'} />
+			
 			<Column>
 				<ButtonWithLoader
 					onClick={toBooking}

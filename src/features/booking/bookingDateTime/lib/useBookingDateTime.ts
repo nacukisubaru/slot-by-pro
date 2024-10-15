@@ -8,11 +8,11 @@ import {
 	selectTime,
 	selectTimesOptions,
 	selectTimeslotDate,
+	useTimeslotZone,
 } from 'entities/toolbar/timeslots';
 import { getBookingTimeslots } from 'entities/toolbar/timeslots';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { formatISODate } from 'shared/lib/datepicker';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	formatTime,
@@ -35,6 +35,7 @@ export const useBookingDateTime = () => {
 	const { activeBookingBtn } = useClientForm();
 	const dispatch = useAppDispatch();
 	const dataIsLoaded = useRef(false);
+	const {formatISODateBySlotZone} = useTimeslotZone();
 
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
@@ -51,7 +52,7 @@ export const useBookingDateTime = () => {
 	const setSlotDate = useCallback(
 		(date: TDay) => {
 			if (date && time) {
-				let isoDate = formatISODate(date);
+				let isoDate = formatISODateBySlotZone(date);
 				isoDate = replaceTimeInISODate(isoDate, time);
 				setDate(isoDate);
 

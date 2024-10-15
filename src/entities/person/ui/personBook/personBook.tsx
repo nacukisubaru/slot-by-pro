@@ -43,7 +43,7 @@ export const PersonBook = () => {
 					fields: [
 						<Truncate>
 							<PersonName>
-								<Typography truncate={true}>
+								<Typography truncate={true} pointer>
 									{person.name}
 								</Typography>
 							</PersonName>

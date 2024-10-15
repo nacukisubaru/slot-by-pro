@@ -12,7 +12,6 @@ export interface GuestsCardProps {
 	guestQuantity: number;
 	tables: string[];
 	showButton: boolean;
-	buttonCallback?: (value: any) => void;
 }
 
 export interface GuestsPanelProps {

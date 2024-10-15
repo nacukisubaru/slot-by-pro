@@ -1,19 +1,10 @@
-import { Order } from 'entities/orders';
+import { Order, OrderGroupByDay } from 'entities/orders';
 import { ReactNode } from 'react';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 
-export interface GuestVisit {
-	visitStart: string;
-	visitEnd: string;
-}
-
 export interface GuestsCardProps {
-	id: number;
-	guestName: string;
-	guestVisit: GuestVisit;
-	guestQuantity: number;
-	tables: string[];
 	select?: (selectedId: number) => void;
+	order: Order;
 }
 
 export interface GuestsPanelProps {
@@ -22,6 +13,19 @@ export interface GuestsPanelProps {
 
 export interface GuestsCardsListProps extends WithPreloaderHOC {
 	orders: Order[];
-	buttonCallback?: (value: any) => void;
 	select?: (selectedId: number) => void;
+}
+
+export interface GuestsTabProps {
+	select?: (selectedId: number) => void;
+}
+
+export interface GroupedGuestsCardsListProps extends WithPreloaderHOC {
+	select?: (selectedId: number) => void;
+	orderGroups: OrderGroupByDay[];
+}
+
+export interface GuestsGroupProps {
+	select?: (selectedId: number) => void;
+	orderGroup: OrderGroupByDay;
 }

@@ -2,45 +2,32 @@ import {
 	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
-	selectOrders,
-	selectOrdersByVisit,
-	selectOrdersDelayed,
-	selectOrdersError,
-	selectOrdersLoader,
 	selectQuanOrdersByStatus,
 	selectQuanOrdersDelayed,
 	useOrderInfo,
 } from 'entities/orders';
 import {
 	GuestsPanel,
-	GuestsCardsList,
 	selectGuestsTab,
 	setSelectedGuestsTab,
 	TGuestsTab,
 } from 'entities/toolbar/guests';
-import { Timebar } from 'features/hallmapToolbar/timebar';
 import { useEffect, useRef, useState } from 'react';
 import { FULL_SLOT, MAIN_COLOR } from 'shared/consts/styleValues';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { SmallCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
-import { Flex } from 'shared/ui/flex';
 import { Tab, TabPanel, Tabs } from 'shared/ui/tabs';
 import { TabContainer, TabCounter } from './styles';
-import { withPreloader } from 'shared/ui/spinner';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
-
-const GuestsCardsListWithPreloader = withPreloader(GuestsCardsList);
+import { GuestsWaiting } from './tabs/GuestsWaiting';
+import { GuestsDelayed } from './tabs/GuestsDelayed';
+import { GuestsVisited } from './tabs/GuestsVisited';
 
 export const Guests = () => {
-	const orders = useAppSelector(selectOrders);
-	const ordersDelayed = useAppSelector(selectOrdersDelayed);
-	const ordersByVisit = useAppSelector(selectOrdersByVisit);
 	const currentTab = useAppSelector(selectGuestsTab);
 	const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
 	const quanOrders = useAppSelector(selectQuanOrdersDelayed);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
-	const error = useAppSelector(selectOrdersError);
-	const isLoading = useAppSelector(selectOrdersLoader);
 	const dispatch = useAppDispatch();
 	const { toggleOpen, setSelectedId, isOpen } = useOrderInfo();
 	const [isGuestsInit, setGuestsInit] = useState(false);
@@ -124,41 +111,27 @@ export const Guests = () => {
 							</TabCounter>
 						</TabContainer>
 
-						<Tab
-							value="Зал"
-							currentTab={currentTab}
-							onClick={selectTab}
-						>
-							<Flex $gap="10px">Зал</Flex>
-						</Tab>
+						<TabContainer>
+							<Tab
+								value="Зал"
+								currentTab={currentTab}
+								onClick={selectTab}
+							>
+								Зал
+							</Tab>
+						</TabContainer>
 					</Tabs>
 
 					<TabPanel value="Опаздывают" state={currentTab}>
-						<GuestsCardsListWithPreloader
-							orders={ordersDelayed}
-							select={select}
-							isLoading={isLoading}
-							error={error}
-						/>
+						<GuestsDelayed select={select} />
 					</TabPanel>
 
 					<TabPanel value="Ожидание" state={currentTab}>
-						<Timebar />
-						<GuestsCardsListWithPreloader
-							orders={orders}
-							select={select}
-							isLoading={isLoading}
-							error={error}
-						/>
+						<GuestsWaiting select={select} />
 					</TabPanel>
 
 					<TabPanel value="Зал" state={currentTab}>
-						<GuestsCardsListWithPreloader
-							orders={ordersByVisit}
-							select={select}
-							isLoading={isLoading}
-							error={error}
-						/>
+						<GuestsVisited select={select} />
 					</TabPanel>
 				</GuestsPanel>
 			)}
