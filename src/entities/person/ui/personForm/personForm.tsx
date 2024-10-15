@@ -26,6 +26,7 @@ import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { getOrder, selectOrderDetail } from 'entities/orders';
 import { useLocation } from 'react-router-dom';
+import { usePaginationFilter } from 'shared/lib/pagination';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
@@ -56,6 +57,8 @@ export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook }) => {
 		dispatch(resetError());
 		closeModal();
 	};
+
+	const paginationFilter = usePaginationFilter();
 
 	const submit = async (): Promise<PayloadAction<unknown> | void> => {
 		if (person) {
@@ -90,6 +93,10 @@ export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook }) => {
 							updates: fields,
 						}),
 					);
+
+					if (paginationFilter && paginationFilter?.filters?.search) {
+						paginationFilter.fetchDataWithDispatch(paginationFilter.filters);
+					}
 				}
 
 				return result;
