@@ -162,6 +162,7 @@ export const PersonForm = () => {
 					<ActionButtonWithFeedback
 						onClick={submit}
 						onSuccess={closeModal}
+						successToastLabel="Изменения карточки гостя сохранены"
 					>
 						Сохранить
 					</ActionButtonWithFeedback>

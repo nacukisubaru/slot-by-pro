@@ -1,14 +1,18 @@
 import styled from 'styled-components';
 
-export const Overlay = styled.div<{ $isOpen: boolean, $background?: string }>`
+export const Overlay = styled.div<{
+	$isOpen: boolean;
+	$background?: string;
+	$zIndex?: string;
+}>`
 	display: ${props => (!props.$isOpen ? 'none' : 'flex')};
 	align-items: center;
 	justify-content: center;
 	position: absolute;
 	height: 100%;
 	width: 100%;
-	background: ${props => props.$background || '#3b423bcc'} ;
-	z-index: 999;
+	background: ${props => props.$background || '#3b423bcc'};
+	z-index: ${props => props.$zIndex || '999'};
 `;
 
 export const CloseButton = styled.div`

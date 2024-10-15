@@ -8,7 +8,7 @@ import { Confirm } from 'shared/ui/confirm';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { getOrdersByDateTime, useOrderInfo } from 'entities/orders';
+import { getOrdersByDateTime, Order, useOrderInfo } from 'entities/orders';
 
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { Filters } from 'shared/lib/pagination';
@@ -18,11 +18,13 @@ const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonContained);
 interface OrderDetailCancelConfirmProps {
 	cancelBook: () => Promise<PayloadAction<unknown> | void>;
 	onSuccessFetchData?: (filtersParam?: Filters) => void;
+	order: Order;
 }
 
 export const OrderDetailCancelConfirm: FC<OrderDetailCancelConfirmProps> = ({
 	cancelBook,
 	onSuccessFetchData,
+	order,
 }) => {
 	const { openModal, closeModal } = useModal();
 	const dispatch = useAppDispatch();
@@ -55,10 +57,12 @@ export const OrderDetailCancelConfirm: FC<OrderDetailCancelConfirmProps> = ({
 					<ActionButtonTextWithFeedback
 						onClick={handleClick}
 						onSuccess={handleSuccess}
+						successToastLabel={`Бронирование для гостя ${order?.person?.name} отменено!`}
 					>
-						Да
+						Да, отменить
 					</ActionButtonTextWithFeedback>
 				}
+				cancelButtonLabel="Нет, оставить"
 			/>
 			<ButtonText color="danger" isFullWidth={true} onClick={openModal}>
 				Отменить бронь

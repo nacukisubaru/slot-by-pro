@@ -14,6 +14,7 @@ interface WithFeedbackProps extends ButtonContainedProps {
 	onClick: () => Promise<PayloadAction<unknown> | void>;
 	children: ReactNode;
 	disableSuccessToast?: boolean;
+	successToastLabel?: string;
 	onSuccess?: () => void;
 	disablePreloader?: boolean;
 }
@@ -25,21 +26,28 @@ export const withAsyncActionFeedback = <P extends WithFeedbackProps>(
 ) => {
 	return (props: Omit<P, keyof WithFeedbackProps> & WithFeedbackProps) => {
 		const [showPreloader, setShowPreloader] = useState(onlyPreloader);
-		const { onClick, onSuccess, disablePreloader, children, ...rest } =
-			props as P;
+		const {
+			onClick,
+			onSuccess,
+			disablePreloader,
+			children,
+			successToastLabel = 'Данные успешно отправлены',
+			...rest
+		} = props as P;
 
 		const submitAction = async () => {
 			if (onClick) {
 				setShowPreloader(true);
 				const res = await onClick();
 				setShowPreloader(false);
+
 				if (res) {
 					if (isRejectedWithValue(res)) {
 						showError(res.payload as CustomError);
 					} else {
 						onSuccess?.();
 						if (!disableSuccessToast) {
-							toast.success('Данные успешно отправлены');
+							toast.success(successToastLabel);
 						}
 					}
 				}

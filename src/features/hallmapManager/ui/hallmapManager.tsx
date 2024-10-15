@@ -1,4 +1,8 @@
-import { Hallmap, selectHallmapLoader, selectHallmapSelectedTables } from 'entities/hallmap';
+import {
+	Hallmap,
+	selectHallmapLoader,
+	selectHallmapSelectedTables,
+} from 'entities/hallmap';
 import { FC, useEffect, useState } from 'react';
 import { Game } from 'shared/lib/core';
 import { HallmapWrapper } from './styles';
@@ -37,10 +41,10 @@ export const HallmapManager: FC<HallmapTablesProps> = ({
 
 	return (
 		<HallmapWrapper id={hallmapContainerId}>
-			<Overlay $isOpen={isLoading} $background='#b4bfcb4f'>
-				{isLoading && (<Preloader  />)}
+			<Overlay $isOpen={isLoading} $background="#b4bfcb4f" $zIndex="998">
+				{isLoading && <Preloader />}
 			</Overlay>
-			<PlacesNavigation hallmap={hallmap} />	
+			<PlacesNavigation hallmap={hallmap} />
 			<Hallmap
 				setHallmap={setHallmap}
 				id={hallmapId}
@@ -49,6 +53,5 @@ export const HallmapManager: FC<HallmapTablesProps> = ({
 				order={order}
 			/>
 		</HallmapWrapper>
-
 	);
 };
