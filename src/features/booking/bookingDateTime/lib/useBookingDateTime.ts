@@ -15,6 +15,7 @@ import {
 } from 'entities/toolbar/timeslots';
 import { getBookingTimeslots } from 'entities/toolbar/timeslots';
 import { useClientForm } from 'features/booking/BookingClientForm';
+import { useBookingSlots } from 'features/booking/slots';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
@@ -43,6 +44,8 @@ export const useBookingDateTime = () => {
 	const [bookingThreadModWasUsed, setUseBookingThreadMod] = useState(false);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+
+	const { setCurrentActive } = useBookingSlots();
 
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
@@ -84,6 +87,7 @@ export const useBookingDateTime = () => {
 				}
 
 				toggleStreamingBookingMode(isoDate);
+				setCurrentActive('');
 			}
 		},
 		[
@@ -127,6 +131,7 @@ export const useBookingDateTime = () => {
 				}
 
 				toggleStreamingBookingMode(dt_slot);
+				setCurrentActive('');
 			}
 		},
 		[date, activeBookingBtn, order, toggleStreamingBookingMode],
