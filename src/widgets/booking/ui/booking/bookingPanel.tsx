@@ -6,23 +6,16 @@ import {
 import { BookingDateTime } from 'features/booking/bookingDateTime';
 import { BookingSlotsProvider, BookingSlots } from 'features/booking/slots';
 import { Panel } from 'shared/ui/panel';
-import { Content, MarginTop } from './styles';
+import { Content } from './styles';
 import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
-import { Checkbox } from 'shared/ui/checkbox';
-import { Typography } from 'shared/ui/typography';
 import { FC, useState } from 'react';
 import { BookingProps } from '../types';
-import { updateByPass } from 'entities/orders';
-import { useAppDispatch } from 'shared/lib/store';
 import { ModalProvider } from 'shared/ui/modal';
 import { PersonModalCard } from 'widgets/personModalCard';
+import { BookingManualOrder } from 'features/booking/bookingManualOrder';
 
 export const BookingPanel: FC<BookingProps> = props => {
-	const dispatch = useAppDispatch();
-	const handleBookingChange = (isChecked: boolean) => {
-		dispatch(updateByPass({ isByPass: isChecked }));
-	};
 	const [prohibitToClose, setProhibitToClose] = useState(false);
 	const { resetPersonAfterClose } = props;
 
@@ -37,6 +30,7 @@ export const BookingPanel: FC<BookingProps> = props => {
 				<ClientFormProvider>
 					<Content>
 						<BookingDateTime />
+						<BookingManualOrder />
 						<BookingSlots />
 						<BookingForm />
 						<ModalProvider>
@@ -47,11 +41,6 @@ export const BookingPanel: FC<BookingProps> = props => {
 								showOrderEdit={false}
 							/>
 						</ModalProvider>
-						<MarginTop>
-							<Checkbox onChange={handleBookingChange}>
-								<Typography>Ручное бронирование</Typography>
-							</Checkbox>
-						</MarginTop>
 					</Content>
 					<Footer {...props} toProhibitClose={toProhibitClose} />
 				</ClientFormProvider>

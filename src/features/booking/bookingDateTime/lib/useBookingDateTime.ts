@@ -1,4 +1,5 @@
 import {
+	selectOrderBookingData,
 	selectOrderForBooking,
 	updateBookingDate,
 	updateBookingDuration,
@@ -25,6 +26,7 @@ export const useBookingDateTime = () => {
 	const timeslotDate = useAppSelector(selectTimeslotDate);
 	const timeslotTime = useAppSelector(selectTime);
 	const timesOptions = useAppSelector(selectTimesOptions);
+	const isByPass = useAppSelector(selectOrderBookingData)?.bypass;
 	const order = useAppSelector(selectOrderForBooking);
 
 	const [date, setDate] = useState(!order ? timeslotDate : '');
@@ -35,7 +37,7 @@ export const useBookingDateTime = () => {
 	const { activeBookingBtn } = useClientForm();
 	const dispatch = useAppDispatch();
 	const dataIsLoaded = useRef(false);
-	const {formatISODateBySlotZone} = useTimeslotZone();
+	const { formatISODateBySlotZone } = useTimeslotZone();
 
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
@@ -124,10 +126,11 @@ export const useBookingDateTime = () => {
 					count: guestCount,
 					duration,
 					dt_slot: date,
+					bypass: isByPass,
 				}),
 			);
 		}
-	}, [date, duration, guestCount, dispatch]);
+	}, [date, duration, guestCount, dispatch, isByPass]);
 
 	return {
 		setGuests,
