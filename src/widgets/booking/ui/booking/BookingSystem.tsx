@@ -31,6 +31,7 @@ export const BookingSystem: FC<BookingProps> = props => {
 				<PersonModalCard
 					onBooking={selectPersonAndBook}
 					showOrderEdit={false}
+					updatePersonBook={true}
 				/>
 			</ModalProvider>
 			<FlexContainer $show={!isOpenPersonBook}>

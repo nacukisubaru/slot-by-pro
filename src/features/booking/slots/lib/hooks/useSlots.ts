@@ -1,11 +1,12 @@
-import { updateBookingDate } from 'entities/orders';
+import { selectBookingThreadMod, setBookingThreadMod, updateBookingDate } from 'entities/orders';
 import {
 	BookingTime,
 	selectActiveBookingTime,
 	selectBookingTimes,
 	selectDisableBookingTime,
+	selectSelectedTimeslot,
 } from 'entities/toolbar/timeslots';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useBookingSlots } from './useBookingSlots';
 import { getResourcesFree } from 'entities/hallmap';
@@ -16,6 +17,9 @@ export const useSlots = () => {
 	const disabledBookingTime = useAppSelector(selectDisableBookingTime);
 	const { setCurrentActive, currentActive } = useBookingSlots();
 	const dispatch = useAppDispatch();
+	const [bookingStreamModWasUsed, setUseBookingStreamMod] = useState(false);
+	const bookingStreamMod = useAppSelector(selectBookingThreadMod);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 
 	const prevActiveBookingTimeRef = useRef<BookingTime | null>(null);
 
@@ -40,9 +44,20 @@ export const useSlots = () => {
 						duration: bookingTime.duration,
 					}),
 				);
+
+				if (bookingStreamModWasUsed) {
+					if (selectedTimeslot?.dt_start === bookingTime.date) {
+						dispatch(setBookingThreadMod({isWork: true}));
+					} else {
+						dispatch(setBookingThreadMod({isWork: false}));
+					}
+				}
 			}
 		},
-		[dispatch, setCurrentActive, updateBookingDataAndChangeSlot],
+		[	
+			bookingStreamModWasUsed,
+			dispatch, setCurrentActive, updateBookingDataAndChangeSlot
+		],
 	);
 
 	const activeSlot = (bookingTime: BookingTime) => {
@@ -60,6 +75,12 @@ export const useSlots = () => {
 			prevActiveBookingTimeRef.current = activeBookingTime;
 		}
 	}, [activeBookingTime, setResourcesByBookingTime]);
+
+	useEffect(() => {
+		if (bookingStreamMod) {
+			setUseBookingStreamMod(true);
+		}
+	}, [bookingStreamMod]);
 
 	return { bookingTimes, currentActive, disabledBookingTime, activeSlot };
 };

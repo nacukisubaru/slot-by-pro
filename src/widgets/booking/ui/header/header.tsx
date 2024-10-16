@@ -14,6 +14,7 @@ import {
 	resetOrderDetail,
 	resetOrderVisit,
 	selectOrderDetail,
+	setBookingThreadMod,
 	useOrderInfoWithoutError,
 } from 'entities/orders';
 import { FC, useEffect, useState } from 'react';
@@ -64,6 +65,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 		dispatch(resetOrderDetail());
 		dispatch(resetOrderVisit());
 		setPerson(null);
+		dispatch(setBookingThreadMod({ isWork: false }));
 	};
 
 	useEffect(() => {

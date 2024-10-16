@@ -1,12 +1,18 @@
 import { getResourcesFree } from 'entities/hallmap';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { getOrdersByDateTime, selectOrderBookingData } from 'entities/orders';
+import {
+	getOrdersByDateTime,
+	getOrdersByVisit,
+	selectBookingThreadMod,
+	selectOrderBookingData,
+} from 'entities/orders';
 import { useCallback, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
 import { formatTime } from 'shared/lib/time';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
+import { setSelectedGuestsTab } from 'entities/toolbar/guests';
 
 interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -26,6 +32,7 @@ export const useBookingEvents = ({
 	const dispatch = useAppDispatch();
 	const { pathname } = useLocation();
 	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
+	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 
 	const removeRestrictions = useCallback(() => {
 		toProhibitClose(false);
@@ -48,7 +55,7 @@ export const useBookingEvents = ({
 				});
 			}
 		}
-	}, [bookingData, openSlotsAndScrollTimeline]);
+	}, [bookingData, selectedTimeslot, openSlotsAndScrollTimeline]);
 
 	const onSuccessBookingActions = useCallback(() => {
 		toast.success(
@@ -58,20 +65,28 @@ export const useBookingEvents = ({
 		);
 
 		if (pathname === '/') {
-			dispatch(
-				getOrdersByDateTime({
-					dt_start: bookingData.dt_start,
-					status: 'appointed',
-				}),
-			);
+			if (bookingThreadMod) {
+				dispatch(getOrdersByVisit({}));
+			} else {
+				dispatch(
+					getOrdersByDateTime({
+						dt_start: bookingData.dt_start,
+						status: 'appointed',
+					}),
+				);
+			}
+		}
+
+		if (bookingThreadMod) {
+			dispatch(setSelectedGuestsTab({ selectedTab: 'Зал' }));
 		}
 
 		switchTimelineAfterBooking();
-
 		successClose();
 	}, [
 		bookingData,
 		pathname,
+		bookingThreadMod,
 		successClose,
 		dispatch,
 		switchTimelineAfterBooking,

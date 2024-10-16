@@ -1,12 +1,15 @@
 import {
+	selectBookingThreadMod,
 	selectOrderBookingData,
 	selectOrderForBooking,
+	setBookingThreadMod,
 	updateBookingDate,
 	updateBookingDuration,
 	updateBookingParticipants,
 	updateByPass,
 } from 'entities/orders';
 import {
+	selectSelectedTimeslot,
 	selectTime,
 	selectTimesOptions,
 	selectTimeslotDate,
@@ -14,13 +17,10 @@ import {
 } from 'entities/toolbar/timeslots';
 import { getBookingTimeslots } from 'entities/toolbar/timeslots';
 import { useClientForm } from 'features/booking/BookingClientForm';
+import { useBookingSlots } from 'features/booking/slots';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import {
-	formatTime,
-	replaceTimeInISODate,
-	timeToMinutes,
-} from 'shared/lib/time';
+import { formatTime, timeToMinutes } from 'shared/lib/time';
 import { TDay, TNewValue } from 'shared/types';
 
 export const useBookingDateTime = () => {
@@ -38,7 +38,14 @@ export const useBookingDateTime = () => {
 	const { activeBookingBtn } = useClientForm();
 	const dispatch = useAppDispatch();
 	const dataIsLoaded = useRef(false);
-	const { formatISODateBySlotZone } = useTimeslotZone();
+	const { formatISODateBySlotZone, replaceTimeInISODateBySlotZone } =
+		useTimeslotZone();
+
+	const [bookingThreadModWasUsed, setUseBookingThreadMod] = useState(false);
+	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+
+	const { setCurrentActive } = useBookingSlots();
 
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
@@ -53,19 +60,46 @@ export const useBookingDateTime = () => {
 		dataIsLoaded.current = true;
 	}, [order]);
 
+	const toggleStreamingBookingMode = useCallback(
+		(isoDate: string) => {
+			if (bookingThreadMod) {
+				if (isoDate !== selectedTimeslot?.dt_start) {
+					dispatch(setBookingThreadMod({ isWork: false }));
+				}
+				setUseBookingThreadMod(true);
+			} else if (bookingThreadModWasUsed) {
+				if (isoDate === selectedTimeslot?.dt_start) {
+					dispatch(setBookingThreadMod({ isWork: true }));
+				}
+			}
+		},
+		[bookingThreadMod, bookingThreadModWasUsed, selectedTimeslot, dispatch],
+	);
+
 	const setSlotDate = useCallback(
 		(date: TDay) => {
 			if (date && time) {
 				let isoDate = formatISODateBySlotZone(date);
-				isoDate = replaceTimeInISODate(isoDate, time);
+				isoDate = replaceTimeInISODateBySlotZone(isoDate, time);
 				setDate(isoDate);
 
 				if (isoDate !== order?.dt_start) {
 					activeBookingBtn();
 				}
+
+				toggleStreamingBookingMode(isoDate);
+				setCurrentActive('');
 			}
 		},
-		[time, order, activeBookingBtn],
+		[
+			time,
+			order,
+			activeBookingBtn,
+			formatISODateBySlotZone,
+			toggleStreamingBookingMode,
+			replaceTimeInISODateBySlotZone,
+			setCurrentActive,
+		],
 	);
 
 	const setGuests = useCallback(
@@ -86,7 +120,7 @@ export const useBookingDateTime = () => {
 		(option: TNewValue) => {
 			if (option) {
 				const timeValue = option.value;
-				const dt_slot = replaceTimeInISODate(date, timeValue);
+				const dt_slot = replaceTimeInISODateBySlotZone(date, timeValue);
 				setTimeString(timeValue);
 				setDate(dt_slot);
 
@@ -98,9 +132,19 @@ export const useBookingDateTime = () => {
 				if (formattedTime && timeValue !== formattedTime.time) {
 					activeBookingBtn();
 				}
+
+				toggleStreamingBookingMode(dt_slot);
+				setCurrentActive('');
 			}
 		},
-		[date, activeBookingBtn, order],
+		[
+			date,
+			order,
+			activeBookingBtn,
+			toggleStreamingBookingMode,
+			replaceTimeInISODateBySlotZone,
+			setCurrentActive,
+		],
 	);
 
 	const setDurationTime = useCallback(
@@ -133,6 +177,18 @@ export const useBookingDateTime = () => {
 			);
 		}
 	}, [date, duration, guestCount, dispatch, isByPass]);
+
+	useEffect(() => {
+		if (selectedTimeslot) {
+			const formattedTime = formatTime({
+				time: selectedTimeslot.dt_start,
+				byUtc: true,
+			});
+			if (formattedTime) {
+				setTimeString(formattedTime.time);
+			}
+		}
+	}, [selectedTimeslot]);
 
 	return {
 		setGuests,

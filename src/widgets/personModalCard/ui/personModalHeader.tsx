@@ -9,16 +9,25 @@ import { Truncate } from 'shared/ui/truncate';
 
 interface PersonModalHeaderProps {
 	person: Person | null;
+	updatePersonBook?: boolean;
+	updateOrder?: boolean;
 }
 
-export const PersonModalHeader: FC<PersonModalHeaderProps> = ({ person }) => {
+export const PersonModalHeader: FC<PersonModalHeaderProps> = ({
+	person,
+	updatePersonBook,
+	updateOrder,
+}) => {
 	return (
 		<>
 			{person && (
 				<Flex $width="450px" $gap="15px" $alignItems="center">
 					<ButtonContainer>
 						<ModalProvider>
-							<PersonModalEdit />
+							<PersonModalEdit
+								updatePersonBook={updatePersonBook}
+								updateOrder={updateOrder}
+							/>
 						</ModalProvider>
 					</ButtonContainer>
 

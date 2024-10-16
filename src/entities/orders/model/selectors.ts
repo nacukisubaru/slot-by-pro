@@ -130,3 +130,8 @@ export const selectOrderEditData = createSelector(
 	selectBase,
 	(state: OrdersState) => state.orderEditData,
 );
+
+export const selectBookingThreadMod = createSelector(
+	selectBase,
+	(state: OrdersState) => state.bookingThreadMod,
+);

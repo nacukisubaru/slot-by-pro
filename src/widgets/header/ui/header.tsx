@@ -24,6 +24,7 @@ import {
 	resetBookingData,
 	resetOrderDetail,
 	selectWaitingOrders,
+	setBookingThreadMod,
 } from 'entities/orders';
 import { resetPersonDetail } from 'entities/person';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
@@ -33,6 +34,8 @@ import {
 } from 'entities/toolbar/timeslots';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { Flex } from 'shared/ui/flex';
+import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
 
 const ButtonWithLoader = withAsyncActionFeedback(ButtonContained, false, true);
 
@@ -43,7 +46,7 @@ export const Header = () => {
 	const timeslots = useAppSelector(selectTimeslots);
 	const selectedSlot = useAppSelector(selectSelectedTimeslot);
 	const { pathname } = useLocation();
-
+	const { openSlotsAndScrollTimeline } = useManageSlotAndOrders();
 	const [isDisableBookingBtn, setDisableBookingBtn] = useState(false);
 
 	const toBooking = async () => {
@@ -52,6 +55,14 @@ export const Header = () => {
 		await dispatch(resetPersonDetail());
 		await dispatch(clearLoadedTable());
 		openModal();
+	};
+
+	const accomodateGuests = async () => {
+		await openSlotsAndScrollTimeline({
+			hours: new Date().getHours().toString(),
+		});
+		await dispatch(setBookingThreadMod({ isWork: true }));
+		toBooking();
 	};
 
 	useEffect(() => {
@@ -96,18 +107,29 @@ export const Header = () => {
 					/>
 				</Menu>
 			</Column>
-			
+
 			<Search hide={pathname === '/'} />
-			
+
 			<Column>
-				<ButtonWithLoader
-					onClick={toBooking}
-					padding="8px 30px"
-					disablePreloader={timeslots.length ? true : false}
-					disabled={isDisableBookingBtn}
-				>
-					Забронировать
-				</ButtonWithLoader>
+				<Flex $gap="10px">
+					<ButtonWithLoader
+						onClick={toBooking}
+						padding="8px 30px"
+						disablePreloader={timeslots.length ? true : false}
+						disabled={isDisableBookingBtn}
+					>
+						Забронировать
+					</ButtonWithLoader>
+
+					<ButtonWithLoader
+						onClick={accomodateGuests}
+						padding="8px 30px"
+						disablePreloader={timeslots.length ? true : false}
+						disabled={isDisableBookingBtn}
+					>
+						Разместить
+					</ButtonWithLoader>
+				</Flex>
 			</Column>
 
 			<Column>

@@ -7,7 +7,7 @@ import { BookingSystem } from './BookingSystem';
 import { BookingProps } from '../types';
 
 export const Booking: FC<BookingProps> = props => {
-	const {usePersonBookProvider = true} = props;
+	const { usePersonBookProvider = true } = props;
 	return (
 		<Modal>
 			<BasicCard isRoundedCorners={false} variant={'secondary'}>
@@ -16,7 +16,7 @@ export const Booking: FC<BookingProps> = props => {
 						<PersonBookProvider>
 							<BookingSystem {...props} />
 						</PersonBookProvider>
-					): (
+					) : (
 						<BookingSystem {...props} />
 					)}
 				</GridContainer>

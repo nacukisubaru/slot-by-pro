@@ -117,5 +117,5 @@ export const selectIsTimeslotUtc = createSelector(
 			return checkUtcInTime(state.timeslots[0].dt_start);
 		}
 		return false;
-	}
+	},
 );

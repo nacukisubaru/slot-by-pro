@@ -10,8 +10,8 @@ export const ContactBook = () => {
 		<PaginationFilterProvider fetchData={getPersons}>
 			<DashboardContainer>
 				<PersonBookProvider>
-					<Booking 
-						resetPersonAfterClose={false} 
+					<Booking
+						resetPersonAfterClose={false}
 						usePersonBookProvider={false}
 					/>
 					<PersonFilterPanel />
