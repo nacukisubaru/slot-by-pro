@@ -58,7 +58,7 @@ export const useBookingDateTime = () => {
 			setDate(date);
 		}
 		dataIsLoaded.current = true;
-	}, [order]);
+	}, [order, dispatch]);
 
 	const toggleStreamingBookingMode = useCallback(
 		(isoDate: string) => {

@@ -56,6 +56,7 @@ export const useSlots = () => {
 		},
 		[	
 			bookingStreamModWasUsed,
+			selectedTimeslot,
 			dispatch, setCurrentActive, updateBookingDataAndChangeSlot
 		],
 	);

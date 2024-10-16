@@ -1,5 +1,5 @@
 import { ResourcesFree, ResourcesState, TResourceState } from 'entities/hallmap/model/types';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Game, Table } from 'shared/lib/core';
 import { isResourceState } from '../helpers/resources/isResourceState';
 import { useAppSelector } from 'shared/lib/store';
@@ -49,7 +49,7 @@ export const useUpdateHallmapTables = ({
 		}
 	}
 
-	const updateResourceState = (resource: ResourcesState, table: Table) => {
+	const updateResourceState = useCallback((resource: ResourcesState, table: Table) => {
 		const guestName = resource.order?.person?.name;
 		const booked = resource.order?.participants_count;
 		const start = resource.order?.dt_start;
@@ -81,9 +81,9 @@ export const useUpdateHallmapTables = ({
 				updateTableDiagrams(table, state, start, duration)
 			}
 		}
-	}
+	}, []);
 
-	const updateTableStatus = (
+	const updateTableStatus = useCallback((
 		game: Game,
 		resources: (ResourcesState | ResourcesFree)[],
 	) => {
@@ -97,13 +97,13 @@ export const useUpdateHallmapTables = ({
 				}
 			}
 		});
-	};
+	}, [updateResourceState]);
 
 	useEffect(() => {
 		if (game && mode === 'static') {
 			updateTableStatus(game, resourcesState);
 		}
-	}, [resourcesState, game, mode]);
+	}, [resourcesState, game, mode, updateTableStatus]);
 
 	useEffect(() => {
 		if (mode === 'select' && resourcesFree.length && game && !orderVisit) {
@@ -116,5 +116,5 @@ export const useUpdateHallmapTables = ({
 
 			updateTableStatus(game, resourcesFree);
 		}
-	}, [resourcesFree, game, mode, orderVisit, getResourcesIdsFormOrder]);
+	}, [resourcesFree, game, mode, orderVisit, getResourcesIdsFormOrder, updateTableStatus]);
 };
