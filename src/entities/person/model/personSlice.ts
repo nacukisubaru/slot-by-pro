@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Person, PersonState } from './types';
+import { Person, PersonFields, PersonState } from './types';
 import {
 	getPerson,
 	getPersons,
@@ -13,6 +13,7 @@ const initialState: PersonState = {
 	personBookList: [],
 	selectedPerson: null,
 	selectedPersonId: 0,
+	defaultPerson: null,
 	loading: false,
 	isLoadingPerson: false,
 	error: null,
@@ -32,6 +33,21 @@ const personSlice = createSlice({
 		},
 		resetError: state => {
 			state.error = null;
+		},
+		updatePersonBookItem: (
+			state,
+			action: PayloadAction<{
+				id: number;
+				updates: PersonFields;
+			}>,
+		) => {
+			const { id, updates } = action.payload;
+			const item = state.personBookList.find(item => item.id === id);
+			if (item) {
+				Object.entries(updates).map(([key, value]) => {
+					item[key] = value;
+				});
+			}
 		},
 	},
 	extraReducers: builder => {
@@ -83,8 +99,13 @@ const personSlice = createSlice({
 			})
 			.addCase(getPerson.fulfilled, (state, action) => {
 				state.isLoadingPerson = false;
+				const isDefaultPerson = action.meta.arg.isDefaultPerson;
 				const person = action.payload;
-				state.selectedPerson = person;
+				if (isDefaultPerson) {
+					state.defaultPerson = person;
+				} else {
+					state.selectedPerson = person;
+				}
 			})
 			.addCase(getPerson.rejected, (state, action) => {
 				state.isLoadingPerson = false;
@@ -113,5 +134,9 @@ const personSlice = createSlice({
 });
 
 export const personReducer = personSlice.reducer;
-export const { resetPersonDetail, setSelectedPerson, resetError } =
-	personSlice.actions;
+export const {
+	resetPersonDetail,
+	setSelectedPerson,
+	resetError,
+	updatePersonBookItem,
+} = personSlice.actions;

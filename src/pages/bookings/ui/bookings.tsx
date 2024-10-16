@@ -8,19 +8,17 @@ import { OrderFilterPanel } from 'widgets/orderFilterPanel';
 
 export const Bookings = () => {
 	return (
-		<PaginationFilterProvider
-			fetchData={getOrdersByFilter}
-		>
+		<PaginationFilterProvider fetchData={getOrdersByFilter}>
 			<DashboardContainer>
-
 				<OrderFilterPanel />
 				<OrderDashboard
 					placeholder="Нажмите на карточку, которая вас интересует, 
 						чтобы вы смогли увидеть более полную информацию о бронировании"
+					//TO DO сделать чтобы для ordersGroups происходило тоже самое
+					//updateOrderInPersonModal={true}
 				>
 					<OrdersTableList />
 				</OrderDashboard>
-
 			</DashboardContainer>
 		</PaginationFilterProvider>
 	);

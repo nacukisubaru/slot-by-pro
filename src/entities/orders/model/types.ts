@@ -81,6 +81,7 @@ export interface OrdersState {
 	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
 	orderEditData: OrderEditData;
+	bookingThreadMod?: boolean;
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
 	selectedOrderId: number;
@@ -111,6 +112,7 @@ export interface OrderBookingData extends Omit<OrderEditData, 'id'> {
 	resources: number[];
 	bypass: boolean;
 	idempotencyKey?: string;
+	auto_start_visit?: boolean;
 }
 
 interface OrderBookingPerson
@@ -150,4 +152,5 @@ export type Order = {
 	status: Status;
 	state: State;
 	tags: string[];
+	[key: string]: any;
 };

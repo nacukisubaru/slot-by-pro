@@ -1,6 +1,9 @@
 import { Container } from './styles';
 import { useAppSelector } from 'shared/lib/store';
-import { selectOrderBookingData } from 'entities/orders';
+import {
+	selectBookingThreadMod,
+	selectOrderBookingData,
+} from 'entities/orders';
 import { FC } from 'react';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
@@ -22,6 +25,7 @@ export const Footer: FC<FooterProps> = ({
 	toProhibitClose,
 }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
+	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 
 	const {
 		isDisabledBooking,
@@ -43,6 +47,18 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList();
 	};
 
+	const getNameForBookingBtn = () => {
+		if (bookingData.id) {
+			return 'Сохранить изменения';
+		} else {
+			if (bookingThreadMod) {
+				return 'Разместить';
+			} else {
+				return 'Забронировать';
+			}
+		}
+	};
+
 	return (
 		<Container>
 			<ActionButtonWithFeedback
@@ -51,7 +67,7 @@ export const Footer: FC<FooterProps> = ({
 				}
 				onClick={saveOrderOrBook}
 			>
-				{bookingData.id ? 'Сохранить изменения' : 'Забронировать'}
+				{getNameForBookingBtn()}
 			</ActionButtonWithFeedback>
 
 			{bookingData.id && isShowConfirm && (

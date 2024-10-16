@@ -58,3 +58,8 @@ export const selectPersonError = createSelector(
 	selectPersonBase,
 	(state: PersonState) => state.errorPerson,
 );
+
+export const selectDefaultPerson = createSelector(
+	selectPersonBase,
+	(state: PersonState) => state.defaultPerson,
+);

@@ -14,4 +14,5 @@ export interface OrderDashboardProps {
 	fetchDataAfterBooking?: boolean;
 	orderDetailInfoTitle?: string;
 	softDesign?: boolean;
+	updateOrderInPersonModal?: boolean;
 }

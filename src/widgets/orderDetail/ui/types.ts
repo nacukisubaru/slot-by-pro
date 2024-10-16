@@ -13,6 +13,7 @@ export interface OrderDetailProps {
 	orderIsVisit?: boolean;
 	infoTitle?: string;
 	softDesign?: boolean;
+	updateOrderInPersonModal?: boolean;
 }
 
 export interface OrderDetailButtonsProps {

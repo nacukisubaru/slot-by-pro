@@ -53,6 +53,7 @@ export {
 	selectOrderEditData,
 	selectOrdersByTable,
 	selectLoadedTable,
+	selectBookingThreadMod,
 } from './model/selectors';
 export { ordersReducer, resetOrderVisit } from './model/ordersSlice';
 
@@ -77,6 +78,10 @@ export {
 	updateByPass,
 	clearLoadedTable,
 	setLoadedTable,
+	setBookingThreadMod,
+	updateOrderGroupItem,
+	updateWaitingOrderItem,
+	updatePersonDataInWaitingOrderItem,
 } from './model/ordersSlice';
 
 // ui

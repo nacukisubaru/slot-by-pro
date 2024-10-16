@@ -62,7 +62,10 @@ export const getPersonsBookList = createAsyncThunk<
 	},
 );
 
-export const getPerson = createAsyncThunk<Person, { id: number }>(
+export const getPerson = createAsyncThunk<
+	Person,
+	{ id: number; isDefaultPerson?: boolean }
+>(
 	'getPerson',
 	async (params, { rejectWithValue }) => {
 		return await thunkAxiosRequest({

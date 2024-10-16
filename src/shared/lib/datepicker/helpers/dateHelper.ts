@@ -16,12 +16,12 @@ export const formatISODate = (date: TDay, isUtc: boolean = true) => {
 	if (isUtc) {
 		timezone = '';
 	}
-	
+
 	let format = formatWithLocale(date, `yyyy-MM-dd'T'HH:mm:ss${timezone}`);
 	if (isUtc) {
 		format += 'Z';
 	}
-	
+
 	return format;
 };
 

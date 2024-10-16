@@ -13,7 +13,7 @@ export interface ITypography {
 }
 
 interface Icon {
-	src: string;
+	src?: string;
 	size?: 'small' | 'medium' | 'large';
 	align?: string;
 }

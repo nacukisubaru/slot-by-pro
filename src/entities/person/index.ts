@@ -8,6 +8,7 @@ export {
 	selectPersonBookList,
 	selectPersonListLoader,
 	selectPersonLoader,
+	selectDefaultPerson,
 } from './model/selector';
 
 //thunks
@@ -19,7 +20,7 @@ export {
 } from './model/personThunk';
 
 //types
-export type { Person, PersonData } from './model/types';
+export type { Person, PersonData, PersonFields } from './model/types';
 
 //ui
 export { PersonBookProvider } from './ui/personBook/personBookProvider';
@@ -33,3 +34,5 @@ export { PersonBook } from './ui/personBook/personBook';
 //lib
 export { personReducer, resetError } from './model/personSlice';
 export { usePerson } from './lib/hooks/usePerson';
+
+export { updatePersonBookItem } from './model/personSlice';

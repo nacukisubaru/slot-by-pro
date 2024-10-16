@@ -34,6 +34,8 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	infoTitle = 'Детали бронирования',
 	softDesign = false,
 	includePenButtonInPerson = true,
+	updateOrderInPersonModal,
+	
 }) => {
 	const OrderInfoWithLoader = withPreloader(OrderInfo);
 
@@ -107,7 +109,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 			)}
 
 			<ModalProvider>
-				<PersonModalCard showOrderEdit={includePenButtonInPerson} />
+				<PersonModalCard showOrderEdit={includePenButtonInPerson} updateOrder={updateOrderInPersonModal} />
 				<OrderInfoWithLoader
 					order={order}
 					includeContactInfo={includeContactInfo}
