@@ -5,6 +5,7 @@ import {
 	selectTable,
 	setConflitedTable,
 	setConflitResolvedTable,
+	updateLayoutItem,
 } from 'entities/hallmap';
 import { Stage } from 'konva/lib/Stage';
 import { useCallback, useEffect, useState } from 'react';
@@ -16,6 +17,7 @@ import { CanvasGameProps } from '../types';
 import { useUpdateHallmapTables } from './useUpdateHallmapTables';
 import { MODES } from 'shared/lib/core/constants';
 import { useTableOrders } from './useTableOrders';
+import { useLayoutItems } from './useLayoutItems';
 
 export const useCanvasGame = ({
 	setHallmap,
@@ -30,6 +32,7 @@ export const useCanvasGame = ({
 	const [game, setGame] = useState<Game | undefined>();
 
 	const { setResourcesByOrder } = useOrderResources(order);
+	const { updateLayoutConfig } = useLayoutItems();
 
 	const { fetchTableOrders, clearTableOrders, loadedTable } =
 		useTableOrders();
@@ -97,10 +100,17 @@ export const useCanvasGame = ({
 				};
 			}
 
+			if (mode === MODES.EDITOR) {
+				game.onMoveTable = (table: Table) => {
+					updateLayoutConfig(table);
+				};
+			}
+
 			setHallmap(game);
 			setGame(game);
 		},
 		[
+			updateLayoutConfig,
 			mode,
 			setHallmap,
 			dispatch,

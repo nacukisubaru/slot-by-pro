@@ -103,3 +103,8 @@ export interface ResourcesFreeParams {
 	dt_requested_start: string;
 	duration: number;
 }
+
+export interface UpdateLayoutParams {
+	id: number;
+	config: TConfig;
+}

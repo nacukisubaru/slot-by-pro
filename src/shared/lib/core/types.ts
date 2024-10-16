@@ -6,6 +6,7 @@ export type TSize = 'S' | 'M' | 'L' | 'XL';
 
 export interface GameConstructorParams {
 	onReady?: () => void;
+	onMoveTable?: (table: Table) => void;
 	onClickTable?: (table: Table) => void;
 	onSelectTable?: (table: Table) => void;
 	onDeselectTable?: (table: Table) => void;

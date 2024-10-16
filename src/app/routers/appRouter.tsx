@@ -1,6 +1,7 @@
 import { useAppInit } from 'app/lib/hooks/useAppInit';
 import { PreloaderContainer } from 'app/routers/styles';
 import { ContactBook } from 'pages/contactBook';
+import { HallmapEditor } from 'pages/hallmapEditor';
 import { HallmapGameLab } from 'pages/hallmapGameLab';
 import { WaitingList } from 'pages/waitingList';
 import { lazy, Suspense } from 'react';
@@ -116,6 +117,20 @@ export const AppRouter = () => {
 							}
 						>
 							<HallmapGameLab />
+						</Suspense>
+					}
+				/>
+				<Route
+					path="/preferences/editor"
+					element={
+						<Suspense
+							fallback={
+								<PreloaderContainer>
+									<Preloader />
+								</PreloaderContainer>
+							}
+						>
+							<HallmapEditor />
 						</Suspense>
 					}
 				/>

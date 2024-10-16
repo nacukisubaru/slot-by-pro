@@ -9,6 +9,7 @@ import {
 	ResourcesState,
 	ResourcesStateParams,
 	ResourceType,
+	UpdateLayoutParams,
 } from './types';
 import { mockHallmapResources } from './mock';
 
@@ -39,6 +40,18 @@ export const getHallmapResources = createAsyncThunk<HallmapResources>(
 		};
 	},
 );
+
+export const updateLayoutItem = createAsyncThunk<
+	LayoutItem,
+	UpdateLayoutParams
+>('updateLayoutItem', async (params, { rejectWithValue }) => {
+	return await thunkAxiosRequest({
+		method: 'patch',
+		path: `/api/v1/layoutitems/${params.id}`,
+		params,
+		rejectWithValue,
+	});
+});
 
 export const getResourcesState = createAsyncThunk<
 	ResourcesState[],
