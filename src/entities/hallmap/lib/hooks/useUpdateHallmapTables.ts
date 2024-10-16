@@ -1,4 +1,4 @@
-import { ResourcesFree, ResourcesState } from 'entities/hallmap/model/types';
+import { ResourcesFree, ResourcesState, TResourceState } from 'entities/hallmap/model/types';
 import { useEffect } from 'react';
 import { Game, Table } from 'shared/lib/core';
 import { isResourceState } from '../helpers/resources/isResourceState';
@@ -9,7 +9,7 @@ import {
 } from 'entities/hallmap/model/selectors';
 import { useOrderResources } from './useOrderResources';
 import { UpdateHallmapTablesProps } from '../types';
-import { selectOrderVisit, Status } from 'entities/orders';
+import { selectOrderVisit } from 'entities/orders';
 import { getDiffBetweenDates } from 'shared/lib/time';
 
 export const useUpdateHallmapTables = ({
@@ -23,16 +23,30 @@ export const useUpdateHallmapTables = ({
 
 	const { getResourcesIdsFormOrder } = useOrderResources(order);
 
-	const resetTableState = (orderStatus: Status, table: Table) => {
-		if (orderStatus === "visit_ended" || orderStatus === "canceled") {
-			table.setStatus('free');
-			table.setBooked(0);
-			table.setGuestName('');
-			table.setDiagram('free', 0);
-			return true;
-		}
+	const resetTableState = (table: Table) => {
+		table.setStatus('free');
+		table.setBooked(0);
+		table.setGuestName('');
+		table.setDiagram('free', 0);
+	}
 
-		return false;
+	const updateTableDiagrams = (table: Table, state: TResourceState, start: string, duration: number) => {
+		const currentDate = new Date();
+		const dateStart = new Date(start);
+
+		if (currentDate.getTime() >= dateStart.getTime()) {
+			const differenceObj = getDiffBetweenDates(currentDate, dateStart);
+			if (differenceObj && differenceObj.minutes) {
+				let progress = differenceObj.minutes / duration;
+				if (progress > 1) {
+					progress = 1;
+				} else if (progress < 0) {
+					progress = 0;
+				}
+
+				table.setDiagram(state, progress);
+			}
+		}
 	}
 
 	const updateTableStatus = (
@@ -50,42 +64,33 @@ export const useUpdateHallmapTables = ({
 					let state = resource.state;
 					const orderStatus = resource.order?.status;
 
-					if (resetTableState(orderStatus, table)) {
-						return;
-					}
-		
-					table.setActive(resource.is_active);
-					if (state !== "exceeding") {
-						table.setStatus(state);
-					}
-
-					if (booked) {
-						table.setBooked?.(booked);
-					}
-
-					if (guestName) {
-						table.setGuestName(guestName);
-					}
+					resetTableState(table);
 					
-					if (start && duration) {
-						if (state === "waiting") {
-							state = "free";
+					if (orderStatus !== "visit_ended" && orderStatus !== "canceled") {
+						table.setActive(resource.is_active);
+						if (state !== "exceeding") {
+							table.setStatus(state);
+						}
+
+						if (booked) {
+							table.setBooked?.(booked);
+						}
+
+						if (guestName) {
+							table.setGuestName(guestName);
 						}
 						
-						const currentDate = new Date();
-						const dateStart = new Date(start);
-
-						if (currentDate.getTime() >= dateStart.getTime()) {
-							const differenceObj = getDiffBetweenDates(currentDate, dateStart);
-							if (differenceObj && differenceObj.minutes) {
-								const progress = differenceObj.minutes / duration;
-								table.setDiagram(state, progress);
+						if (start && duration) {
+							if (state === "waiting" || state === "ending") {
+								state = "free";
 							}
+							
+							updateTableDiagrams(table, state, start, duration)
 						}
+					} else {
+						table.setActive(true);
 					}
-				} else {
-					table.setActive(true);
-			 	}
+				}
 			}
 		});
 	};

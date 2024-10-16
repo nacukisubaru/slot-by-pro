@@ -141,7 +141,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		if (currentTab !== 'Ожидание') {
 			debounceGetOrdersByDateTime(slot.dt_start);
 		}
-		dispatch(getResourcesState({ dt_requested: slot.dt_start }));
 	};
 
 	useEffect(() => {
@@ -167,6 +166,12 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 			return () => {
 				clearInterval(intervalId);
 			};
+		}
+	}, [selectedTimeslot]);
+
+	useEffect(() => {
+		if (selectedTimeslot) {
+			dispatch(getResourcesState({ dt_requested: selectedTimeslot?.dt_start }));
 		}
 	}, [selectedTimeslot]);
 
