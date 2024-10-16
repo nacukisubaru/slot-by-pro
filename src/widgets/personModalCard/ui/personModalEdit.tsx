@@ -7,10 +7,12 @@ import { ModalCard } from 'shared/ui/cards/modalCard';
 
 interface PersonModalEditProps {
 	updatePersonBook?: boolean;
+	updateOrder?: boolean;
 }
 
 export const PersonModalEdit: FC<PersonModalEditProps> = ({
 	updatePersonBook,
+	updateOrder,
 }) => {
 	const { openModal } = useModal();
 	const dispatch = useAppDispatch();
@@ -32,7 +34,7 @@ export const PersonModalEdit: FC<PersonModalEditProps> = ({
 				indentsCard={false}
 				onClose={onClose}
 			>
-				<PersonForm updatePersonBook={updatePersonBook} />
+				<PersonForm updatePersonBook={updatePersonBook} updateOrder={updateOrder} />
 			</ModalCard>
 		</>
 	);

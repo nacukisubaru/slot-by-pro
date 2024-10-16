@@ -17,14 +17,15 @@ import { useModal } from 'shared/lib/modal';
 import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
 import {
+	Person,
 	PersonFields,
 	resetError,
 	updatePersonBookItem,
 } from 'entities/person';
-import { PayloadAction } from '@reduxjs/toolkit';
+import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { getOrder, selectOrderDetail } from 'entities/orders';
+import { getOrder, selectOrderDetail, updatePersonDataInWaitingOrderItem } from 'entities/orders';
 import { useLocation } from 'react-router-dom';
 import { usePaginationFilter } from 'shared/lib/pagination';
 
@@ -32,9 +33,10 @@ const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
 interface PersonFormProps {
 	updatePersonBook?: boolean;
+	updateOrder?: boolean;
 }
 
-export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook }) => {
+export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook, updateOrder }) => {
 	const {
 		register,
 		control,
@@ -60,6 +62,27 @@ export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook }) => {
 
 	const paginationFilter = usePaginationFilter();
 
+	const updatePersonBookState = (person: Person, fields: PersonFields) => {
+		if (updatePersonBook) {
+			dispatch(
+				updatePersonBookItem({
+					id: person.id,
+					updates: fields,
+				}),
+			);
+
+			if (paginationFilter && paginationFilter?.filters?.search) {
+				paginationFilter.fetchDataWithDispatch(paginationFilter.filters);
+			}
+		}
+	}
+
+	const updatePersonDataInOrder = (fields: PersonFields) => {
+		if (updateOrder && orderDetail?.id) {
+			dispatch(updatePersonDataInWaitingOrderItem({id: orderDetail?.id, updates: fields}))
+		}
+	}
+
 	const submit = async (): Promise<PayloadAction<unknown> | void> => {
 		if (person) {
 			const isValid = await trigger(['phone', 'name']);
@@ -78,25 +101,18 @@ export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook }) => {
 					}),
 				);
 
-				if (orderDetail && pathname !== '/contact-book') {
-					dispatch(
-						getOrder({
-							id: orderDetail.id,
-						}),
-					);
-				}
+				if (!isRejectedWithValue(result)) {
 
-				if (updatePersonBook) {
-					dispatch(
-						updatePersonBookItem({
-							id: person.id,
-							updates: fields,
-						}),
-					);
-
-					if (paginationFilter && paginationFilter?.filters?.search) {
-						paginationFilter.fetchDataWithDispatch(paginationFilter.filters);
+					if (orderDetail && pathname !== '/contact-book') {
+						dispatch(
+							getOrder({
+								id: orderDetail.id,
+							}),
+						);
 					}
+
+					updatePersonBookState(person, fields);
+					updatePersonDataInOrder(fields);
 				}
 
 				return result;

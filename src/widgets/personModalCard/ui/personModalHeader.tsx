@@ -10,11 +10,13 @@ import { Truncate } from 'shared/ui/truncate';
 interface PersonModalHeaderProps {
 	person: Person | null;
 	updatePersonBook?: boolean;
+	updateOrder?: boolean;
 }
 
 export const PersonModalHeader: FC<PersonModalHeaderProps> = ({
 	person,
 	updatePersonBook,
+	updateOrder,
 }) => {
 	return (
 		<>
@@ -24,6 +26,7 @@ export const PersonModalHeader: FC<PersonModalHeaderProps> = ({
 						<ModalProvider>
 							<PersonModalEdit
 								updatePersonBook={updatePersonBook}
+								updateOrder={updateOrder}
 							/>
 						</ModalProvider>
 					</ButtonContainer>

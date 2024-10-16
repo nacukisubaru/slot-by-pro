@@ -10,9 +10,12 @@ import {
 	getOrderVisit,
 	getOrdersByTable,
 } from './ordersThunk';
-import { Order, OrdersResponce, OrdersState } from './types';
+import { Order, OrderBookingData, OrdersResponce, OrdersState } from './types';
 import { groupOrdersByDate, groupOrdersByDay } from 'entities/orders';
 import { CustomError } from 'shared/api';
+import { PersonFields } from 'entities/person';
+import { formatWithLocale } from 'shared/lib/datepicker';
+import { formatTime } from 'shared/lib/time';
 
 const initialState: OrdersState = {
 	orders: [],
@@ -213,6 +216,55 @@ export const ordersSlice = createSlice({
 		) => {
 			state.bookingThreadMod = action.payload.isWork;
 		},
+		updateOrderGroupItem: (
+			state,
+			action: PayloadAction<{
+				id: number;
+				updates: OrderBookingData;
+			}>,
+		) => {
+			const { id, updates } = action.payload;
+			state.ordersGroups.map(orderGroup => {
+				const date = formatWithLocale(new Date(updates.dt_start), 'dd MMMM yyyy');
+				const formattedTime = formatTime({ time: updates.dt_start });
+				if (date === orderGroup.date && formattedTime) {
+					const order = orderGroup.orders.find((order) => order.time === formattedTime.time);
+					const findedOrder = order?.ordersList.find((order) => order.id === id);
+					if (findedOrder) {
+						Object.entries(updates).map(([key, value]) => {
+							findedOrder[key] = value;
+						});
+					}
+				}
+			});
+		},
+		updateWaitingOrderItem: (state,
+			action: PayloadAction<{
+				id: number;
+				updates: OrderBookingData;
+			}>) => {
+			const { id, updates } = action.payload;
+			const order = state.waitingOrders.find((order) => order.id === id);
+			if (order) {
+				Object.entries(updates).map(([key, value]) => {
+					order[key] = value;
+				});
+			}
+		},
+		updatePersonDataInWaitingOrderItem: (state,
+			action: PayloadAction<{
+				id: number;
+				updates: PersonFields;
+			}>) => {
+			const { id, updates } = action.payload;
+			const order = state.waitingOrders.find((order) => order.id === id);
+			if (order) {
+				const person = {...order?.person, ...updates};
+				if (order.person) {
+					order['person'] = person;
+				}
+			}
+		}
 	},
 	extraReducers: builder => {
 		builder
@@ -238,7 +290,6 @@ export const ordersSlice = createSlice({
 
 			.addCase(getOrdersByFilter.pending, state => {
 				state.loading = true;
-				state.ordersGroups = [];
 				state.loadingOrderGroups = true;
 			})
 			.addCase(getOrdersByFilter.fulfilled, (state, action) => {
@@ -456,4 +507,7 @@ export const {
 	clearLoadedTable,
 	setLoadedTable,
 	setBookingThreadMod,
+	updateOrderGroupItem,
+	updateWaitingOrderItem,
+	updatePersonDataInWaitingOrderItem,
 } = ordersSlice.actions;

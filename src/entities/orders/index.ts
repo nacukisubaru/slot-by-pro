@@ -79,6 +79,9 @@ export {
 	clearLoadedTable,
 	setLoadedTable,
 	setBookingThreadMod,
+	updateOrderGroupItem,
+	updateWaitingOrderItem,
+	updatePersonDataInWaitingOrderItem,
 } from './model/ordersSlice';
 
 // ui

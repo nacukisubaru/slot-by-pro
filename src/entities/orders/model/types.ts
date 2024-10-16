@@ -152,4 +152,5 @@ export type Order = {
 	status: Status;
 	state: State;
 	tags: string[];
+	[key: string]: any;
 };

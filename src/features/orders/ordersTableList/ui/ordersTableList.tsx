@@ -60,6 +60,21 @@ export const OrdersTableList = () => {
 		}
 	}, [ordersGroups]);
 
+	useEffect(() => {
+		if (rows.length && loader === false) {
+			const scrollListToLast = () => {
+				const lastOrderGroup = ordersGroups[ordersGroups.length - 1];
+				const dateHeader = document.getElementById(`date-header-${lastOrderGroup.date}`);
+				dateHeader?.scrollIntoView();
+			}
+
+			setTimeout(() => {
+				scrollListToLast();
+			}, 500);
+			
+		}
+	}, [rows, ordersGroups, loader]);
+
 	return (
 		<OrderGridTable
 			tableRows={rows}

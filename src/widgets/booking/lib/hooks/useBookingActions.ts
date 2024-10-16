@@ -8,6 +8,8 @@ import {
 	selectOrderDetail,
 	toBook,
 	toWaitingList,
+	updateOrderGroupItem,
+	updateWaitingOrderItem,
 } from 'entities/orders';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useClientForm } from 'features/booking/BookingClientForm';
@@ -150,7 +152,18 @@ export const useBookingActions = ({
 	const saveOrder = async () => {
 		if (bookingData.id) {
 			await toProhibitClose();
-			return await dispatch(editOrder(bookingData));
+			const responce = await dispatch(editOrder(bookingData));
+			if (pathname === '/waiting-list' || pathname === '/bookings') {
+				if (!fetchDataAfterBooking?.()) {
+					if (pathname === '/bookings') {
+						dispatch(updateOrderGroupItem({id: bookingData.id, updates: bookingData}));
+					} else {
+						dispatch(updateWaitingOrderItem({id: bookingData.id, updates: bookingData}));
+					}
+				}
+			}
+			
+			return responce;
 		}
 	};
 
