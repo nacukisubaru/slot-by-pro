@@ -8,14 +8,13 @@ import { FC } from 'react';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { Confirm } from 'shared/ui/confirm';
-import { ModalProvider } from 'shared/ui/modal';
+import { ModalNotification, ModalProvider } from 'shared/ui/modal';
 import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
 import { useClientForm } from 'features/booking/BookingClientForm';
+import { OrderDetailWaitingConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailWaitingConfirm';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
-const WaitingListButtonWithFeedback = withAsyncActionFeedback(ButtonText);
 
 interface FooterProps extends BookingProps {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -37,6 +36,8 @@ export const Footer: FC<FooterProps> = ({
 		addToWaitingList,
 		successClose,
 		getWaitingOrdersList,
+		bookingError,
+		clearError,
 	} = useBookingEffects(toProhibitClose, fetchDataAfterBooking);
 
 	const { bookingBtnIsActive } = useClientForm();
@@ -70,7 +71,7 @@ export const Footer: FC<FooterProps> = ({
 			</ActionButtonWithFeedback>
 
 			{bookingData.id && isShowConfirm && (
-				<ModalProvider openByDefault={true}>
+				<ModalProvider openByDefault>
 					<Confirm
 						title={
 							'Вы действительно хотите сохранить бронирование?'
@@ -88,13 +89,22 @@ export const Footer: FC<FooterProps> = ({
 				</ModalProvider>
 			)}
 
-			<WaitingListButtonWithFeedback
-				color={'main'}
-				onClick={addToWaitingList}
-				onSuccess={waitingListOnSuccess}
-			>
-				В лист ожидания
-			</WaitingListButtonWithFeedback>
+			{Boolean(bookingError) && (
+				<ModalProvider openByDefault>
+					<ModalNotification
+						title={bookingError}
+						onClose={clearError}
+					/>
+				</ModalProvider>
+			)}
+
+			<ModalProvider>
+				<OrderDetailWaitingConfirm
+					dispatchToWaitingList={addToWaitingList}
+					onSuccessFetchData={waitingListOnSuccess}
+					personName={bookingData?.person?.name}
+				/>
+			</ModalProvider>
 		</Container>
 	);
 };

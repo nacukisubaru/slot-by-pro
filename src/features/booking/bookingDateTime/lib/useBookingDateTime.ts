@@ -1,10 +1,12 @@
 import {
 	selectBookingThreadMod,
+	selectOrderBookingData,
 	selectOrderForBooking,
 	setBookingThreadMod,
 	updateBookingDate,
 	updateBookingDuration,
 	updateBookingParticipants,
+	updateByPass,
 } from 'entities/orders';
 import {
 	selectSelectedTimeslot,
@@ -25,6 +27,7 @@ export const useBookingDateTime = () => {
 	const timeslotDate = useAppSelector(selectTimeslotDate);
 	const timeslotTime = useAppSelector(selectTime);
 	const timesOptions = useAppSelector(selectTimesOptions);
+	const isByPass = useAppSelector(selectOrderBookingData)?.bypass;
 	const order = useAppSelector(selectOrderForBooking);
 
 	const [date, setDate] = useState(!order ? timeslotDate : '');
@@ -46,6 +49,7 @@ export const useBookingDateTime = () => {
 
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
+			dispatch(updateByPass({ isByPass: order.appointment.bypass }));
 			const date = order.dt_start;
 			const formattedTime = formatTime({ time: date, byUtc: true });
 			if (formattedTime) {
@@ -168,10 +172,11 @@ export const useBookingDateTime = () => {
 					count: guestCount,
 					duration,
 					dt_slot: date,
+					bypass: isByPass,
 				}),
 			);
 		}
-	}, [date, duration, guestCount, dispatch]);
+	}, [date, duration, guestCount, dispatch, isByPass]);
 
 	useEffect(() => {
 		if (selectedTimeslot) {

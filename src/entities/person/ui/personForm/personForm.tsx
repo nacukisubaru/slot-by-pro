@@ -204,6 +204,7 @@ export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook, updateOrder 
 					<ActionButtonWithFeedback
 						onClick={submit}
 						onSuccess={closeModal}
+						successToastLabel="Изменения карточки гостя сохранены"
 					>
 						Сохранить
 					</ActionButtonWithFeedback>

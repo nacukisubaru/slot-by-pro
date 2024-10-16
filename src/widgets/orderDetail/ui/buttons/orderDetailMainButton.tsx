@@ -25,8 +25,13 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 	const { selectedId, close } = useOrderInfo();
 	const dispatch = useAppDispatch();
 
+	const isVisitStarted = order?.status === 'visit_started';
+	const successLabel = isVisitStarted
+		? 'Визит завершился!'
+		: 'Визит начался!';
+
 	useEffect(() => {
-		if (order?.status === 'visit_started') {
+		if (isVisitStarted) {
 			setNameButton('Гости ушли');
 		} else {
 			setNameButton('Гости пришли');
@@ -35,10 +40,10 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 		if (goToBookingBtn) {
 			setNameButton('Перейти в бронирование');
 		}
-	}, [order, goToBookingBtn]);
+	}, [isVisitStarted, goToBookingBtn]);
 
 	const handleSuccess = () => {
-		if (order?.status === 'visit_started') {
+		if (isVisitStarted) {
 			dispatch(getOrdersByVisit({}));
 		}
 
@@ -62,7 +67,7 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 		async (): Promise<PayloadAction<unknown> | void> => {
 			let actionResult;
 
-			if (order?.status === 'visit_started') {
+			if (isVisitStarted) {
 				actionResult = await seeOffGuest();
 			} else {
 				actionResult = await accomodateGuest();
@@ -85,6 +90,7 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 					<ActionButtonContainedWithFeedback
 						isFullWidth={true}
 						onClick={handleActionButton}
+						successToastLabel={successLabel}
 						onSuccess={handleSuccess}
 						children={nameButton}
 					/>

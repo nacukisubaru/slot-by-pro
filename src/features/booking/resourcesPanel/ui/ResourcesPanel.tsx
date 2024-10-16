@@ -5,11 +5,13 @@ import {
 } from 'entities/hallmap';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { TagCard } from 'shared/ui/cards/tagCard';
-import { Container, Content } from './styles';
+import { Container } from './styles';
 import { Flex } from 'shared/ui/flex';
 import { LabelText } from 'shared/ui/label';
 import { Table } from 'shared/lib/core';
 import { useEffect, useState } from 'react';
+
+const MAX_BIG_RESOURCES = 5;
 
 export const ResourcesPanel = () => {
 	const confictedTables = useAppSelector(selectHallmapConflictedTables);
@@ -17,6 +19,8 @@ export const ResourcesPanel = () => {
 	const [resources, setSelectedResources] = useState<Table[]>([]);
 	const [labelText, setLabelText] = useState('Выбранные столы');
 	const dispatch = useAppDispatch();
+
+	const showBigResources = resources.length <= MAX_BIG_RESOURCES;
 
 	const deleteResource = (table: Table) => {
 		table.deselect();
@@ -40,15 +44,18 @@ export const ResourcesPanel = () => {
 	}, [dispatch]);
 
 	return (
-		<Container>
-			<Content>
+		<Container showBigResources={showBigResources}>
+			<Flex $direction="column" $alignItems="center" $padding="4px 8px">
 				<LabelText>{labelText}</LabelText>
-				<Flex $wrap="wrap" $gap="5px">
+				<Flex $wrap="wrap" $gap="4px">
 					{resources.map(resource => {
 						return (
 							<TagCard
 								key={resource.options.name}
 								name={resource.options.name}
+								typographyProps={{
+									mode: showBigResources ? 'h1' : 'medium',
+								}}
 								onClick={() => {
 									deleteResource(resource);
 								}}
@@ -61,7 +68,7 @@ export const ResourcesPanel = () => {
 						);
 					})}
 				</Flex>
-			</Content>
+			</Flex>
 		</Container>
 	);
 };

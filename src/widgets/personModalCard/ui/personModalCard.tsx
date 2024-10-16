@@ -119,6 +119,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 						onBooking={onBooking && bookingHanlder}
 						error={personError}
 						hideBookingBtn={hideBookingBtn}
+						showOrderEdit={showOrderEdit}
 					/>
 				</OrderDashboard>
 			</ModalProvider>

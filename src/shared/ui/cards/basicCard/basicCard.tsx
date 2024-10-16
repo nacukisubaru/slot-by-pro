@@ -17,6 +17,7 @@ export const BasicCard: FC<BasicCardProps> = ({
 			$fitContent={fitContent}
 			$isRoundedCorners={isRoundedCorners}
 			$border={styles?.border}
+			$borderRadius={styles?.borderRadius}
 			$padding={styles?.padding}
 			$show={show}
 			onClick={onClick}
