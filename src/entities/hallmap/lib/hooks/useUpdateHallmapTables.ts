@@ -49,6 +49,40 @@ export const useUpdateHallmapTables = ({
 		}
 	}
 
+	const updateResourceState = (resource: ResourcesState, table: Table) => {
+		const guestName = resource.order?.person?.name;
+		const booked = resource.order?.participants_count;
+		const start = resource.order?.dt_start;
+		const duration = resource.order?.duration;
+		let state = resource.state;
+		const orderStatus = resource.order?.status;
+
+		resetTableState(table);
+
+		if (orderStatus !== "visit_ended" && orderStatus !== "canceled") {
+			table.setActive(resource.is_active);
+			if (state !== "exceeding") {
+				table.setStatus(state);
+			}
+
+			if (booked) {
+				table.setBooked?.(booked);
+			}
+
+			if (guestName) {
+				table.setGuestName(guestName);
+			}
+
+			if (start && duration) {
+				if (state === "waiting" || state === "ending") {
+					state = "free";
+				}
+
+				updateTableDiagrams(table, state, start, duration)
+			}
+		}
+	}
+
 	const updateTableStatus = (
 		game: Game,
 		resources: (ResourcesState | ResourcesFree)[],
@@ -57,39 +91,9 @@ export const useUpdateHallmapTables = ({
 			const table: Table = game.resourcesMapByName.get(resource.name);
 			if (table) {
 				if (isResourceState(resource)) {
-					const guestName = resource.order?.person?.name;
-					const booked = resource.order?.participants_count;
-					const start = resource.order?.dt_start;
-					const duration = resource.order?.duration;
-					let state = resource.state;
-					const orderStatus = resource.order?.status;
-
-					resetTableState(table);
-					
-					if (orderStatus !== "visit_ended" && orderStatus !== "canceled") {
-						table.setActive(resource.is_active);
-						if (state !== "exceeding") {
-							table.setStatus(state);
-						}
-
-						if (booked) {
-							table.setBooked?.(booked);
-						}
-
-						if (guestName) {
-							table.setGuestName(guestName);
-						}
-						
-						if (start && duration) {
-							if (state === "waiting" || state === "ending") {
-								state = "free";
-							}
-							
-							updateTableDiagrams(table, state, start, duration)
-						}
-					} else {
-						table.setActive(true);
-					}
+					updateResourceState(resource, table)
+				} else {
+					table.setActive(true);
 				}
 			}
 		});
