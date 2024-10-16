@@ -105,7 +105,7 @@ export const AppRouter = () => {
 						</Suspense>
 					}
 				/>
-					<Route
+				<Route
 					path="/hallmap-lab"
 					element={
 						<Suspense

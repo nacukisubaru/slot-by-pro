@@ -78,7 +78,13 @@ export interface LayoutItemResponce {
 	results: LayoutItem[];
 }
 
-export type TResourceState = "free" | "delay" | "busy" | "waiting" | "exceeding" | "ending";
+export type TResourceState =
+	| 'free'
+	| 'delay'
+	| 'busy'
+	| 'waiting'
+	| 'exceeding'
+	| 'ending';
 
 export interface ResourcesState {
 	id: number;

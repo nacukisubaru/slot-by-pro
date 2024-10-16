@@ -20,7 +20,7 @@ export const useAppInit = () => {
 	const tagsForOrder = useAppSelector(selectTagsForOrder);
 	const tagsForPerson = useAppSelector(selectTagsForPerson);
 	const defaultPersonId = useAppSelector(selectSettingDefaultPerson);
-	
+
 	const isInitApp = useRef(false);
 	const { pathname } = useLocation();
 

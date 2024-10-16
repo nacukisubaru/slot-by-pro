@@ -111,7 +111,7 @@ const STATUSES = {
 	// COME_SOON: 'comeSoon',
 } as const;
 
-export type TableStatusType = typeof STATUSES[keyof typeof STATUSES];
+export type TableStatusType = (typeof STATUSES)[keyof typeof STATUSES];
 // const ICONS = {
 // 	WAITING: 'waiting',
 // 	DELAY: 'delay',

@@ -34,7 +34,10 @@ export const PersonModalEdit: FC<PersonModalEditProps> = ({
 				indentsCard={false}
 				onClose={onClose}
 			>
-				<PersonForm updatePersonBook={updatePersonBook} updateOrder={updateOrder} />
+				<PersonForm
+					updatePersonBook={updatePersonBook}
+					updateOrder={updateOrder}
+				/>
 			</ModalCard>
 		</>
 	);

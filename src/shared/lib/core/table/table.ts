@@ -410,7 +410,7 @@ export class Table {
 		if (this.isActive == false) {
 			return;
 		}
-		
+
 		if (status == STATUSES.FREE) {
 			this.changeAppearence(
 				COLORS.TABLE.FREE.BG,

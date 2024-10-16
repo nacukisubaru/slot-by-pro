@@ -39,7 +39,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 			last: false,
 		});
 	const currentTab = useAppSelector(selectGuestsTab);
-	
+
 	const changeDayCallback = useCallback(
 		(day: Date) => {
 			changeDay(day);
@@ -160,7 +160,11 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	useEffect(() => {
 		if (selectedTimeslot?.dt_start) {
 			const intervalId = setInterval(() => {
-				dispatch(getResourcesState({ dt_requested: selectedTimeslot?.dt_start }));
+				dispatch(
+					getResourcesState({
+						dt_requested: selectedTimeslot?.dt_start,
+					}),
+				);
 			}, 30000);
 
 			return () => {
@@ -171,7 +175,9 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 
 	useEffect(() => {
 		if (selectedTimeslot) {
-			dispatch(getResourcesState({ dt_requested: selectedTimeslot?.dt_start }));
+			dispatch(
+				getResourcesState({ dt_requested: selectedTimeslot?.dt_start }),
+			);
 		}
 	}, [selectedTimeslot, dispatch]);
 
