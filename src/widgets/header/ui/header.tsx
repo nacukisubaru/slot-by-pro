@@ -28,10 +28,12 @@ import {
 } from 'entities/orders';
 import { resetPersonDetail } from 'entities/person';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
-import { selectTimeslots } from 'entities/toolbar/timeslots';
+import { selectSelectedTimeslot, selectTimeslots, TimeslotMapItem } from 'entities/toolbar/timeslots';
 import { useLocation } from 'react-router-dom';
 import { Flex } from 'shared/ui/flex';
 import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
+import { useCallback, useEffect, useState } from 'react';
+import { formatTime } from 'shared/lib/time';
 
 const ButtonWithLoader = withAsyncActionFeedback(ButtonContained, false, true);
 
@@ -40,8 +42,11 @@ export const Header = () => {
 	const dispatch = useAppDispatch();
 	const orders = useAppSelector(selectWaitingOrders);
 	const timeslots = useAppSelector(selectTimeslots);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+
 	const { pathname } = useLocation();
 	const { openSlotsAndScrollTimeline } = useManageSlotAndOrders();
+	const [isDisableAccomBtn, setDisableAccomodateBtn] = useState(true);
 
 	const toBooking = async () => {
 		await dispatch(resetBookingData());
@@ -58,6 +63,22 @@ export const Header = () => {
 		await dispatch(setBookingThreadMod({ isWork: true }));
 		toBooking();
 	};
+
+	const disableAccomodateButtonByTime = useCallback((selectedTimeslot: TimeslotMapItem | null) => {
+		if (selectedTimeslot) {
+			const formattedTime = formatTime({time: selectedTimeslot.dt_start});
+			const currentTime = new Date().getHours().toString();
+			if (formattedTime && formattedTime.time !== currentTime) {
+				setDisableAccomodateBtn(true);
+			} else {
+				setDisableAccomodateBtn(false);
+			}
+		}
+	}, []);
+
+	useEffect(() => {
+		disableAccomodateButtonByTime(selectedTimeslot);
+	}, [selectedTimeslot, disableAccomodateButtonByTime]);
 
 	return (
 		<Wrapper>
@@ -110,6 +131,7 @@ export const Header = () => {
 						onClick={accomodateGuests}
 						padding="8px 30px"
 						disablePreloader={timeslots.length ? true : false}
+						disabled={isDisableAccomBtn}
 					>
 						Разместить
 					</ButtonWithLoader>
