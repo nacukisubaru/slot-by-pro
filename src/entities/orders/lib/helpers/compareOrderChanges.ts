@@ -5,9 +5,7 @@ export const compareOrderChanges = (
 	state: OrderBookingData,
 ) => {
 	return (
-		prevState?.dt_start === state.dt_start &&
-		prevState?.bypass === state.bypass &&
-		prevState?.duration === state.duration &&
-		prevState?.participants_count === state.participants_count
+		prevState?.dt_start !== state.dt_start ||
+		prevState?.bypass !== state.bypass
 	);
 };
