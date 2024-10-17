@@ -2,7 +2,11 @@ import { Person, TUpdateOrderType } from 'entities/person';
 import { FC } from 'react';
 import { Flex } from 'shared/ui/flex';
 import { Typography } from 'shared/ui/typography';
-import { ButtonContainer, HeaderNameContainer, MarginRightAuto } from './styles';
+import {
+	ButtonContainer,
+	HeaderNameContainer,
+	MarginRightAuto,
+} from './styles';
 import { ModalProvider } from 'shared/ui/modal';
 import { PersonModalEdit } from './personModalEdit';
 

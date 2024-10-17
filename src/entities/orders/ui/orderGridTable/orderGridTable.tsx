@@ -13,7 +13,8 @@ export const OrderGridTable: FC<
 	>
 > = props => {
 	const dispatch = useAppDispatch();
-	const { loadMore, isLoading, isLoadingMore } = usePaginationFilter() as PaginationHook;
+	const { loadMore, isLoading, isLoadingMore } =
+		usePaginationFilter() as PaginationHook;
 	const { open, close, setSelectedId, isOpen } = useOrderInfo();
 
 	const [currentRowId, setCurrentRowId] = useState<number | undefined>(

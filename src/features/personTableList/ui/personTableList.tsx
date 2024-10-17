@@ -18,7 +18,8 @@ export const PersonTableList = () => {
 	const [currentRowId, setCurrentRowId] = useState<number | undefined>(
 		undefined,
 	);
-	const { isLoading, isLoadingMore, loadMore } = usePaginationFilter() as PaginationHook;
+	const { isLoading, isLoadingMore, loadMore } =
+		usePaginationFilter() as PaginationHook;
 	const { openModal } = useModal();
 
 	const persons = useAppSelector(selectPersons);

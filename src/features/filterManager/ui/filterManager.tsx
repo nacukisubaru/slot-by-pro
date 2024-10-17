@@ -16,7 +16,7 @@ import { FilterTags } from './filterTags';
 interface FilterManagerProps {
 	dateFilter?: { start: string; end: string };
 	filterTagsNames: Map<string, TNameMapValue>;
-	defaultFilters?: {[key: string]: any};
+	defaultFilters?: { [key: string]: any };
 }
 
 export const FilterManager: FC<FilterManagerProps> = ({
@@ -68,13 +68,13 @@ export const FilterManager: FC<FilterManagerProps> = ({
 			if (defaultFilters) {
 				params = {
 					...defaultFilters,
-					...params
+					...params,
 				};
 			}
 
 			fetchDataWithDispatch(params);
 		}
-	}, [fetchDataWithDispatch, dateFilter]);
+	}, [fetchDataWithDispatch, dateFilter, defaultFilters]);
 
 	useEffect(() => {
 		if (!isCalledSetDateRange.current) {

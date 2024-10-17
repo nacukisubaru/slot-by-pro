@@ -90,19 +90,22 @@ export const PersonForm: FC<PersonFormProps> = ({
 
 	const updatePersonDataInOrder = (fields: PersonFields) => {
 		if (updateOrder && orderDetail?.id) {
-			if (updateOrder === "waitingOrders") {
+			if (updateOrder === 'waitingOrders') {
 				dispatch(
 					updatePersonDataInWaitingOrderItem({
 						id: orderDetail?.id,
 						updates: fields,
 					}),
 				);
-			} else if (updateOrder === "groupOrders") {
-				const personFields =  { ...orderDetail.person, ...fields };
+			} else if (updateOrder === 'groupOrders') {
+				const personFields = { ...orderDetail.person, ...fields };
 				dispatch(
 					updateOrderGroupItem({
 						id: orderDetail?.id,
-						updates: {dt_start: orderDetail.dt_start, person: personFields},
+						updates: {
+							dt_start: orderDetail.dt_start,
+							person: personFields,
+						},
 					}),
 				);
 			}

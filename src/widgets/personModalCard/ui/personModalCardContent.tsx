@@ -78,7 +78,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 					<PaginationFilterProvider fetchData={getOrdersByFilter}>
 						<PersonVisitOrders title="История визитов" />
 					</PaginationFilterProvider>
-				</MarginBottom>	
+				</MarginBottom>
 			</div>
 			<ButtonsContainer>
 				<Flex $justify="center" $direction="column" $gap="10px">

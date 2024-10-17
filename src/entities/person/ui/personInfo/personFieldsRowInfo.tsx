@@ -8,7 +8,7 @@ export const PersonFieldsRowInfo: FC<{ person?: Person | null }> = ({
 	person,
 }) => {
 	return (
-		<Flex $gap="8px" $justify='space-between'>
+		<Flex $gap="8px" $justify="space-between">
 			{person && (
 				<>
 					<InfoFieldCard
@@ -19,7 +19,7 @@ export const PersonFieldsRowInfo: FC<{ person?: Person | null }> = ({
 						{formatPhoneNumber(person.phone)}
 					</InfoFieldCard>
 
-					<Flex $gap='8px'>
+					<Flex $gap="8px">
 						<InfoFieldCard
 							title="Кол-во визитов"
 							variant={'default'}

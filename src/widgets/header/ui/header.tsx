@@ -28,9 +28,7 @@ import {
 } from 'entities/orders';
 import { resetPersonDetail } from 'entities/person';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
-import {
-	selectTimeslots,
-} from 'entities/toolbar/timeslots';
+import { selectTimeslots } from 'entities/toolbar/timeslots';
 import { useLocation } from 'react-router-dom';
 import { Flex } from 'shared/ui/flex';
 import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';

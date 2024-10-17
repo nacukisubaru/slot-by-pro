@@ -10,7 +10,13 @@ import {
 	getOrderVisit,
 	getOrdersByTable,
 } from './ordersThunk';
-import { Order, OrderBookingData, OrdersResponce, OrdersState, TFieldsForUpdateOrder } from './types';
+import {
+	Order,
+	OrderBookingData,
+	OrdersResponce,
+	OrdersState,
+	TFieldsForUpdateOrder,
+} from './types';
 import { groupOrdersByDate, groupOrdersByDay } from 'entities/orders';
 import { CustomError } from 'shared/api';
 import { PersonFields } from 'entities/person';

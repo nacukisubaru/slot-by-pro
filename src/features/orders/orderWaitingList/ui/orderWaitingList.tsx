@@ -25,7 +25,10 @@ export const OrderWaitingList = () => {
 						<OrderPerson person={order.person} />,
 						<OrderTime order={order} />,
 						<OrderParticipants order={order} />,
-						<OrderVisitDate order={order} includeCalendarIcon={true} />,
+						<OrderVisitDate
+							order={order}
+							includeCalendarIcon={true}
+						/>,
 						<Tags
 							tags={order.tags}
 							tagsFor={'order'}

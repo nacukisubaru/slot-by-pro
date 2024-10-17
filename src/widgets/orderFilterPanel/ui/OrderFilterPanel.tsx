@@ -75,8 +75,8 @@ export const OrderFilterPanel = () => {
 
 	const getDefaultFilters = () => {
 		const status: Status[] = ['appointed', 'visit_started'];
-		return {status};
-	}
+		return { status };
+	};
 
 	return (
 		<ModalProvider>
