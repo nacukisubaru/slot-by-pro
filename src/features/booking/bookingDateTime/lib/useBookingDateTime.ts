@@ -167,7 +167,6 @@ export const useBookingDateTime = () => {
 	);
 
 	useEffect(() => {
-		console.log({date, duration, guestCount})
 		if (date && duration && guestCount) {
 			dispatch(updateBookingParticipants({ participants: guestCount }));
 			dispatch(updateBookingDuration({ duration }));
