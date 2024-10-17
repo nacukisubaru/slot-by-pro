@@ -23,7 +23,7 @@ export const useTableOrders = () => {
 			dispatch(
 				getOrdersByTable({
 					appointment__resources: [table.id?.toString()],
-					dt_start__gte: currentDate.toISOString(),
+					dt_end__gte: currentDate.toISOString(),
 					dt_end__lte: addDays(currentDate, 1).toISOString(),
 				}),
 			);
