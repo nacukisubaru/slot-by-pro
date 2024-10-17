@@ -11,10 +11,15 @@ export const useOrderDetailHeaderTitle = (order: Order) => {
 		isVisitDelay,
 		isVisitWaiting,
 		isOrderExists,
+		isWaitingList,
 	} = useOrderState(order);
 
 	let title;
 	let iconSrc = '';
+
+	if (isOrderExists) {
+		title = '';
+	}
 
 	if (isVisitEnd) {
 		title = 'Архивная карточка';
@@ -36,7 +41,7 @@ export const useOrderDetailHeaderTitle = (order: Order) => {
 		iconSrc = menComing;
 	}
 
-	if (isOrderExists) {
+	if (isWaitingList) {
 		title = 'Лист ожидания';
 	}
 

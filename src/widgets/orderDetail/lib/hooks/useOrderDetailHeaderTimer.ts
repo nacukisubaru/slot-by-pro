@@ -21,8 +21,11 @@ export const useOrderDetailHeaderTimer = (
 
 			if (differenceObj && differenceObj.minutes > 0) {
 				const restMinutes = order.duration - differenceObj.minutes;
+				const minutes = restMinutes % 60;
 
-				return `${Math.floor(restMinutes / 60)}:${restMinutes % 60}`;
+				return `${Math.floor(restMinutes / 60)}:${`0${minutes}`.slice(
+					-2,
+				)}`;
 			}
 		}
 
@@ -33,6 +36,7 @@ export const useOrderDetailHeaderTimer = (
 		orderState === State.DELAY ||
 		orderState === State.ENDING ||
 		orderState === State.EXCEEDING ||
+		orderState === State.BUSY ||
 		(Boolean(visitStart) && !visitEnd);
 
 	const timerVarians = {
