@@ -41,6 +41,7 @@ export class Game {
 	zones: Zone[] = [];
 	onReady: ((game: Game) => void) | undefined;
 	onClickTable: ((table: Table) => void) | undefined;
+	onMoveTable: ((table: Table) => void) | undefined;
 	onSelectTable: ((table: Table, selected: boolean) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
@@ -54,6 +55,7 @@ export class Game {
 
 	constructor({
 		onReady,
+		onMoveTable,
 		onClickTable,
 		onSelectTable,
 		onDeselectTable,
@@ -69,6 +71,10 @@ export class Game {
 
 		if (onClickTable) {
 			this.onClickTable = onClickTable;
+		}
+
+		if (onMoveTable) {
+			this.onMoveTable = onMoveTable;
 		}
 
 		if (onSelectTable) {
@@ -191,7 +197,7 @@ export class Game {
 				} else {
 					table.setActiveAppearence();
 				}
-				table.canSelect = true;
+				table.canSelect = false;
 			});
 			this.zones.forEach(zone => zone.show());
 		}
@@ -323,6 +329,12 @@ export class Game {
 				newTable.onClick = (table: Table) => {
 					if (this.onClickTable) {
 						this.onClickTable(table);
+					}
+				};
+
+				newTable.onUpdate = (table: Table) => {
+					if (this.onMoveTable) {
+						this.onMoveTable(table);
 					}
 				};
 

@@ -25,4 +25,5 @@ export {
 	getResourcesState,
 	getHallmapResources,
 	getResources,
+	updateLayoutItem,
 } from './model/hallmapThunk';
