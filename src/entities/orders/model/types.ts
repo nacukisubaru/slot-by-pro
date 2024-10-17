@@ -10,7 +10,8 @@ export type Status =
 	| 'visit_missed'
 	| 'waiting_list'
 	| 'canceled'
-	| 'in_progress';
+	| 'in_progress'
+	| 'visit_missed';
 
 export enum State {
 	WAITING = 'waiting',

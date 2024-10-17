@@ -112,6 +112,10 @@ export const FilterManager: FC<FilterManagerProps> = ({
 			};
 		}
 
+		if (defaultFilters) {
+			newFilters = {...newFilters, ...defaultFilters};
+		}
+
 		resetFilters({ newFilters, withRequest: true });
 	};
 
