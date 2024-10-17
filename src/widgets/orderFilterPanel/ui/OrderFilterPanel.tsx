@@ -5,6 +5,7 @@ import { CheckboxList } from 'shared/ui/checkbox';
 import {
 	OrderCheckboxFilters,
 	OrderResourcesGuestsFilters,
+	Status,
 	statusesMap,
 	useOrderFilter,
 } from 'entities/orders';
@@ -72,6 +73,11 @@ export const OrderFilterPanel = () => {
 		],
 	]);
 
+	const getDefaultFilters = () => {
+		const status: Status[] = ['appointed', 'visit_started'];
+		return {status};
+	}
+
 	return (
 		<ModalProvider>
 			<FilterCard reset={reset}>
@@ -135,6 +141,7 @@ export const OrderFilterPanel = () => {
 					end: 'dt_end__lte',
 				}}
 				filterTagsNames={nameMap}
+				defaultFilters={getDefaultFilters()}
 			/>
 		</ModalProvider>
 	);

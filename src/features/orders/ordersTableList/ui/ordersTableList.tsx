@@ -22,7 +22,7 @@ export const OrdersTableList = () => {
 	const error = useAppSelector(selectOrdersError);
 
 	const [rows, setRows] = useState<GridRows[]>([]);
-
+	
 	useEffect(() => {
 		if (ordersGroups.length) {
 			const rowsArray = ordersGroups.map(orderGroup => {
@@ -58,7 +58,7 @@ export const OrdersTableList = () => {
 			setRows([]);
 		}
 	}, [ordersGroups]);
-
+	
 	return (
 		<OrderGridTable
 			tableRows={rows}

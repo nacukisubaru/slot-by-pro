@@ -16,11 +16,13 @@ import { FilterTags } from './filterTags';
 interface FilterManagerProps {
 	dateFilter?: { start: string; end: string };
 	filterTagsNames: Map<string, TNameMapValue>;
+	defaultFilters?: {[key: string]: any};
 }
 
 export const FilterManager: FC<FilterManagerProps> = ({
 	dateFilter,
 	filterTagsNames,
+	defaultFilters,
 }) => {
 	const { fetchDataWithDispatch, resetFilters } =
 		usePaginationFilter() as PaginationHook;
@@ -56,11 +58,21 @@ export const FilterManager: FC<FilterManagerProps> = ({
 	const getOrdersByCurrentDate = useCallback(async () => {
 		if (dateFilter?.start && dateFilter?.end) {
 			const [today, dayAfterTomorrow] = getDateRangeFromToday(true);
-			fetchDataWithDispatch({
+
+			let params = {
 				[dateFilter.start]: today.toISOString(),
 				[dateFilter.end]: dayAfterTomorrow.toISOString(),
 				page: 1,
-			});
+			};
+
+			if (defaultFilters) {
+				params = {
+					...defaultFilters,
+					...params
+				};
+			}
+
+			fetchDataWithDispatch(params);
 		}
 	}, [fetchDataWithDispatch, dateFilter]);
 
