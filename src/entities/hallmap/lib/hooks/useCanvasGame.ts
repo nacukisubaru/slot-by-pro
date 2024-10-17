@@ -5,7 +5,6 @@ import {
 	selectTable,
 	setConflitedTable,
 	setConflitResolvedTable,
-	updateLayoutItem,
 } from 'entities/hallmap';
 import { Stage } from 'konva/lib/Stage';
 import { useCallback, useEffect, useState } from 'react';
