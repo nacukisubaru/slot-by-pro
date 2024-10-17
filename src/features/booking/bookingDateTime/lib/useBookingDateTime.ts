@@ -52,13 +52,14 @@ export const useBookingDateTime = () => {
 			const isByPass = order?.appointment?.bypass;
 			if (isByPass) {
 				dispatch(updateByPass({ isByPass }));
-				const date = order.dt_start;
-				const formattedTime = formatTime({ time: date, byUtc: true });
-				if (formattedTime) {
-					setTimeString(formattedTime.time);
-				}
-				setDate(date);
 			}
+
+			const date = order.dt_start;
+			const formattedTime = formatTime({ time: date, byUtc: true });
+			if (formattedTime) {
+				setTimeString(formattedTime.time);
+			}
+			setDate(date);
 		}
 		dataIsLoaded.current = true;
 	}, [order, dispatch]);
@@ -166,6 +167,7 @@ export const useBookingDateTime = () => {
 	);
 
 	useEffect(() => {
+		console.log({date, duration, guestCount})
 		if (date && duration && guestCount) {
 			dispatch(updateBookingParticipants({ participants: guestCount }));
 			dispatch(updateBookingDuration({ duration }));
