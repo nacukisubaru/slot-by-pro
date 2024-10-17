@@ -2,11 +2,12 @@ import { updateLayoutItem } from 'entities/hallmap/model/hallmapThunk';
 import { Table } from 'shared/lib/core';
 import { useAppDispatch } from 'shared/lib/store';
 import { toast } from 'react-toastify';
+import { useCallback } from 'react';
 
 export const useLayoutItems = () => {
 	const dispatch = useAppDispatch();
 
-	const updateLayoutConfig = async (table: Table) => {
+	const updateLayoutConfig = useCallback( async (table: Table) => {
 		await dispatch(
 			updateLayoutItem({
 				id: table.id,
@@ -18,7 +19,7 @@ export const useLayoutItems = () => {
 		);
 
 		toast.success(`Расположение стола ${table.name} изменено`);
-	};
+	}, [dispatch]);
 
 	return {
 		updateLayoutConfig,
