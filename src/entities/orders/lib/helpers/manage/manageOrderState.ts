@@ -88,7 +88,7 @@ export const groupOrdersByDate = (
 			})),
 		});
 	});
-	
+
 	return newOrdersGroups;
 };
 

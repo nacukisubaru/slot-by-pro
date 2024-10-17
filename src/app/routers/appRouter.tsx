@@ -106,7 +106,7 @@ export const AppRouter = () => {
 					}
 				/>
 				<Route
-					path="/hallmap-game-lab"
+					path="/hallmap-lab"
 					element={
 						<Suspense
 							fallback={

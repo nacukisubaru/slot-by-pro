@@ -110,7 +110,6 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 					fetchDataAfterBooking={false}
 					softDesign={true}
 					includePenButtonInOrderDetail={showOrderEdit}
-					
 				>
 					<PersonModalContent
 						isLoading={isLoading}

@@ -44,7 +44,7 @@ export const ResourcesPanel = () => {
 	}, [dispatch]);
 
 	return (
-		<Container showBigResources={showBigResources}>
+		<Container $showBigResources={showBigResources}>
 			<Flex $direction="column" $alignItems="center" $padding="4px 8px">
 				<LabelText>{labelText}</LabelText>
 				<Flex $wrap="wrap" $gap="4px">

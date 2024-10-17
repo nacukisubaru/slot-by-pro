@@ -1,6 +1,7 @@
 import {
 	OrderGridTable,
 	OrderNotesMarker,
+	OrderParticipants,
 	OrderPerson,
 	OrderTime,
 	OrderVisitDate,
@@ -26,7 +27,8 @@ export const OrderWaitingList = () => {
 					fields: [
 						<OrderPerson person={order.person} />,
 						<OrderTime order={order} />,
-						<OrderVisitDate order={order} />,
+						<OrderParticipants order={order} />,
+						<OrderVisitDate order={order} includeCalendarIcon={true} />,
 						<Tags
 							tags={order.tags}
 							tagsFor={'order'}
@@ -46,7 +48,7 @@ export const OrderWaitingList = () => {
 	return (
 		<OrderGridTable
 			tableRows={rows}
-			columnCount={5}
+			columnCount={6}
 			gridSettings={{
 				moreSpaceForLastColumn: false,
 				columnSize: 8,

@@ -1,4 +1,8 @@
-import { selectBookingThreadMod, setBookingThreadMod, updateBookingDate } from 'entities/orders';
+import {
+	selectBookingThreadMod,
+	setBookingThreadMod,
+	updateBookingDate,
+} from 'entities/orders';
 import {
 	BookingTime,
 	selectActiveBookingTime,
@@ -47,16 +51,19 @@ export const useSlots = () => {
 
 				if (bookingStreamModWasUsed) {
 					if (selectedTimeslot?.dt_start === bookingTime.date) {
-						dispatch(setBookingThreadMod({isWork: true}));
+						dispatch(setBookingThreadMod({ isWork: true }));
 					} else {
-						dispatch(setBookingThreadMod({isWork: false}));
+						dispatch(setBookingThreadMod({ isWork: false }));
 					}
 				}
 			}
 		},
-		[	
+		[
 			bookingStreamModWasUsed,
-			dispatch, setCurrentActive, updateBookingDataAndChangeSlot
+			selectedTimeslot,
+			dispatch,
+			setCurrentActive,
+			updateBookingDataAndChangeSlot,
 		],
 	);
 

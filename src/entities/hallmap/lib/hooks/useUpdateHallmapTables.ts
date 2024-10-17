@@ -1,5 +1,9 @@
-import { ResourcesFree, ResourcesState } from 'entities/hallmap/model/types';
-import { useEffect } from 'react';
+import {
+	ResourcesFree,
+	ResourcesState,
+	TResourceState,
+} from 'entities/hallmap/model/types';
+import { useCallback, useEffect } from 'react';
 import { Game, Table } from 'shared/lib/core';
 import { isResourceState } from '../helpers/resources/isResourceState';
 import { useAppSelector } from 'shared/lib/store';
@@ -10,6 +14,7 @@ import {
 import { useOrderResources } from './useOrderResources';
 import { UpdateHallmapTablesProps } from '../types';
 import { selectOrderVisit } from 'entities/orders';
+import { getDiffBetweenDates } from 'shared/lib/time';
 
 export const useUpdateHallmapTables = ({
 	game,
@@ -22,31 +27,95 @@ export const useUpdateHallmapTables = ({
 
 	const { getResourcesIdsFormOrder } = useOrderResources(order);
 
-	const updateTableStatus = (
-		game: Game,
-		resources: (ResourcesState | ResourcesFree)[],
+	const resetTableState = (table: Table) => {
+		table.setStatus('free');
+		table.setBooked(0);
+		table.setGuestName('');
+		table.setDiagram('free', 0);
+	};
+
+	const updateTableDiagrams = (
+		table: Table,
+		state: TResourceState,
+		start: string,
+		duration: number,
 	) => {
-		resources.forEach(resource => {
-			const table: Table = game.resourcesMapByName.get(resource.name);
-			if (table) {
-				if (isResourceState(resource)) {
-					if (resource.booked !== undefined) {
-						table.setBooked?.(resource.booked);
+		const currentDate = new Date();
+		const dateStart = new Date(start);
+
+		if (currentDate.getTime() >= dateStart.getTime()) {
+			const differenceObj = getDiffBetweenDates(currentDate, dateStart);
+			if (differenceObj && differenceObj.minutes) {
+				let progress = differenceObj.minutes / duration;
+				if (progress > 1) {
+					progress = 1;
+				} else if (progress < 0) {
+					progress = 0;
+				}
+
+				table.setDiagram(state, progress);
+			}
+		}
+	};
+
+	const updateResourceState = useCallback(
+		(resource: ResourcesState, table: Table) => {
+			const guestName = resource.order?.person?.name;
+			const booked = resource.order?.participants_count;
+			const start = resource.order?.dt_start;
+			const duration = resource.order?.duration;
+			let state = resource.state;
+			const orderStatus = resource.order?.status;
+
+			resetTableState(table);
+
+			if (orderStatus !== 'visit_ended' && orderStatus !== 'canceled') {
+				table.setActive(resource.is_active);
+				if (state !== 'exceeding') {
+					table.setStatus(state);
+				}
+
+				if (booked) {
+					table.setBooked?.(booked);
+				}
+
+				if (guestName) {
+					table.setGuestName(guestName);
+				}
+
+				if (start && duration) {
+					if (state === 'waiting' || state === 'ending') {
+						state = 'free';
 					}
-					table.setActive(resource.is_active);
-					table.setStatus(resource.state);
-				} else {
-					table.setActive(true);
+
+					updateTableDiagrams(table, state, start, duration);
 				}
 			}
-		});
-	};
+		},
+		[],
+	);
+
+	const updateTableStatus = useCallback(
+		(game: Game, resources: (ResourcesState | ResourcesFree)[]) => {
+			resources.forEach(resource => {
+				const table: Table = game.resourcesMapByName.get(resource.name);
+				if (table) {
+					if (isResourceState(resource)) {
+						updateResourceState(resource, table);
+					} else {
+						table.setActive(true);
+					}
+				}
+			});
+		},
+		[updateResourceState],
+	);
 
 	useEffect(() => {
 		if (game && mode === 'static') {
 			updateTableStatus(game, resourcesState);
 		}
-	}, [resourcesState, game, mode]);
+	}, [resourcesState, game, mode, updateTableStatus]);
 
 	useEffect(() => {
 		if (mode === 'select' && resourcesFree.length && game && !orderVisit) {
@@ -59,5 +128,12 @@ export const useUpdateHallmapTables = ({
 
 			updateTableStatus(game, resourcesFree);
 		}
-	}, [resourcesFree, game, mode, orderVisit, getResourcesIdsFormOrder]);
+	}, [
+		resourcesFree,
+		game,
+		mode,
+		orderVisit,
+		getResourcesIdsFormOrder,
+		updateTableStatus,
+	]);
 };

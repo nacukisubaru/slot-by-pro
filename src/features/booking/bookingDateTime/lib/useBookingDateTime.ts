@@ -49,7 +49,11 @@ export const useBookingDateTime = () => {
 
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
-			dispatch(updateByPass({ isByPass: order.appointment.bypass }));
+			const isByPass = order?.appointment?.bypass;
+			if (isByPass) {
+				dispatch(updateByPass({ isByPass }));
+			}
+
 			const date = order.dt_start;
 			const formattedTime = formatTime({ time: date, byUtc: true });
 			if (formattedTime) {
@@ -58,7 +62,7 @@ export const useBookingDateTime = () => {
 			setDate(date);
 		}
 		dataIsLoaded.current = true;
-	}, [order]);
+	}, [order, dispatch]);
 
 	const toggleStreamingBookingMode = useCallback(
 		(isoDate: string) => {

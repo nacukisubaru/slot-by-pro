@@ -21,16 +21,20 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	fetchDataAfterBooking = true,
 	orderDetailInfoTitle,
 	softDesign = false,
-	updateOrderInPersonModal
+	updateOrderInPersonModal,
 }) => {
 	const paginationFilter = usePaginationFilter();
 
 	const fetchData = () => {
-		if (fetchDataAfterBooking && paginationFilter && Object.entries(paginationFilter.filters).length > 3) {
+		if (
+			fetchDataAfterBooking &&
+			paginationFilter &&
+			Object.entries(paginationFilter.filters).length > 3
+		) {
 			return paginationFilter?.fetchDataWithDispatch();
 		}
 		return false;
-	}
+	};
 
 	return (
 		<OrderInfoProvider>

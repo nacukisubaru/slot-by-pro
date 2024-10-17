@@ -2,10 +2,9 @@ import { Person } from 'entities/person';
 import { FC } from 'react';
 import { Flex } from 'shared/ui/flex';
 import { Typography } from 'shared/ui/typography';
-import { ButtonContainer, MarginRightAuto } from './styles';
+import { ButtonContainer, HeaderNameContainer, MarginRightAuto } from './styles';
 import { ModalProvider } from 'shared/ui/modal';
 import { PersonModalEdit } from './personModalEdit';
-import { Truncate } from 'shared/ui/truncate';
 
 interface PersonModalHeaderProps {
 	person: Person | null;
@@ -31,7 +30,7 @@ export const PersonModalHeader: FC<PersonModalHeaderProps> = ({
 						</ModalProvider>
 					</ButtonContainer>
 
-					<Truncate>
+					<HeaderNameContainer>
 						<MarginRightAuto>
 							<Typography
 								isBold={true}
@@ -41,7 +40,7 @@ export const PersonModalHeader: FC<PersonModalHeaderProps> = ({
 								{person?.name}
 							</Typography>
 						</MarginRightAuto>
-					</Truncate>
+					</HeaderNameContainer>
 				</Flex>
 			)}
 		</>

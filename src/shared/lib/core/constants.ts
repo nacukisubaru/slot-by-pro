@@ -86,14 +86,14 @@ const COLORS = {
 	},
 	DIAGRAM: {
 		DELAY: '#F75D61',
-		VISIT: '#FFB36C',
+		BUSY: '#FFB36C',
 		EXCEEDING: '#B7CFFF',
 	},
 };
 
 export const DIAGRAM_STATE: any = {
 	DELAY: COLORS.DIAGRAM.DELAY,
-	VISIT: COLORS.DIAGRAM.VISIT,
+	BUSY: COLORS.DIAGRAM.BUSY,
 	EXCEEDING: COLORS.DIAGRAM.EXCEEDING,
 	FREE: '',
 };
@@ -104,13 +104,14 @@ const STATUSES = {
 	DELAY: 'delay',
 	BUSY: 'busy',
 	ENDING: 'ending',
-	INACTIVE: 'inactive',
+	//INACTIVE: 'inactive',
 
 	// LINGER: 'linger',
 	// LATE: 'late',
 	// COME_SOON: 'comeSoon',
-};
+} as const;
 
+export type TableStatusType = (typeof STATUSES)[keyof typeof STATUSES];
 // const ICONS = {
 // 	WAITING: 'waiting',
 // 	DELAY: 'delay',

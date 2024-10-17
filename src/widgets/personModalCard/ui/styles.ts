@@ -2,7 +2,6 @@ import styled from 'styled-components';
 
 export const MarginRightAuto = styled.div`
 	margin-right: auto;
-	width: 27vw;
 `;
 
 export const MarginBottom = styled.div`
@@ -11,7 +10,6 @@ export const MarginBottom = styled.div`
 
 export const Container = styled.div`
 	margin-bottom: 32px;
-	width: 423px;
 `;
 
 export const Content = styled.div`
@@ -22,3 +20,7 @@ export const Content = styled.div`
 export const ButtonsContainer = styled.div``;
 
 export const ButtonContainer = styled.div``;
+
+export const HeaderNameContainer = styled.div`
+	width: 55vw;
+`;

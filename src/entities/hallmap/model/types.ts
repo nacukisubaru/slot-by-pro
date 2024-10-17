@@ -1,3 +1,4 @@
+import { Order } from 'entities/orders';
 import { CustomError } from 'shared/api';
 import { Table, TSize } from 'shared/lib/core';
 import { TNext } from 'shared/types';
@@ -77,12 +78,20 @@ export interface LayoutItemResponce {
 	results: LayoutItem[];
 }
 
+export type TResourceState =
+	| 'free'
+	| 'delay'
+	| 'busy'
+	| 'waiting'
+	| 'exceeding'
+	| 'ending';
+
 export interface ResourcesState {
 	id: number;
 	name: string;
 	is_active: boolean;
-	state: string;
-	booked: number;
+	state: TResourceState;
+	order: Order;
 }
 
 export interface ResourcesStateParams {

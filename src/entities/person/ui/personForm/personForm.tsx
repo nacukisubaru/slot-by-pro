@@ -25,7 +25,11 @@ import {
 import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { getOrder, selectOrderDetail, updatePersonDataInWaitingOrderItem } from 'entities/orders';
+import {
+	getOrder,
+	selectOrderDetail,
+	updatePersonDataInWaitingOrderItem,
+} from 'entities/orders';
 import { useLocation } from 'react-router-dom';
 import { usePaginationFilter } from 'shared/lib/pagination';
 
@@ -36,7 +40,10 @@ interface PersonFormProps {
 	updateOrder?: boolean;
 }
 
-export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook, updateOrder }) => {
+export const PersonForm: FC<PersonFormProps> = ({
+	updatePersonBook,
+	updateOrder,
+}) => {
 	const {
 		register,
 		control,
@@ -72,16 +79,23 @@ export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook, updateOrder 
 			);
 
 			if (paginationFilter && paginationFilter?.filters?.search) {
-				paginationFilter.fetchDataWithDispatch(paginationFilter.filters);
+				paginationFilter.fetchDataWithDispatch(
+					paginationFilter.filters,
+				);
 			}
 		}
-	}
+	};
 
 	const updatePersonDataInOrder = (fields: PersonFields) => {
 		if (updateOrder && orderDetail?.id) {
-			dispatch(updatePersonDataInWaitingOrderItem({id: orderDetail?.id, updates: fields}))
+			dispatch(
+				updatePersonDataInWaitingOrderItem({
+					id: orderDetail?.id,
+					updates: fields,
+				}),
+			);
 		}
-	}
+	};
 
 	const submit = async (): Promise<PayloadAction<unknown> | void> => {
 		if (person) {
@@ -102,7 +116,6 @@ export const PersonForm: FC<PersonFormProps> = ({ updatePersonBook, updateOrder 
 				);
 
 				if (!isRejectedWithValue(result)) {
-
 					if (orderDetail && pathname !== '/contact-book') {
 						dispatch(
 							getOrder({

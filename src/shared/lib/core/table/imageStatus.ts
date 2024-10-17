@@ -240,7 +240,6 @@ class ImageStatus {
 	setBooked(number: number) {
 		this.options.booked = number;
 		const node = this.bookedNode.find('.booked')[0];
-
 		if (number <= 0) {
 			this.bookedNode.hide();
 			return;
@@ -295,7 +294,7 @@ class ImageStatus {
 
 			arcBack.show();
 			arcBack.angle(360);
-			arcBack.fill(COLORS.DIAGRAM.VISIT);
+			arcBack.fill(COLORS.DIAGRAM.BUSY);
 			return;
 		}
 

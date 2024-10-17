@@ -2,7 +2,7 @@ import { MAIN_COLOR, MAIN_HOVER_COLOR } from 'shared/consts/styleValues';
 import styled, { css } from 'styled-components';
 
 interface Button {
-	isChecked: boolean;
+	$isChecked: boolean;
 }
 
 export const Button = styled.button<Button>`
@@ -12,7 +12,7 @@ export const Button = styled.button<Button>`
 	background-color: transparent;
 
 	${props =>
-		props.isChecked &&
+		props.$isChecked &&
 		css`
 			background-color: ${MAIN_COLOR};
 			color: white;
@@ -33,7 +33,7 @@ export const Button = styled.button<Button>`
 		border-color: ${MAIN_COLOR};
 
 		${props =>
-			props.isChecked &&
+			props.$isChecked &&
 			css`
 				background-color: ${MAIN_HOVER_COLOR};
 				color: 'white';
