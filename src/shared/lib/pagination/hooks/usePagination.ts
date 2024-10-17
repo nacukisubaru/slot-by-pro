@@ -14,6 +14,7 @@ export function usePagination(
 	const [prevNextPage, setPrevNextPage] = useState(0);
 
 	const [isLoading, setIsLoading] = useState<boolean>(false);
+	const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
 	const [error, setError] = useState<Error | null>(null);
 
 	const fetchDataWithDispatch = useCallback(
@@ -52,13 +53,14 @@ export function usePagination(
 		[dispatch, fetchData, filters],
 	);
 
-	const loadMore = () => {
+	const loadMore = async () => {
 		if (!nextPage || nextPage === prevNextPage) {
 			return;
 		}
-
+		setIsLoadingMore(true);
 		setPrevNextPage(nextPage);
-		fetchDataWithDispatch();
+		await fetchDataWithDispatch();
+		setIsLoadingMore(false);
 	};
 
 	const updateFilters = (newFilters: Partial<Filters>) => {
@@ -79,6 +81,7 @@ export function usePagination(
 		isLoading,
 		error,
 		filters,
+		isLoadingMore,
 		updateFilters,
 		fetchDataWithDispatch,
 		loadMore,

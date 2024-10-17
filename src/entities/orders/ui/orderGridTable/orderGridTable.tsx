@@ -13,7 +13,7 @@ export const OrderGridTable: FC<
 	>
 > = props => {
 	const dispatch = useAppDispatch();
-	const { loadMore, isLoading } = usePaginationFilter() as PaginationHook;
+	const { loadMore, isLoading, isLoadingMore } = usePaginationFilter() as PaginationHook;
 	const { open, close, setSelectedId, isOpen } = useOrderInfo();
 
 	const [currentRowId, setCurrentRowId] = useState<number | undefined>(
@@ -46,7 +46,8 @@ export const OrderGridTable: FC<
 			onClickOnCard={selectOrder}
 			selectedRowId={currentRowId}
 			onScrollEnd={loadMore}
-			isLoadingBottom={isLoading}
+			isLoadingBottom={isLoadingMore}
+			isLoading={isLoading && !isLoadingMore}
 			{...props}
 		/>
 	);

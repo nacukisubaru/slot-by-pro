@@ -15,3 +15,5 @@ export type TSearchMode = 'searchByPhone' | 'searchByName';
 export type Filter = {
 	tags?: string[];
 };
+
+export type TUpdateOrderType = 'waitingOrders' | 'groupOrders';

@@ -10,7 +10,7 @@ import {
 import { Flex } from 'shared/ui/flex';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
-import { ButtonsContainer, Container, Content, MarginBottom } from './styles';
+import { ButtonsContainer, Container, MarginBottom } from './styles';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 import { useModal } from 'shared/lib/modal';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
@@ -50,7 +50,7 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 
 	return (
 		<>
-			<Content>
+			<div>
 				<Container>
 					<PersonFieldsRowInfo person={person} />
 				</Container>
@@ -78,8 +78,8 @@ export const PersonModalCardContent: FC<PersonModalCardContentProps> = ({
 					<PaginationFilterProvider fetchData={getOrdersByFilter}>
 						<PersonVisitOrders title="История визитов" />
 					</PaginationFilterProvider>
-				</MarginBottom>
-			</Content>
+				</MarginBottom>	
+			</div>
 			<ButtonsContainer>
 				<Flex $justify="center" $direction="column" $gap="10px">
 					{!hideBookingBtn && (

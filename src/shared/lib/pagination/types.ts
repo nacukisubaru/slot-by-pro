@@ -35,6 +35,7 @@ export interface PaginationHook {
 	isLoading: boolean;
 	error: Error | null;
 	filters: Filters;
+	isLoadingMore: boolean;
 	updateFilters: TUpdateFiltersFunc;
 	fetchDataWithDispatch: (filtersParam?: Filters) => void;
 	loadMore: () => void;
