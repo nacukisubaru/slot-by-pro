@@ -8,7 +8,7 @@ export const ButtonToggle: FC<ButtonToggleProps> = ({
 	isChecked = false,
 }) => {
 	return (
-		<Button role="button-toggle" onClick={onClick} isChecked={isChecked}>
+		<Button role="button-toggle" onClick={onClick} $isChecked={isChecked}>
 			{children}
 		</Button>
 	);

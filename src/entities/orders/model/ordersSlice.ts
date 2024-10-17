@@ -225,11 +225,18 @@ export const ordersSlice = createSlice({
 		) => {
 			const { id, updates } = action.payload;
 			state.ordersGroups.map(orderGroup => {
-				const date = formatWithLocale(new Date(updates.dt_start), 'dd MMMM yyyy');
+				const date = formatWithLocale(
+					new Date(updates.dt_start),
+					'dd MMMM yyyy',
+				);
 				const formattedTime = formatTime({ time: updates.dt_start });
 				if (date === orderGroup.date && formattedTime) {
-					const order = orderGroup.orders.find((order) => order.time === formattedTime.time);
-					const findedOrder = order?.ordersList.find((order) => order.id === id);
+					const order = orderGroup.orders.find(
+						order => order.time === formattedTime.time,
+					);
+					const findedOrder = order?.ordersList.find(
+						order => order.id === id,
+					);
 					if (findedOrder) {
 						Object.entries(updates).map(([key, value]) => {
 							findedOrder[key] = value;
@@ -238,33 +245,37 @@ export const ordersSlice = createSlice({
 				}
 			});
 		},
-		updateWaitingOrderItem: (state,
+		updateWaitingOrderItem: (
+			state,
 			action: PayloadAction<{
 				id: number;
 				updates: OrderBookingData;
-			}>) => {
+			}>,
+		) => {
 			const { id, updates } = action.payload;
-			const order = state.waitingOrders.find((order) => order.id === id);
+			const order = state.waitingOrders.find(order => order.id === id);
 			if (order) {
 				Object.entries(updates).map(([key, value]) => {
 					order[key] = value;
 				});
 			}
 		},
-		updatePersonDataInWaitingOrderItem: (state,
+		updatePersonDataInWaitingOrderItem: (
+			state,
 			action: PayloadAction<{
 				id: number;
 				updates: PersonFields;
-			}>) => {
+			}>,
+		) => {
 			const { id, updates } = action.payload;
-			const order = state.waitingOrders.find((order) => order.id === id);
+			const order = state.waitingOrders.find(order => order.id === id);
 			if (order) {
-				const person = {...order?.person, ...updates};
+				const person = { ...order?.person, ...updates };
 				if (order.person) {
 					order['person'] = person;
 				}
 			}
-		}
+		},
 	},
 	extraReducers: builder => {
 		builder

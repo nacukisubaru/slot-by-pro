@@ -9,6 +9,7 @@ import {
 	TimeslotMapItem,
 	TimeslotsMap,
 	UpdateTimeslotParams,
+	selectSelectedTimeslot,
 } from 'entities/toolbar/timeslots';
 import { LegacyRef, useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -27,6 +28,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const dispatch = useAppDispatch();
 	const timeslots = useAppSelector(selectTimeslotsMap);
 	const timeslotsList = useAppSelector(selectTimeslots);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const error = useAppSelector(selectErrorTimeslots);
 	const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
 	const [scrollCoord, setScrollCoord] = useState(0);
@@ -147,7 +149,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		if (currentTab === 'Зал') {
 			dispatch(setSelectedGuestsTab({ selectedTab: 'Ожидание' }));
 		}
-		dispatch(getResourcesState({ dt_requested: slot.dt_start }));
 	};
 
 	useEffect(() => {
@@ -163,6 +164,30 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 				scrollContainer.removeEventListener('scroll', handleScroll);
 		}
 	}, [isLoadingTimeslots]);
+
+	useEffect(() => {
+		if (selectedTimeslot?.dt_start) {
+			const intervalId = setInterval(() => {
+				dispatch(
+					getResourcesState({
+						dt_requested: selectedTimeslot?.dt_start,
+					}),
+				);
+			}, 30000);
+
+			return () => {
+				clearInterval(intervalId);
+			};
+		}
+	}, [selectedTimeslot, dispatch]);
+
+	useEffect(() => {
+		if (selectedTimeslot) {
+			dispatch(
+				getResourcesState({ dt_requested: selectedTimeslot?.dt_start }),
+			);
+		}
+	}, [selectedTimeslot, dispatch]);
 
 	return {
 		timeslots,

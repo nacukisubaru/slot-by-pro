@@ -171,13 +171,23 @@ export const useBookingActions = ({
 			if (pathname === '/waiting-list' || pathname === '/bookings') {
 				if (!fetchDataAfterBooking?.()) {
 					if (pathname === '/bookings') {
-						dispatch(updateOrderGroupItem({id: bookingData.id, updates: bookingData}));
+						dispatch(
+							updateOrderGroupItem({
+								id: bookingData.id,
+								updates: bookingData,
+							}),
+						);
 					} else {
-						dispatch(updateWaitingOrderItem({id: bookingData.id, updates: bookingData}));
+						dispatch(
+							updateWaitingOrderItem({
+								id: bookingData.id,
+								updates: bookingData,
+							}),
+						);
 					}
 				}
 			}
-			
+
 			return responce;
 		}
 	};

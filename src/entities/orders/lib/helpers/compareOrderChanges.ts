@@ -6,8 +6,6 @@ export const compareOrderChanges = (
 ) => {
 	return (
 		prevState?.dt_start === state.dt_start &&
-		prevState?.bypass === state.bypass &&
-		prevState?.duration === state.duration &&
-		prevState?.participants_count === state.participants_count
+		prevState?.bypass === state.bypass
 	);
 };
