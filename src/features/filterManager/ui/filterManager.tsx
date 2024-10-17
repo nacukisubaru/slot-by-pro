@@ -41,6 +41,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
 				fetchDataWithDispatch({
 					[dateFilter.start]: formatISODate(daysFrom),
 					[dateFilter.end]: formatISODate(daysTo),
+					...filter,
 					page: 1,
 				});
 			}
