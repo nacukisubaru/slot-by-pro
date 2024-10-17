@@ -17,6 +17,10 @@ export const useOrderDetailHeaderTitle = (order: Order) => {
 	let title;
 	let iconSrc = '';
 
+	if (isOrderExists) {
+		title = '';
+	}
+
 	if (isVisitEnd) {
 		title = 'Архивная карточка';
 		iconSrc = document;
@@ -39,10 +43,6 @@ export const useOrderDetailHeaderTitle = (order: Order) => {
 
 	if (isWaitingList) {
 		title = 'Лист ожидания';
-	}
-
-	if (isOrderExists) {
-		title = '';
 	}
 
 	return {
