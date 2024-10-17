@@ -49,13 +49,16 @@ export const useBookingDateTime = () => {
 
 	useEffect(() => {
 		if (order && !dataIsLoaded.current) {
-			dispatch(updateByPass({ isByPass: order.appointment.bypass }));
-			const date = order.dt_start;
-			const formattedTime = formatTime({ time: date, byUtc: true });
-			if (formattedTime) {
-				setTimeString(formattedTime.time);
+			const isByPass = order?.appointment?.bypass;
+			if (isByPass) {
+				dispatch(updateByPass({ isByPass }));
+				const date = order.dt_start;
+				const formattedTime = formatTime({ time: date, byUtc: true });
+				if (formattedTime) {
+					setTimeString(formattedTime.time);
+				}
+				setDate(date);
 			}
-			setDate(date);
 		}
 		dataIsLoaded.current = true;
 	}, [order, dispatch]);

@@ -30,7 +30,7 @@ export const PersonModalEdit: FC<PersonModalEditProps> = ({
 			<PenIconButton onClick={openEditModal} backgroundMain light />
 			<ModalCard
 				headerContent={'Отредактируйте данные'}
-				styles={{ width: '326px', height: '565px', fontSize: 'medium' }}
+				styles={{ width: '425px', height: '565px', fontSize: 'medium' }}
 				indentsCard={false}
 				onClose={onClose}
 			>

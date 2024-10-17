@@ -8,7 +8,7 @@ export const PersonFieldsRowInfo: FC<{ person?: Person | null }> = ({
 	person,
 }) => {
 	return (
-		<Flex $gap="8px">
+		<Flex $gap="8px" $justify='space-between'>
 			{person && (
 				<>
 					<InfoFieldCard
@@ -19,20 +19,22 @@ export const PersonFieldsRowInfo: FC<{ person?: Person | null }> = ({
 						{formatPhoneNumber(person.phone)}
 					</InfoFieldCard>
 
-					<InfoFieldCard
-						title="Кол-во визитов"
-						variant={'default'}
-						styles={{ textAlign: 'center' }}
-					>
-						{person?.visits}
-					</InfoFieldCard>
-					<InfoFieldCard
-						title="Кол-во отмен"
-						variant={'default'}
-						styles={{ textAlign: 'center' }}
-					>
-						{person?.cancelled}
-					</InfoFieldCard>
+					<Flex $gap='8px'>
+						<InfoFieldCard
+							title="Кол-во визитов"
+							variant={'default'}
+							styles={{ textAlign: 'center' }}
+						>
+							{person?.visits}
+						</InfoFieldCard>
+						<InfoFieldCard
+							title="Кол-во отмен"
+							variant={'default'}
+							styles={{ textAlign: 'center' }}
+						>
+							{person?.cancelled}
+						</InfoFieldCard>
+					</Flex>
 				</>
 			)}
 		</Flex>
