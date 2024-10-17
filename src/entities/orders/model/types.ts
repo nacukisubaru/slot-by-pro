@@ -17,6 +17,7 @@ export enum State {
 	DELAY = 'delay',
 	ENDING = 'ending',
 	EXCEEDING = 'exceeding',
+	BUSY = 'busy',
 }
 
 type SortBy = 'dt_start';

@@ -17,7 +17,7 @@ import { addDays, subDays } from 'date-fns';
 import { getResourcesState } from 'entities/hallmap';
 import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
-import { selectGuestsTab } from 'entities/toolbar/guests';
+import { selectGuestsTab, setSelectedGuestsTab } from 'entities/toolbar/guests';
 import { clearLoadedTable } from 'entities/orders';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { formatTime } from 'shared/lib/time';
@@ -77,6 +77,10 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 			);
 			if (currentTab !== 'Ожидание') {
 				debounceGetOrdersByDateTime(timeslotItem[0].dt_start);
+			}
+
+			if (currentTab === 'Зал') {
+				dispatch(setSelectedGuestsTab({ selectedTab: 'Ожидание' }));
 			}
 		}
 	};
@@ -138,6 +142,10 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		dispatch(toSelectTimeslot({ slot, resetIfSlotMatches: true }));
 		if (currentTab !== 'Ожидание') {
 			debounceGetOrdersByDateTime(slot.dt_start);
+		}
+
+		if (currentTab === 'Зал') {
+			dispatch(setSelectedGuestsTab({ selectedTab: 'Ожидание' }));
 		}
 		dispatch(getResourcesState({ dt_requested: slot.dt_start }));
 	};

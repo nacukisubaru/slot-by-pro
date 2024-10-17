@@ -6,6 +6,7 @@ const defaultOrderStateValues = {
 	isVisitWaiting: false,
 	isVisitEnd: false,
 	isOrderExists: false,
+	isWaitingList: false,
 };
 
 export const useOrderState = (order?: Order) => {
@@ -14,21 +15,33 @@ export const useOrderState = (order?: Order) => {
 	}
 
 	const isVisitDelay = order.state === State.DELAY;
+	const isVisitStart = Boolean(order.appointment?.dt_visit_start);
 	const isVisitEnd = Boolean(order.appointment?.dt_visit_end);
 	const isVisitWaiting = order.state === State.WAITING;
 	let isVisitProgress = false;
 	let isOrderExists = false;
+	let isWaitingList = false;
 
 	if (
-		(order.appointment?.dt_visit_start && !order.state && !isVisitEnd) ||
+		(isVisitStart && !order.state && !isVisitEnd) ||
 		order.state === State.ENDING ||
-		order.state === State.EXCEEDING
+		order.state === State.EXCEEDING ||
+		order.state === State.BUSY
 	) {
 		isVisitProgress = true;
 	}
 
-	if (!order.appointment?.dt_visit_start && !order.state && !isVisitEnd) {
+	if (
+		!isVisitStart &&
+		!order.state &&
+		!isVisitEnd &&
+		order.status === 'appointed'
+	) {
 		isOrderExists = true;
+	}
+
+	if (order.status === 'waiting_list' && !order.state) {
+		isWaitingList = true;
 	}
 
 	return {
@@ -37,5 +50,6 @@ export const useOrderState = (order?: Order) => {
 		isVisitWaiting,
 		isVisitEnd,
 		isOrderExists,
+		isWaitingList,
 	};
 };
