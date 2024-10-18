@@ -2,6 +2,7 @@ import {
 	getOrdersByDateTime,
 	getOrdersByVisit,
 	getOrdersDelayed,
+	selectLoadedTable,
 	selectQuanOrdersByStatus,
 	selectQuanOrdersDelayed,
 	useOrderInfo,
@@ -28,8 +29,9 @@ export const Guests = () => {
 	const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
 	const quanOrders = useAppSelector(selectQuanOrdersDelayed);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+	const loadedTable = useAppSelector(selectLoadedTable);
 	const dispatch = useAppDispatch();
-	const { toggleOpen, setSelectedId, isOpen } = useOrderInfo();
+	const { toggleOpen, setSelectedId, isOpen, close } = useOrderInfo();
 	const [isGuestsInit, setGuestsInit] = useState(false);
 
 	const selectTab = (selectedTab: TGuestsTab | any) => {
@@ -56,6 +58,10 @@ export const Guests = () => {
 		}
 		setGuestsInit(true);
 	}, [isGuestsInit, dispatch]);
+
+	useEffect(() => {
+		close();
+	}, [loadedTable, close]);
 
 	const guestsIsLoaded = useRef(false);
 
