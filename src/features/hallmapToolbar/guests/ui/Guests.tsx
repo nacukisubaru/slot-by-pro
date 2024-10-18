@@ -31,17 +31,30 @@ export const Guests = () => {
 	const dispatch = useAppDispatch();
 	const { toggleOpen, setSelectedId, isOpen } = useOrderInfo();
 	const [isGuestsInit, setGuestsInit] = useState(false);
+	const [intervalDelayedId, setIntervalDelayedId] = useState<NodeJS.Timeout | undefined>();
+
+	const setDelayOnInterval = () => {
+		const intervalId = setInterval(() => {
+			dispatch(getOrdersDelayed({}));
+		}, 30000);
+		setIntervalDelayedId(intervalId);
+		return intervalId;
+	}
 
 	const selectTab = (selectedTab: TGuestsTab | any) => {
 		dispatch(setSelectedGuestsTab({ selectedTab }));
 
 		switch (selectedTab) {
 			case 'Опаздывают':
+				setDelayOnInterval();
 				dispatch(getOrdersDelayed({}));
 				break;
 			case 'Зал':
 				dispatch(getOrdersByVisit({}));
+				clearInterval(intervalDelayedId);
 				break;
+			case 'Ожидание':
+				clearInterval(intervalDelayedId);
 		}
 	};
 
@@ -53,11 +66,9 @@ export const Guests = () => {
 	useEffect(() => {
 		if (isGuestsInit) {
 			dispatch(getOrdersDelayed({}));
-			const timeoutId = setTimeout(() => {
-				dispatch(getOrdersDelayed({}));
-			}, 30000);
+			const intervalId= setDelayOnInterval();
 
-			return () => { clearTimeout(timeoutId) }
+			return () => { clearInterval(intervalId) }
 		}
 		setGuestsInit(true);
 	}, [isGuestsInit, dispatch]);
