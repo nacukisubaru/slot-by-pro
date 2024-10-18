@@ -1,5 +1,5 @@
-import { FC, useCallback, useEffect, useState } from 'react';
-import Select, { Options, components } from 'react-select';
+import { CSSProperties, FC, useCallback, useEffect, useState } from 'react';
+import Select, { OptionProps, Options, components } from 'react-select';
 import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
 import arrow from 'shared/assets/icons/arrow.svg';
@@ -19,6 +19,24 @@ interface SelectValueProps {
 	prohibitOpening?: boolean;
 }
 
+const CustomOption: any = (props: OptionProps) => {
+	const { innerRef, innerProps, data, selectProps } = props;
+	const style = selectProps?.styles?.option?.({}, props) as CSSProperties | undefined;
+	const value = (data as Option)?.value;
+	const label = (data as Option)?.label;
+
+	return (
+		<div
+			ref={innerRef}
+			{...innerProps}
+			data-id={`value-marker-${value}`}
+			style={style}
+		>
+			{label}
+		</div>
+	);
+};
+
 export const SelectValue: FC<SelectValueProps> = ({
 	onChange,
 	options,
@@ -32,12 +50,27 @@ export const SelectValue: FC<SelectValueProps> = ({
 	const [selectedOption, setSelectedOption] = useState(defaultValue);
 	const [menuIsOpen, setMenuOpen] = useState(false);
 
-	const openMenu = () => {
+	const scrollToValue = () => {
+		const value = selectedOption?.value;
+		if (value) {
+			const valueMarker = document.querySelector(`[data-id="value-marker-${value}"]`);
+			if (valueMarker) {
+				const parentMarker = valueMarker.parentElement;
+				if (parentMarker) {
+					const valueMarkerPos = valueMarker.getBoundingClientRect().top;
+					const parentMarkerPos = parentMarker.getBoundingClientRect().top;
+					parentMarker.scrollTo({ top: valueMarkerPos - parentMarkerPos - 200 });
+				}
+			}
+		}
+	}
+
+	const openMenu = async () => {
 		if (prohibitOpening) {
 			return;
 		}
-
-		setMenuOpen(true);
+		await setMenuOpen(true);
+		scrollToValue();
 	};
 
 	const closeMenu = () => {
@@ -84,6 +117,7 @@ export const SelectValue: FC<SelectValueProps> = ({
 						/>
 					</ArrowContainer>
 				),
+				Option: CustomOption
 			}}
 			onMenuOpen={openMenu}
 			onMenuClose={closeMenu}
