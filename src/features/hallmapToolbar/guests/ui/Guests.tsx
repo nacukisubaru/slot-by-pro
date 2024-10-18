@@ -53,6 +53,11 @@ export const Guests = () => {
 	useEffect(() => {
 		if (isGuestsInit) {
 			dispatch(getOrdersDelayed({}));
+			const timeoutId = setTimeout(() => {
+				dispatch(getOrdersDelayed({}));
+			}, 30000);
+
+			return () => { clearTimeout(timeoutId) }
 		}
 		setGuestsInit(true);
 	}, [isGuestsInit, dispatch]);
