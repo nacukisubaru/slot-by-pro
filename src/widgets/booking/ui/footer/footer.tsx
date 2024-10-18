@@ -1,10 +1,11 @@
 import { Container } from './styles';
 import { useAppSelector } from 'shared/lib/store';
 import {
+	compareOrderChanges,
 	selectBookingThreadMod,
 	selectOrderBookingData,
 } from 'entities/orders';
-import { FC } from 'react';
+import { FC, useMemo } from 'react';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -38,6 +39,7 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList,
 		bookingError,
 		clearError,
+		prevBookingData,
 	} = useBookingEffects(toProhibitClose, fetchDataAfterBooking);
 
 	const { bookingBtnIsActive } = useClientForm();
@@ -47,8 +49,16 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList();
 	};
 
-	const getNameForBookingBtn = () => {
+	const nameForBookingBtn = useMemo(() => {
 		if (bookingData.id) {
+			if (
+				prevBookingData &&
+				bookingData &&
+				!compareOrderChanges(prevBookingData, bookingData)
+			) {
+				return 'Изменить бронирование';
+			}
+
 			return 'Сохранить изменения';
 		} else {
 			if (bookingThreadMod) {
@@ -57,7 +67,7 @@ export const Footer: FC<FooterProps> = ({
 				return 'Забронировать';
 			}
 		}
-	};
+	}, [bookingData, bookingThreadMod, prevBookingData]);
 
 	return (
 		<Container>
@@ -67,7 +77,7 @@ export const Footer: FC<FooterProps> = ({
 				}
 				onClick={saveOrderOrBook}
 			>
-				{getNameForBookingBtn()}
+				{nameForBookingBtn}
 			</ActionButtonWithFeedback>
 
 			{bookingData.id && isShowConfirm && (

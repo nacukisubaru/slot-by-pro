@@ -70,7 +70,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 
 	useEffect(() => {
 		if (orderDetail) {
-			setHeaderTitle(orderDetail.id.toString());
+			setHeaderTitle(`Бронирование ${orderDetail.id.toString()}`);
 		}
 	}, [orderDetail]);
 

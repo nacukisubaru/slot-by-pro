@@ -197,6 +197,7 @@ export const useBookingActions = ({
 			bookingData.dt_start &&
 			bookingData.duration &&
 			bookingData.participants_count &&
+			bookingData.resources.length &&
 			!prevBookingDataIsLoaded.current
 		) {
 			setPrevBookingData(bookingData);
@@ -220,5 +221,6 @@ export const useBookingActions = ({
 		saveOrderOrBooking,
 		setToastAwaitId,
 		toastAwaitId,
+		prevBookingData,
 	};
 };
