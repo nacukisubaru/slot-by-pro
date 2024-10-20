@@ -8,6 +8,7 @@ import {
 	selectOrderBookingData,
 	selectOrderDetail,
 	toBook,
+	toCancelBooking,
 	toWaitingList,
 	updateOrderGroupItem,
 	updateWaitingOrderItem,
@@ -163,6 +164,11 @@ export const useBookingActions = ({
 	};
 
 	const addToWaitingList = async () => {
+		const isValid = await formMethods.trigger(['phone', 'name']);
+		if (!isValid) {
+			scrollToError();
+			return;
+		}
 		toProhibitClose();
 		disableBooking();
 		let result;
@@ -178,6 +184,17 @@ export const useBookingActions = ({
 			if (orderId) {
 				result = await dispatch(toWaitingList({ id: orderId }));
 			}
+		}
+
+		return result;
+	};
+
+	const removeFromWaitingList = async () => {
+		toProhibitClose();
+		disableBooking();
+		let result;
+		if (order?.id) {
+			result = await dispatch(toCancelBooking({ id: order?.id }));
 		}
 
 		return result;
@@ -240,6 +257,7 @@ export const useBookingActions = ({
 		book,
 		saveOrderOrBook,
 		addToWaitingList,
+		removeFromWaitingList,
 		saveOrderOrBooking,
 		setToastAwaitId,
 		toastAwaitId,

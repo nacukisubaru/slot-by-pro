@@ -17,6 +17,7 @@ import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { OrderDetailWaitingConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailWaitingConfirm';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
+import { OrderDetailRemoveConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailRemoveConfirm';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
@@ -40,6 +41,7 @@ export const Footer: FC<FooterProps> = ({
 		saveOrderOrBooking,
 		hideConfirm,
 		addToWaitingList,
+		removeFromWaitingList,
 		successClose,
 		getWaitingOrdersList,
 		bookingError,
@@ -134,6 +136,14 @@ export const Footer: FC<FooterProps> = ({
 				>
 					Оставить в листе ожидания
 				</ButtonText>
+			)}
+			{isWaitingList && (
+				<ModalProvider>
+					<OrderDetailRemoveConfirm
+						removeFromWaitingList={removeFromWaitingList}
+						onSuccessFetchData={waitingListOnSuccess}
+					/>
+				</ModalProvider>
 			)}
 		</Container>
 	);
