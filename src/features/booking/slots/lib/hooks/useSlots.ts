@@ -89,5 +89,11 @@ export const useSlots = () => {
 		}
 	}, [bookingStreamMod]);
 
-	return { bookingTimes, currentActive, disabledBookingTime, activeSlot };
+	return {
+		bookingTimes,
+		currentActive,
+		disabledBookingTime,
+		activeSlot,
+		activeBookingTime,
+	};
 };

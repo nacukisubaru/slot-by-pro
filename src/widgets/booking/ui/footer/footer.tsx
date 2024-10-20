@@ -4,6 +4,8 @@ import {
 	compareOrderChanges,
 	selectBookingThreadMod,
 	selectOrderBookingData,
+	selectOrderDetail,
+	useOrderState,
 } from 'entities/orders';
 import { FC, useMemo } from 'react';
 import { BookingProps } from '../types';
@@ -14,6 +16,7 @@ import { ModalNotification, ModalProvider } from 'shared/ui/modal';
 import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { OrderDetailWaitingConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailWaitingConfirm';
+import { ButtonText } from 'shared/ui/buttons/buttonText';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
@@ -27,6 +30,8 @@ export const Footer: FC<FooterProps> = ({
 }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
+	const orderDetail = useAppSelector(selectOrderDetail);
+	const { isWaitingList } = useOrderState(orderDetail);
 
 	const {
 		isDisabledBooking,
@@ -49,13 +54,18 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList();
 	};
 
+	const requireBook =
+		prevBookingData &&
+		bookingData &&
+		!compareOrderChanges(prevBookingData, bookingData);
+
 	const nameForBookingBtn = useMemo(() => {
 		if (bookingData.id) {
-			if (
-				prevBookingData &&
-				bookingData &&
-				!compareOrderChanges(prevBookingData, bookingData)
-			) {
+			if (requireBook) {
+				if (isWaitingList) {
+					return 'Cоздать бронирование';
+				}
+
 				return 'Изменить бронирование';
 			}
 
@@ -67,7 +77,7 @@ export const Footer: FC<FooterProps> = ({
 				return 'Забронировать';
 			}
 		}
-	}, [bookingData, bookingThreadMod, prevBookingData]);
+	}, [bookingData, bookingThreadMod, requireBook, isWaitingList]);
 
 	return (
 		<Container>
@@ -107,14 +117,24 @@ export const Footer: FC<FooterProps> = ({
 					/>
 				</ModalProvider>
 			)}
-
-			<ModalProvider>
-				<OrderDetailWaitingConfirm
-					dispatchToWaitingList={addToWaitingList}
-					onSuccessFetchData={waitingListOnSuccess}
-					personName={bookingData?.person?.name}
-				/>
-			</ModalProvider>
+			{!isWaitingList && (
+				<ModalProvider>
+					<OrderDetailWaitingConfirm
+						dispatchToWaitingList={addToWaitingList}
+						onSuccessFetchData={waitingListOnSuccess}
+						personName={bookingData?.person?.name}
+					/>
+				</ModalProvider>
+			)}
+			{isWaitingList && requireBook && (
+				<ButtonText
+					color="main"
+					isFullWidth={true}
+					onClick={successClose}
+				>
+					Оставить в листе ожидания
+				</ButtonText>
+			)}
 		</Container>
 	);
 };

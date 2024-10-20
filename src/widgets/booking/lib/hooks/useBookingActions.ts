@@ -62,6 +62,19 @@ export const useBookingActions = ({
 
 	const prevBookingDataIsLoaded = useRef(false);
 
+	const scrollToError = () => {
+		const errors = Object.keys(formMethods.formState.errors);
+		if (errors.length) {
+			const input = document.querySelector(`input[name=${errors[0]}]`);
+
+			input?.scrollIntoView({
+				behavior: 'smooth',
+				block: 'center',
+				inline: 'start',
+			});
+		}
+	};
+
 	const bookOrEdit = useCallback(async (): Promise<
 		PayloadAction<PostOrderResponce | CustomError | undefined>
 	> => {
@@ -94,6 +107,9 @@ export const useBookingActions = ({
 		PostOrderResponce | CustomError | undefined
 	> | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
+		if (!isValid) {
+			scrollToError();
+		}
 		if (isValid && !prohibitBookingAgain) {
 			const result = await bookOrEdit();
 			if (isRejectedWithValue(result)) {
@@ -135,6 +151,9 @@ export const useBookingActions = ({
 
 	const fastSaveOrder = async () => {
 		const saveResult = await saveOrder();
+		if (!saveResult) {
+			return;
+		}
 		if (!isRejectedWithValue(saveResult)) {
 			successClose();
 			toast.success('Изменения сохранены!');
@@ -165,7 +184,11 @@ export const useBookingActions = ({
 	};
 
 	const saveOrder = async () => {
-		if (bookingData.id) {
+		const isValid = await formMethods.trigger(['phone', 'name']);
+		if (!isValid) {
+			scrollToError();
+		}
+		if (bookingData.id && isValid) {
 			await toProhibitClose();
 			const responce = await dispatch(editOrder(bookingData));
 			if (pathname === '/waiting-list' || pathname === '/bookings') {
@@ -197,7 +220,6 @@ export const useBookingActions = ({
 			bookingData.dt_start &&
 			bookingData.duration &&
 			bookingData.participants_count &&
-			bookingData.resources.length &&
 			!prevBookingDataIsLoaded.current
 		) {
 			setPrevBookingData(bookingData);

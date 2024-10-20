@@ -6,7 +6,6 @@ export const compareOrderChanges = (
 ) => {
 	return (
 		prevState?.dt_start === state.dt_start &&
-		prevState?.bypass === state.bypass &&
-		JSON.stringify(prevState?.resources) === JSON.stringify(state.resources)
+		prevState?.bypass === state.bypass
 	);
 };

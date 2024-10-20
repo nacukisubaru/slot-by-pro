@@ -16,6 +16,7 @@ import {
 	selectOrderDetail,
 	setBookingThreadMod,
 	useOrderInfoWithoutError,
+	useOrderState,
 } from 'entities/orders';
 import { FC, useEffect, useState } from 'react';
 import { usePaginationFilter } from 'shared/lib/pagination';
@@ -38,6 +39,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	const dispatch = useAppDispatch();
 	const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
 	const orderDetail = useAppSelector(selectOrderDetail);
+	const { isWaitingList } = useOrderState(orderDetail);
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
 
 	const showHidePersonBookHandler = () => {
@@ -59,18 +61,27 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 		if (prohibitToClose) {
 			return;
 		}
-		orderInfo?.close();
+
+		if (!isWaitingList) {
+			orderInfo?.close();
+			dispatch(resetBookingData());
+			dispatch(resetOrderDetail());
+			dispatch(resetOrderVisit());
+			setPerson(null);
+			dispatch(setBookingThreadMod({ isWork: false }));
+		}
 		closeModal();
-		dispatch(resetBookingData());
-		dispatch(resetOrderDetail());
-		dispatch(resetOrderVisit());
-		setPerson(null);
-		dispatch(setBookingThreadMod({ isWork: false }));
 	};
 
 	useEffect(() => {
 		if (orderDetail) {
-			setHeaderTitle(`Бронирование ${orderDetail.id.toString()}`);
+			setHeaderTitle(
+				`${
+					orderDetail.status === 'waiting_list'
+						? 'Заявка'
+						: 'Бронирование'
+				} ${orderDetail.id.toString()}`,
+			);
 		}
 	}, [orderDetail]);
 
