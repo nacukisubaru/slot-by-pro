@@ -65,7 +65,7 @@ export const Footer: FC<FooterProps> = ({
 		if (bookingData.id) {
 			if (requireBook) {
 				if (isWaitingList) {
-					return 'Cоздать бронирование';
+					return 'Создать бронирование';
 				}
 
 				return 'Изменить бронирование';

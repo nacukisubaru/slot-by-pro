@@ -10,6 +10,7 @@ import {
 	selectOrderDetail,
 	setBookingThreadMod,
 	updateBookingId,
+	useOrderState,
 } from 'entities/orders';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useBookingSlots } from 'features/booking/slots';
@@ -30,6 +31,7 @@ export const useBookingState = () => {
 	const { closeModal } = useModal();
 	const [isShowConfirm, setShowConfirm] = useState(false);
 	const [bookingError, setBookingError] = useState<string | null>(null);
+	const { isWaitingList } = useOrderState(order);
 
 	const getWaitingOrdersList = useCallback(() => {
 		const [start, end] = getDateRangeFromToday(true);
@@ -41,13 +43,23 @@ export const useBookingState = () => {
 		);
 	}, [dispatch]);
 
-	const successClose = useCallback(() => {
-		closeModal();
-		dispatch(resetBookingData());
-		dispatch(resetOrderVisit());
-		setShowConfirm(false);
-		dispatch(setBookingThreadMod({ isWork: false }));
-	}, [closeModal, dispatch]);
+	const successClose = useCallback(
+		(force = false) => {
+			closeModal();
+
+			if (!isWaitingList || force) {
+				dispatch(resetBookingData());
+				dispatch(resetOrderVisit());
+				setShowConfirm(false);
+				dispatch(setBookingThreadMod({ isWork: false }));
+			}
+
+			if (isWaitingList) {
+				getWaitingOrdersList();
+			}
+		},
+		[closeModal, dispatch, isWaitingList, getWaitingOrdersList],
+	);
 
 	const disableBooking = () => {
 		setDisableBooking(true);

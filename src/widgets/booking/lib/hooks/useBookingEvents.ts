@@ -17,7 +17,7 @@ import { setSelectedGuestsTab } from 'entities/toolbar/guests';
 interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
 	enableBooking: () => void;
-	successClose: () => void;
+	successClose: (force?: boolean) => void;
 	setBookingError: (errorMessage: string) => void;
 }
 
@@ -82,7 +82,7 @@ export const useBookingEvents = ({
 		}
 
 		switchTimelineAfterBooking();
-		successClose();
+		successClose(true);
 	}, [
 		bookingData,
 		pathname,

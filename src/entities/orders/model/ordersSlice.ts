@@ -163,6 +163,9 @@ export const ordersSlice = createSlice({
 		resetOrderDetail: state => {
 			state.orderDetail = null;
 		},
+		updateOrderDetail: (state, action: PayloadAction<Order>) => {
+			state.orderDetail = action.payload;
+		},
 		resetBookingData: state => {
 			state.orderBookingData = {
 				dt_start: '',
@@ -507,6 +510,7 @@ export const {
 	updateBookingTags,
 	updateBookingNotes,
 	resetOrderDetail,
+	updateOrderDetail,
 	updateBookingResources,
 	updateBookingPersonId,
 	updateBookingId,

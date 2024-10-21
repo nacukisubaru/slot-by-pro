@@ -10,6 +10,7 @@ import {
 	toBook,
 	toCancelBooking,
 	toWaitingList,
+	updateOrderDetail,
 	updateOrderGroupItem,
 	updateWaitingOrderItem,
 } from 'entities/orders';
@@ -19,6 +20,7 @@ import { useLocation } from 'react-router-dom';
 import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 import {
+	Order,
 	OrderBookingData,
 	PostOrderResponce,
 } from 'entities/orders/model/types';
@@ -33,7 +35,7 @@ interface UseBookingActionsParams {
 	isNewBooking: boolean;
 	fetchDataAfterBooking?: (filtersParam?: Filters) => void;
 	showConfirm: () => void;
-	successClose: () => void;
+	successClose: (force?: boolean) => void;
 	idempotencyKey: string;
 	prohibitBookingAgain?: boolean;
 }
@@ -208,6 +210,7 @@ export const useBookingActions = ({
 		if (bookingData.id && isValid) {
 			await toProhibitClose();
 			const responce = await dispatch(editOrder(bookingData));
+			dispatch(updateOrderDetail(responce.payload as any as Order));
 			if (pathname === '/waiting-list' || pathname === '/bookings') {
 				if (!fetchDataAfterBooking?.()) {
 					if (pathname === '/bookings') {
