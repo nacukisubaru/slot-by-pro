@@ -21,6 +21,11 @@ export const useOrderDetailHeaderTimer = (
 
 			if (differenceObj && differenceObj.minutes > 0) {
 				const restMinutes = order.duration - differenceObj.minutes;
+
+				if (restMinutes <= 0) {
+					return '00:00';
+				}
+
 				const minutes = restMinutes % 60;
 
 				return `${Math.floor(restMinutes / 60)}:${`0${minutes}`.slice(
