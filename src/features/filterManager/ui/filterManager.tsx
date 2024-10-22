@@ -113,6 +113,10 @@ export const FilterManager: FC<FilterManagerProps> = ({
 			};
 		}
 
+		if (defaultFilters) {
+			newFilters = {...newFilters, ...defaultFilters};
+		}
+
 		resetFilters({ newFilters, withRequest: true });
 	};
 
@@ -124,6 +128,10 @@ export const FilterManager: FC<FilterManagerProps> = ({
 
 		if (filter.search === '') {
 			delete filter.search;
+		}
+
+		if (defaultFilters) {
+			excludeFiltersCount += Object.keys(defaultFilters).length
 		}
 
 		return Object.keys(filter).length - excludeFiltersCount > 0;
