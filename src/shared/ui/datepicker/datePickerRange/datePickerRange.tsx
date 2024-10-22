@@ -13,19 +13,21 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 }) => {
 	const {
 		daysRange,
+		daysRangeInput,
 		isOpenCalendar,
 		timeRange,
 		openCalendar,
 		selectDaysRangeAndCloseCalendar,
 		modifyTimeInDaysRange,
-		setDaysRange,
+		//setDaysRange,
+		setDaysRangeInput,
 	} = useDatePicker({ selectRange });
 
 	useEffect(() => {
 		if (defaultRange) {
-			setDaysRange(defaultRange);
+			setDaysRangeInput(defaultRange);
 		}
-	}, [defaultRange, setDaysRange]);
+	}, [defaultRange,setDaysRangeInput]);
 
 	return (
 		<Container>
@@ -35,10 +37,10 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 						role="date-input"
 						className="date-picker"
 						value={`${formatWithLocale(
-							daysRange?.from,
+							daysRangeInput?.from,
 							'dd MMMM yyyy HH:mm',
 						)} - ${formatWithLocale(
-							daysRange?.to,
+							daysRangeInput?.to,
 							'dd MMMM yyyy HH:mm',
 						)}	`}
 						$height="28px"
