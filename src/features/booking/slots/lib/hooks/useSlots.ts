@@ -67,9 +67,36 @@ export const useSlots = () => {
 		],
 	);
 
+	const setResourcesByDisabledBookingTime = useCallback(
+		(bookingTime: BookingTime) => {
+			if (bookingTime) {
+				updateBookingDataAndChangeSlot(bookingTime);
+
+				setCurrentActive('');
+
+				if (bookingStreamModWasUsed) {
+					if (selectedTimeslot?.dt_start === bookingTime.date) {
+						dispatch(setBookingThreadMod({ isWork: true }));
+					} else {
+						dispatch(setBookingThreadMod({ isWork: false }));
+					}
+				}
+			}
+		},
+		[
+			bookingStreamModWasUsed,
+			selectedTimeslot,
+			dispatch,
+			setCurrentActive,
+			updateBookingDataAndChangeSlot,
+		],
+	);
+
 	const activeSlot = (bookingTime: BookingTime) => {
 		if (bookingTime.time !== disabledBookingTime) {
 			setResourcesByBookingTime(bookingTime, true);
+		} else {
+			setResourcesByDisabledBookingTime(bookingTime);
 		}
 	};
 

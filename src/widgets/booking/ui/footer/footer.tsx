@@ -18,6 +18,8 @@ import { useClientForm } from 'features/booking/BookingClientForm';
 import { OrderDetailWaitingConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailWaitingConfirm';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { OrderDetailRemoveConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailRemoveConfirm';
+import { selectHallmapSelectedTables } from 'entities/hallmap';
+import { isArrayEquals } from 'shared/lib/core';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
@@ -32,6 +34,7 @@ export const Footer: FC<FooterProps> = ({
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const orderDetail = useAppSelector(selectOrderDetail);
+	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const { isWaitingList } = useOrderState(orderDetail);
 
 	const {
@@ -57,13 +60,37 @@ export const Footer: FC<FooterProps> = ({
 	};
 
 	const requireBook =
-		prevBookingData &&
-		bookingData &&
-		!compareOrderChanges(prevBookingData, bookingData);
+		(prevBookingData &&
+			bookingData &&
+			!compareOrderChanges(prevBookingData, bookingData)) ||
+		!isArrayEquals(
+			selectedResources.map(table => table.id),
+			orderDetail?.appointment.resources.map(table => table.id) || [],
+		);
+
+	const buttonDisabled = useMemo(() => {
+		if (bookingData.id) {
+			if (!isWaitingList) {
+				if (!selectedResources.length) {
+					return true;
+				}
+			}
+
+			return bookingBtnIsActive;
+		}
+
+		return isDisabledBooking;
+	}, [
+		bookingBtnIsActive,
+		bookingData,
+		isDisabledBooking,
+		isWaitingList,
+		selectedResources,
+	]);
 
 	const nameForBookingBtn = useMemo(() => {
 		if (bookingData.id) {
-			if (requireBook) {
+			if (requireBook || !selectedResources.length) {
 				if (isWaitingList) {
 					return 'Создать бронирование';
 				}
@@ -79,14 +106,18 @@ export const Footer: FC<FooterProps> = ({
 				return 'Забронировать';
 			}
 		}
-	}, [bookingData, bookingThreadMod, requireBook, isWaitingList]);
+	}, [
+		bookingData,
+		bookingThreadMod,
+		requireBook,
+		isWaitingList,
+		selectedResources,
+	]);
 
 	return (
 		<Container>
 			<ActionButtonWithFeedback
-				disabled={
-					bookingData.id ? bookingBtnIsActive : isDisabledBooking
-				}
+				disabled={buttonDisabled}
 				onClick={saveOrderOrBook}
 			>
 				{nameForBookingBtn}

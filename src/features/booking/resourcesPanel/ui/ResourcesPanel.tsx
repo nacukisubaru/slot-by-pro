@@ -10,6 +10,7 @@ import { Flex } from 'shared/ui/flex';
 import { LabelText } from 'shared/ui/label';
 import { Table } from 'shared/lib/core';
 import { useEffect, useState } from 'react';
+import { Typography } from 'shared/ui/typography';
 
 const MAX_BIG_RESOURCES = 5;
 
@@ -35,7 +36,7 @@ export const ResourcesPanel = () => {
 			setSelectedResources(selectedResources);
 			setLabelText('Выбранные столы');
 		} else {
-			setLabelText('Выберете столы');
+			setLabelText('Не выбраны столы');
 		}
 	}, [selectedResources]);
 
@@ -46,7 +47,18 @@ export const ResourcesPanel = () => {
 	return (
 		<Container $showBigResources={showBigResources}>
 			<Flex $direction="column" $alignItems="center" $padding="4px 8px">
-				<LabelText>{labelText}</LabelText>
+				{selectedResources.length ? (
+					<LabelText>{labelText}</LabelText>
+				) : (
+					<Typography
+						mode="h2"
+						colorVariant="danger"
+						isBold
+						style={{ marginTop: '24px' }}
+					>
+						{labelText}
+					</Typography>
+				)}
 				<Flex $wrap="wrap" $gap="4px">
 					{resources.map(resource => {
 						return (
