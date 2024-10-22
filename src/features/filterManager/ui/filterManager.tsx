@@ -106,23 +106,26 @@ export const FilterManager: FC<FilterManagerProps> = ({
 		<FilterPanel>
 			<BasicCard variant={'main'}>
 				<CardContent>
-					<Flex $alignItems="center" $gap="42px" $minHeight="40px">
+					<Flex $alignItems="center" $gap="8px">
 						{dateFilter?.start && dateFilter?.end && (
 							<DatePickerRange
 								selectRange={getOrdersByDates}
 								defaultRange={defaultDatesRange}
 							/>
 						)}
-						<Flex $gap="8px" $alignItems="center">
+						<Flex $gap="12px" $alignItems="center">
 							<FilterButton countExcludeFilters={3} />
-							<Flex $wrap="wrap" $gap="5px">
+							<Flex $wrap="wrap" $gap="8px">
 								<FilterTags names={filterTagsNames} />
 							</Flex>
 						</Flex>
 						{Object.keys(filter).length - (dateFilter ? 3 : 1) >
 							0 && (
 							<MarginLeftAuto>
-								<ButtonText onClick={resetAllFilters}>
+								<ButtonText
+									onClick={resetAllFilters}
+									padding="5px"
+								>
 									Сбросить
 								</ButtonText>
 							</MarginLeftAuto>

@@ -8,5 +8,4 @@ export const CircleButtonContainer = styled.div`
 
 export const IconButtonContainer = styled.div`
 	position: relative;
-	height: 28px;
 `;

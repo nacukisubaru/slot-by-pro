@@ -1,4 +1,3 @@
-import { FREE_SLOT, MAIN_COLOR } from 'shared/consts/styleValues';
 import { TColorSlot } from 'shared/types/stylesTypes';
 import { styled, css } from 'styled-components';
 
@@ -9,13 +8,12 @@ interface Button {
 }
 
 export const Button = styled.button<Button>`
-	background: ${props =>
-		props.$isSelected ? MAIN_COLOR : props.$color || FREE_SLOT};
-	color: ${props => (props.$isSelected ? 'white' : MAIN_COLOR)};
+	background: ${props => props.$color};
+	color: #272d43;
 	height: 22px;
 	width: 22px;
 	border-radius: 100%;
-	padding: 6px;
+	padding: 4px 8px;
 	font-size: 12px;
 	font-weight: 700;
 	user-select: none;
@@ -29,7 +27,10 @@ export const Button = styled.button<Button>`
 	${props =>
 		props.$isOpen &&
 		css`
-			width: 65px;
-			border-radius: 50px;
+			width: auto;
+			border-radius: 12px;
+			background: ${props.$isSelected ? props.$color : 'transparent'};
+			height: ${props.$isSelected ? '27px' : '22px'};
+			border: 2px solid ${props.$color};
 		`}
 `;

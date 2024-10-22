@@ -1,17 +1,15 @@
 import styled from 'styled-components';
 
 export const MarginBottom = styled.div`
-	margin-bottom: 12px;
+	margin-bottom: 16px;
 
 	position: sticky;
 	top: 0;
 	background-color: white;
 	z-index: 1;
-	padding: 10px;
-	border-bottom: 1px solid #ccc;
-	border-radius: 24px;
+	border-radius: 12px;
 `;
 
 export const CardContent = styled.div`
-	padding: 0px 12px;
+	padding: 4px 8px;
 `;

@@ -1,10 +1,6 @@
 import styled, { css } from 'styled-components';
 import { CardProps, RowContainerProps } from './types';
-import {
-	DEFAULT_BG_COLOR,
-	MAIN_COLOR,
-	SECONDARY_BG_COLOR,
-} from 'shared/consts';
+import { DEFAULT_BG_COLOR, SECONDARY_BG_COLOR } from 'shared/consts';
 
 export const GridContainer = styled.div<RowContainerProps>`
 	display: grid;
@@ -25,7 +21,7 @@ export const GridContainer = styled.div<RowContainerProps>`
 
 		return columnSizes.join(' ');
 	}};
-	gap: 20px;
+	gap: 16px;
 	padding: ${props => props.$padding || '16px 12px'};
 `;
 
@@ -46,15 +42,15 @@ export const Rows = styled.div<{ $rowsHeight?: string }>`
 `;
 
 export const Card = styled.div<CardProps>`
-	border-radius: 24px;
+	border-radius: ${props => props.$borderRadius || '24px'};
 	background: ${props =>
 		props.$selected ? SECONDARY_BG_COLOR : DEFAULT_BG_COLOR};
-	border: 1px solid
-		${props => (props.$selected ? MAIN_COLOR : DEFAULT_BG_COLOR)};
 	cursor: pointer;
-	padding: 0 16px;
-	margin-bottom: 16px;
+	padding: 0px;
+	margin-bottom: ${props => props.$margin || '16px'};
 	box-sizing: border-box;
+	border-bottom: ${props =>
+		props.bordered ? `2px solid ${SECONDARY_BG_COLOR}` : 'none'};
 
 	${props =>
 		props.$bgColor &&
@@ -69,6 +65,12 @@ export const Card = styled.div<CardProps>`
 	@media only screen and (min-device-width: 820px) and (max-device-width: 820px) {
 		width: fit-content;
 	}
+`;
+
+export const CardGroup = styled.div`
+	border-radius: 12px;
+	overflow: hidden;
+	margin-bottom: 12px;
 `;
 
 export const PreloaderContainer = styled.div`

@@ -7,7 +7,7 @@ interface SlotHour {
 
 export const Timeslot = styled.div<SlotHour>`
 	position: absolute;
-	bottom: 22px;
+	bottom: 30px;
 	padding: ${props => (props.$isOpenSlot ? '0 77px' : '0 27px')};
 	cursor: pointer;
 	user-select: none;
@@ -18,12 +18,13 @@ export const Timeslot = styled.div<SlotHour>`
 export const Container = styled.div`
 	display: flex;
 	justify-content: center;
+	align-items: center;
 	position: relative;
-	gap: 5px;
+	gap: 3px;
 	cursor: pointer;
 
 	border-right: 1px solid ${STAFF_COLOR};
-	padding-right: 7px;
+	padding-right: 8px;
 
 	margin-top: -35px;
 	padding-top: 35px;

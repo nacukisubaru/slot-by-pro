@@ -67,4 +67,7 @@ export interface TableHeaderProps {
 export interface CardProps {
 	$selected: boolean;
 	$bgColor?: string;
+	$margin?: string;
+	$borderRadius?: string;
+	bordered?: boolean;
 }

@@ -1,22 +1,4 @@
 import styled from 'styled-components';
-import calendarIcon from 'assets/icons/calendar-icon.svg';
-import { HOST } from 'shared/consts/https';
-
-export const InputWrapper = styled.div`
-	position: relative;
-	width: 380px;
-
-	&:after {
-		content: '';
-		background: url(${HOST + calendarIcon}) no-repeat 50% 100%;
-		position: absolute;
-		height: 50px;
-		width: 50px;
-		bottom: 7px;
-		left: -11px;
-		cursor: pointer;
-	}
-`;
 
 export const MaginLeft = styled.div`
 	margin-left: 30px;
@@ -24,4 +6,18 @@ export const MaginLeft = styled.div`
 
 export const Container = styled.div`
 	position: relative;
+`;
+
+export const DateContainer = styled.div`
+	background: #fff;
+	border-radius: 20px;
+	padding: 4px 6px;
+	max-height: 32px;
+	box-sizing: border-box;
+	height: 32px;
+	cursor: pointer;
+`;
+
+export const Image = styled.img<{ height?: string }>`
+	height: ${props => props.height || 'initial'};
 `;

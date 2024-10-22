@@ -25,10 +25,13 @@ export const OrderWaitingList = () => {
 				return {
 					id: order.id,
 					fields: [
-						<OrderPerson person={order.person} />,
+						<OrderPerson person={order.person} width="18vw" />,
 						<OrderTime order={order} />,
 						<OrderParticipants order={order} />,
-						<OrderVisitDate order={order} includeCalendarIcon={true} />,
+						<OrderVisitDate
+							order={order}
+							includeCalendarIcon={true}
+						/>,
 						<Tags
 							tags={order.tags}
 							tagsFor={'order'}
@@ -53,6 +56,13 @@ export const OrderWaitingList = () => {
 				moreSpaceForLastColumn: false,
 				columnSize: 8,
 			}}
+			specificColumnSizes={[
+				{ index: 2, size: 4 },
+				{ index: 3, size: 2 },
+				{ index: 4, size: 3 },
+				{ index: 5, size: 12 },
+				{ index: 6, size: 1 },
+			]}
 			isLoading={loader}
 			error={null}
 		/>

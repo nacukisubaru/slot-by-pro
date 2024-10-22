@@ -17,6 +17,7 @@ import { OrderTimeHeader } from './headers/orderTimeHeader/orderTimeHeader';
 import { OrderDateHeader } from './headers/orderDateHeader/orderDateHeader';
 import { OrderNotesMarker } from 'entities/orders';
 import { Tags } from 'entities/tags';
+import { Flex } from 'shared/ui/flex';
 
 export const OrdersTableList = () => {
 	const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -37,9 +38,14 @@ export const OrdersTableList = () => {
 								return {
 									id: order.id,
 									fields: [
-										<OrderPerson person={order.person} />,
-										<OrderTime order={order} />,
-										<OrderParticipants order={order} />,
+										<OrderPerson
+											person={order.person}
+											width="18vw"
+										/>,
+										<Flex $direction="column">
+											<OrderTime order={order} />
+											<OrderParticipants order={order} />
+										</Flex>,
 										<OrderResources order={order} />,
 										<Tags
 											tags={order.tags}
@@ -79,17 +85,20 @@ export const OrdersTableList = () => {
 	return (
 		<OrderGridTable
 			tableRows={rows}
-			columnCount={6}
+			columnCount={5}
 			gridSettings={{
 				moreSpaceForLastColumn: false,
 				columnSize: 8,
 			}}
 			specificColumnSizes={[
-				{ index: 2, size: 25 },
-				{ index: 3, size: 12 },
-				{ index: 4, size: 42 },
-				{ index: 5, size: 82 },
+				{ index: 2, size: 4 },
+				{ index: 3, size: 4 },
+				{ index: 4, size: 9 },
+				{ index: 5, size: 1 },
 			]}
+			gridStyles={{
+				rowPadding: '8px 10px',
+			}}
 			isLoading={loader}
 			error={error}
 		/>

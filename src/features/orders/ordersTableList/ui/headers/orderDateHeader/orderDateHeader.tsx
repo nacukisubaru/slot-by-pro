@@ -6,7 +6,12 @@ export const OrderDateHeader: FC<{ date: string }> = ({ date }) => {
 	return (
 		<MarginBottom>
 			<CardContent>
-				<Typography isBold={true} id={`date-header-${date}`}>
+				<Typography
+					colorVariant="main"
+					isBold={true}
+					id={`date-header-${date}`}
+					mode="large"
+				>
 					{date}
 				</Typography>
 			</CardContent>

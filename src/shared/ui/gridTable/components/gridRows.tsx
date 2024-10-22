@@ -1,5 +1,6 @@
 import {
 	Card,
+	CardGroup,
 	Cell,
 	GridContainer,
 	NotFound,
@@ -53,7 +54,7 @@ export const GridRows: FC<GridRowsProps> = ({
 				<Fragment key={tableRowId}>
 					{tableRow.header}
 					{tableRow.rows.map((row, tableRowIndex) => (
-						<Fragment key={tableRowIndex}>
+						<CardGroup key={tableRowIndex}>
 							{row.header}
 							{row.cells.map((cell, rowIndex) => (
 								<Card
@@ -61,6 +62,9 @@ export const GridRows: FC<GridRowsProps> = ({
 									key={rowIndex}
 									$selected={selectedRowId === cell.id}
 									$bgColor={gridStyles.rowCardColor}
+									$margin="0px"
+									$borderRadius="0px"
+									bordered={rowIndex !== row.cells.length - 1}
 								>
 									<GridContainer
 										$columns={
@@ -81,7 +85,7 @@ export const GridRows: FC<GridRowsProps> = ({
 									</GridContainer>
 								</Card>
 							))}
-						</Fragment>
+						</CardGroup>
 					))}
 				</Fragment>
 			))}
