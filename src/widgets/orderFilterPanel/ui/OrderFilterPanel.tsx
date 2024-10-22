@@ -80,7 +80,7 @@ export const OrderFilterPanel = () => {
 
 	return (
 		<ModalProvider>
-			<FilterCard reset={reset}>
+			<FilterCard reset={reset} defaultFilters={getDefaultFilters()}>
 				<OrderResourcesGuestsFilters
 					guestsCountStart={filters.participants_count__gte}
 					guestsCountEnd={filters.participants_count__lte}

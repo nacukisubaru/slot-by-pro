@@ -155,11 +155,6 @@ export const useOrderFilter = () => {
 		setSelectedStatusCheckbox([]);
 		setSelectedPlacesCheckbox([]);
 		setSelectedConfirmedCheckbox(null);
-		const newFilters: Filter = {
-			dt_start__gte: filters.dt_start__gte,
-			dt_end__lte: filters.dt_end__lte,
-		};
-		resetFilters({ newFilters });
 		closeModal();
 	};
 
