@@ -27,12 +27,17 @@ export const FilterCard: FC<OrderFilterCardProps> = ({ children, defaultFilters,
 	const resetHandler = () => {
 		reset();
 		closeModal();
+
+		let newFilters: Filter = {};
 		
-		let newFilters: Filter = {
-			dt_start__gte: filters.dt_start__gte,
-			dt_end__lte: filters.dt_end__lte,
-		};
-		
+		if (filters.dt_start__gte) {
+			newFilters.dt_start__gte = filters.dt_start__gte;
+		}
+
+		if (filters.dt_end__lte) {
+			newFilters.dt_end__lte = filters.dt_end__lte;
+		}
+
 		if (defaultFilters) {
 			newFilters = {...newFilters, ...defaultFilters};
 		}
