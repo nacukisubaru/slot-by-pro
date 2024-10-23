@@ -7,19 +7,22 @@ import { useCallback } from 'react';
 export const useLayoutItems = () => {
 	const dispatch = useAppDispatch();
 
-	const updateLayoutConfig = useCallback( async (table: Table) => {
-		await dispatch(
-			updateLayoutItem({
-				id: table.id,
-				config: {
-					x: table.element.attrs.x,
-					y: table.element.attrs.y,
-				},
-			}),
-		);
+	const updateLayoutConfig = useCallback(
+		async (table: Table) => {
+			await dispatch(
+				updateLayoutItem({
+					id: table.id,
+					config: {
+						x: table.element.attrs.x,
+						y: table.element.attrs.y,
+					},
+				}),
+			);
 
-		toast.success(`Расположение стола ${table.name} изменено`);
-	}, [dispatch]);
+			toast.success(`Расположение стола ${table.name} изменено`);
+		},
+		[dispatch],
+	);
 
 	return {
 		updateLayoutConfig,

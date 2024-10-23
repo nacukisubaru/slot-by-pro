@@ -10,7 +10,8 @@ export type Status =
 	| 'visit_missed'
 	| 'waiting_list'
 	| 'canceled'
-	| 'in_progress';
+	| 'in_progress'
+	| 'visit_missed';
 
 export enum State {
 	WAITING = 'waiting',
@@ -115,6 +116,10 @@ export interface OrderBookingData extends Omit<OrderEditData, 'id'> {
 	idempotencyKey?: string;
 	auto_start_visit?: boolean;
 }
+
+export type TFieldsForUpdateOrder = Partial<
+	Omit<OrderBookingData, 'dt_start' | 'id'>
+> & { dt_start: string };
 
 interface OrderBookingPerson
 	extends Omit<Person, 'id' | 'email' | 'uid' | 'dt_created'> {

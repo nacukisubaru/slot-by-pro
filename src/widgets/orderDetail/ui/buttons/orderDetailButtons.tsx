@@ -9,6 +9,7 @@ import { ModalProvider } from 'shared/ui/modal';
 import { OrderDetailMainButton } from './orderDetailMainButton';
 import { useLocation } from 'react-router-dom';
 import { OrderDetailWaitingConfirm } from './orderDetailWaitingConfirm';
+import { OrderDetailRemoveConfirm } from './orderDetailRemoveConfirm';
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
@@ -59,6 +60,14 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 								/>
 							</ModalProvider>
 						</Flex>
+					)}
+					{order.status === 'waiting_list' && (
+						<ModalProvider>
+							<OrderDetailRemoveConfirm
+								removeFromWaitingList={cancelBook}
+								onSuccessFetchData={fetchAfterAction}
+							/>
+						</ModalProvider>
 					)}
 				</Padding>
 			)}

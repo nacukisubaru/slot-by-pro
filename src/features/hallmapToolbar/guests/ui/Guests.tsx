@@ -13,7 +13,7 @@ import {
 	setSelectedGuestsTab,
 	TGuestsTab,
 } from 'entities/toolbar/guests';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FULL_SLOT, MAIN_COLOR } from 'shared/consts/styleValues';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { SmallCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
@@ -33,17 +33,30 @@ export const Guests = () => {
 	const dispatch = useAppDispatch();
 	const { toggleOpen, setSelectedId, isOpen, close } = useOrderInfo();
 	const [isGuestsInit, setGuestsInit] = useState(false);
+	const [intervalDelayedId, setIntervalDelayedId] = useState<NodeJS.Timeout | undefined>();
+
+	const setDelayOnInterval = useCallback(() => {
+		const intervalId = setInterval(() => {
+			dispatch(getOrdersDelayed({}));
+		}, 30000);
+		setIntervalDelayedId(intervalId);
+		return intervalId;
+	}, [dispatch]);
 
 	const selectTab = (selectedTab: TGuestsTab | any) => {
 		dispatch(setSelectedGuestsTab({ selectedTab }));
 
 		switch (selectedTab) {
 			case 'Опаздывают':
+				setDelayOnInterval();
 				dispatch(getOrdersDelayed({}));
 				break;
 			case 'Зал':
 				dispatch(getOrdersByVisit({}));
+				clearInterval(intervalDelayedId);
 				break;
+			case 'Ожидание':
+				clearInterval(intervalDelayedId);
 		}
 	};
 
@@ -55,9 +68,12 @@ export const Guests = () => {
 	useEffect(() => {
 		if (isGuestsInit) {
 			dispatch(getOrdersDelayed({}));
+			const intervalId = setDelayOnInterval();
+
+			return () => { clearInterval(intervalId) }
 		}
 		setGuestsInit(true);
-	}, [isGuestsInit, dispatch]);
+	}, [isGuestsInit, dispatch, setDelayOnInterval]);
 
 	useEffect(() => {
 		close();

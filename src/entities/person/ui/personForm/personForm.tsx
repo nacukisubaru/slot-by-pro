@@ -28,16 +28,18 @@ import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import {
 	getOrder,
 	selectOrderDetail,
+	updateOrderGroupItem,
 	updatePersonDataInWaitingOrderItem,
 } from 'entities/orders';
 import { useLocation } from 'react-router-dom';
 import { usePaginationFilter } from 'shared/lib/pagination';
+import { TUpdateOrderType } from 'entities/person/lib/types';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained);
 
 interface PersonFormProps {
 	updatePersonBook?: boolean;
-	updateOrder?: boolean;
+	updateOrder?: TUpdateOrderType;
 }
 
 export const PersonForm: FC<PersonFormProps> = ({
@@ -88,12 +90,25 @@ export const PersonForm: FC<PersonFormProps> = ({
 
 	const updatePersonDataInOrder = (fields: PersonFields) => {
 		if (updateOrder && orderDetail?.id) {
-			dispatch(
-				updatePersonDataInWaitingOrderItem({
-					id: orderDetail?.id,
-					updates: fields,
-				}),
-			);
+			if (updateOrder === 'waitingOrders') {
+				dispatch(
+					updatePersonDataInWaitingOrderItem({
+						id: orderDetail?.id,
+						updates: fields,
+					}),
+				);
+			} else if (updateOrder === 'groupOrders') {
+				const personFields = { ...orderDetail.person, ...fields };
+				dispatch(
+					updateOrderGroupItem({
+						id: orderDetail?.id,
+						updates: {
+							dt_start: orderDetail.dt_start,
+							person: personFields,
+						},
+					}),
+				);
+			}
 		}
 	};
 

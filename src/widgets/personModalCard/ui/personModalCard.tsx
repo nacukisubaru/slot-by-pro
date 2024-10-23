@@ -3,6 +3,7 @@ import {
 	selectPerson,
 	selectPersonError,
 	selectPersonLoader,
+	TUpdateOrderType,
 } from 'entities/person';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { ModalCard } from 'shared/ui/cards/modalCard';
@@ -27,7 +28,7 @@ interface PersonModalCardProps {
 	onBooking?: () => void;
 	showOrderEdit?: boolean;
 	updatePersonBook?: boolean;
-	updateOrder?: boolean;
+	updateOrder?: TUpdateOrderType;
 }
 
 export const PersonModalCard: FC<PersonModalCardProps> = ({

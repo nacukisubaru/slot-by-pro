@@ -10,38 +10,50 @@ export function usePagination(
 ): PaginationHook {
 	const dispatch = useAppDispatch();
 	const [filters, setFilters] = useState<Filters>({ page: 1 });
+	const [displayFilters, setDisplayFilters] = useState<Filters>({ page: 1 });
 	const [nextPage, setNextPage] = useState(0);
 	const [prevNextPage, setPrevNextPage] = useState(0);
 
 	const [isLoading, setIsLoading] = useState<boolean>(false);
+	const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
 	const [error, setError] = useState<Error | null>(null);
+
+	const setCurrentFilters = useCallback((filtersParam?: Filters) => {
+		let currentFilters = filters;
+		if (filtersParam) {
+			currentFilters = filtersParam;
+			setFilters(prevFilters => ({
+				...prevFilters,
+				...currentFilters,
+			}));
+		}
+
+		return currentFilters;
+	}, [filters]);
+
+	const setNextPageInFilters = (nextPage: number | false | undefined)  => {
+		if (nextPage) {
+			setFilters(prevFilters => ({
+				...prevFilters,
+				page: nextPage,
+			}));
+			setNextPage(nextPage);
+		} else {
+			setNextPage(0);
+		}
+	}
 
 	const fetchDataWithDispatch = useCallback(
 		async (filtersParam?: Filters) => {
 			setIsLoading(true);
 			try {
-				let currentFilters = filters;
-				if (filtersParam) {
-					currentFilters = filtersParam;
-					setFilters(prevFilters => ({
-						...prevFilters,
-						...currentFilters,
-					}));
-				}
+				const currentFilters = setCurrentFilters(filtersParam);
+				setDisplayFilters(currentFilters);
 
 				const response: any = await dispatch(fetchData(currentFilters));
 				const nextPage = getPageFromNext(response.payload.next ?? '');
 
-				if (nextPage) {
-					setFilters(prevFilters => ({
-						...prevFilters,
-						page: nextPage,
-					}));
-					setNextPage(nextPage);
-				} else {
-					setNextPage(0);
-				}
-
+				setNextPageInFilters(nextPage);
 				setError(null);
 			} catch (err) {
 				setError(err as Error);
@@ -49,16 +61,17 @@ export function usePagination(
 				setIsLoading(false);
 			}
 		},
-		[dispatch, fetchData, filters],
+		[dispatch, fetchData, setCurrentFilters],
 	);
 
-	const loadMore = () => {
+	const loadMore = async () => {
 		if (!nextPage || nextPage === prevNextPage) {
 			return;
 		}
-
+		setIsLoadingMore(true);
 		setPrevNextPage(nextPage);
-		fetchDataWithDispatch();
+		await fetchDataWithDispatch();
+		setIsLoadingMore(false);
 	};
 
 	const updateFilters = (newFilters: Partial<Filters>) => {
@@ -79,6 +92,8 @@ export function usePagination(
 		isLoading,
 		error,
 		filters,
+		isLoadingMore,
+		displayFilters,
 		updateFilters,
 		fetchDataWithDispatch,
 		loadMore,

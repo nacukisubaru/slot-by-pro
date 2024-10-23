@@ -14,9 +14,9 @@ export interface GridRowsProps extends WithPreloaderHOC {
 	notFoundText?: string;
 }
 
-export interface GridTableProps extends GridRowsProps {
+export interface GridTableProps extends Omit<GridRowsProps, 'isLoading'> {
 	headers?: string[];
-	isLoading: boolean;
+	isLoading?: boolean;
 }
 
 interface GridStyles {

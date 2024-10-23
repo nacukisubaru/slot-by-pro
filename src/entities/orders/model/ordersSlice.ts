@@ -10,7 +10,13 @@ import {
 	getOrderVisit,
 	getOrdersByTable,
 } from './ordersThunk';
-import { Order, OrderBookingData, OrdersResponce, OrdersState } from './types';
+import {
+	Order,
+	OrderBookingData,
+	OrdersResponce,
+	OrdersState,
+	TFieldsForUpdateOrder,
+} from './types';
 import { groupOrdersByDate, groupOrdersByDay } from 'entities/orders';
 import { CustomError } from 'shared/api';
 import { PersonFields } from 'entities/person';
@@ -163,6 +169,9 @@ export const ordersSlice = createSlice({
 		resetOrderDetail: state => {
 			state.orderDetail = null;
 		},
+		updateOrderDetail: (state, action: PayloadAction<Order>) => {
+			state.orderDetail = action.payload;
+		},
 		resetBookingData: state => {
 			state.orderBookingData = {
 				dt_start: '',
@@ -220,7 +229,7 @@ export const ordersSlice = createSlice({
 			state,
 			action: PayloadAction<{
 				id: number;
-				updates: OrderBookingData;
+				updates: TFieldsForUpdateOrder;
 			}>,
 		) => {
 			const { id, updates } = action.payload;
@@ -507,6 +516,7 @@ export const {
 	updateBookingTags,
 	updateBookingNotes,
 	resetOrderDetail,
+	updateOrderDetail,
 	updateBookingResources,
 	updateBookingPersonId,
 	updateBookingId,

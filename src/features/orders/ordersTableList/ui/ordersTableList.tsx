@@ -8,7 +8,6 @@ import {
 import {
 	selectOrdersError,
 	selectOrdersGroups,
-	selectOrdersGroupsLoader,
 } from 'entities/orders/model/selectors';
 import { useEffect, useState } from 'react';
 import { useAppSelector } from 'shared/lib/store';
@@ -21,7 +20,6 @@ import { Flex } from 'shared/ui/flex';
 
 export const OrdersTableList = () => {
 	const ordersGroups = useAppSelector(selectOrdersGroups);
-	const loader = useAppSelector(selectOrdersGroupsLoader);
 	const error = useAppSelector(selectOrdersError);
 
 	const [rows, setRows] = useState<GridRows[]>([]);
@@ -60,27 +58,12 @@ export const OrdersTableList = () => {
 					}),
 				};
 			});
+
 			setRows(rowsArray);
 		} else {
 			setRows([]);
 		}
 	}, [ordersGroups]);
-
-	useEffect(() => {
-		if (rows.length && loader === false) {
-			const scrollListToLast = () => {
-				const lastOrderGroup = ordersGroups[ordersGroups.length - 1];
-				const dateHeader = document.getElementById(
-					`date-header-${lastOrderGroup.date}`,
-				);
-				dateHeader?.scrollIntoView();
-			};
-
-			setTimeout(() => {
-				scrollListToLast();
-			}, 500);
-		}
-	}, [rows, ordersGroups, loader]);
 
 	return (
 		<OrderGridTable
@@ -99,7 +82,6 @@ export const OrdersTableList = () => {
 			gridStyles={{
 				rowPadding: '8px 10px',
 			}}
-			isLoading={loader}
 			error={error}
 		/>
 	);

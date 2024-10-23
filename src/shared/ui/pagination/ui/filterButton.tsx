@@ -12,7 +12,7 @@ export const FilterButton: FC<FilterButtonProps> = ({
 	countExcludeFilters = 0,
 }) => {
 	const { openModal } = useModal();
-	const filters = usePaginationFilter()?.filters as Filters;
+	const filters = usePaginationFilter()?.displayFilters as Filters;
 
 	return (
 		<FilterIconButton

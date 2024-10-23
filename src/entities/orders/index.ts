@@ -69,6 +69,7 @@ export {
 	updateBookingTags,
 	updateBookingNotes,
 	resetOrderDetail,
+	updateOrderDetail,
 	updateBookingResources,
 	updateBookingPersonId,
 	updateBookingId,

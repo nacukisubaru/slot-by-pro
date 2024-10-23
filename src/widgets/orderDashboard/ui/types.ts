@@ -1,3 +1,4 @@
+import { TUpdateOrderType } from 'entities/person';
 import { ReactNode } from 'react';
 
 export interface OrderDashboardProps {
@@ -14,5 +15,5 @@ export interface OrderDashboardProps {
 	fetchDataAfterBooking?: boolean;
 	orderDetailInfoTitle?: string;
 	softDesign?: boolean;
-	updateOrderInPersonModal?: boolean;
+	updateOrderInPersonModal?: TUpdateOrderType;
 }

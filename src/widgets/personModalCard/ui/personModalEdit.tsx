@@ -1,4 +1,4 @@
-import { PersonForm, resetError } from 'entities/person';
+import { PersonForm, resetError, TUpdateOrderType } from 'entities/person';
 import { FC } from 'react';
 import { useModal } from 'shared/lib/modal';
 import { useAppDispatch } from 'shared/lib/store';
@@ -7,7 +7,7 @@ import { ModalCard } from 'shared/ui/cards/modalCard';
 
 interface PersonModalEditProps {
 	updatePersonBook?: boolean;
-	updateOrder?: boolean;
+	updateOrder?: TUpdateOrderType;
 }
 
 export const PersonModalEdit: FC<PersonModalEditProps> = ({

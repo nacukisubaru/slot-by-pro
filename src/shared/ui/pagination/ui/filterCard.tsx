@@ -7,14 +7,16 @@ import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 import { FC, ReactNode } from 'react';
 import { ButtonsContainer } from './styles';
 import { PaginationHook } from 'shared/lib/pagination';
+import { Filter } from 'entities/orders';
 
 interface OrderFilterCardProps {
 	reset: () => void;
 	children: ReactNode;
+	defaultFilters?: { [key: string]: any };
 }
 
-export const FilterCard: FC<OrderFilterCardProps> = ({ children, reset }) => {
-	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
+export const FilterCard: FC<OrderFilterCardProps> = ({ children, defaultFilters, reset }) => {
+	const { fetchDataWithDispatch, filters, resetFilters } = usePaginationFilter() as PaginationHook;
 	const { closeModal } = useModal();
 
 	const getByFilter = () => {
@@ -22,9 +24,25 @@ export const FilterCard: FC<OrderFilterCardProps> = ({ children, reset }) => {
 		closeModal();
 	};
 
-	const resetFilters = () => {
+	const resetHandler = () => {
 		reset();
 		closeModal();
+
+		let newFilters: Filter = {};
+		
+		if (filters.dt_start__gte) {
+			newFilters.dt_start__gte = filters.dt_start__gte;
+		}
+
+		if (filters.dt_end__lte) {
+			newFilters.dt_end__lte = filters.dt_end__lte;
+		}
+
+		if (defaultFilters) {
+			newFilters = {...newFilters, ...defaultFilters};
+		}
+
+		resetFilters({ newFilters });
 	};
 
 	return (
@@ -35,7 +53,7 @@ export const FilterCard: FC<OrderFilterCardProps> = ({ children, reset }) => {
 					<ButtonContained onClick={getByFilter}>
 						Применить
 					</ButtonContained>
-					<ButtonOutlined onClick={resetFilters}>
+					<ButtonOutlined onClick={resetHandler}>
 						Сбросить
 					</ButtonOutlined>
 				</Flex>

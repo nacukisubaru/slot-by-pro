@@ -16,19 +16,22 @@ import { FilterTags } from './filterTags';
 interface FilterManagerProps {
 	dateFilter?: { start: string; end: string };
 	filterTagsNames: Map<string, TNameMapValue>;
+	defaultFilters?: { [key: string]: any };
 }
 
 export const FilterManager: FC<FilterManagerProps> = ({
 	dateFilter,
 	filterTagsNames,
+	defaultFilters,
 }) => {
 	const { fetchDataWithDispatch, resetFilters } =
 		usePaginationFilter() as PaginationHook;
 
-	const filter = usePaginationFilter()?.filters as Filter;
+	const filter = usePaginationFilter()?.displayFilters as Filter;
 
 	const [defaultDatesRange, setDefaultDatesRange] = useState<TDaysRange>();
 	const isCalledSetDateRange = useRef(false);
+	const [resetBtnIsVisible, setVisibleResetBtn] = useState(false);
 
 	const getOrdersByDates = (days: TDaysRange) => {
 		if (dateFilter?.start && dateFilter?.end) {
@@ -37,6 +40,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
 
 			if (daysFrom && daysTo) {
 				fetchDataWithDispatch({
+					...filter,
 					[dateFilter.start]: formatISODate(daysFrom),
 					[dateFilter.end]: formatISODate(daysTo),
 					page: 1,
@@ -56,13 +60,23 @@ export const FilterManager: FC<FilterManagerProps> = ({
 	const getOrdersByCurrentDate = useCallback(async () => {
 		if (dateFilter?.start && dateFilter?.end) {
 			const [today, dayAfterTomorrow] = getDateRangeFromToday(true);
-			fetchDataWithDispatch({
+
+			let params = {
 				[dateFilter.start]: today.toISOString(),
 				[dateFilter.end]: dayAfterTomorrow.toISOString(),
 				page: 1,
-			});
+			};
+
+			if (defaultFilters) {
+				params = {
+					...defaultFilters,
+					...params,
+				};
+			}
+
+			fetchDataWithDispatch(params);
 		}
-	}, [fetchDataWithDispatch, dateFilter]);
+	}, [fetchDataWithDispatch, dateFilter, defaultFilters]);
 
 	useEffect(() => {
 		if (!isCalledSetDateRange.current) {
@@ -99,8 +113,33 @@ export const FilterManager: FC<FilterManagerProps> = ({
 			};
 		}
 
+		if (defaultFilters) {
+			newFilters = {...newFilters, ...defaultFilters};
+		}
+
 		resetFilters({ newFilters, withRequest: true });
 	};
+
+	const calcBooleanVisibleReset = useCallback((filter: Filter) => {
+		let excludeFiltersCount = dateFilter ? 3 : 1;
+		if (filter.search && filter.search !== '') {
+			excludeFiltersCount += 1;
+		}
+
+		if (filter.search === '') {
+			delete filter.search;
+		}
+
+		if (defaultFilters) {
+			excludeFiltersCount += Object.keys(defaultFilters).length
+		}
+
+		return Object.keys(filter).length - excludeFiltersCount > 0;
+	}, [dateFilter]);
+
+	useEffect(() => {
+		setVisibleResetBtn(calcBooleanVisibleReset(filter));
+	}, [filter, calcBooleanVisibleReset]);
 
 	return (
 		<FilterPanel>
@@ -119,8 +158,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
 								<FilterTags names={filterTagsNames} />
 							</Flex>
 						</Flex>
-						{Object.keys(filter).length - (dateFilter ? 3 : 1) >
-							0 && (
+						{resetBtnIsVisible && (
 							<MarginLeftAuto>
 								<ButtonText
 									onClick={resetAllFilters}

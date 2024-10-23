@@ -48,6 +48,10 @@ export const OrderCheckboxFilters: FC<OrderCheckboxFiltersProps> = ({
 								name: 'Гости ушли',
 							},
 							{
+								id: 'visit_missed',
+								name: 'Гости не пришли'
+							},
+							{
 								id: 'canceled',
 								name: 'Отменено',
 							},

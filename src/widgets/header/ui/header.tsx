@@ -28,11 +28,7 @@ import {
 } from 'entities/orders';
 import { resetPersonDetail } from 'entities/person';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
-import {
-	selectSelectedTimeslot,
-	selectTimeslots,
-} from 'entities/toolbar/timeslots';
-import { useEffect, useState } from 'react';
+import { selectTimeslots } from 'entities/toolbar/timeslots';
 import { useLocation } from 'react-router-dom';
 import { Flex } from 'shared/ui/flex';
 import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
@@ -44,10 +40,9 @@ export const Header = () => {
 	const dispatch = useAppDispatch();
 	const orders = useAppSelector(selectWaitingOrders);
 	const timeslots = useAppSelector(selectTimeslots);
-	const selectedSlot = useAppSelector(selectSelectedTimeslot);
+
 	const { pathname } = useLocation();
 	const { openSlotsAndScrollTimeline } = useManageSlotAndOrders();
-	const [isDisableBookingBtn, setDisableBookingBtn] = useState(false);
 
 	const toBooking = async () => {
 		await dispatch(resetBookingData());
@@ -64,14 +59,6 @@ export const Header = () => {
 		await dispatch(setBookingThreadMod({ isWork: true }));
 		toBooking();
 	};
-
-	useEffect(() => {
-		if (selectedSlot === null && pathname === '/') {
-			setDisableBookingBtn(true);
-		} else {
-			setDisableBookingBtn(false);
-		}
-	}, [selectedSlot, pathname]);
 
 	return (
 		<Wrapper>
@@ -116,7 +103,6 @@ export const Header = () => {
 						onClick={toBooking}
 						padding="8px 30px"
 						disablePreloader={timeslots.length ? true : false}
-						disabled={isDisableBookingBtn}
 					>
 						Забронировать
 					</ButtonWithLoader>
@@ -125,7 +111,6 @@ export const Header = () => {
 						onClick={accomodateGuests}
 						padding="8px 30px"
 						disablePreloader={timeslots.length ? true : false}
-						disabled={isDisableBookingBtn}
 					>
 						Разместить
 					</ButtonWithLoader>

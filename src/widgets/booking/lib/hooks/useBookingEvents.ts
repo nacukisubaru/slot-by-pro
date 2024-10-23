@@ -12,12 +12,12 @@ import { toast } from 'react-toastify';
 import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
 import { formatTime } from 'shared/lib/time';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
-import { setSelectedGuestsTab } from 'entities/toolbar/guests';
+import { setSelectedGuestsTab, TGuestsTab } from 'entities/toolbar/guests';
 
 interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
 	enableBooking: () => void;
-	successClose: () => void;
+	successClose: (force?: boolean) => void;
 	setBookingError: (errorMessage: string) => void;
 }
 
@@ -77,12 +77,14 @@ export const useBookingEvents = ({
 			}
 		}
 
+		let selectedTab: TGuestsTab = 'Ожидание';
 		if (bookingThreadMod) {
-			dispatch(setSelectedGuestsTab({ selectedTab: 'Зал' }));
+			selectedTab = 'Зал';
 		}
 
+		dispatch(setSelectedGuestsTab({selectedTab}));
 		switchTimelineAfterBooking();
-		successClose();
+		successClose(true);
 	}, [
 		bookingData,
 		pathname,
