@@ -60,6 +60,10 @@ export const OrderWaitingList = () => {
 				{ index: 5, size: 12 },
 				{ index: 6, size: 1 },
 			]}
+			gridStyles={{
+				rowPadding: '8px 10px',
+				rowHeight: '64px',
+			}}
 			error={null}
 		/>
 	);

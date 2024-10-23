@@ -29,6 +29,7 @@ export const GridRows: FC<GridRowsProps> = ({
 	},
 	gridStyles = {
 		rowsHeight: '',
+		rowHeight: '',
 		rowCardColor: '',
 		rowPadding: '',
 	},
@@ -78,6 +79,7 @@ export const GridRows: FC<GridRowsProps> = ({
 											specificColumnSizes
 										}
 										$padding={gridStyles.rowPadding}
+										$height={gridStyles.rowHeight}
 									>
 										{cell.fields.map((cell, cellIndex) => (
 											<Cell key={cellIndex}>{cell}</Cell>
