@@ -18,7 +18,7 @@ export const OrderPerson: FC<OrderPersonProps> = ({
 	width = '',
 }) => {
 	return (
-		<Flex $direction="column" $cursor="pointer">
+		<Flex $direction="column" $cursor="pointer" $height="100%">
 			<Truncate>
 				<NameContainer $width={width}>
 					<Typography

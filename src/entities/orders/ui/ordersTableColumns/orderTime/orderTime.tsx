@@ -13,10 +13,10 @@ export const OrderTime: FC<{ order: Order }> = ({ order }) => {
 	const { isVisitProgress, isVisitEnd } = useOrderState(order);
 
 	const visitStart = order.appointment?.dt_visit_start
-		? formatTime({ time: order.dt_visit_start })
+		? formatTime({ time: order.appointment.dt_visit_start })
 		: null;
 	const visitEnd = order.appointment?.dt_visit_end
-		? formatTime({ time: order.dt_visit_end })
+		? formatTime({ time: order.appointment.dt_visit_end })
 		: null;
 
 	const endTime = order.dt_end ? formatTime({ time: order.dt_end }) : null;
@@ -34,7 +34,11 @@ export const OrderTime: FC<{ order: Order }> = ({ order }) => {
 			<Flex $alignItems="center" $wrap="nowrap">
 				<TimeWrapper>
 					<Typography
-						icon={{ src: timeIconBlack, align: 'center' }}
+						icon={{
+							src: timeIconBlack,
+							align: 'center',
+							size: 'small',
+						}}
 						pointer={true}
 					>
 						{visitStart?.time}
@@ -51,7 +55,11 @@ export const OrderTime: FC<{ order: Order }> = ({ order }) => {
 			<TimeWrapper>
 				<Flex $alignItems="center" $wrap="nowrap">
 					<Typography
-						icon={{ src: timeIconBlack, align: 'center' }}
+						icon={{
+							src: timeIconBlack,
+							align: 'center',
+							size: 'small',
+						}}
 						pointer={true}
 					>
 						{visitStart?.time}
@@ -66,7 +74,7 @@ export const OrderTime: FC<{ order: Order }> = ({ order }) => {
 	return (
 		<Typography
 			style={{ whiteSpace: 'nowrap' }}
-			icon={{ src: timeIcon, align: 'center' }}
+			icon={{ src: timeIcon, align: 'center', size: 'small' }}
 			pointer={true}
 		>
 			{time}

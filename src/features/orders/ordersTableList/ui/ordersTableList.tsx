@@ -81,6 +81,7 @@ export const OrdersTableList = () => {
 			]}
 			gridStyles={{
 				rowPadding: '8px 10px',
+				rowsHeight: 'calc(100vh - 140px)',
 			}}
 			error={error}
 		/>

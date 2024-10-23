@@ -5,7 +5,10 @@ import guests from 'assets/icons/Guests.svg';
 
 export const OrderParticipants: FC<{ order: Order }> = ({ order }) => {
 	return (
-		<Typography icon={{ src: guests, align: 'end' }} pointer={true}>
+		<Typography
+			icon={{ src: guests, align: 'end', size: 'small' }}
+			pointer={true}
+		>
 			{order.participants_count}
 		</Typography>
 	);
