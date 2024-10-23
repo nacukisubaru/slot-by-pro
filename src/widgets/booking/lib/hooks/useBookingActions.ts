@@ -8,21 +8,26 @@ import {
 	selectOrderBookingData,
 	selectOrderDetail,
 	toBook,
+	toCancelBooking,
 	toWaitingList,
+	updateOrderDetail,
 	updateOrderGroupItem,
 	updateWaitingOrderItem,
 } from 'entities/orders';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { useLocation } from 'react-router-dom';
 import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 import {
+	Order,
 	OrderBookingData,
 	PostOrderResponce,
 } from 'entities/orders/model/types';
 import { Filters } from 'shared/lib/pagination';
 import { CustomError } from 'shared/api';
+import { selectHallmapSelectedTables } from 'entities/hallmap';
+import { isArrayEquals } from 'shared/lib/core';
 
 interface UseBookingActionsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -32,7 +37,7 @@ interface UseBookingActionsParams {
 	isNewBooking: boolean;
 	fetchDataAfterBooking?: (filtersParam?: Filters) => void;
 	showConfirm: () => void;
-	successClose: () => void;
+	successClose: (force?: boolean) => void;
 	idempotencyKey: string;
 	prohibitBookingAgain?: boolean;
 }
@@ -52,6 +57,7 @@ export const useBookingActions = ({
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const order = useAppSelector(selectOrderDetail);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
+	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const dispatch = useAppDispatch();
 
 	const [toastAwaitId, setToastAwaitId] = useState<number | string>('');
@@ -61,6 +67,30 @@ export const useBookingActions = ({
 	const { pathname } = useLocation();
 
 	const prevBookingDataIsLoaded = useRef(false);
+
+	const resourcesCompare = useMemo(() => {
+		if (selectedResources && order?.appointment?.resources) {
+			return isArrayEquals(
+				selectedResources.map(table => table.id),
+				order?.appointment?.resources.map(table => table.id) || [],
+			);
+		}
+
+		return true;
+	}, [selectedResources, order]);
+
+	const scrollToError = () => {
+		const errors = Object.keys(formMethods.formState.errors);
+		if (errors.length) {
+			const input = document.querySelector(`input[name=${errors[0]}]`);
+
+			input?.scrollIntoView({
+				behavior: 'smooth',
+				block: 'center',
+				inline: 'start',
+			});
+		}
+	};
 
 	const bookOrEdit = useCallback(async (): Promise<
 		PayloadAction<PostOrderResponce | CustomError | undefined>
@@ -94,6 +124,9 @@ export const useBookingActions = ({
 		PostOrderResponce | CustomError | undefined
 	> | void> => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
+		if (!isValid) {
+			scrollToError();
+		}
 		if (isValid && !prohibitBookingAgain) {
 			const result = await bookOrEdit();
 			if (isRejectedWithValue(result)) {
@@ -123,7 +156,10 @@ export const useBookingActions = ({
 
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
-			if (compareOrderChanges(prevBookingData, bookingData)) {
+			if (
+				compareOrderChanges(prevBookingData, bookingData) &&
+				resourcesCompare
+			) {
 				return await fastSaveOrder();
 			} else {
 				showConfirm();
@@ -135,6 +171,9 @@ export const useBookingActions = ({
 
 	const fastSaveOrder = async () => {
 		const saveResult = await saveOrder();
+		if (!saveResult) {
+			return;
+		}
 		if (!isRejectedWithValue(saveResult)) {
 			successClose();
 			toast.success('Изменения сохранены!');
@@ -144,6 +183,11 @@ export const useBookingActions = ({
 	};
 
 	const addToWaitingList = async () => {
+		const isValid = await formMethods.trigger(['phone', 'name']);
+		if (!isValid) {
+			scrollToError();
+			return;
+		}
 		toProhibitClose();
 		disableBooking();
 		let result;
@@ -164,10 +208,26 @@ export const useBookingActions = ({
 		return result;
 	};
 
+	const removeFromWaitingList = async () => {
+		toProhibitClose();
+		disableBooking();
+		let result;
+		if (order?.id) {
+			result = await dispatch(toCancelBooking({ id: order?.id }));
+		}
+
+		return result;
+	};
+
 	const saveOrder = async () => {
-		if (bookingData.id) {
+		const isValid = await formMethods.trigger(['phone', 'name']);
+		if (!isValid) {
+			scrollToError();
+		}
+		if (bookingData.id && isValid) {
 			await toProhibitClose();
 			const responce = await dispatch(editOrder(bookingData));
+			dispatch(updateOrderDetail(responce.payload as any as Order));
 			if (pathname === '/waiting-list' || pathname === '/bookings') {
 				if (!fetchDataAfterBooking?.()) {
 					if (pathname === '/bookings') {
@@ -205,7 +265,10 @@ export const useBookingActions = ({
 	}, [bookingData]);
 
 	const saveOrderOrBooking = async () => {
-		if (compareOrderChanges(prevBookingData, bookingData)) {
+		if (
+			compareOrderChanges(prevBookingData, bookingData) &&
+			resourcesCompare
+		) {
 			return await fastSaveOrder();
 		} else {
 			return await book();
@@ -217,8 +280,10 @@ export const useBookingActions = ({
 		book,
 		saveOrderOrBook,
 		addToWaitingList,
+		removeFromWaitingList,
 		saveOrderOrBooking,
 		setToastAwaitId,
 		toastAwaitId,
+		prevBookingData,
 	};
 };

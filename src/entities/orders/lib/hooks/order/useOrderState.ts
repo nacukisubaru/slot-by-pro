@@ -9,7 +9,7 @@ const defaultOrderStateValues = {
 	isWaitingList: false,
 };
 
-export const useOrderState = (order?: Order) => {
+export const useOrderState = (order?: Order | null) => {
 	if (!order) {
 		return defaultOrderStateValues;
 	}
