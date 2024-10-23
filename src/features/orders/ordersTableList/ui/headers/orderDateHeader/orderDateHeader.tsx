@@ -1,8 +1,11 @@
 import { FC, useEffect, useRef } from 'react';
 import { Typography } from 'shared/ui/typography';
-import { MarginBottom, CardContent } from './styles';
+import { MarginBottom, CardContent, HiddenContainer, Wrapper } from './styles';
 
-export const OrderDateHeader: FC<{ date: string }> = ({ date }) => {
+export const OrderDateHeader: FC<{ date: string; withShadow?: boolean }> = ({
+	date,
+	withShadow,
+}) => {
 	const ref = useRef();
 
 	const observer = new IntersectionObserver(
@@ -12,24 +15,32 @@ export const OrderDateHeader: FC<{ date: string }> = ({ date }) => {
 	);
 
 	useEffect(() => {
-		if (ref.current) {
+		if (ref.current && withShadow) {
 			observer.observe(ref.current);
 		}
 		//eslint-disable-next-line
 	}, [ref.current]);
 
+	useEffect(() => {
+		return () => observer.disconnect();
+		//eslint-disable-next-line
+	}, []);
+
 	return (
-		<MarginBottom ref={ref as any}>
-			<CardContent>
-				<Typography
-					colorVariant="main"
-					isBold={true}
-					id={`date-header-${date}`}
-					mode="large"
-				>
-					{date}
-				</Typography>
-			</CardContent>
-		</MarginBottom>
+		<Wrapper ref={ref as any}>
+			{withShadow && <HiddenContainer />}
+			<MarginBottom>
+				<CardContent>
+					<Typography
+						colorVariant="main"
+						isBold={true}
+						id={`date-header-${date}`}
+						mode="large"
+					>
+						{date}
+					</Typography>
+				</CardContent>
+			</MarginBottom>
+		</Wrapper>
 	);
 };

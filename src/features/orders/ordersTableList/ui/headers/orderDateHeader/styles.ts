@@ -1,18 +1,32 @@
-import { MAIN_COLOR } from 'shared/consts';
+import { MAIN_BG_COLOR, MAIN_COLOR } from 'shared/consts';
 import styled from 'styled-components';
 
 export const MarginBottom = styled.div`
 	margin-bottom: 16px;
 
-	position: sticky;
-	top: -1px;
 	background-color: white;
 	z-index: 1;
 	border-radius: 12px;
+`;
+
+export const Wrapper = styled.div`
+	position: sticky;
+	top: -5px;
+	border-radius: 12px;
+	overflow-anchor: none;
+
 	&.is-pinned {
 		box-shadow: 0px 10px 20px ${MAIN_COLOR};
 		transition-duration: 0.7s;
 	}
+`;
+
+export const HiddenContainer = styled.div`
+	background: ${MAIN_BG_COLOR};
+	display: flex;
+	width: 100%;
+	height: 20px;
+	margin-bottom: -16px;
 `;
 
 export const CardContent = styled.div`

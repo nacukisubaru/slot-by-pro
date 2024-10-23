@@ -28,7 +28,9 @@ export const OrdersTableList = () => {
 		if (ordersGroups.length) {
 			const rowsArray = ordersGroups.map(orderGroup => {
 				return {
-					header: <OrderDateHeader date={orderGroup.date} />,
+					header: (
+						<OrderDateHeader date={orderGroup.date} withShadow />
+					),
 					rows: orderGroup.orders.map(order => {
 						return {
 							header: <OrderTimeHeader time={order.time} />,
