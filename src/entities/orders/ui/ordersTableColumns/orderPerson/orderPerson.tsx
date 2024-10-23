@@ -18,7 +18,7 @@ export const OrderPerson: FC<OrderPersonProps> = ({
 	width = '',
 }) => {
 	return (
-		<Flex $direction="column" $cursor="pointer">
+		<Flex $direction="column" $cursor="pointer" $height="100%">
 			<Truncate>
 				<NameContainer $width={width}>
 					<Typography
@@ -31,8 +31,10 @@ export const OrderPerson: FC<OrderPersonProps> = ({
 					{person.phone && (
 						<Typography
 							truncate={true}
-							isBold={textBold}
+							isBold
 							pointer={true}
+							colorVariant="main"
+							style={{ marginTop: '4px' }}
 						>
 							{formatPhoneNumber(person.phone)}
 						</Typography>

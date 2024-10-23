@@ -31,9 +31,9 @@ export const FilterIconButton: FC<FilterIconButtonProps> = ({
 				iconSrc={filterIcon}
 				styles={{
 					background: 'white',
-					height: '30px',
-					width: '30px',
-					iconHeight: '17px',
+					height: '32px',
+					width: '32px',
+					iconHeight: '16px',
 				}}
 				onClick={onClick}
 			/>

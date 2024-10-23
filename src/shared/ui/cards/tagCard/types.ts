@@ -10,6 +10,7 @@ export interface TagCardProps {
 	typographyProps?: ITypography;
 	outputCloseButtonVariant?: 'default' | 'white';
 	variant?: TVariant;
+	padding?: string;
 }
 
 export interface TagContainerProps {

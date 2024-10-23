@@ -16,7 +16,7 @@ export const Container = styled.div`
 		grid-template-columns: minmax(50px, auto) minmax(50px, 340px);
 	}
 
-	column-gap: 21px;
+	column-gap: 8px;
 `;
 
 export const MarginLeft = styled.div<{ $left?: boolean }>`

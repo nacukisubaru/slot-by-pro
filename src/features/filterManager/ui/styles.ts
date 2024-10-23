@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const CardContent = styled.div`
-	padding: 10px 8px;
+	padding: 4px;
 `;
 
 export const FilterPanel = styled.div`

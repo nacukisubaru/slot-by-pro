@@ -13,6 +13,7 @@ export const TagCard: FC<TagCardProps> = ({
 	onClick,
 	typographyProps,
 	variant,
+	padding,
 }) => {
 	return (
 		<BasicCard
@@ -21,8 +22,8 @@ export const TagCard: FC<TagCardProps> = ({
 			variant={variant}
 			isRoundedCorners={true}
 		>
-			<TagContainer $variant={variant}>
-				<Typography {...typographyProps} colorVariant={'inherit'}>
+			<TagContainer $variant={variant} style={{ padding }}>
+				<Typography colorVariant={'inherit'} {...typographyProps}>
 					{name}
 				</Typography>
 				{outputCloseButton && (

@@ -28,6 +28,10 @@ export const FilterTags: FC<FilterTagsProps> = ({ names }) => {
 				outputCloseButtonVariant={'white'}
 				variant={'main'}
 				onClick={resetFilter(filter.id)}
+				padding="4px"
+				typographyProps={{
+					mode: 'small',
+				}}
 			/>
 		);
 	});

@@ -65,7 +65,7 @@ export const Footer: FC<FooterProps> = ({
 			!compareOrderChanges(prevBookingData, bookingData)) ||
 		!isArrayEquals(
 			selectedResources.map(table => table.id),
-			orderDetail?.appointment.resources.map(table => table.id) || [],
+			orderDetail?.appointment?.resources.map(table => table.id) || [],
 		);
 
 	const buttonDisabled = useMemo(() => {

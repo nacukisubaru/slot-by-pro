@@ -67,11 +67,7 @@ export const Tags: FC<TagsProps> = ({
 						}
 						outputCloseButton={false}
 						typographyProps={{
-							colorVariant:
-								index === 3 &&
-								selectedEntityId !== currentEntityId
-									? 'main'
-									: 'default',
+							colorVariant: index === 3 ? 'main' : 'default',
 							isBold: index === 3,
 							pointer: true,
 						}}

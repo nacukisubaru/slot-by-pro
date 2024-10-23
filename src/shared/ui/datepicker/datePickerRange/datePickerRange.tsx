@@ -1,11 +1,12 @@
 import { FC, useEffect } from 'react';
 import { useDatePicker } from 'shared/lib/datepicker';
-import { InputText } from 'shared/ui/Inputs/Input';
-import { Container, InputWrapper, MaginLeft } from './styles';
+import { Container, DateContainer, Image, MaginLeft } from './styles';
 import { CalendarDatePicker } from '../calendarDatePicker/calendarDatePicker/calendarDatePicker';
 import { DatePickerRangeProps } from 'shared/types';
 import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
 import { Flex } from 'shared/ui/flex';
+import calendarIcon from 'assets/icons/calendar-icon.svg';
+import { Typography } from 'shared/ui/typography';
 
 export const DatePickerRange: FC<DatePickerRangeProps> = ({
 	selectRange,
@@ -27,29 +28,46 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 		if (defaultRange) {
 			setDaysRangeInput(defaultRange);
 		}
-	}, [defaultRange,setDaysRangeInput]);
+	}, [defaultRange, setDaysRangeInput]);
 
 	return (
 		<Container>
-			<Flex $gap="12px" $wrap="wrap">
-				<InputWrapper onClick={openCalendar}>
-					<InputText
+			<Flex $gap="3px" onClick={openCalendar} $alignItems="center">
+				<DateContainer>
+					<Flex
+						$gap="4px"
+						$height="100%"
+						$cursor="pointer"
 						role="date-input"
 						className="date-picker"
-						value={`${formatWithLocale(
-							daysRangeInput?.from,
-							'dd MMMM yyyy HH:mm',
-						)} - ${formatWithLocale(
-							daysRangeInput?.to,
-							'dd MMMM yyyy HH:mm',
-						)}	`}
-						$height="28px"
-						$padding="0 0 0 31px"
-						$fontSize="15px"
-						$cursorPointer={true}
-						readOnly
-					/>
-				</InputWrapper>
+					>
+						<Image role="image" src={calendarIcon} />
+						<Typography pointer>
+							{formatWithLocale(
+								daysRangeInput?.from,
+								'dd MMMM yyyy HH:mm',
+							)}
+						</Typography>
+					</Flex>
+				</DateContainer>
+				<span>&ndash;</span>
+				<DateContainer>
+					<Flex
+						$gap="4px"
+						$height="100%"
+						$cursor="pointer"
+						role="date-input"
+						className="date-picker"
+					>
+						<Image role="image" src={calendarIcon} />
+						<Typography pointer>
+							{formatWithLocale(
+								daysRangeInput?.to,
+								'dd MMMM yyyy HH:mm',
+							)}
+						</Typography>
+					</Flex>
+				</DateContainer>
 			</Flex>
 			<MaginLeft>
 				<CalendarDatePicker

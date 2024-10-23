@@ -15,7 +15,7 @@ export const GridContainer = styled.div`
 	}
 
 	@media (min-width: 1024px) {
-		grid-template-columns: minmax(50px, auto) minmax(50px, 385px);
+		grid-template-columns: minmax(50px, auto) minmax(50px, 435px);
 	}
 `;
 
