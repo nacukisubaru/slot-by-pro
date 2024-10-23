@@ -10,8 +10,6 @@ export const MarginBottom = styled.div`
 	z-index: 1;
 	border-radius: 12px;
 	&.is-pinned {
-		border-top-left-radius: 0px;
-		border-top-right-radius: 0px;
 		box-shadow: 0px 10px 20px ${MAIN_COLOR};
 		transition-duration: 0.7s;
 	}
