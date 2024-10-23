@@ -1,4 +1,5 @@
 import { Order } from 'entities/orders';
+import { TUpdateOrderType } from 'entities/person';
 import { Filters } from 'shared/lib/pagination';
 
 export interface OrderDetailProps {
@@ -13,7 +14,7 @@ export interface OrderDetailProps {
 	orderIsVisit?: boolean;
 	infoTitle?: string;
 	softDesign?: boolean;
-	updateOrderInPersonModal?: boolean;
+	updateOrderInPersonModal?: TUpdateOrderType;
 }
 
 export interface OrderDetailButtonsProps {

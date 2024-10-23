@@ -5,7 +5,6 @@ import {
 	OrderPerson,
 	OrderTime,
 	OrderVisitDate,
-	selectLoaderWaitingOrders,
 	selectWaitingOrders,
 } from 'entities/orders';
 import { Tags } from 'entities/tags';
@@ -15,9 +14,7 @@ import { GridRows } from 'shared/ui/gridTable';
 
 export const OrderWaitingList = () => {
 	const [rows, setRows] = useState<GridRows[]>([]);
-
 	const orders = useAppSelector(selectWaitingOrders);
-	const loader = useAppSelector(selectLoaderWaitingOrders);
 
 	useEffect(() => {
 		if (orders.length) {
@@ -28,7 +25,10 @@ export const OrderWaitingList = () => {
 						<OrderPerson person={order.person} />,
 						<OrderTime order={order} />,
 						<OrderParticipants order={order} />,
-						<OrderVisitDate order={order} includeCalendarIcon={true} />,
+						<OrderVisitDate
+							order={order}
+							includeCalendarIcon={true}
+						/>,
 						<Tags
 							tags={order.tags}
 							tagsFor={'order'}
@@ -53,7 +53,6 @@ export const OrderWaitingList = () => {
 				moreSpaceForLastColumn: false,
 				columnSize: 8,
 			}}
-			isLoading={loader}
 			error={null}
 		/>
 	);

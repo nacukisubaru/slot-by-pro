@@ -6,7 +6,6 @@ import {
 	selectPersonsError,
 } from 'entities/person';
 import { getPerson } from 'entities/person';
-import { selectPersonListLoader } from 'entities/person';
 import { Tags } from 'entities/tags';
 import { useEffect, useState } from 'react';
 import { useModal } from 'shared/lib/modal';
@@ -19,11 +18,11 @@ export const PersonTableList = () => {
 	const [currentRowId, setCurrentRowId] = useState<number | undefined>(
 		undefined,
 	);
-	const { isLoading } = usePaginationFilter() as PaginationHook;
+	const { isLoading, isLoadingMore, loadMore } =
+		usePaginationFilter() as PaginationHook;
 	const { openModal } = useModal();
 
 	const persons = useAppSelector(selectPersons);
-	const loader = useAppSelector(selectPersonListLoader);
 	const error = useAppSelector(selectPersonsError);
 	const dispatch = useAppDispatch();
 
@@ -74,11 +73,12 @@ export const PersonTableList = () => {
 				{ index: 2, size: 5 },
 				{ index: 3, size: 16 },
 			]}
-			isLoading={loader}
+			isLoading={isLoading && !isLoadingMore}
 			error={error}
-			isLoadingBottom={isLoading}
+			isLoadingBottom={isLoadingMore}
 			onClickOnCard={selectPerson}
 			selectedRowId={currentRowId}
+			onScrollEnd={loadMore}
 		/>
 	);
 };

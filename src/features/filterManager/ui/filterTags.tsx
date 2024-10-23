@@ -8,7 +8,7 @@ interface FilterTagsProps {
 }
 
 export const FilterTags: FC<FilterTagsProps> = ({ names }) => {
-	const filters = usePaginationFilter()?.filters as Filters;
+	const filters = usePaginationFilter()?.displayFilters as Filters;
 	const { resetFilters, processFilters } =
 		usePaginationFilter() as PaginationHook;
 

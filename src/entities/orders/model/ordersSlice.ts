@@ -10,7 +10,13 @@ import {
 	getOrderVisit,
 	getOrdersByTable,
 } from './ordersThunk';
-import { Order, OrderBookingData, OrdersResponce, OrdersState } from './types';
+import {
+	Order,
+	OrderBookingData,
+	OrdersResponce,
+	OrdersState,
+	TFieldsForUpdateOrder,
+} from './types';
 import { groupOrdersByDate, groupOrdersByDay } from 'entities/orders';
 import { CustomError } from 'shared/api';
 import { PersonFields } from 'entities/person';
@@ -223,7 +229,7 @@ export const ordersSlice = createSlice({
 			state,
 			action: PayloadAction<{
 				id: number;
-				updates: OrderBookingData;
+				updates: TFieldsForUpdateOrder;
 			}>,
 		) => {
 			const { id, updates } = action.payload;

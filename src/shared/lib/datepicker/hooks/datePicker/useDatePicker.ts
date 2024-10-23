@@ -10,9 +10,15 @@ import { useDebounceCallback } from 'shared/lib/debounce';
 export const useDatePicker = (params?: useDatePickerParams) => {
 	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
 	const [daysRange, setDaysRange] = useState<DateRange>({
-		from: new Date(),
-		to: new Date(),
+		from: undefined,
+		to: undefined,
 	});
+
+	const [daysRangeInput, setDaysRangeInput] = useState<DateRange>({
+		from: undefined,
+		to: undefined,
+	});
+	
 	const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
 	const [time, setTime] = useState('');
 	const [timeRange, setTimeRange] = useState<TimeRange>({
@@ -46,7 +52,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		daysRange: TDaysRange | undefined,
 	) => {
 		if (daysRange?.to) {
-			setOpenCalendar(false);
+		setOpenCalendar(false);
 		}
 
 		selectDaysRange(daysRange);
@@ -85,7 +91,12 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		}
 
 		if (daysRange) {
-			setDaysRange(daysRange);
+			if (daysRange.from && daysRange.to) {
+				setDaysRange({from: undefined, to: undefined});
+			} else {
+				setDaysRange(daysRange);
+			}
+			setDaysRangeInput(daysRange);
 			params?.selectRange?.(daysRange);
 		}
 	};
@@ -165,7 +176,9 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		selectDaysRangeAndCloseCalendar,
 		modifyTimeInDaysRange,
 		modifyTimeInDate,
+		setDaysRangeInput,
 		daysRange,
+		daysRangeInput,
 		isOpenCalendar,
 		selectedDate,
 		timeRange,
