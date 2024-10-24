@@ -5,12 +5,16 @@ import { TopButtonsContainerVariants } from 'widgets/orderDetail/ui/types';
 
 interface UseOrderDetailHeaderParams {
 	variant: TopButtonsContainerVariants;
+	hasEdit: boolean;
 }
 
 export const useOrderDetailHeader = (
 	order: Order,
 ): UseOrderDetailHeaderParams => {
-	const { isVisitEnd, isVisitProgress, isVisitDelay } = useOrderState(order);
+	const { isVisitEnd, isVisitProgress, isVisitDelay, isCanceled } =
+		useOrderState(order);
+
+	const hasEdit = !order.appointment?.dt_visit_end && !isCanceled;
 
 	const variant = useMemo(() => {
 		if (isVisitEnd) {
@@ -30,5 +34,6 @@ export const useOrderDetailHeader = (
 
 	return {
 		variant,
+		hasEdit,
 	};
 };

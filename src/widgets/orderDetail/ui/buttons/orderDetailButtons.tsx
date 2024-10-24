@@ -10,6 +10,10 @@ import { OrderDetailMainButton } from './orderDetailMainButton';
 import { useLocation } from 'react-router-dom';
 import { OrderDetailWaitingConfirm } from './orderDetailWaitingConfirm';
 import { OrderDetailRemoveConfirm } from './orderDetailRemoveConfirm';
+import { ButtonContained } from 'shared/ui/buttons/buttonContained';
+import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
+
+const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonContained);
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
@@ -30,6 +34,11 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 		if (pathname !== '/') {
 			fetchData?.();
 		}
+	};
+
+	const handleSuccess = async () => {
+		close?.();
+		fetchAfterAction();
 	};
 
 	return (
@@ -68,6 +77,16 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 								onSuccessFetchData={fetchAfterAction}
 							/>
 						</ModalProvider>
+					)}
+					{order.status === 'cancelled' && (
+						<ActionButtonTextWithFeedback
+							isFullWidth
+							onClick={dispatchToWaitingList}
+							onSuccess={handleSuccess}
+							successToastLabel="Заявка восстановлена!"
+						>
+							Восстановить заявку
+						</ActionButtonTextWithFeedback>
 					)}
 				</Padding>
 			)}
