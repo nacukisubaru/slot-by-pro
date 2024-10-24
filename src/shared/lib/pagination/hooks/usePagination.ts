@@ -18,20 +18,23 @@ export function usePagination(
 	const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
 	const [error, setError] = useState<Error | null>(null);
 
-	const setCurrentFilters = useCallback((filtersParam?: Filters) => {
-		let currentFilters = filters;
-		if (filtersParam) {
-			currentFilters = filtersParam;
-			setFilters(prevFilters => ({
-				...prevFilters,
-				...currentFilters,
-			}));
-		}
+	const setCurrentFilters = useCallback(
+		(filtersParam?: Filters) => {
+			let currentFilters = filters;
+			if (filtersParam) {
+				currentFilters = filtersParam;
+				setFilters(prevFilters => ({
+					...prevFilters,
+					...currentFilters,
+				}));
+			}
 
-		return currentFilters;
-	}, [filters]);
+			return currentFilters;
+		},
+		[filters],
+	);
 
-	const setNextPageInFilters = (nextPage: number | false | undefined)  => {
+	const setNextPageInFilters = (nextPage: number | false | undefined) => {
 		if (nextPage) {
 			setFilters(prevFilters => ({
 				...prevFilters,
@@ -41,7 +44,7 @@ export function usePagination(
 		} else {
 			setNextPage(0);
 		}
-	}
+	};
 
 	const fetchDataWithDispatch = useCallback(
 		async (filtersParam?: Filters) => {

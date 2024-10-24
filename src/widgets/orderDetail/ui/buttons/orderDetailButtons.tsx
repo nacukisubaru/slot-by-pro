@@ -40,8 +40,8 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 					<ButtonContainer>
 						<OrderDetailMainButton {...props} />
 					</ButtonContainer>
-					<OrderRestoreButtons 
-						orderId={order.id} 
+					<OrderRestoreButtons
+						orderId={order.id}
 						status={order.status}
 						dateEnd={order.dt_end}
 					/>

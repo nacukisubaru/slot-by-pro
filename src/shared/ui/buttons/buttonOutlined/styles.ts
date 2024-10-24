@@ -27,7 +27,6 @@ export const Button = styled.button<Button>`
 
 	transition: background-color 0.3s ease, border-color 0.3s ease;
 
-
 	${props =>
 		props.$disabled &&
 		css`
@@ -36,17 +35,14 @@ export const Button = styled.button<Button>`
 			pointer-events: none;
 		`};
 
-
-		${props =>
+	${props =>
 		!props.$disabled &&
 		css`
 			&:hover {
-		background-color: rgba(87, 124, 240, 0.1);
-		border-color: ${MAIN_COLOR};
-	}
+				background-color: rgba(87, 124, 240, 0.1);
+				border-color: ${MAIN_COLOR};
+			}
 		`};
-
-	
 
 	${props =>
 		props.$hide &&

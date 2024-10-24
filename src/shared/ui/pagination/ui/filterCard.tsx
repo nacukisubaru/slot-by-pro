@@ -15,8 +15,13 @@ interface OrderFilterCardProps {
 	defaultFilters?: { [key: string]: any };
 }
 
-export const FilterCard: FC<OrderFilterCardProps> = ({ children, defaultFilters, reset }) => {
-	const { fetchDataWithDispatch, filters, resetFilters } = usePaginationFilter() as PaginationHook;
+export const FilterCard: FC<OrderFilterCardProps> = ({
+	children,
+	defaultFilters,
+	reset,
+}) => {
+	const { fetchDataWithDispatch, filters, resetFilters } =
+		usePaginationFilter() as PaginationHook;
 	const { closeModal } = useModal();
 
 	const getByFilter = () => {
@@ -29,7 +34,7 @@ export const FilterCard: FC<OrderFilterCardProps> = ({ children, defaultFilters,
 		closeModal();
 
 		let newFilters: Filter = {};
-		
+
 		if (filters.dt_start__gte) {
 			newFilters.dt_start__gte = filters.dt_start__gte;
 		}
@@ -39,7 +44,7 @@ export const FilterCard: FC<OrderFilterCardProps> = ({ children, defaultFilters,
 		}
 
 		if (defaultFilters) {
-			newFilters = {...newFilters, ...defaultFilters};
+			newFilters = { ...newFilters, ...defaultFilters };
 		}
 
 		resetFilters({ newFilters });

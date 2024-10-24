@@ -82,7 +82,7 @@ export const useBookingEvents = ({
 			selectedTab = 'Зал';
 		}
 
-		dispatch(setSelectedGuestsTab({selectedTab}));
+		dispatch(setSelectedGuestsTab({ selectedTab }));
 		switchTimelineAfterBooking();
 		successClose(true);
 	}, [
