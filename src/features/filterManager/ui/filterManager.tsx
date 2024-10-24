@@ -114,7 +114,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
 		}
 
 		if (defaultFilters) {
-			newFilters = {...newFilters, ...defaultFilters};
+			newFilters = { ...newFilters, ...defaultFilters };
 		}
 
 		resetFilters({ newFilters, withRequest: true });
@@ -131,7 +131,24 @@ export const FilterManager: FC<FilterManagerProps> = ({
 		}
 
 		if (defaultFilters) {
-			excludeFiltersCount += Object.keys(defaultFilters).length
+			const defaultFiltersKeys = Object.keys(defaultFilters);
+			Object.entries(filter).map(([filterKey, filterValue]) => {
+				if (defaultFiltersKeys.includes(filterKey)) {
+					if (Array.isArray(filterValue) && Array.isArray(defaultFilters[filterKey])) {
+						const filtersExistInDefault = filterValue.map(filterItem => {
+							if (defaultFilters[filterKey].includes(filterItem)) {
+								return true;
+							}
+						});
+
+						if (filtersExistInDefault.length === defaultFilters[filterKey].length) {
+							excludeFiltersCount += 1;
+						}
+					} else if (defaultFilters[filterKey] === filterValue) {
+						excludeFiltersCount += 1;
+					}
+				}
+			});
 		}
 
 		return Object.keys(filter).length - excludeFiltersCount > 0;
