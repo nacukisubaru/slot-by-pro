@@ -174,6 +174,7 @@ export const toCancelBooking = createAsyncThunk<
 	return await thunkAxiosRequest({
 		method: 'post',
 		path: `/api/v1/orders/${params.id}/status/cancel`,
+		params: {status: 'cancelled'},
 		rejectWithValue,
 	});
 });
@@ -315,8 +316,8 @@ export const restoreOrderToVisit = createAsyncThunk<
 	'restoreOrderToVisit',
 	async (params, { rejectWithValue }) => {
 		return await thunkAxiosRequest({
-			path: `/api/v1/orders/${params.id}/restore_to_visit`,
-			params,
+			path: `/api/v1/orders/${params.id}/status/restore_to_visit`,
+			method: 'post',
 			rejectWithValue,
 		});
 	}
@@ -330,7 +331,8 @@ export const restoreOrderToAppointment = createAsyncThunk<
 	'restoreOrderToAppoinment',
 	async (params, { rejectWithValue }) => {
 		return await thunkAxiosRequest({
-			path: `/api/v1/orders/${params.id}/restore_to_appointment`,
+			path: `/api/v1/orders/${params.id}/status/restore_to_appointment`,
+			method: 'post',
 			rejectWithValue,
 		});
 	}
@@ -344,7 +346,8 @@ export const markOrderVisitAsMissed = createAsyncThunk<
 	'markOrderVisitAsMissed',
 	async (params, { rejectWithValue }) => {
 		return await thunkAxiosRequest({
-			path: `/api/v1/orders/${params.id}/mark_visit_as_missed`,
+			path: `/api/v1/orders/${params.id}/status/mark_visit_as_missed`,
+			method: 'post',
 			rejectWithValue,
 		});
 	}
