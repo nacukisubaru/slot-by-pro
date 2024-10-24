@@ -10,4 +10,5 @@ export const TimeWrapper = styled.div`
 	padding: 2px 4px;
 	border-radius: 8px;
 	height: 24px;
+	width: fit-content;
 `;

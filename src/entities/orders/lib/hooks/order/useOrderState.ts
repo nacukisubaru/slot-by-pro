@@ -7,6 +7,7 @@ const defaultOrderStateValues = {
 	isVisitEnd: false,
 	isOrderExists: false,
 	isWaitingList: false,
+	isCanceled: false,
 };
 
 export const useOrderState = (order?: Order | null) => {
@@ -21,6 +22,7 @@ export const useOrderState = (order?: Order | null) => {
 	let isVisitProgress = false;
 	let isOrderExists = false;
 	let isWaitingList = false;
+	const isCanceled = order.status === 'cancelled';
 
 	if (
 		(isVisitStart && !order.state && !isVisitEnd) ||
@@ -51,5 +53,6 @@ export const useOrderState = (order?: Order | null) => {
 		isVisitEnd,
 		isOrderExists,
 		isWaitingList,
+		isCanceled,
 	};
 };
