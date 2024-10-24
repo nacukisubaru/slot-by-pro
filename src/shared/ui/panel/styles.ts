@@ -35,6 +35,7 @@ export const PanelStyles = styled.div<PanelStylesProps>`
 		props.$includePadding &&
 		css`
 			padding: 12px;
+			padding-right: 0px;
 			padding-top: 16px;
 		`}
 
