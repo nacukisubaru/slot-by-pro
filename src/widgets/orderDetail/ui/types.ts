@@ -23,11 +23,7 @@ export interface OrderDetailButtonsProps {
 	fetchData?: (filtersParam?: Filters) => void;
 }
 
-export type TopButtonsContainerVariants =
-	| 'danger'
-	| 'warning'
-	| 'default'
-	| 'danger-default';
+export type TopButtonsContainerVariants = 'danger' | 'warning' | 'default';
 
 export interface TopButtonsContainerProps {
 	$colorVariant?: TopButtonsContainerVariants;
