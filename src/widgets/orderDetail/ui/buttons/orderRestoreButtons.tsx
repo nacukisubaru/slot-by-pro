@@ -1,7 +1,8 @@
-import { Status, useOrderInfo } from "entities/orders";
+import { getOrdersByVisit, Status, toWaitingList, useOrderInfo } from "entities/orders";
 import { restoreOrderToAppointment, restoreOrderToVisit } from "entities/orders";
 import { FC } from "react";
 import { Fragment } from "react/jsx-runtime";
+import { usePaginationFilter } from "shared/lib/pagination";
 import { useAppDispatch } from "shared/lib/store";
 import { withAsyncActionFeedback } from "shared/ui/asyncAction";
 import { ButtonContained } from "shared/ui/buttons/buttonContained";
@@ -18,6 +19,7 @@ export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 	status,
 	orderId
 }) => {
+	const filter = usePaginationFilter();
 	const dispatch = useAppDispatch();
 	const restore = async () => {
 		switch (status) {
@@ -25,8 +27,8 @@ export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 				return await dispatch(restoreOrderToAppointment({ id: orderId }));
 			case 'visit_ended':
 				return await dispatch(restoreOrderToVisit({ id: orderId }));
-			case 'canceled':
-				break;
+			case 'cancelled':
+				return await dispatch(toWaitingList({id: orderId}));
 			default:
 				break;
 		}
@@ -34,7 +36,12 @@ export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 
 	const { close } = useOrderInfo();
 
-	const handleSuccess = () => {
+	const handleSuccess = async () => {
+		if (filter) {
+			await filter.fetchDataWithDispatch();
+		} else if (status === "visit_started") {
+			await dispatch(getOrdersByVisit({}));
+		}
 		close();
 	}
 
@@ -51,7 +58,7 @@ export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 			)
 			}
 
-			{status === "canceled" && (
+			{status === "cancelled" && (
 				<ActionButtonContainedWithFeedback
 					isFullWidth={true}
 					onClick={restore}
