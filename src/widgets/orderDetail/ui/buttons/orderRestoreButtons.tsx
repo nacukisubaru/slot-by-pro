@@ -1,5 +1,5 @@
 import { Status, useOrderInfo } from "entities/orders";
-import { restoreOrderToAppointment, restoreOrderToVisit } from "entities/orders/model/ordersThunk";
+import { restoreOrderToAppointment, restoreOrderToVisit } from "entities/orders";
 import { FC } from "react";
 import { Fragment } from "react/jsx-runtime";
 import { useAppDispatch } from "shared/lib/store";

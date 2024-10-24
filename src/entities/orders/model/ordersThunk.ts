@@ -335,3 +335,17 @@ export const restoreOrderToAppointment = createAsyncThunk<
 		});
 	}
 );
+
+export const markOrderVisitAsMissed = createAsyncThunk<
+	OrdersResponce,
+	{ id: number },
+	{ rejectValue: CustomError }
+>(
+	'markOrderVisitAsMissed',
+	async (params, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders/${params.id}/mark_visit_as_missed`,
+			rejectWithValue,
+		});
+	}
+);

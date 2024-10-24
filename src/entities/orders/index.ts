@@ -24,6 +24,9 @@ export {
 	getOrderVisit,
 	createOrder,
 	editOrder,
+	markOrderVisitAsMissed,
+	restoreOrderToAppointment,
+	restoreOrderToVisit,
 } from './model/ordersThunk';
 
 // selectors
