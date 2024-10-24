@@ -22,5 +22,5 @@ export const TablesList = styled.div`
 `;
 
 export const MarginBottom = styled.div`
-	margin-bottom: 16px;
+	margin-bottom: 12px;
 `;
