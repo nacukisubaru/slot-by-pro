@@ -10,3 +10,8 @@ export const selectSettingDefaultPerson = createSelector(
 	selectSettingsBase,
 	(state: SettingsState) => state.settings?.default_person_id,
 );
+
+export const selectRestoreToVisitCountdown = createSelector(
+	selectSettingsBase,
+	(state: SettingsState) => state.settings?.restore_to_visit_countdown,
+);

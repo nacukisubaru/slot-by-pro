@@ -8,6 +8,7 @@ export const ButtonOutlined: FC<ButtonOutlinedProps> = ({
 	color,
 	onClick,
 	hideButton = false,
+	disabled = false,
 }) => {
 	return (
 		<Button
@@ -16,6 +17,7 @@ export const ButtonOutlined: FC<ButtonOutlinedProps> = ({
 			$color={color}
 			$hide={hideButton}
 			onClick={onClick}
+			$disabled={disabled}
 		>
 			{children}
 		</Button>
