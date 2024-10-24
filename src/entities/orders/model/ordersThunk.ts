@@ -306,3 +306,32 @@ export const getOrdersByPerson = createAsyncThunk<
 		getPendingMeta: params => params,
 	},
 );
+
+export const restoreOrderToVisit = createAsyncThunk<
+	OrdersResponce,
+	{ id: number },
+	{ rejectValue: CustomError }
+>(
+	'restoreOrderToVisit',
+	async (params, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders/${params.id}/restore_to_visit`,
+			params,
+			rejectWithValue,
+		});
+	}
+);
+
+export const restoreOrderToAppointment = createAsyncThunk<
+	OrdersResponce,
+	{ id: number },
+	{ rejectValue: CustomError }
+>(
+	'restoreOrderToAppoinment',
+	async (params, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders/${params.id}/restore_to_appointment`,
+			rejectWithValue,
+		});
+	}
+);

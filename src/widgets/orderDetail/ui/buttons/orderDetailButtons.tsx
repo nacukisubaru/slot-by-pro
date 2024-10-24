@@ -10,6 +10,7 @@ import { OrderDetailMainButton } from './orderDetailMainButton';
 import { useLocation } from 'react-router-dom';
 import { OrderDetailWaitingConfirm } from './orderDetailWaitingConfirm';
 import { OrderDetailRemoveConfirm } from './orderDetailRemoveConfirm';
+import { OrderRestoreButtons } from './orderRestoreButtons';
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
@@ -39,6 +40,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 					<ButtonContainer>
 						<OrderDetailMainButton {...props} />
 					</ButtonContainer>
+					<OrderRestoreButtons orderId={order.id} status={order.status} />
 					{order.status === 'appointed' && (
 						<Flex $justify="space-between">
 							<ModalProvider>
