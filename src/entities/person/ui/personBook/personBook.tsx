@@ -18,13 +18,15 @@ import { usePaginationFilter } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
 import { useModal } from 'shared/lib/modal';
 import { setSelectedPerson } from 'entities/person/model/personSlice';
+import { selectBookingApplicationMod } from 'entities/orders';
 
 export const PersonBook = () => {
 	const persons = useAppSelector(selectPersonBookList);
 	const personsMap = useAppSelector(selectPersonsMap);
 	const isLoadingGeneral = useAppSelector(selectPersonListLoader);
 	const error = useAppSelector(selectPersonsError);
-	const { isOpenPersonBook } = usePerson();
+	const { isOpenPersonBook, setOpenPersonBook } = usePerson();
+	const bookingApplicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const { loadMore, isLoading } = usePaginationFilter() as PaginationHook;
 
@@ -34,6 +36,12 @@ export const PersonBook = () => {
 		'Номер телефона',
 		'Комментарий',
 	]);
+
+	useEffect(() => {
+		if (bookingApplicationMod) {
+			setOpenPersonBook(true);
+		}
+	}, [bookingApplicationMod]);
 
 	useEffect(() => {
 		if (persons.length) {
@@ -59,6 +67,7 @@ export const PersonBook = () => {
 			setRows([]);
 		}
 	}, [persons]);
+
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
 	const selectPerson = (personId: number) => {

@@ -80,9 +80,9 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	const editBooking = async() => {
 		if (order) {
 			if (!order.appointment && order.status !== 'waiting_list') {
-				await setBookingApplicationMod({isWork: true});
+				await dispatch(setBookingApplicationMod({isWork: true}));
 			} else {
-				await setBookingApplicationMod({isWork: false});
+				await dispatch(setBookingApplicationMod({isWork: false}));
 			}
 			
 			openModal();

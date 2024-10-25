@@ -5,6 +5,7 @@ import { TypographyContainer } from './styles';
 import { FC } from 'react';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { useModal } from 'shared/lib/modal';
+import { useAppDispatch } from 'shared/lib/store';
 
 interface OrderPlaceHolderProps {
 	placeholder: string;
@@ -17,9 +18,10 @@ export const OrderPlaceHolder: FC<OrderPlaceHolderProps> = ({
 }) => {
 	const { isOpen } = useOrderInfo();
 	const {openModal} = useModal();
+	const dispatch = useAppDispatch();
 
 	const startNewApplication = async () => {
-		await setBookingApplicationMod({isWork: true});
+		await dispatch(setBookingApplicationMod({isWork: true}));
 		openModal();
 	}
 
