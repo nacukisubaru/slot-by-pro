@@ -174,6 +174,7 @@ export const toCancelBooking = createAsyncThunk<
 	return await thunkAxiosRequest({
 		method: 'post',
 		path: `/api/v1/orders/${params.id}/status/cancel`,
+		params: { status: 'cancelled' },
 		rejectWithValue,
 	});
 });
@@ -306,3 +307,39 @@ export const getOrdersByPerson = createAsyncThunk<
 		getPendingMeta: params => params,
 	},
 );
+
+export const restoreOrderToVisit = createAsyncThunk<
+	OrdersResponce,
+	{ id: number },
+	{ rejectValue: CustomError }
+>('restoreOrderToVisit', async (params, { rejectWithValue }) => {
+	return await thunkAxiosRequest({
+		path: `/api/v1/orders/${params.id}/status/restore_to_visit`,
+		method: 'post',
+		rejectWithValue,
+	});
+});
+
+export const restoreOrderToAppointment = createAsyncThunk<
+	OrdersResponce,
+	{ id: number },
+	{ rejectValue: CustomError }
+>('restoreOrderToAppoinment', async (params, { rejectWithValue }) => {
+	return await thunkAxiosRequest({
+		path: `/api/v1/orders/${params.id}/status/restore_to_appointment`,
+		method: 'post',
+		rejectWithValue,
+	});
+});
+
+export const markOrderVisitAsMissed = createAsyncThunk<
+	OrdersResponce,
+	{ id: number },
+	{ rejectValue: CustomError }
+>('markOrderVisitAsMissed', async (params, { rejectWithValue }) => {
+	return await thunkAxiosRequest({
+		path: `/api/v1/orders/${params.id}/status/mark_visit_as_missed`,
+		method: 'post',
+		rejectWithValue,
+	});
+});

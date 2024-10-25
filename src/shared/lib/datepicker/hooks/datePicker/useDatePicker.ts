@@ -18,7 +18,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		from: undefined,
 		to: undefined,
 	});
-	
+
 	const [isOpenCalendar, setOpenCalendar] = useState<boolean>(false);
 	const [time, setTime] = useState('');
 	const [timeRange, setTimeRange] = useState<TimeRange>({
@@ -52,7 +52,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 		daysRange: TDaysRange | undefined,
 	) => {
 		if (daysRange?.to) {
-		setOpenCalendar(false);
+			setOpenCalendar(false);
 		}
 
 		selectDaysRange(daysRange);
@@ -92,7 +92,7 @@ export const useDatePicker = (params?: useDatePickerParams) => {
 
 		if (daysRange) {
 			if (daysRange.from && daysRange.to) {
-				setDaysRange({from: undefined, to: undefined});
+				setDaysRange({ from: undefined, to: undefined });
 			} else {
 				setDaysRange(daysRange);
 			}

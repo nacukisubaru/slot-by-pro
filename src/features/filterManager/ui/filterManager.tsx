@@ -114,28 +114,67 @@ export const FilterManager: FC<FilterManagerProps> = ({
 		}
 
 		if (defaultFilters) {
-			newFilters = {...newFilters, ...defaultFilters};
+			newFilters = { ...newFilters, ...defaultFilters };
 		}
 
 		resetFilters({ newFilters, withRequest: true });
 	};
 
-	const calcBooleanVisibleReset = useCallback((filter: Filter) => {
-		let excludeFiltersCount = dateFilter ? 3 : 1;
-		if (filter.search && filter.search !== '') {
+	const calcExcludeFiltersCount = useCallback((
+		defaultFilter: Filter,
+		filter: Filter,
+		excludeFiltersCount: number,
+	) => {
+		if (Array.isArray(filter) && Array.isArray(defaultFilter)) {
+			let filtersExistInDefaultCounter = 0;
+			filter.map(filterItem => {
+				if (defaultFilter.includes(filterItem)) {
+					filtersExistInDefaultCounter++;
+				}
+			});
+
+			if (
+				filtersExistInDefaultCounter === defaultFilter.length &&
+				filter.length === defaultFilter.length
+			) {
+				excludeFiltersCount += 1;
+			}
+		} else if (defaultFilter === filter) {
 			excludeFiltersCount += 1;
 		}
 
-		if (filter.search === '') {
-			delete filter.search;
-		}
+		return excludeFiltersCount;
+	}, []);
 
-		if (defaultFilters) {
-			excludeFiltersCount += Object.keys(defaultFilters).length
-		}
+	const calcBooleanVisibleReset = useCallback(
+		(filter: Filter) => {
+			let excludeFiltersCount = dateFilter ? 3 : 1;
+			if (filter.search && filter.search !== '') {
+				excludeFiltersCount += 1;
+			}
 
-		return Object.keys(filter).length - excludeFiltersCount > 0;
-	}, [dateFilter]);
+			if (filter.search === '') {
+				delete filter.search;
+			}
+
+			if (defaultFilters) {
+				const defaultFiltersKeys = Object.keys(defaultFilters);
+				Object.entries(filter).map(([filterKey, filterValue]) => {
+					if (defaultFiltersKeys.includes(filterKey)) {
+						const defaultFilter = defaultFilters[filterKey];
+						excludeFiltersCount = calcExcludeFiltersCount(
+							defaultFilter,
+							filterValue,
+							excludeFiltersCount,
+						);
+					}
+				});
+			}
+
+			return Object.keys(filter).length - excludeFiltersCount > 0;
+		},
+		[dateFilter, defaultFilters, calcExcludeFiltersCount],
+	);
 
 	useEffect(() => {
 		setVisibleResetBtn(calcBooleanVisibleReset(filter));

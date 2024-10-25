@@ -33,7 +33,9 @@ export const Guests = () => {
 	const dispatch = useAppDispatch();
 	const { toggleOpen, setSelectedId, isOpen, close } = useOrderInfo();
 	const [isGuestsInit, setGuestsInit] = useState(false);
-	const [intervalDelayedId, setIntervalDelayedId] = useState<NodeJS.Timeout | undefined>();
+	const [intervalDelayedId, setIntervalDelayedId] = useState<
+		NodeJS.Timeout | undefined
+	>();
 
 	const setDelayOnInterval = useCallback(() => {
 		const intervalId = setInterval(() => {
@@ -70,7 +72,9 @@ export const Guests = () => {
 			dispatch(getOrdersDelayed({}));
 			const intervalId = setDelayOnInterval();
 
-			return () => { clearInterval(intervalId) }
+			return () => {
+				clearInterval(intervalId);
+			};
 		}
 		setGuestsInit(true);
 	}, [isGuestsInit, dispatch, setDelayOnInterval]);

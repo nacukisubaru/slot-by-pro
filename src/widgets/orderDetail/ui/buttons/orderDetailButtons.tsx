@@ -10,10 +10,7 @@ import { OrderDetailMainButton } from './orderDetailMainButton';
 import { useLocation } from 'react-router-dom';
 import { OrderDetailWaitingConfirm } from './orderDetailWaitingConfirm';
 import { OrderDetailRemoveConfirm } from './orderDetailRemoveConfirm';
-import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
-
-const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonContained);
+import { OrderRestoreButtons } from './orderRestoreButtons';
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
@@ -36,11 +33,6 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 		}
 	};
 
-	const handleSuccess = async () => {
-		close?.();
-		fetchAfterAction();
-	};
-
 	return (
 		<Fragment>
 			{order && (
@@ -48,6 +40,11 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 					<ButtonContainer>
 						<OrderDetailMainButton {...props} />
 					</ButtonContainer>
+					<OrderRestoreButtons
+						orderId={order.id}
+						status={order.status}
+						dateEnd={order.dt_end}
+					/>
 					{order.status === 'appointed' && (
 						<Flex $justify="space-between">
 							<ModalProvider>
@@ -77,16 +74,6 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 								onSuccessFetchData={fetchAfterAction}
 							/>
 						</ModalProvider>
-					)}
-					{order.status === 'cancelled' && (
-						<ActionButtonTextWithFeedback
-							isFullWidth
-							onClick={dispatchToWaitingList}
-							onSuccess={handleSuccess}
-							successToastLabel="Заявка восстановлена!"
-						>
-							Восстановить заявку
-						</ActionButtonTextWithFeedback>
 					)}
 				</Padding>
 			)}

@@ -8,12 +8,22 @@ import { Confirm } from 'shared/ui/confirm';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { getOrdersByDateTime, Order, useOrderInfo } from 'entities/orders';
+import {
+	getOrdersByDateTime,
+	markOrderVisitAsMissed,
+	Order,
+	useOrderInfo,
+} from 'entities/orders';
 
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { Filters } from 'shared/lib/pagination';
+import { Flex } from 'shared/ui/flex';
+import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 
-const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonContained);
+const ActionButtonContainedWithFeedback =
+	withAsyncActionFeedback(ButtonContained);
+const ActionButtonOutlinedWithFeedback =
+	withAsyncActionFeedback(ButtonOutlined);
 
 interface OrderDetailCancelConfirmProps {
 	cancelBook: () => Promise<PayloadAction<unknown> | void>;
@@ -49,18 +59,32 @@ export const OrderDetailCancelConfirm: FC<OrderDetailCancelConfirmProps> = ({
 		return cancelBook();
 	};
 
+	const orderToVisitMissed = async () => {
+		return await dispatch(markOrderVisitAsMissed({ id: order.id }));
+	};
+
 	return (
 		<>
 			<Confirm
 				title={'Вы действительно хотите отменить бронирование?'}
 				confirmButton={
-					<ActionButtonTextWithFeedback
-						onClick={handleClick}
-						onSuccess={handleSuccess}
-						successToastLabel={`Бронирование для гостя ${order?.person?.name} отменено!`}
-					>
-						Да, отменить
-					</ActionButtonTextWithFeedback>
+					<Flex $direction="column" $gap="15px">
+						<ActionButtonContainedWithFeedback
+							onClick={orderToVisitMissed}
+							onSuccess={handleSuccess}
+							successToastLabel={`Бронирование для гостя ${order?.person?.name} отменено!`}
+						>
+							Да, гость не пришёл
+						</ActionButtonContainedWithFeedback>
+
+						<ActionButtonOutlinedWithFeedback
+							onClick={handleClick}
+							onSuccess={handleSuccess}
+							successToastLabel={`Бронирование для гостя ${order?.person?.name} отменено!`}
+						>
+							Да, удалить бронирование
+						</ActionButtonOutlinedWithFeedback>
+					</Flex>
 				}
 				cancelButtonLabel="Нет, оставить"
 			/>

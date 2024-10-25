@@ -7,4 +7,5 @@ export interface ButtonOutlinedProps {
 	isFullWidth?: boolean;
 	color?: TColorText;
 	hideButton?: boolean;
+	disabled?: boolean;
 }

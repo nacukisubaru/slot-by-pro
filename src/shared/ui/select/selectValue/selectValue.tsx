@@ -21,7 +21,9 @@ interface SelectValueProps {
 
 const CustomOption: any = (props: OptionProps) => {
 	const { innerRef, innerProps, data, selectProps } = props;
-	const style = selectProps?.styles?.option?.({}, props) as CSSProperties | undefined;
+	const style = selectProps?.styles?.option?.({}, props) as
+		| CSSProperties
+		| undefined;
 	const value = (data as Option)?.value;
 	const label = (data as Option)?.label;
 
@@ -53,17 +55,23 @@ export const SelectValue: FC<SelectValueProps> = ({
 	const scrollToValue = () => {
 		const value = selectedOption?.value;
 		if (value) {
-			const valueMarker = document.querySelector(`[data-id="value-marker-${value}"]`);
+			const valueMarker = document.querySelector(
+				`[data-id="value-marker-${value}"]`,
+			);
 			if (valueMarker) {
 				const parentMarker = valueMarker.parentElement;
 				if (parentMarker) {
-					const valueMarkerPos = valueMarker.getBoundingClientRect().top;
-					const parentMarkerPos = parentMarker.getBoundingClientRect().top;
-					parentMarker.scrollTo({ top: valueMarkerPos - parentMarkerPos - 200 });
+					const valueMarkerPos =
+						valueMarker.getBoundingClientRect().top;
+					const parentMarkerPos =
+						parentMarker.getBoundingClientRect().top;
+					parentMarker.scrollTo({
+						top: valueMarkerPos - parentMarkerPos - 200,
+					});
 				}
 			}
 		}
-	}
+	};
 
 	const openMenu = async () => {
 		if (prohibitOpening) {
@@ -117,7 +125,7 @@ export const SelectValue: FC<SelectValueProps> = ({
 						/>
 					</ArrowContainer>
 				),
-				Option: CustomOption
+				Option: CustomOption,
 			}}
 			onMenuOpen={openMenu}
 			onMenuClose={closeMenu}
