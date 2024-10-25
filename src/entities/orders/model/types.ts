@@ -82,8 +82,8 @@ export interface OrdersState {
 	ordersByPerson: Order[];
 	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
-	orderEditData: OrderEditData;
 	bookingThreadMod?: boolean;
+	bookingApplicationMod?: boolean;
 	quantityOrdersByStatus: number;
 	quantityDelayedOrders: number;
 	selectedOrderId: number;
@@ -99,15 +99,11 @@ export interface OrdersState {
 	error: CustomError | null;
 }
 
-export interface OrderEditData {
-	id: number;
+export interface OrderBookingData {
+	id?: number;
 	notes: string;
 	person: OrderBookingPerson;
 	tags: string[];
-}
-
-export interface OrderBookingData extends Omit<OrderEditData, 'id'> {
-	id?: number;
 	dt_start: string;
 	duration: number;
 	participants_count: number;

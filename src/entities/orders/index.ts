@@ -53,7 +53,6 @@ export {
 	selectOrdersByPersonError,
 	selectOrdersByPersonLoader,
 	selectOrderForBooking,
-	selectOrderEditData,
 	selectOrdersByTable,
 	selectLoadedTable,
 	selectBookingThreadMod,
@@ -86,6 +85,7 @@ export {
 	updateOrderGroupItem,
 	updateWaitingOrderItem,
 	updatePersonDataInWaitingOrderItem,
+	setBookingApplicationMod,
 } from './model/ordersSlice';
 
 // ui
@@ -104,6 +104,7 @@ export { OrderStatus } from './ui/ordersTableColumns/orderStatus/orderStatus';
 export { OrderPersonNotes } from './ui/InfoPanel/components/PersonInfo/OrderPersonNotes';
 export { OrderPersonInfoCard } from './ui/InfoPanel/components/PersonInfo/OrderPersonInfoCard';
 export { OrderPersonInfoContent } from './ui/InfoPanel/components/PersonInfo/OrderPersonInfoContent';
+
 // types
 export type {
 	Filter,

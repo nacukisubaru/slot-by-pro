@@ -1,0 +1,27 @@
+import { ActionReducerMapBuilder, PayloadAction } from "@reduxjs/toolkit";
+import { getOrdersByDateTime } from "../ordersThunk";
+import { OrdersResponce, OrdersState } from "../types";
+import { CustomError } from "shared/api";
+
+export const getOrderByDateTimeReducer = (builder: ActionReducerMapBuilder<OrdersState>) => {
+	builder
+		.addCase(getOrdersByDateTime.pending, state => {
+			state.loading = true;
+			state.orders = [];
+			state.loadedTable = null;
+			state.ordersByTable = [];
+		})
+		.addCase(
+			getOrdersByDateTime.fulfilled,
+			(state, action: PayloadAction<OrdersResponce>) => {
+				state.loading = false;
+				state.orders = action.payload.results;
+				state.quantityOrdersByStatus = state.orders.length;
+				state.error = null;
+			},
+		)
+		.addCase(getOrdersByDateTime.rejected, (state, action) => {
+			state.loading = false;
+			state.error = action.payload as CustomError;
+		})
+}
