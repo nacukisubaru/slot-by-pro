@@ -120,6 +120,32 @@ export const FilterManager: FC<FilterManagerProps> = ({
 		resetFilters({ newFilters, withRequest: true });
 	};
 
+	const calcExcludeFiltersCount = useCallback((
+		defaultFilter: Filter,
+		filter: Filter,
+		excludeFiltersCount: number,
+	) => {
+		if (Array.isArray(filter) && Array.isArray(defaultFilter)) {
+			let filtersExistInDefaultCounter = 0;
+			filter.map(filterItem => {
+				if (defaultFilter.includes(filterItem)) {
+					filtersExistInDefaultCounter++;
+				}
+			});
+
+			if (
+				filtersExistInDefaultCounter === defaultFilter.length &&
+				filter.length === defaultFilter.length
+			) {
+				excludeFiltersCount += 1;
+			}
+		} else if (defaultFilter === filter) {
+			excludeFiltersCount += 1;
+		}
+
+		return excludeFiltersCount;
+	}, []);
+
 	const calcBooleanVisibleReset = useCallback(
 		(filter: Filter) => {
 			let excludeFiltersCount = dateFilter ? 3 : 1;
@@ -135,38 +161,19 @@ export const FilterManager: FC<FilterManagerProps> = ({
 				const defaultFiltersKeys = Object.keys(defaultFilters);
 				Object.entries(filter).map(([filterKey, filterValue]) => {
 					if (defaultFiltersKeys.includes(filterKey)) {
-						if (
-							Array.isArray(filterValue) &&
-							Array.isArray(defaultFilters[filterKey])
-						) {
-							const filtersExistInDefault = filterValue.map(
-								filterItem => {
-									if (
-										defaultFilters[filterKey].includes(
-											filterItem,
-										)
-									) {
-										return true;
-									}
-								},
-							);
-
-							if (
-								filtersExistInDefault.length ===
-								defaultFilters[filterKey].length
-							) {
-								excludeFiltersCount += 1;
-							}
-						} else if (defaultFilters[filterKey] === filterValue) {
-							excludeFiltersCount += 1;
-						}
+						const defaultFilter = defaultFilters[filterKey];
+						excludeFiltersCount = calcExcludeFiltersCount(
+							defaultFilter,
+							filterValue,
+							excludeFiltersCount,
+						);
 					}
 				});
 			}
 
 			return Object.keys(filter).length - excludeFiltersCount > 0;
 		},
-		[dateFilter, defaultFilters],
+		[dateFilter, defaultFilters, calcExcludeFiltersCount],
 	);
 
 	useEffect(() => {
