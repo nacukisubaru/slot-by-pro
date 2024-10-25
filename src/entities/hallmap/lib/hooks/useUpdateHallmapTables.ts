@@ -69,7 +69,7 @@ export const useUpdateHallmapTables = ({
 
 			resetTableState(table);
 
-			if (orderStatus !== 'visit_ended' && orderStatus !== 'canceled') {
+			if (orderStatus !== 'visit_ended' && orderStatus !== 'cancelled') {
 				table.setActive(resource.is_active);
 				if (state !== 'exceeding') {
 					table.setStatus(state);

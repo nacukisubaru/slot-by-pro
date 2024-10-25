@@ -14,7 +14,7 @@ export const OrderStatus: FC<{ order: Order }> = ({ order }) => {
 				case 'visit_started':
 					setColorText('success');
 					break;
-				case 'canceled':
+				case 'cancelled':
 					setColorText('danger');
 					break;
 				default:

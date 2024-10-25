@@ -3,8 +3,12 @@ import timer from 'assets/icons/timer-icon-white.svg';
 import menComing from 'assets/icons/men-coming-icon.svg';
 import document from 'assets/icons/document-icon.svg';
 import table from 'assets/icons/table-icon-white.svg';
+import { TopButtonsContainerVariants } from 'widgets/orderDetail/ui/types';
 
-export const useOrderDetailHeaderTitle = (order: Order) => {
+export const useOrderDetailHeaderTitle = (
+	order: Order,
+	variant: TopButtonsContainerVariants,
+) => {
 	const {
 		isVisitEnd,
 		isVisitProgress,
@@ -12,10 +16,12 @@ export const useOrderDetailHeaderTitle = (order: Order) => {
 		isVisitWaiting,
 		isOrderExists,
 		isWaitingList,
+		isCanceled,
 	} = useOrderState(order);
 
 	let title;
 	let iconSrc = '';
+	let color = variant === 'default' ? 'main' : 'white';
 
 	if (isOrderExists) {
 		title = '';
@@ -45,8 +51,14 @@ export const useOrderDetailHeaderTitle = (order: Order) => {
 		title = 'Лист ожидания';
 	}
 
+	if (isCanceled) {
+		title = 'Отменено';
+		color = 'danger';
+	}
+
 	return {
 		title,
 		iconSrc,
+		color,
 	};
 };

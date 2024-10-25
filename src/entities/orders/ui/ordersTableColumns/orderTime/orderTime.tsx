@@ -53,7 +53,7 @@ export const OrderTime: FC<{ order: Order }> = ({ order }) => {
 	if (isVisitEnd && visitStart && visitEnd) {
 		return (
 			<TimeWrapper>
-				<Flex $alignItems="center" $wrap="nowrap">
+				<Flex $alignItems="center" $wrap="nowrap" $width="fit-content">
 					<Typography
 						icon={{
 							src: timeIconBlack,

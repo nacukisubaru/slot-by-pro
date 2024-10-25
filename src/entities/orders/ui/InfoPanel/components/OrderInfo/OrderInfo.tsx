@@ -8,6 +8,8 @@ import { OrderResourcesInfo } from './OrderResourcesInfo';
 import { OrderNotesInfo } from './OrderNotesInfo';
 import { OrderTitleInfo } from './OrderTitleInfo';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
+import { useOrderState } from 'entities/orders/lib/hooks/order/useOrderState';
+import { OrderTimeVisit } from './OrderTimeVisit';
 
 interface OrderInfoProps extends WithPreloaderHOC {
 	order: Order | null;
@@ -20,11 +22,16 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 	includeContactInfo = true,
 	title = 'Детали бронирования',
 }) => {
+	const { isVisitEnd, isCanceled } = useOrderState(order);
+
 	return (
 		<OrderInfoContent>
 			<OrderTitleInfo order={order} title={title} />
 			<OrderTimeInfo order={order} />
-			<OrderResourcesInfo appointment={order?.appointment} />
+			{isVisitEnd && !isCanceled && <OrderTimeVisit order={order} />}
+			{!isCanceled && (
+				<OrderResourcesInfo appointment={order?.appointment} />
+			)}
 			<OrderNotesInfo order={order} />
 			<OrderTags tags={order?.tags} forOrder={true} />
 

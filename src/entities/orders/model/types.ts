@@ -9,7 +9,7 @@ export type Status =
 	| 'visit_ended'
 	| 'visit_missed'
 	| 'waiting_list'
-	| 'canceled'
+	| 'cancelled'
 	| 'in_progress'
 	| 'visit_missed';
 
