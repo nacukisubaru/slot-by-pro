@@ -21,6 +21,7 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	fetchDataAfterBooking = true,
 	orderDetailInfoTitle,
 	softDesign = false,
+	newApplicationBtn = false,
 	updateOrderInPersonModal,
 }) => {
 	const paginationFilter = usePaginationFilter();
@@ -57,7 +58,10 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 					softDesign={softDesign}
 					updateOrderInPersonModal={updateOrderInPersonModal}
 				/>
-				<OrderPlaceHolder placeholder={placeholder} />
+				<OrderPlaceHolder 
+					placeholder={placeholder} 
+					newApplicationBtn={newApplicationBtn} 
+				/>
 			</Container>
 		</OrderInfoProvider>
 	);

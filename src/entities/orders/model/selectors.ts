@@ -130,3 +130,8 @@ export const selectBookingThreadMod = createSelector(
 	selectBase,
 	(state: OrdersState) => state.bookingThreadMod,
 );
+
+export const selectBookingApplicationMod = createSelector(
+	selectBase,
+	(state: OrdersState) => state.bookingApplicationMod,
+);

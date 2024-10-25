@@ -16,4 +16,5 @@ export interface OrderDashboardProps {
 	orderDetailInfoTitle?: string;
 	softDesign?: boolean;
 	updateOrderInPersonModal?: TUpdateOrderType;
+	newApplicationBtn?: boolean;
 }

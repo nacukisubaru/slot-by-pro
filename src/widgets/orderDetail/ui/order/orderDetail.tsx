@@ -13,6 +13,7 @@ import {
 	selectOrderLoader,
 	selectOrdersError,
 	selectOrderVisitLoader,
+	setBookingApplicationMod,
 	useOrderInfo,
 } from 'entities/orders';
 import { OrderDetailButtons } from '../buttons/orderDetailButtons';
@@ -76,8 +77,14 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		dispatch(resetOrderDetail());
 	};
 
-	const editBooking = () => {
+	const editBooking = async() => {
 		if (order) {
+			if (!order.appointment && order.status !== 'waiting_list') {
+				await setBookingApplicationMod({isWork: true});
+			} else {
+				await setBookingApplicationMod({isWork: false});
+			}
+			
 			openModal();
 		}
 	};

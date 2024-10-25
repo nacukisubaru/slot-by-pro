@@ -56,6 +56,7 @@ export {
 	selectOrdersByTable,
 	selectLoadedTable,
 	selectBookingThreadMod,
+	selectBookingApplicationMod,
 } from './model/selectors';
 export { ordersReducer, resetOrderVisit } from './model/ordersSlice';
 
