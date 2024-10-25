@@ -6,4 +6,5 @@ export const Container = styled.div`
 	margin-top: auto;
 	gap: 7px;
 	margin-top: 15px;
+	padding-right: 12px;
 `;

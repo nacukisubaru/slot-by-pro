@@ -27,7 +27,11 @@ export const Card: FC<CardProps> = ({
 				$height={styles?.header?.height}
 				$padding={styles?.header?.padding}
 			>
-				<Flex $justify="space-between" $alignItems="center">
+				<Flex
+					$justify="space-between"
+					$alignItems="center"
+					$width="100%"
+				>
 					<Typography
 						mode={styles.fontSize}
 						isBold={styles.isBold}

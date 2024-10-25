@@ -23,7 +23,7 @@ export const Content = styled.div`
 	overflow-y: auto;
 	overflow-x: hidden;
 	height: 75vh;
-	padding-right: 15px;
+	padding-right: 12px;
 `;
 
 export const FlexContainer = styled.div<{ $show: boolean }>`
