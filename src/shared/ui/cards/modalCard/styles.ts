@@ -18,6 +18,7 @@ export const CardContainer = styled.div<CardContainerProps>`
 export const HeaderWrapper = styled.div<HeaderWrapperProps>`
 	background: white;
 	border-radius: 24px 24px 0 0;
+	display: flex;
 	align-content: center;
 	height: ${props => props.$height || '40px'};
 	padding: ${props => props.$padding || '16px'};
