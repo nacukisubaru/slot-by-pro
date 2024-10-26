@@ -8,11 +8,15 @@ import {
 	selectBookingSlotsLoader,
 } from 'entities/toolbar/timeslots';
 import { useEffect, useState } from 'react';
+import { selectOrderDetail, useOrderState } from 'entities/orders';
 
 const SlotsListEnchanced = withPreloader(BookingSlotsList);
 export const BookingSlots = () => {
 	const isLoading = useAppSelector(selectBookingSlotsLoader);
 	const error = useAppSelector(selectBookingSlotsError);
+
+	const orderDetail = useAppSelector(selectOrderDetail);
+	const { isVisitProgress } = useOrderState(orderDetail);
 
 	const [labelText, setLabelText] = useState('Доступные слоты');
 
@@ -25,6 +29,10 @@ export const BookingSlots = () => {
 			setLabelText('Доступные слоты');
 		}
 	}, [isLoading]);
+
+	if (isVisitProgress) {
+		return null;
+	}
 
 	return (
 		<Container>

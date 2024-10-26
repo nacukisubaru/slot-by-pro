@@ -3,10 +3,13 @@ import { DateValueContainer } from './styles';
 import { Typography } from 'shared/ui/typography';
 
 export const SelectDateValue = () => {
-	const { dateString, toggleCalendarMenu } = useCalendarDatepicker();
+	const { dateString, toggleCalendarMenu, isDisabled } =
+		useCalendarDatepicker();
 	return (
 		<DateValueContainer onClick={toggleCalendarMenu}>
-			<Typography>{dateString}</Typography>
+			<Typography colorVariant={isDisabled ? 'neutral' : 'default'}>
+				{dateString}
+			</Typography>
 		</DateValueContainer>
 	);
 };
