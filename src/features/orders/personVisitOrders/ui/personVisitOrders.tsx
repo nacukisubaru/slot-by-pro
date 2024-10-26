@@ -49,7 +49,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 	return (
 		<Fragment>
 			{title && <Title mode="small">{title}</Title>}
-			<BasicCard styles={{ padding: '10px 16px' }}>
+			<BasicCard styles={{ padding: '8px 16px' }}>
 				<OrderGridTable
 					isLoading={loader}
 					tableRows={rows}
@@ -61,8 +61,11 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 					specificColumnSizes={[{ index: 1, size: 5 }]}
 					gridStyles={{
 						rowsHeight: '300px',
+						rowsPadding: '16px',
 						rowCardColor: SECONDARY_BG_COLOR,
-						rowPadding: '5px',
+						rowPadding: '6px 16px',
+						rowMargin: '8px',
+						rowCorners: '24px',
 					}}
 					notFoundText="Визиты не найдены"
 				/>

@@ -29,9 +29,12 @@ export const GridRows: FC<GridRowsProps> = ({
 	},
 	gridStyles = {
 		rowsHeight: '',
+		rowsPadding: '',
 		rowHeight: '',
 		rowCardColor: '',
 		rowPadding: '',
+		rowCorners: '',
+		rowMargin: '',
 	},
 	specificColumnSizes,
 	notFoundText = 'К сожалению мы не нашли информацию по заданным фильтрам',
@@ -63,8 +66,10 @@ export const GridRows: FC<GridRowsProps> = ({
 									key={rowIndex}
 									$selected={selectedRowId === cell.id}
 									$bgColor={gridStyles.rowCardColor}
-									$margin="0px"
-									$borderRadius="0px"
+									$margin={gridStyles.rowMargin || '0px'}
+									$borderRadius={
+										gridStyles.rowCorners || '0px'
+									}
 									bordered={rowIndex !== row.cells.length - 1}
 								>
 									<GridContainer

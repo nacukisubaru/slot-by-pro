@@ -1,8 +1,11 @@
-import { Order, statusesMap } from 'entities/orders';
+import { Order, Status, statusesMap } from 'entities/orders';
 import { FC, useEffect, useState } from 'react';
 import { TColorVariant, Typography } from 'shared/ui/typography';
 
-export const OrderStatus: FC<{ order: Order }> = ({ order }) => {
+export const OrderStatus: FC<{ order: Order; enabledStatuses?: Status[] }> = ({
+	order,
+	enabledStatuses,
+}) => {
 	const [colorText, setColorText] = useState<TColorVariant>('neutral');
 
 	useEffect(() => {
@@ -15,6 +18,7 @@ export const OrderStatus: FC<{ order: Order }> = ({ order }) => {
 					setColorText('success');
 					break;
 				case 'cancelled':
+				case 'visit_missed':
 					setColorText('danger');
 					break;
 				default:
@@ -23,6 +27,23 @@ export const OrderStatus: FC<{ order: Order }> = ({ order }) => {
 			}
 		}
 	}, [order]);
+
+	if (enabledStatuses) {
+		if (enabledStatuses.includes(order.status)) {
+			return (
+				<Typography
+					colorVariant={colorText}
+					pointer={true}
+					whiteSpace="nowrap"
+					style={{ textAlign: 'right' }}
+				>
+					{statusesMap.get(order.status)}
+				</Typography>
+			);
+		}
+
+		return null;
+	}
 
 	return (
 		<Typography colorVariant={colorText} pointer={true}>

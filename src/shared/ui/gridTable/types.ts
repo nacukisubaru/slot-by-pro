@@ -21,9 +21,12 @@ export interface GridTableProps extends Omit<GridRowsProps, 'isLoading'> {
 
 interface GridStyles {
 	rowsHeight?: string;
+	rowsPadding?: string;
 	rowHeight?: string;
 	rowCardColor?: string;
 	rowPadding?: string;
+	rowMargin?: string;
+	rowCorners?: string;
 }
 
 interface GridSetting {
