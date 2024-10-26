@@ -18,6 +18,7 @@ import { useModal } from 'shared/lib/modal';
 import { Person, resetPersonDetail, setSelectedPerson } from 'entities/person';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useClientForm } from '../lib/hooks/useClientForm';
+import { selectSettingDefaultPerson } from 'entities/settings';
 
 export const BookingClientForm = () => {
 	const {
@@ -36,6 +37,7 @@ export const BookingClientForm = () => {
 	const { openModal } = useModal();
 	const { activeBookingBtn } = useClientForm();
 	const order = useAppSelector(selectOrderForBooking);
+	const defaultPersonId = useAppSelector(selectSettingDefaultPerson);
 
 	const reset = () => {
 		if (order?.status !== 'visit_started') {
@@ -55,7 +57,10 @@ export const BookingClientForm = () => {
 		<OrderPersonInfoCard
 			title={!person ? 'Новый гость' : 'Контактная информация'}
 			buttons={[
-				<PenIconButton onClick={openPersonModal} hide={!person} />,
+				<PenIconButton
+					onClick={openPersonModal}
+					hide={!person || person.id === defaultPersonId}
+				/>,
 				<CloseIconButton
 					onClick={reset}
 					styles={{

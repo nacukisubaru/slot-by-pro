@@ -8,6 +8,7 @@ interface ButtonTextProps {
 	isFullWidth?: boolean;
 	color?: TColorText;
 	padding?: string;
+	disabled?: boolean;
 }
 
 export const ButtonText: FC<ButtonTextProps> = ({
@@ -16,6 +17,7 @@ export const ButtonText: FC<ButtonTextProps> = ({
 	color = 'default',
 	onClick,
 	padding,
+	disabled = false,
 }) => {
 	return (
 		<Button
@@ -23,6 +25,7 @@ export const ButtonText: FC<ButtonTextProps> = ({
 			$isFullWidth={isFullWidth}
 			$color={color}
 			onClick={onClick}
+			disabled={disabled}
 			style={{ padding }}
 		>
 			{children}

@@ -61,7 +61,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 										dispatchToWaitingList
 									}
 									onSuccessFetchData={fetchAfterAction}
-									personName={order?.person?.name}
+									person={order?.person}
 									onClose={close}
 								/>
 							</ModalProvider>
