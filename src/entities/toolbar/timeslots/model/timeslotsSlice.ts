@@ -110,7 +110,9 @@ const timeslotsSlice = createSlice({
 	extraReducers: builder =>
 		builder
 			.addCase(getTimeslots.pending, state => {
-				state.loading = true;
+				if (!state.timeslots.length) {
+					state.loading = true;
+				}
 				state.error = null;
 			})
 			.addCase(
