@@ -71,6 +71,10 @@ export const Footer: FC<FooterProps> = ({
 		);
 
 	const buttonDisabled = useMemo(() => {
+		if (applicationMod) {
+			return false;
+		}
+		
 		if (bookingData.id) {
 			if (!isWaitingList) {
 				if (!selectedResources.length) {
@@ -88,13 +92,14 @@ export const Footer: FC<FooterProps> = ({
 		isDisabledBooking,
 		isWaitingList,
 		selectedResources,
+		applicationMod,
 	]);
 
 	const nameForBookingBtn = useMemo(() => {
 		if (applicationMod) {
 			return 'Сохранить заявку';
 		}
-		
+
 		if (bookingData.id) {
 			if (requireBook || !selectedResources.length) {
 				if (isWaitingList) {

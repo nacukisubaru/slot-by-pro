@@ -15,6 +15,7 @@ import {
 	resetOrderVisit,
 	selectBookingApplicationMod,
 	selectOrderDetail,
+	setBookingApplicationMod,
 	setBookingThreadMod,
 	useOrderInfoWithoutError,
 	useOrderState,
@@ -64,6 +65,10 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	const closeBooking = () => {
 		if (prohibitToClose) {
 			return;
+		}
+
+		if (applicationMod) {
+			dispatch(setBookingApplicationMod({isWork: false}));
 		}
 
 		if (!isWaitingList) {
