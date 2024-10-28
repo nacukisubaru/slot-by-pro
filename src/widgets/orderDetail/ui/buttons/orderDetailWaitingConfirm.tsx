@@ -7,29 +7,33 @@ import { useModal } from 'shared/lib/modal';
 import { Confirm } from 'shared/ui/confirm';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
-import { useAppDispatch } from 'shared/lib/store';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { getWaitingOrders } from 'entities/orders';
 
 import { Filters } from 'shared/lib/pagination';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
+import { selectSettingDefaultPerson } from 'entities/settings';
+import { Person } from 'entities/person';
+import { OrderBookingPerson } from 'entities/orders/model/types';
 
 const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonContained);
 
 interface OrderDetailWaitingConfirmProps {
 	dispatchToWaitingList: () => Promise<PayloadAction<unknown> | void>;
 	onSuccessFetchData?: (filtersParam?: Filters) => void;
-	personName: string;
+	person: Person | OrderBookingPerson;
 	onClose?: () => void;
 }
 
 export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 	dispatchToWaitingList,
 	onSuccessFetchData,
-	personName,
+	person,
 	onClose,
 }) => {
 	const { openModal, closeModal } = useModal();
 	const dispatch = useAppDispatch();
+	const defaultPersonId = useAppSelector(selectSettingDefaultPerson);
 
 	const getDateParams = () => {
 		const [todayStart, todayEnd] = getDateRangeFromToday(true);
@@ -59,14 +63,19 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 					<ActionButtonTextWithFeedback
 						onClick={handleClick}
 						onSuccess={handleSuccess}
-						successToastLabel={`Бронирование для гостя ${personName} перенесено в лист ожидания!`}
+						successToastLabel={`Бронирование для гостя ${person?.name} перенесено в лист ожидания!`}
 					>
 						Да, перенести
 					</ActionButtonTextWithFeedback>
 				}
 				cancelButtonLabel="Нет, оставить бронирование"
 			/>
-			<ButtonText color="main" isFullWidth={true} onClick={openModal}>
+			<ButtonText
+				color="main"
+				isFullWidth={true}
+				onClick={openModal}
+				disabled={!person?.name || person?.id === defaultPersonId}
+			>
 				В лист ожидания
 			</ButtonText>
 		</>

@@ -22,6 +22,7 @@ import { selectGuestsTab, setSelectedGuestsTab } from 'entities/toolbar/guests';
 import { clearLoadedTable } from 'entities/orders';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { formatTime } from 'shared/lib/time';
+import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
@@ -31,6 +32,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const error = useAppSelector(selectErrorTimeslots);
 	const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
+	const { getSlotsByDate } = useGetSlotsByDate();
 	const [scrollCoord, setScrollCoord] = useState(0);
 	const [isComponentInit, setComponentInit] = useState(false);
 	const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] =
@@ -188,6 +190,15 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 			);
 		}
 	}, [selectedTimeslot, dispatch]);
+
+	useEffect(() => {
+		const slotsInterval = setInterval(() => {
+			getSlotsByDate(new Date());
+		}, 30_000);
+
+		return () => clearInterval(slotsInterval);
+		// eslint-disable-next-line
+	}, []);
 
 	return {
 		timeslots,

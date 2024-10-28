@@ -12,8 +12,9 @@ import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { useBookingClientForm } from '../lib/hooks/useBookingClientForm';
 import { useModal } from 'shared/lib/modal';
 import { Person, resetPersonDetail, setSelectedPerson } from 'entities/person';
-import { useAppDispatch } from 'shared/lib/store';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useClientForm } from '../lib/hooks/useClientForm';
+import { selectSettingDefaultPerson } from 'entities/settings';
 
 export const BookingClientForm = () => {
 	const {
@@ -31,6 +32,7 @@ export const BookingClientForm = () => {
 
 	const { openModal } = useModal();
 	const { activeBookingBtn } = useClientForm();
+	const defaultPersonId = useAppSelector(selectSettingDefaultPerson);
 
 	const reset = () => {
 		resetClientData();
@@ -48,7 +50,10 @@ export const BookingClientForm = () => {
 		<OrderPersonInfoCard
 			title={!person ? 'Новый гость' : 'Контактная информация'}
 			buttons={[
-				<PenIconButton onClick={openPersonModal} hide={!person} />,
+				<PenIconButton
+					onClick={openPersonModal}
+					hide={!person || person.id === defaultPersonId}
+				/>,
 				<CloseIconButton
 					onClick={reset}
 					styles={{
