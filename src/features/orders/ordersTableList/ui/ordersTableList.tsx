@@ -53,7 +53,10 @@ export const OrdersTableList = () => {
 											tagsFor={'order'}
 											currentEntityId={order.id}
 										/>,
-										<Flex $direction="column">
+										<Flex
+											$direction="column"
+											$height="100%"
+										>
 											<OrderNotesMarker order={order} />
 											<OrderStatus
 												order={order}

@@ -35,7 +35,7 @@ export const OrderStatus: FC<{ order: Order; enabledStatuses?: Status[] }> = ({
 					colorVariant={colorText}
 					pointer={true}
 					whiteSpace="nowrap"
-					style={{ textAlign: 'right' }}
+					style={{ textAlign: 'right', marginTop: 'auto' }}
 				>
 					{statusesMap.get(order.status)}
 				</Typography>

@@ -49,7 +49,7 @@ export const PersonVisitOrders: FC<PersonVisitOrdersProps> = ({ title }) => {
 	return (
 		<Fragment>
 			{title && <Title mode="small">{title}</Title>}
-			<BasicCard styles={{ padding: '8px 16px' }}>
+			<BasicCard styles={{ padding: '8px 8px 8px 12px' }}>
 				<OrderGridTable
 					isLoading={loader}
 					tableRows={rows}
