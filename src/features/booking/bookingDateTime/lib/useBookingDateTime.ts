@@ -1,4 +1,5 @@
 import {
+	selectBookingApplicationMod,
 	selectBookingThreadMod,
 	selectOrderBookingData,
 	selectOrderForBooking,
@@ -29,6 +30,7 @@ export const useBookingDateTime = () => {
 	const timesOptions = useAppSelector(selectTimesOptions);
 	const isByPass = useAppSelector(selectOrderBookingData)?.bypass;
 	const order = useAppSelector(selectOrderForBooking);
+	const applictionMod = useAppSelector(selectBookingApplicationMod);
 
 	const [date, setDate] = useState(!order ? timeslotDate : '');
 	const [guestCount, setGuest] = useState(0);
@@ -171,16 +173,18 @@ export const useBookingDateTime = () => {
 			dispatch(updateBookingParticipants({ participants: guestCount }));
 			dispatch(updateBookingDuration({ duration }));
 			dispatch(updateBookingDate({ date }));
-			dispatch(
-				getBookingTimeslots({
-					count: guestCount,
-					duration,
-					dt_slot: date,
-					bypass: isByPass,
-				}),
-			);
+			if (!applictionMod) {
+				dispatch(
+					getBookingTimeslots({
+						count: guestCount,
+						duration,
+						dt_slot: date,
+						bypass: isByPass,
+					}),
+				);
+			}
 		}
-	}, [date, duration, guestCount, dispatch, isByPass]);
+	}, [date, duration, guestCount, dispatch, isByPass, applictionMod]);
 
 	useEffect(() => {
 		if (selectedTimeslot) {

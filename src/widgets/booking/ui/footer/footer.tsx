@@ -2,6 +2,7 @@ import { Container } from './styles';
 import { useAppSelector } from 'shared/lib/store';
 import {
 	compareOrderChanges,
+	selectBookingApplicationMod,
 	selectBookingThreadMod,
 	selectOrderBookingData,
 	selectOrderDetail,
@@ -36,6 +37,7 @@ export const Footer: FC<FooterProps> = ({
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const { isWaitingList } = useOrderState(orderDetail);
+	const applicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const {
 		isDisabledBooking,
@@ -89,6 +91,10 @@ export const Footer: FC<FooterProps> = ({
 	]);
 
 	const nameForBookingBtn = useMemo(() => {
+		if (applicationMod) {
+			return 'Сохранить заявку';
+		}
+		
 		if (bookingData.id) {
 			if (requireBook || !selectedResources.length) {
 				if (isWaitingList) {
@@ -112,6 +118,7 @@ export const Footer: FC<FooterProps> = ({
 		requireBook,
 		isWaitingList,
 		selectedResources,
+		applicationMod,
 	]);
 
 	return (

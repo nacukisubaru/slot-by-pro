@@ -14,13 +14,17 @@ import { BookingProps } from '../types';
 import { ModalProvider } from 'shared/ui/modal';
 import { PersonModalCard } from 'widgets/personModalCard';
 import { useAppSelector } from 'shared/lib/store';
+import { selectBookingApplicationMod } from 'entities/orders';
 
 export const BookingSystem: FC<BookingProps> = props => {
 	const { isOpenPersonBook, setPerson, setOpenPersonBook } = usePerson();
 	const selectedPerson = useAppSelector(selectPerson);
+	const appMod = useAppSelector(selectBookingApplicationMod);
 
 	const selectPersonAndBook = () => {
-		setOpenPersonBook(false);
+		if (!appMod) {
+			setOpenPersonBook(false);
+		}
 		setPerson(selectedPerson);
 	};
 

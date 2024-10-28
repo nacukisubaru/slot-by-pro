@@ -6,12 +6,13 @@ import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
+	selectBookingApplicationMod,
 	selectOrderForBooking,
 	updateBookingNotes,
 	updateBookingTags,
 } from 'entities/orders';
 import { Controller, ControllerRenderProps, useForm } from 'react-hook-form';
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
+import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { useClientForm } from 'features/booking/BookingClientForm';
 
 type FormValues = {
@@ -31,6 +32,7 @@ export const BookingForm = () => {
 	const order = useAppSelector(selectOrderForBooking);
 	const dataIsLoaded = useRef(false);
 	const dispatch = useAppDispatch();
+	const applicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const selectTag = (values: MultiValue<Option>) => {
 		const tags = values.map(val => val.label);
@@ -65,10 +67,18 @@ export const BookingForm = () => {
 		dataIsLoaded.current = true;
 	}, [order, setValue, dispatch]);
 
+	const notesLabelText = useMemo(() => {
+		if (applicationMod) {
+			return 'заявке';
+		} else {
+			return 'бронированию';
+		}
+	}, [applicationMod]);
+
 	return (
 		<>
 			<Container>
-				<LabelText>Комментарий к бронированию</LabelText>
+				<LabelText>Комментарий к {notesLabelText}</LabelText>
 				<Controller
 					name="notes"
 					control={control}

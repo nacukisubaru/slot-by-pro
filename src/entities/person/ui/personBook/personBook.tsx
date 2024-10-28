@@ -28,7 +28,7 @@ export const PersonBook = () => {
 	const { isOpenPersonBook, setOpenPersonBook } = usePerson();
 	const bookingApplicationMod = useAppSelector(selectBookingApplicationMod);
 
-	const { loadMore, isLoading } = usePaginationFilter() as PaginationHook;
+	const { loadMore, isLoading, fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
 
 	const [rows, setRows] = useState<GridRows[]>([]);
 	const [headers] = useState([
@@ -39,7 +39,10 @@ export const PersonBook = () => {
 
 	useEffect(() => {
 		if (bookingApplicationMod) {
-			setOpenPersonBook(true);
+			setTimeout(() => {
+				setOpenPersonBook(true);
+				fetchDataWithDispatch({ search: '', page: 1 });
+			}, 500);
 		}
 	}, [bookingApplicationMod]);
 

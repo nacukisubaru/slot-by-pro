@@ -13,6 +13,7 @@ import {
 	resetBookingData,
 	resetOrderDetail,
 	resetOrderVisit,
+	selectBookingApplicationMod,
 	selectOrderDetail,
 	setBookingThreadMod,
 	useOrderInfoWithoutError,
@@ -41,20 +42,23 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const { isWaitingList } = useOrderState(orderDetail);
 	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
+	const applicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const showHidePersonBookHandler = () => {
-		if (searchMode === 'searchByName') {
-			if (isOpenPersonBook) {
-				setOpenPersonBook(false);
+		if (!applicationMod) {
+			if (searchMode === 'searchByName') {
+				if (isOpenPersonBook) {
+					setOpenPersonBook(false);
+				} else {
+					setOpenPersonBook(true);
+				}
 			} else {
 				setOpenPersonBook(true);
+				setSearchMode('searchByName');
 			}
-		} else {
-			setOpenPersonBook(true);
-			setSearchMode('searchByName');
-		}
 
-		fetchDataWithDispatch({ search: '', page: 1 });
+			fetchDataWithDispatch({ search: '', page: 1 });
+		}
 	};
 
 	const closeBooking = () => {
@@ -74,7 +78,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	};
 
 	useEffect(() => {
-		if (orderDetail) {
+		if (orderDetail && !applicationMod) {
 			setHeaderTitle(
 				`${
 					orderDetail.status === 'waiting_list'
@@ -83,12 +87,17 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 				} ${orderDetail.id.toString()}`,
 			);
 		}
-	}, [orderDetail]);
+
+		if (applicationMod) {
+			setHeaderTitle('Новая заявка');
+		}
+	}, [orderDetail, applicationMod]);
 
 	return (
 		<Container>
 			<Container>
 				<Flex $justify="space-between">
+					{/* TODO отрефакторить сделать один компонент разные кейсы разные пропсы */}
 					{!isOpenPersonBook || searchMode === 'searchByPhone' ? (
 						<ButtonOutlined
 							color={'main'}
