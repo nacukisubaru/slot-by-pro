@@ -1,5 +1,4 @@
 import { Flex } from 'shared/ui/flex';
-import { useSlots } from '../../lib/hooks/useSlots';
 import { BookingSlot } from './BookingSlot';
 import { FC } from 'react';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
@@ -11,17 +10,23 @@ import {
 	selectOrderDetail,
 	useOrderState,
 } from 'entities/orders';
+import { BookingTime } from 'entities/toolbar/timeslots';
 
 interface BookingSlotsListProps extends WithPreloaderHOC {
 	changeSlotsLabelText: (text: string) => void;
+	currentActive: string;
+	bookingTimes: BookingTime[];
+	disabledBookingTime: string;
+	activeSlot: (bookingTime: BookingTime) => void;
 }
 
 export const BookingSlotsList: FC<BookingSlotsListProps> = ({
 	changeSlotsLabelText,
+	currentActive,
+	bookingTimes,
+	disabledBookingTime,
+	activeSlot,
 }) => {
-	const { currentActive, bookingTimes, disabledBookingTime, activeSlot } =
-		useSlots();
-
 	const bookingData = useAppSelector(selectOrderBookingData);
 
 	const orderDetail = useAppSelector(selectOrderDetail);

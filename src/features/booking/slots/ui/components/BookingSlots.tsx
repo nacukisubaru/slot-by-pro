@@ -9,11 +9,14 @@ import {
 } from 'entities/toolbar/timeslots';
 import { useEffect, useState } from 'react';
 import { selectOrderDetail, useOrderState } from 'entities/orders';
+import { useSlots } from '../../lib/hooks/useSlots';
 
 const SlotsListEnchanced = withPreloader(BookingSlotsList);
 export const BookingSlots = () => {
 	const isLoading = useAppSelector(selectBookingSlotsLoader);
 	const error = useAppSelector(selectBookingSlotsError);
+
+	const slots = useSlots();
 
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const { isVisitProgress } = useOrderState(orderDetail);
@@ -41,6 +44,7 @@ export const BookingSlots = () => {
 				changeSlotsLabelText={changeSlotsLabelTextHandler}
 				isLoading={isLoading}
 				error={error}
+				{...slots}
 			/>
 		</Container>
 	);
