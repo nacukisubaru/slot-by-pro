@@ -10,6 +10,7 @@ export interface MenuCalendarContextType {
 	toggleCalendarMenu: () => void;
 	setDate?: (day: TDay) => void;
 	isOpenCalendar: boolean;
+	isDisabled?: boolean;
 }
 
 export interface SelectCalendarProviderProps {

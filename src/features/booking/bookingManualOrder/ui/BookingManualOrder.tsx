@@ -1,4 +1,9 @@
-import { selectOrderBookingData, updateByPass } from 'entities/orders';
+import {
+	selectOrderBookingData,
+	selectOrderDetail,
+	updateByPass,
+	useOrderState,
+} from 'entities/orders';
 import { selectDisableBookingTime } from 'entities/toolbar/timeslots';
 import { useBookingSlots } from 'features/booking/slots';
 import { FC, useState } from 'react';
@@ -15,6 +20,8 @@ export const BookingManualOrder: FC<BookingManualOrderProps> = () => {
 	const isChecked = useAppSelector(selectOrderBookingData)?.bypass;
 	const disableBookingTime = useAppSelector(selectDisableBookingTime);
 	const [openConfirm, setOpenConfirm] = useState(false);
+	const orderDetail = useAppSelector(selectOrderDetail);
+	const { isVisitProgress } = useOrderState(orderDetail);
 	const { setCurrentActive } = useBookingSlots();
 
 	const handleBookingChange = () => {
@@ -27,7 +34,7 @@ export const BookingManualOrder: FC<BookingManualOrderProps> = () => {
 		setOpenConfirm(prev => !prev);
 	};
 
-	if (!disableBookingTime && !isChecked) {
+	if ((!disableBookingTime && !isChecked) || isVisitProgress) {
 		return null;
 	}
 

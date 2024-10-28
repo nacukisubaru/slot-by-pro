@@ -35,7 +35,7 @@ export const Footer: FC<FooterProps> = ({
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
-	const { isWaitingList } = useOrderState(orderDetail);
+	const { isWaitingList, isVisitProgress } = useOrderState(orderDetail);
 
 	const {
 		isDisabledBooking,
@@ -90,7 +90,10 @@ export const Footer: FC<FooterProps> = ({
 
 	const nameForBookingBtn = useMemo(() => {
 		if (bookingData.id) {
-			if (requireBook || !selectedResources.length) {
+			if (
+				(requireBook || !selectedResources.length) &&
+				!isVisitProgress
+			) {
 				if (isWaitingList) {
 					return 'Создать бронирование';
 				}
@@ -112,6 +115,7 @@ export const Footer: FC<FooterProps> = ({
 		requireBook,
 		isWaitingList,
 		selectedResources,
+		isVisitProgress,
 	]);
 
 	return (

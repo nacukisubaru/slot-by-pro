@@ -13,6 +13,7 @@ import {
 	updateOrderDetail,
 	updateOrderGroupItem,
 	updateWaitingOrderItem,
+	useOrderState,
 } from 'entities/orders';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useClientForm } from 'features/booking/BookingClientForm';
@@ -59,6 +60,7 @@ export const useBookingActions = ({
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const dispatch = useAppDispatch();
+	const { isVisitProgress } = useOrderState(order);
 
 	const [toastAwaitId, setToastAwaitId] = useState<number | string>('');
 	const [prevBookingData, setPrevBookingData] = useState<OrderBookingData>();
@@ -267,7 +269,7 @@ export const useBookingActions = ({
 	const saveOrderOrBooking = async () => {
 		if (
 			compareOrderChanges(prevBookingData, bookingData) &&
-			resourcesCompare
+			(resourcesCompare || isVisitProgress)
 		) {
 			return await fastSaveOrder();
 		} else {

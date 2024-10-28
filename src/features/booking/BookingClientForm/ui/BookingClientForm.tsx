@@ -5,11 +5,7 @@ import { TagsOptions } from 'entities/tags';
 import { unmaskPhone } from 'shared/lib/string';
 import { Input, InputText } from 'shared/ui/Inputs/Input';
 import { Textarea } from 'shared/ui/Inputs/textarea';
-import {
-	OrderPersonInfoCard,
-	OrderPersonInfoContent,
-	selectOrderForBooking,
-} from 'entities/orders';
+import { OrderPersonInfoCard, OrderPersonInfoContent } from 'entities/orders';
 import { CloseIconButton } from 'shared/ui/buttons/iconButtons/closeButton';
 import { Typography } from 'shared/ui/typography';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
@@ -36,15 +32,12 @@ export const BookingClientForm = () => {
 
 	const { openModal } = useModal();
 	const { activeBookingBtn } = useClientForm();
-	const order = useAppSelector(selectOrderForBooking);
 	const defaultPersonId = useAppSelector(selectSettingDefaultPerson);
 
 	const reset = () => {
-		if (order?.status !== 'visit_started') {
-			resetClientData();
-			resetPersonDetail();
-			activeBookingBtn();
-		}
+		resetClientData();
+		resetPersonDetail();
+		activeBookingBtn();
 	};
 
 	const dispatch = useAppDispatch();
