@@ -45,6 +45,7 @@ export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 			case 'visit_ended':
 				return await dispatch(restoreOrderToVisit({ id: orderId }));
 			case 'cancelled':
+			case 'visit_missed':
 				return await dispatch(toWaitingList({ id: orderId }));
 			default:
 				break;
@@ -95,7 +96,7 @@ export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 				/>
 			)}
 
-			{status === 'cancelled' && (
+			{(status === 'cancelled' || status === 'visit_missed') && (
 				<ActionButtonContainedWithFeedback
 					isFullWidth={true}
 					onClick={restore}

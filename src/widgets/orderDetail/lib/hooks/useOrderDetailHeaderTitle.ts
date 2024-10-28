@@ -17,6 +17,7 @@ export const useOrderDetailHeaderTitle = (
 		isOrderExists,
 		isWaitingList,
 		isCanceled,
+		isVisitMissed,
 	} = useOrderState(order);
 
 	let title;
@@ -53,6 +54,11 @@ export const useOrderDetailHeaderTitle = (
 
 	if (isCanceled) {
 		title = 'Отменено';
+		color = 'danger';
+	}
+
+	if (isVisitMissed) {
+		title = 'Гости не пришли';
 		color = 'danger';
 	}
 
