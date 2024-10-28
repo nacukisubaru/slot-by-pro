@@ -1,6 +1,7 @@
 import {
 	DANGER_COLOR,
 	DANGER_LIGHT_HOVER_COLOR,
+	DISABLED_COLOR,
 	MAIN_COLOR,
 	MAIN_LIGHT_HOVER_COLOR,
 } from 'shared/consts';
@@ -41,7 +42,18 @@ export const Button = styled.button<Button>`
 	padding: 8px;
 	transition: background-color 0.3s ease, border-color 0.3s ease;
 
-	&:hover {
-		background-color: ${props => getColor(props.$color).hoverColor};
-	}
+	${props =>
+		!props.disabled &&
+		css`
+			&:hover {
+				background-color: ${getColor(props.$color).hoverColor};
+			}
+		`};
+
+	${props =>
+		props.disabled &&
+		css`
+			background-color: ${DISABLED_COLOR};
+			color: #fff;
+		`};
 `;

@@ -155,7 +155,7 @@ export const Footer: FC<FooterProps> = ({
 					<OrderDetailWaitingConfirm
 						dispatchToWaitingList={addToWaitingList}
 						onSuccessFetchData={waitingListOnSuccess}
-						personName={bookingData?.person?.name}
+						person={bookingData?.person}
 					/>
 				</ModalProvider>
 			)}
