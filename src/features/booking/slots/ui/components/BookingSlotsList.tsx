@@ -10,24 +10,19 @@ import {
 	selectOrderDetail,
 	useOrderState,
 } from 'entities/orders';
-import { BookingTime } from 'entities/toolbar/timeslots';
+import { useSlots } from '../../lib/hooks/useSlots';
 
 interface BookingSlotsListProps extends WithPreloaderHOC {
 	changeSlotsLabelText: (text: string) => void;
-	currentActive: string;
-	bookingTimes: BookingTime[];
-	disabledBookingTime: string;
-	activeSlot: (bookingTime: BookingTime) => void;
 }
 
 export const BookingSlotsList: FC<BookingSlotsListProps> = ({
 	changeSlotsLabelText,
-	currentActive,
-	bookingTimes,
-	disabledBookingTime,
-	activeSlot,
 }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
+
+	const { bookingTimes, currentActive, disabledBookingTime, activeSlot } =
+		useSlots();
 
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const { isWaitingList } = useOrderState(orderDetail);

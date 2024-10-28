@@ -2,26 +2,28 @@ import { LabelText } from 'shared/ui/label';
 import { Container } from '../styles';
 import { BookingSlotsList } from './BookingSlotsList';
 import { withPreloader } from 'shared/ui/spinner';
-import { useAppSelector } from 'shared/lib/store';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	selectBookingSlotsError,
 	selectBookingSlotsLoader,
+	useTimeslotZone,
 } from 'entities/toolbar/timeslots';
 import { useEffect, useState } from 'react';
 import { selectOrderDetail, useOrderState } from 'entities/orders';
-import { useSlots } from '../../lib/hooks/useSlots';
+import { getResourcesFree } from 'entities/hallmap';
+import { differenceInMinutes } from 'date-fns';
 
 const SlotsListEnchanced = withPreloader(BookingSlotsList);
 export const BookingSlots = () => {
 	const isLoading = useAppSelector(selectBookingSlotsLoader);
 	const error = useAppSelector(selectBookingSlotsError);
-
-	const slots = useSlots();
+	const dispatch = useAppDispatch();
 
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const { isVisitProgress } = useOrderState(orderDetail);
 
 	const [labelText, setLabelText] = useState('Доступные слоты');
+	const { formatISODateBySlotZone } = useTimeslotZone();
 
 	const changeSlotsLabelTextHandler = (text: string) => {
 		setLabelText(text);
@@ -32,6 +34,22 @@ export const BookingSlots = () => {
 			setLabelText('Доступные слоты');
 		}
 	}, [isLoading]);
+
+	useEffect(() => {
+		if (isVisitProgress && orderDetail) {
+			const currentDate = formatISODateBySlotZone(new Date());
+			dispatch(
+				getResourcesFree({
+					dt_requested_start: currentDate,
+					duration: differenceInMinutes(
+						orderDetail.appointment.dt_end,
+						currentDate,
+					),
+				}),
+			);
+		}
+		//eslint-disable-next-line
+	}, []);
 
 	if (isVisitProgress) {
 		return null;
@@ -44,7 +62,6 @@ export const BookingSlots = () => {
 				changeSlotsLabelText={changeSlotsLabelTextHandler}
 				isLoading={isLoading}
 				error={error}
-				{...slots}
 			/>
 		</Container>
 	);
