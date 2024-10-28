@@ -11,10 +11,16 @@ interface UseOrderDetailHeaderParams {
 export const useOrderDetailHeader = (
 	order: Order,
 ): UseOrderDetailHeaderParams => {
-	const { isVisitEnd, isVisitProgress, isVisitDelay, isCanceled } =
-		useOrderState(order);
+	const {
+		isVisitEnd,
+		isVisitProgress,
+		isVisitDelay,
+		isCanceled,
+		isVisitMissed,
+	} = useOrderState(order);
 
-	const hasEdit = !order.appointment?.dt_visit_end && !isCanceled;
+	const hasEdit =
+		!order.appointment?.dt_visit_end && !isCanceled && !isVisitMissed;
 
 	const variant = useMemo(() => {
 		if (isVisitEnd) {
