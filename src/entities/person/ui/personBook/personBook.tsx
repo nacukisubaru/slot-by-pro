@@ -39,10 +39,8 @@ export const PersonBook = () => {
 
 	useEffect(() => {
 		if (bookingApplicationMod) {
-			setTimeout(() => {
-				setOpenPersonBook(true);
-				fetchDataWithDispatch({ search: '', page: 1 });
-			}, 500);
+			setOpenPersonBook(true);
+			fetchDataWithDispatch({ search: '', page: 1 });
 		}
 	}, [bookingApplicationMod]);
 
@@ -73,6 +71,7 @@ export const PersonBook = () => {
 
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
+
 	const selectPerson = (personId: number) => {
 		const person = personsMap.get(String(personId));
 		if (person) {
