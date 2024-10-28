@@ -3,6 +3,7 @@ import {
 	OrderParticipants,
 	OrderPerson,
 	OrderResources,
+	OrderStatus,
 	OrderTime,
 } from 'entities/orders';
 import {
@@ -52,7 +53,19 @@ export const OrdersTableList = () => {
 											tagsFor={'order'}
 											currentEntityId={order.id}
 										/>,
-										<OrderNotesMarker order={order} />,
+										<Flex
+											$direction="column"
+											$height="100%"
+										>
+											<OrderNotesMarker order={order} />
+											<OrderStatus
+												order={order}
+												enabledStatuses={[
+													'visit_missed',
+													'cancelled',
+												]}
+											/>
+										</Flex>,
 									],
 								};
 							}),
@@ -79,11 +92,13 @@ export const OrdersTableList = () => {
 				{ index: 2, size: 4 },
 				{ index: 3, size: 4 },
 				{ index: 4, size: 9 },
-				{ index: 5, size: 1 },
+				{ index: 5, size: 3 },
 			]}
 			gridStyles={{
 				rowPadding: '8px 10px',
 				rowsHeight: 'calc(100vh - 140px)',
+				rowMargin: '0px',
+				rowCorners: '0px',
 			}}
 			error={error}
 		/>

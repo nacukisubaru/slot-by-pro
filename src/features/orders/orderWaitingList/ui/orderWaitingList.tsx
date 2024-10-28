@@ -3,6 +3,7 @@ import {
 	OrderNotesMarker,
 	OrderParticipants,
 	OrderPerson,
+	OrderStatus,
 	OrderTime,
 	OrderVisitDate,
 	selectWaitingOrders,
@@ -10,6 +11,7 @@ import {
 import { Tags } from 'entities/tags';
 import { useEffect, useState } from 'react';
 import { useAppSelector } from 'shared/lib/store';
+import { Flex } from 'shared/ui/flex';
 import { GridRows } from 'shared/ui/gridTable';
 
 export const OrderWaitingList = () => {
@@ -34,7 +36,13 @@ export const OrderWaitingList = () => {
 							tagsFor={'order'}
 							currentEntityId={order.id}
 						/>,
-						<OrderNotesMarker order={order} />,
+						<Flex $direction="column">
+							<OrderNotesMarker order={order} />
+							<OrderStatus
+								order={order}
+								enabledStatuses={['visit_missed', 'cancelled']}
+							/>
+						</Flex>,
 					],
 				};
 			});
@@ -58,11 +66,13 @@ export const OrderWaitingList = () => {
 				{ index: 3, size: 2 },
 				{ index: 4, size: 3 },
 				{ index: 5, size: 12 },
-				{ index: 6, size: 1 },
+				{ index: 6, size: 3 },
 			]}
 			gridStyles={{
 				rowPadding: '8px 10px',
 				rowHeight: '64px',
+				rowMargin: '0px',
+				rowCorners: '0px',
 			}}
 			error={null}
 		/>
