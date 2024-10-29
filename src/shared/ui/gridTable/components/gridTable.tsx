@@ -17,6 +17,7 @@ export const GridTable: FC<GridTableProps> = ({
 		trackSize: 3,
 	},
 	gridStyles = {
+		rowsPadding: '',
 		rowsHeight: '',
 		rowCardColor: '',
 		rowPadding: '',
@@ -31,7 +32,10 @@ export const GridTable: FC<GridTableProps> = ({
 }) => {
 	return (
 		<Container>
-			<Rows $rowsHeight={gridStyles.rowsHeight}>
+			<Rows
+				$rowsHeight={gridStyles.rowsHeight}
+				$rowsPadding={gridStyles.rowsPadding}
+			>
 				{headers && <TableHeader headers={headers} />}
 				<GridRowsWithLoader
 					isLoading={isLoading}

@@ -35,7 +35,7 @@ export const Footer: FC<FooterProps> = ({
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
-	const { isWaitingList } = useOrderState(orderDetail);
+	const { isWaitingList, isVisitProgress } = useOrderState(orderDetail);
 	const applicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const {
@@ -100,7 +100,10 @@ export const Footer: FC<FooterProps> = ({
 		}
 
 		if (bookingData.id) {
-			if (requireBook || !selectedResources.length) {
+			if (
+				(requireBook || !selectedResources.length) &&
+				!isVisitProgress
+			) {
 				if (isWaitingList) {
 					return 'Создать бронирование';
 				}
@@ -123,6 +126,7 @@ export const Footer: FC<FooterProps> = ({
 		isWaitingList,
 		selectedResources,
 		applicationMod,
+		isVisitProgress,
 	]);
 
 	return (
@@ -166,7 +170,7 @@ export const Footer: FC<FooterProps> = ({
 					<OrderDetailWaitingConfirm
 						dispatchToWaitingList={addToWaitingList}
 						onSuccessFetchData={waitingListOnSuccess}
-						personName={bookingData?.person?.name}
+						person={bookingData?.person}
 					/>
 				</ModalProvider>
 			)}

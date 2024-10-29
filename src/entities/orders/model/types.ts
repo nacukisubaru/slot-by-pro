@@ -117,7 +117,7 @@ export type TFieldsForUpdateOrder = Partial<
 	Omit<OrderBookingData, 'dt_start' | 'id'>
 > & { dt_start: string };
 
-interface OrderBookingPerson
+export interface OrderBookingPerson
 	extends Omit<Person, 'id' | 'email' | 'uid' | 'dt_created'> {
 	id?: number;
 }

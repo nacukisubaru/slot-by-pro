@@ -38,9 +38,10 @@ export const Cell = styled.div`
 	cursor: pointer;
 `;
 
-export const Rows = styled.div<{ $rowsHeight?: string }>`
+export const Rows = styled.div<{ $rowsHeight?: string; $rowsPadding?: string }>`
 	overflow: auto;
 	height: ${props => props.$rowsHeight || '83vh'};
+	padding-right: ${props => props.$rowsPadding || '0px'};
 `;
 
 export const Card = styled.div<CardProps>`

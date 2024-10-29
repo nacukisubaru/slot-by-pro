@@ -53,6 +53,7 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({
 				dateString,
 				selectedDate,
 				setDate,
+				isDisabled: prohibitOpening,
 			}}
 		>
 			{children}

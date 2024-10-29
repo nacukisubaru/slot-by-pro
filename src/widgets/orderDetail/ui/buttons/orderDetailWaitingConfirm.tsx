@@ -12,25 +12,29 @@ import { getWaitingOrders, selectBookingApplicationMod } from 'entities/orders';
 
 import { Filters } from 'shared/lib/pagination';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
+import { selectSettingDefaultPerson } from 'entities/settings';
+import { Person } from 'entities/person';
+import { OrderBookingPerson } from 'entities/orders/model/types';
 
 const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonContained);
 
 interface OrderDetailWaitingConfirmProps {
 	dispatchToWaitingList: () => Promise<PayloadAction<unknown> | void>;
 	onSuccessFetchData?: (filtersParam?: Filters) => void;
-	personName: string;
+	person: Person | OrderBookingPerson;
 	onClose?: () => void;
 }
 
 export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 	dispatchToWaitingList,
 	onSuccessFetchData,
-	personName,
+	person,
 	onClose,
 }) => {
 	const { openModal, closeModal } = useModal();
 	const dispatch = useAppDispatch();
 	const applictionMod = useAppSelector(selectBookingApplicationMod);
+	const defaultPersonId = useAppSelector(selectSettingDefaultPerson);
 
 	const getDateParams = () => {
 		const [todayStart, todayEnd] = getDateRangeFromToday(true);
@@ -76,7 +80,7 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 					<ActionButtonTextWithFeedback
 						onClick={handleClick}
 						onSuccess={handleSuccess}
-						successToastLabel={`Бронирование для гостя ${personName} перенесено в лист ожидания!`}
+						successToastLabel={`Бронирование для гостя ${person?.name} перенесено в лист ожидания!`}
 					>
 						Да, перенести
 					</ActionButtonTextWithFeedback>
@@ -84,7 +88,12 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 				cancelButtonLabel="Нет, оставить бронирование"
 			/>
 			{!applictionMod}
-			<ButtonText color="main" isFullWidth={true} onClick={handleBtnTextClick}>
+			<ButtonText 
+				color="main" 
+				isFullWidth={true} 
+				onClick={handleBtnTextClick}
+				disabled={!applictionMod && (!person?.name || person?.id === defaultPersonId)}
+			>
 				{buttonTextName}
 			</ButtonText>
 		</>
