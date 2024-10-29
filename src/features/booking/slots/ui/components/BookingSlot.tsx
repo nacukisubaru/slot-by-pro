@@ -12,7 +12,7 @@ import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
 interface SlotProps {
 	currentSlot: string;
-	disabledSlot: string;
+	disabledSlot: BookingTime | null;
 	bookingTime: BookingTime;
 	activeSlot: (bookingTime: BookingTime) => void;
 	changeSlotsLabelText: (text: string) => void;
@@ -43,7 +43,7 @@ export const BookingSlot: FC<SlotProps> = ({
 	};
 
 	useEffect(() => {
-		if (bookingTime.time === disabledSlot) {
+		if (bookingTime.time === disabledSlot?.time) {
 			setColorText('danger');
 			setBorderColor(FULL_SLOT);
 			changeSlotsLabelText('Выберете доступный слот');

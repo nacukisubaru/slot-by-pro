@@ -37,7 +37,7 @@ export const useSlots = () => {
 	);
 
 	const setResourcesByBookingTime = useCallback(
-		(bookingTime: BookingTime, updateDateOfBooking: boolean = false) => {
+		(bookingTime: BookingTime, updateDateOfBooking: boolean = false, resetCurrentActive = false) => {
 			//TODO попросить исправить на бэкенде букинг слоты должны приходить в соответствии с переданной
 			//длительностью сейчас какую длительность мы бы не передали всегда придет 150 как только исправить убрать
 			//если так и нужно то тогда оставить как есть
@@ -47,7 +47,12 @@ export const useSlots = () => {
 					updateBookingDataAndChangeSlot(bookingTime);
 				}
 				
-				setCurrentActive(bookingTime.time);
+				let time = bookingTime.time;
+				if (resetCurrentActive) {
+					time = '';
+				}
+				setCurrentActive(time);
+
 				dispatch(
 					getResourcesFree({
 						dt_requested_start: bookingTime.date,
@@ -74,38 +79,23 @@ export const useSlots = () => {
 		],
 	);
 
-	const setResourcesByDisabledBookingTime = useCallback(
-		(bookingTime: BookingTime) => {
-			if (bookingTime) {
-				updateBookingDataAndChangeSlot(bookingTime);
-
-				setCurrentActive('');
-
-				if (bookingStreamModWasUsed) {
-					if (selectedTimeslot?.dt_start === bookingTime.date) {
-						dispatch(setBookingThreadMod({ isWork: true }));
-					} else {
-						dispatch(setBookingThreadMod({ isWork: false }));
-					}
-				}
-			}
-		},
-		[
-			bookingStreamModWasUsed,
-			selectedTimeslot,
-			dispatch,
-			setCurrentActive,
-			updateBookingDataAndChangeSlot,
-		],
-	);
-
 	const activeSlot = (bookingTime: BookingTime) => {
-		if (bookingTime.time !== disabledBookingTime) {
+		if (bookingTime.time !== disabledBookingTime?.time) {
 			setResourcesByBookingTime(bookingTime, true);
 		} else {
-			setResourcesByDisabledBookingTime(bookingTime);
+			setResourcesByBookingTime(bookingTime, true, true);
 		}
 	};
+
+	useEffect(() => {
+		if (
+			disabledBookingTime &&
+			disabledBookingTime !== prevActiveBookingTimeRef.current
+		) {
+			setResourcesByBookingTime(disabledBookingTime, false, true)
+			prevActiveBookingTimeRef.current = disabledBookingTime;
+		}
+	}, [disabledBookingTime, setResourcesByBookingTime]);
 
 	useEffect(() => {
 		if (
@@ -116,6 +106,7 @@ export const useSlots = () => {
 			prevActiveBookingTimeRef.current = activeBookingTime;
 		}
 	}, [activeBookingTime, setResourcesByBookingTime]);
+
 
 	useEffect(() => {
 		if (bookingStreamMod) {

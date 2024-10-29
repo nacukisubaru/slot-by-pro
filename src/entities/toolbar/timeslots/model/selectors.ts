@@ -89,9 +89,9 @@ export const selectDisableBookingTime = createSelector(
 				bookingTime.isExact && !bookingTime.hasSeats,
 		);
 		if (!bookingTime) {
-			return '';
+			return null;
 		}
-		return bookingTime.time;
+		return bookingTime;
 	},
 );
 
