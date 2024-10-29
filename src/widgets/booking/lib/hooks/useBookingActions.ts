@@ -25,7 +25,7 @@ import {
 	OrderBookingData,
 	PostOrderResponce,
 } from 'entities/orders/model/types';
-import { Filters } from 'shared/lib/pagination';
+import { usePaginationFilter } from 'shared/lib/pagination';
 import { CustomError } from 'shared/api';
 import { selectHallmapSelectedTables } from 'entities/hallmap';
 import { isArrayEquals } from 'shared/lib/core';
@@ -36,11 +36,11 @@ interface UseBookingActionsParams {
 	onErrorBookingActions: (errors: string) => void;
 	disableBooking: () => void;
 	isNewBooking: boolean;
-	fetchDataAfterBooking?: (filtersParam?: Filters) => void;
 	showConfirm: () => void;
 	successClose: (force?: boolean) => void;
 	idempotencyKey: string;
 	prohibitBookingAgain?: boolean;
+	getWaitingOrdersList: () => void;
 }
 
 export const useBookingActions = ({
@@ -50,7 +50,6 @@ export const useBookingActions = ({
 	prohibitBookingAgain = false,
 	onErrorBookingActions,
 	disableBooking,
-	fetchDataAfterBooking,
 	showConfirm,
 	successClose,
 	toProhibitBooking,
@@ -67,6 +66,8 @@ export const useBookingActions = ({
 
 	const { formMethods } = useClientForm();
 	const { pathname } = useLocation();
+
+	const paginationFilter = usePaginationFilter();
 
 	const prevBookingDataIsLoaded = useRef(false);
 
@@ -141,7 +142,7 @@ export const useBookingActions = ({
 			const responseStatus = response?.status;
 
 			if (pathname === '/waiting-list') {
-				fetchDataAfterBooking?.();
+				paginationFilter?.fetchDataWithDispatch();
 			}
 
 			if (responseStatus === 99) {
@@ -161,7 +162,7 @@ export const useBookingActions = ({
 	};
 
 	const saveOrderOrBook = async () => {
-		if (bookingData.id || appMod) {
+		if (bookingData.id) {
 			if (
 				(compareOrderChanges(prevBookingData, bookingData) &&
 				resourcesCompare) || appMod
@@ -171,7 +172,16 @@ export const useBookingActions = ({
 				showConfirm();
 			}
 		} else {
-			return await book();
+			if (appMod) {
+			 	const result = await addToWaitingList();
+				if (!isRejectedWithValue(result)) {
+					toast.success('Заявка сохранена!');
+					successClose();
+					paginationFilter?.fetchDataWithDispatch();
+				}
+			} else {
+				return await book();
+			}
 		}
 	};
 
@@ -225,28 +235,33 @@ export const useBookingActions = ({
 		return result;
 	};
 
+	const canFetchAfterSave = () => {
+		return paginationFilter?.filters['status'] || 
+			paginationFilter?.filters['tags'] || 
+			paginationFilter?.filters['participants_count__gte'] || 
+			paginationFilter?.filters['participants_count__lte']
+	}
+
 	//TODO рефактор разбить на функции поменьше
 	const saveOrder = async () => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
 		if (!isValid) {
 			scrollToError();
 		}
-	
-		if ((bookingData.id && isValid) || appMod) {
-			await toProhibitClose();
-			
-			let responce;
-			if (isNewBooking && appMod) {
-				responce = await dispatch(createOrder(bookingData));
-			} else {
-				responce = await dispatch(editOrder(bookingData));
-			}
+		
+		const conditionBookingDataId = bookingData.id && isValid;
+		const conditionBookingDataAndAppMod =  bookingData.id && isValid && appMod;
 
+		if (conditionBookingDataId || conditionBookingDataAndAppMod) {
+			await toProhibitClose();
+			const responce = await dispatch(editOrder(bookingData));
 			if (!isRejectedWithValue(responce)) {
 				const responcePayload = responce.payload as any as Order;
 				dispatch(updateOrderDetail(responcePayload));
 				if (pathname === '/waiting-list' || pathname === '/bookings') {
-					if (!fetchDataAfterBooking?.()) {
+					if (canFetchAfterSave()) {
+						paginationFilter?.fetchDataWithDispatch();
+					} else {
 						if (pathname === '/bookings') {
 							dispatch(
 								updateOrderGroupItem({

@@ -9,7 +9,7 @@ import {
 } from 'entities/person';
 import { PaginationFilterProvider } from 'shared/ui/pagination';
 import { HallmapManager } from 'features/hallmapManager';
-import { FC } from 'react';
+import { FC, Fragment } from 'react';
 import { BookingProps } from '../types';
 import { ModalProvider } from 'shared/ui/modal';
 import { PersonModalCard } from 'widgets/personModalCard';
@@ -29,24 +29,26 @@ export const BookingSystem: FC<BookingProps> = props => {
 	};
 
 	return (
-		<PaginationFilterProvider fetchData={getPersonsBookList}>
-			<ModalProvider>
-				<PersonBook />
-				<PersonModalCard
-					onBooking={selectPersonAndBook}
-					showOrderEdit={false}
-					updatePersonBook={true}
-				/>
-			</ModalProvider>
-			<FlexContainer $show={!isOpenPersonBook}>
-				<ResourcesPanel />
-				<HallmapManager
-					hallmapId="hallmap-modal"
-					hallmapContainerId="hallmap-modal-container"
-					mode="select"
-				/>
-			</FlexContainer>
+		<Fragment>
+			<PaginationFilterProvider fetchData={getPersonsBookList}>
+				<ModalProvider>
+					<PersonBook />
+					<PersonModalCard
+						onBooking={selectPersonAndBook}
+						showOrderEdit={false}
+						updatePersonBook={true}
+					/>
+				</ModalProvider>
+				<FlexContainer $show={!isOpenPersonBook}>
+					<ResourcesPanel />
+					<HallmapManager
+						hallmapId="hallmap-modal"
+						hallmapContainerId="hallmap-modal-container"
+						mode="select"
+					/>
+				</FlexContainer>
+			</PaginationFilterProvider>
 			<BookingPanel {...props} />
-		</PaginationFilterProvider>
+		</Fragment>
 	);
 };

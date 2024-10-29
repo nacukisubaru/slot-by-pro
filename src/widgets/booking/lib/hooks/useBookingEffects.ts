@@ -2,11 +2,11 @@ import { useBookingState } from 'widgets/booking/lib/hooks/useBookingState';
 import { useBookingActions } from 'widgets/booking/lib/hooks/useBookingActions';
 import { useBookingAwaitByTimer } from 'widgets/booking/lib/hooks/useBookingAwaitByTimer';
 import { useBookingEvents } from 'widgets/booking/lib/hooks/useBookingEvents';
-import { Filters } from 'shared/lib/pagination';
 
+//TODO сложно поддерживать и понимать рефакторинг подключаемых хуков
+//fetchDataAfterBooking где то передается как булин а здесь функция не понятно разобраться
 export const useBookingEffects = (
 	toProhibitClose: (isClose?: boolean) => void,
-	fetchDataAfterBooking?: (filtersParam?: Filters) => void,
 ) => {
 	const {
 		successClose,
@@ -52,10 +52,10 @@ export const useBookingEffects = (
 		prohibitBookingAgain,
 		onErrorBookingActions,
 		disableBooking,
-		fetchDataAfterBooking,
 		showConfirm,
 		successClose,
 		toProhibitBooking,
+		getWaitingOrdersList,
 		idempotencyKey: idempotencyKey.current,
 	});
 

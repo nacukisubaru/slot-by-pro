@@ -29,7 +29,6 @@ interface FooterProps extends BookingProps {
 }
 
 export const Footer: FC<FooterProps> = ({
-	fetchDataAfterBooking,
 	toProhibitClose,
 }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
@@ -52,7 +51,7 @@ export const Footer: FC<FooterProps> = ({
 		bookingError,
 		clearError,
 		prevBookingData,
-	} = useBookingEffects(toProhibitClose, fetchDataAfterBooking);
+	} = useBookingEffects(toProhibitClose);
 
 	const { bookingBtnIsActive } = useClientForm();
 

@@ -7,6 +7,7 @@ import {
 	getOrder,
 	getOrderVisit,
 	OrderInfo,
+	resetBookingData,
 	resetOrderDetail,
 	selectOrderBookingData,
 	selectOrderForBooking,
@@ -75,11 +76,12 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	const closeDetail = () => {
 		close();
 		dispatch(resetOrderDetail());
+		dispatch(resetBookingData());
 	};
 
 	const editBooking = async() => {
 		if (order) {
-			if (!order.appointment && order.status !== 'waiting_list') {
+			if (!order.appointment) {
 				await dispatch(setBookingApplicationMod({isWork: true}));
 			} else {
 				await dispatch(setBookingApplicationMod({isWork: false}));

@@ -12,7 +12,6 @@ export interface OrderDashboardProps {
 	includeContactInfo?: boolean;
 	includeCloseButtonInOrderDetail?: boolean;
 	orderIsVisit?: boolean;
-	fetchDataAfterBooking?: boolean;
 	orderDetailInfoTitle?: string;
 	softDesign?: boolean;
 	updateOrderInPersonModal?: TUpdateOrderType;

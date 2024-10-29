@@ -71,6 +71,8 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 			dispatch(setBookingApplicationMod({isWork: false}));
 		}
 
+		//TODO нужно сделать чтобы сброс работал но чтобы окно заказа оставалось
+		//открытым после выхода
 		if (!isWaitingList) {
 			orderInfo?.close();
 			dispatch(resetBookingData());
@@ -79,6 +81,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 			setPerson(null);
 			dispatch(setBookingThreadMod({ isWork: false }));
 		}
+		
 		closeModal();
 	};
 

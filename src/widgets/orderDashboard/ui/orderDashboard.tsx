@@ -18,7 +18,6 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	placeholder = '',
 	includeContactInfo = true,
 	orderIsVisit = false,
-	fetchDataAfterBooking = true,
 	orderDetailInfoTitle,
 	softDesign = false,
 	newApplicationBtn = false,
@@ -26,22 +25,10 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 }) => {
 	const paginationFilter = usePaginationFilter();
 
-	const fetchData = () => {
-		if (
-			fetchDataAfterBooking &&
-			paginationFilter &&
-			Object.entries(paginationFilter.filters).length > 3
-		) {
-			return paginationFilter?.fetchDataWithDispatch();
-		}
-		return false;
-	};
-
 	return (
 		<OrderInfoProvider>
 			<Container>
 				<Booking
-					fetchDataAfterBooking={fetchData}
 					resetPersonAfterClose={true}
 				/>
 				<MarginLeft $left={marginLeft}>{children}</MarginLeft>

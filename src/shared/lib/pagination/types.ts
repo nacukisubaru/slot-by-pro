@@ -19,7 +19,7 @@ export interface DataItem {
 
 export interface Filters {
 	page: number;
-	[key: string]: any;
+	[key: string]: unknown;
 }
 
 export type TUpdateFiltersFunc = (newFilters: Partial<Filters>) => void;

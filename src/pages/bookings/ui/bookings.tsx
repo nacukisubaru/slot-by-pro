@@ -15,7 +15,6 @@ export const Bookings = () => {
 					placeholder="Нажмите на карточку, которая вас интересует, 
 						чтобы вы смогли увидеть более полную информацию о бронировании"
 					updateOrderInPersonModal={'groupOrders'}
-					newApplicationBtn={true}
 				>
 					<OrdersTableList />
 				</OrderDashboard>

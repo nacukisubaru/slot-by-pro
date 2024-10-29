@@ -108,7 +108,6 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 					placeholder="Нажмите на визит который вас интересует,
 						чтобы вы смогли увидеть полную информацию"
 					orderIsVisit={true}
-					fetchDataAfterBooking={false}
 					softDesign={true}
 					includePenButtonInOrderDetail={showOrderEdit}
 				>

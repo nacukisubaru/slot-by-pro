@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	getWaitingOrders,
 	resetBookingData,
+	resetOrderDetail,
 	resetOrderVisit,
 	selectBookingApplicationMod,
 	selectOrderDetail,
@@ -55,14 +56,11 @@ export const useBookingState = () => {
 			}
 
 			if (!isWaitingList || force) {
+				dispatch(resetOrderDetail());
 				dispatch(resetBookingData());
 				dispatch(resetOrderVisit());
 				setShowConfirm(false);
 				dispatch(setBookingThreadMod({ isWork: false }));
-			}
-
-			if (isWaitingList) {
-				getWaitingOrdersList();
 			}
 		},
 		[closeModal, dispatch, isWaitingList, appMod, getWaitingOrdersList],
