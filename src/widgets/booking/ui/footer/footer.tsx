@@ -75,10 +75,8 @@ export const Footer: FC<FooterProps> = ({
 		}
 		
 		if (bookingData.id) {
-			if (!isWaitingList) {
-				if (!selectedResources.length) {
-					return true;
-				}
+			if (!selectedResources.length) {
+				return true;
 			}
 
 			return bookingBtnIsActive;

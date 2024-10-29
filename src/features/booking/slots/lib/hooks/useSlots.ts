@@ -1,5 +1,6 @@
 import {
 	selectBookingThreadMod,
+	selectOrderBookingData,
 	setBookingThreadMod,
 	updateBookingDate,
 } from 'entities/orders';
@@ -24,6 +25,7 @@ export const useSlots = () => {
 	const [bookingStreamModWasUsed, setUseBookingStreamMod] = useState(false);
 	const bookingStreamMod = useAppSelector(selectBookingThreadMod);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+	const bookingData = useAppSelector(selectOrderBookingData);
 
 	const prevActiveBookingTimeRef = useRef<BookingTime | null>(null);
 
@@ -36,11 +38,15 @@ export const useSlots = () => {
 
 	const setResourcesByBookingTime = useCallback(
 		(bookingTime: BookingTime, updateDateOfBooking: boolean = false) => {
+			//TODO попросить исправить на бэкенде букинг слоты должны приходить в соответствии с переданной
+			//длительностью сейчас какую длительность мы бы не передали всегда придет 150 как только исправить убрать
+			//если так и нужно то тогда оставить как есть
+			bookingTime = {...bookingTime, duration: bookingData.duration};
 			if (bookingTime) {
 				if (updateDateOfBooking) {
 					updateBookingDataAndChangeSlot(bookingTime);
 				}
-
+				
 				setCurrentActive(bookingTime.time);
 				dispatch(
 					getResourcesFree({
@@ -61,6 +67,7 @@ export const useSlots = () => {
 		[
 			bookingStreamModWasUsed,
 			selectedTimeslot,
+			bookingData,
 			dispatch,
 			setCurrentActive,
 			updateBookingDataAndChangeSlot,
