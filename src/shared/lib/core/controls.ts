@@ -106,15 +106,23 @@ export default class Controls {
 	}
 
 	setScale(factor: number) {
+		const pos = this.getScalePosition(factor);
+
 		this.stage.scaleX(factor);
 		this.stage.scaleY(factor);
+		this.stage.x(pos.x);
+		this.stage.y(pos.y);
 	}
 
 	scaleTo(factor: number) {
+		const newPos = this.getScalePosition(factor);
+
 		this.tl.to(this.stage, {
 			duration: 0.5,
 			scaleX: factor,
 			scaleY: factor,
+			x: newPos.x,
+			y: newPos.y,
 			onStart: () => {
 				this.isAlreadyScaling = true;
 			},
@@ -122,5 +130,25 @@ export default class Controls {
 				this.isAlreadyScaling = false;
 			},
 		});
+	}
+
+	private getScalePosition (factor: number){
+		const { stage } = this
+		const oldScale = stage.scale().x || 1;
+
+		const center = {
+			x: stage.width() / 2,
+			y: stage.height() / 2,
+		};
+
+		const relatedTo = {
+			x: (center.x - stage.x()) / oldScale,
+			y: (center.y - stage.y()) / oldScale,
+		};
+
+		return {
+			x: center.x - relatedTo.x * factor,
+			y: center.y - relatedTo.y * factor,
+		};
 	}
 }

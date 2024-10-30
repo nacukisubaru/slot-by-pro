@@ -377,12 +377,12 @@ export class SandboxGame {
 
 		this.game?.setMode(MODES.STATIC);
 		this.game?.resources.forEach(r => r.setActive(true));
-		this.game?.setScale(MAP_SCALES[2]);
+		// this.game?.setScale(MAP_SCALES[2]);
 
 		t1.setStatus(STATUSES.FREE);
 		t1.setBooked(4);
 		t1.setGuestName('ALLLA');
-		t1.setDiagram('visit', 0.5);
+		t1.setDiagram('busy', 0.5);
 
 		t2.setStatus(STATUSES.BUSY);
 		t2.setBooked(4);
