@@ -14,7 +14,7 @@ import { PersonBookHeader } from './personBookHeader';
 import { GridRows } from 'shared/ui/gridTable/types';
 import { Truncate } from 'shared/ui/truncate';
 import { Typography } from 'shared/ui/typography';
-import { usePaginationFilter } from 'shared/lib/pagination';
+import { usePaginationFilterPersons } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
 import { useModal } from 'shared/lib/modal';
 import { setSelectedPerson } from 'entities/person/model/personSlice';
@@ -28,7 +28,7 @@ export const PersonBook = () => {
 	const { isOpenPersonBook, setOpenPersonBook } = usePerson();
 	const bookingApplicationMod = useAppSelector(selectBookingApplicationMod);
 
-	const { loadMore, isLoading, fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
+	const { loadMore, isLoading, fetchDataWithDispatch } = usePaginationFilterPersons() as PaginationHook;
 
 	const [rows, setRows] = useState<GridRows[]>([]);
 	const [headers] = useState([

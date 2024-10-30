@@ -23,7 +23,7 @@ import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
 import { PersonData } from 'entities/person';
 
-import { usePaginationFilter, PaginationHook } from 'shared/lib/pagination';
+import { PaginationHook, usePaginationFilterPersons } from 'shared/lib/pagination';
 import { FormValues } from '../../types';
 import { useClientForm } from './useClientForm';
 
@@ -45,7 +45,7 @@ export const useBookingClientForm = () => {
 		usePerson();
 
 	const { fetchDataWithDispatch, filters } =
-		usePaginationFilter() as PaginationHook;
+		usePaginationFilterPersons() as PaginationHook;
 	const phoneMask = useRef('+7 (999) 999-99-99');
 	const persons = useAppSelector(selectPersonBookList);
 	const orderDetail = useAppSelector(selectOrderDetail);

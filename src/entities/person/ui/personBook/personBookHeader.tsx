@@ -7,7 +7,7 @@ import { InputSearch } from 'shared/ui/inputSearch';
 import { SearchContainer } from './styles';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { Typography } from 'shared/ui/typography';
-import { usePaginationFilter } from 'shared/lib/pagination';
+import { usePaginationFilterPersons } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
 import { useAppSelector } from 'shared/lib/store';
 import { selectBookingApplicationMod } from 'entities/orders';
@@ -18,7 +18,7 @@ export const PersonBookHeader: FC<PersonBookHeaderProps> = () => {
 	const { setOpenPersonBook, setSearchMode, searchMode, isOpenPersonBook } =
 		usePerson();
 	const { fetchDataWithDispatch, filters } =
-		usePaginationFilter() as PaginationHook;
+		usePaginationFilterPersons() as PaginationHook;
 	const [isResetSearch, resetSearchInput] = useState(false);
 	const applicationMod = useAppSelector(selectBookingApplicationMod);
 

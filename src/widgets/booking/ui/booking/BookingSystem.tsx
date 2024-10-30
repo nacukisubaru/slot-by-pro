@@ -7,7 +7,7 @@ import {
 	selectPerson,
 	usePerson,
 } from 'entities/person';
-import { PaginationFilterProvider } from 'shared/ui/pagination';
+import { PaginationFilterPersonsProvider } from 'shared/ui/pagination';
 import { HallmapManager } from 'features/hallmapManager';
 import { FC, Fragment } from 'react';
 import { BookingProps } from '../types';
@@ -30,7 +30,7 @@ export const BookingSystem: FC<BookingProps> = props => {
 
 	return (
 		<Fragment>
-			<PaginationFilterProvider fetchData={getPersonsBookList}>
+			<PaginationFilterPersonsProvider fetchData={getPersonsBookList}>
 				<ModalProvider>
 					<PersonBook />
 					<PersonModalCard
@@ -47,8 +47,8 @@ export const BookingSystem: FC<BookingProps> = props => {
 						mode="select"
 					/>
 				</FlexContainer>
-			</PaginationFilterProvider>
-			<BookingPanel {...props} />
+				<BookingPanel {...props} />
+			</PaginationFilterPersonsProvider>
 		</Fragment>
 	);
 };

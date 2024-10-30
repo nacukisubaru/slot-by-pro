@@ -21,7 +21,7 @@ import {
 	useOrderState,
 } from 'entities/orders';
 import { FC, useEffect, useState } from 'react';
-import { usePaginationFilter } from 'shared/lib/pagination';
+import { usePaginationFilterPersons } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
 
 interface HeaderProps {
@@ -42,7 +42,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const { isWaitingList } = useOrderState(orderDetail);
-	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
+	const { fetchDataWithDispatch } = usePaginationFilterPersons() as PaginationHook;
 	const applicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const showHidePersonBookHandler = () => {
