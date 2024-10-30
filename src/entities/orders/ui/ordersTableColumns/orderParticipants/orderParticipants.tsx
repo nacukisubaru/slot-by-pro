@@ -8,6 +8,7 @@ export const OrderParticipants: FC<{ order: Order }> = ({ order }) => {
 		<Typography
 			icon={{ src: guests, align: 'end', size: 'small' }}
 			pointer={true}
+			style={{ minWidth: '24px' }}
 		>
 			{order.participants_count}
 		</Typography>

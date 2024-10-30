@@ -22,7 +22,7 @@ export const GridContainer = styled.div<RowContainerProps>`
 		return columnSizes.join(' ');
 	}};
 	gap: 16px;
-	height: ${props => props.$height || 'auto'};
+	min-height: ${props => props.$height || 'auto'};
 	box-sizing: border-box;
 	padding: ${props => props.$padding || '16px 12px'};
 `;
