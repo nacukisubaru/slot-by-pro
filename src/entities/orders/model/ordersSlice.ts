@@ -67,6 +67,7 @@ const initialState: OrdersState = {
 	},
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
+	quantityTableOrders: 0,
 	selectedOrderId: 0,
 	loadedTable: null,
 	loading: true,
@@ -351,6 +352,8 @@ export const ordersSlice = createSlice({
 					state.ordersByTable = [];
 				}
 
+				state.quantityTableOrders = results.length;
+
 				const groupedOrders = groupOrdersByDay(results);
 
 				state.ordersByTable = groupedOrders;
@@ -414,8 +417,6 @@ export const ordersSlice = createSlice({
 			.addCase(getOrdersDelayed.pending, state => {
 				state.loadingOrderDelayed = true;
 				state.ordersDelayed = [];
-				state.loadedTable = null;
-				state.ordersByTable = [];
 			})
 			.addCase(
 				getOrdersDelayed.fulfilled,

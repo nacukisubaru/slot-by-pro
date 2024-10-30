@@ -23,10 +23,12 @@ import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { GuestsWaiting } from './tabs/GuestsWaiting';
 import { GuestsDelayed } from './tabs/GuestsDelayed';
 import { GuestsVisited } from './tabs/GuestsVisited';
+import { selectQuanOrdersTable } from 'entities/orders/model/selectors';
 
 export const Guests = () => {
 	const currentTab = useAppSelector(selectGuestsTab);
 	const quanOrdersByStatus = useAppSelector(selectQuanOrdersByStatus);
+	const quanOrdersTable = useAppSelector(selectQuanOrdersTable);
 	const quanOrders = useAppSelector(selectQuanOrdersDelayed);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const loadedTable = useAppSelector(selectLoadedTable);
@@ -132,7 +134,9 @@ export const Guests = () => {
 							</Tab>
 							<TabCounter>
 								<SmallCircleButton color={MAIN_COLOR}>
-									{quanOrdersByStatus}
+									{loadedTable
+										? quanOrdersTable
+										: quanOrdersByStatus}
 								</SmallCircleButton>
 							</TabCounter>
 						</TabContainer>
