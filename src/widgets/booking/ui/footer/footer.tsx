@@ -7,7 +7,7 @@ import {
 	selectOrderDetail,
 	useOrderState,
 } from 'entities/orders';
-import { FC, useMemo } from 'react';
+import { FC, useCallback, useEffect, useMemo } from 'react';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -20,6 +20,8 @@ import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { OrderDetailRemoveConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailRemoveConfirm';
 import { selectHallmapSelectedTables } from 'entities/hallmap';
 import { useBookingReadyCheck } from 'widgets/booking/lib/hooks/useBookingReadyCheck';
+import { useBookingSlots, useBookingTimeExpired } from 'features/booking/slots';
+import { selectDisableBookingTime } from 'entities/toolbar/timeslots';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
@@ -59,27 +61,51 @@ export const Footer: FC<FooterProps> = ({
 	};
 
 	const { readyBookingCheck, requireBook } = useBookingReadyCheck();
+	const { isBookingTimeExpired } = useBookingTimeExpired();
+	const disableBookingTime = useAppSelector(selectDisableBookingTime);
+	const { currentActive } = useBookingSlots();
+
+	const checkDisabledBookingTime = useCallback(() => {
+		let isDisabled = disableBookingTime && currentActive &&
+		disableBookingTime.date !== currentActive;
+
+		if (isDisabled && selectedResources.length) {
+			return false;
+		} else if (disableBookingTime || !selectedResources.length) {
+			return true;
+		}
+		
+	}, [
+		disableBookingTime,
+		currentActive,
+		selectedResources
+	]);
 
 	const buttonDisabled = useMemo(() => {
 		if (applicationMod) {
 			return false;
 		}
 
-		if (bookingData.id) {
-			if (!selectedResources.length) {
-				return true;
-			}
-
-			return bookingBtnIsActive;
+		if (bookingData.id && bookingBtnIsActive) {
+			return true
 		}
 
-		return isDisabledBooking;
+		if (isDisabledBooking) {
+			return true
+		}
+
+		if (isBookingTimeExpired()) {
+			return true;
+		}
+
+		checkDisabledBookingTime();
 	}, [
 		bookingBtnIsActive,
 		bookingData,
 		isDisabledBooking,
 		selectedResources,
 		applicationMod,
+		checkDisabledBookingTime,
 	]);
 
 	const nameForBookingBtn = useMemo(() => {
@@ -147,7 +173,7 @@ export const Footer: FC<FooterProps> = ({
 						onClose={clearError}
 					/>
 				</ModalProvider>
-			)}
+			)}	
 			{!isWaitingList && (
 				<ModalProvider>
 					<OrderDetailWaitingConfirm

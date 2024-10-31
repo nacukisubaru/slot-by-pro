@@ -40,11 +40,18 @@ export const PersonBook = () => {
 
 	useEffect(() => {
 		if (bookingApplicationMod && !personBookingOpened.current) {
-			setOpenPersonBook(true);
 			fetchDataWithDispatch({ search: '', page: 1 });
 			personBookingOpened.current = true;
 		}
-	}, [bookingApplicationMod, fetchDataWithDispatch, setOpenPersonBook]);
+	}, [bookingApplicationMod, fetchDataWithDispatch ]);
+
+	useEffect(() => {
+		if (bookingApplicationMod) {
+			setOpenPersonBook(true);
+		} else {
+			setOpenPersonBook(false);
+		}
+	}, [setOpenPersonBook, bookingApplicationMod]);
 
 	useEffect(() => {
 		if (persons.length) {
