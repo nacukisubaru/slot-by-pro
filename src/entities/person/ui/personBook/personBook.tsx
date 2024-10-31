@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	selectPersonsError,
@@ -29,6 +29,7 @@ export const PersonBook = () => {
 	const bookingApplicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const { loadMore, isLoading, fetchDataWithDispatch } = usePaginationFilterPersons() as PaginationHook;
+	const personBookingOpened = useRef(false);
 
 	const [rows, setRows] = useState<GridRows[]>([]);
 	const [headers] = useState([
@@ -38,9 +39,10 @@ export const PersonBook = () => {
 	]);
 
 	useEffect(() => {
-		if (bookingApplicationMod) {
+		if (bookingApplicationMod && !personBookingOpened.current) {
 			setOpenPersonBook(true);
 			fetchDataWithDispatch({ search: '', page: 1 });
+			personBookingOpened.current = true;
 		}
 	}, [bookingApplicationMod, fetchDataWithDispatch, setOpenPersonBook]);
 
