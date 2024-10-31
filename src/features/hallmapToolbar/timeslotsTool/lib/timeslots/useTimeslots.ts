@@ -19,7 +19,11 @@ import { getResourcesState } from 'entities/hallmap';
 import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
 import { selectGuestsTab, setSelectedGuestsTab } from 'entities/toolbar/guests';
-import { clearLoadedTable } from 'entities/orders';
+import {
+	clearLoadedTable,
+	resetOrderDetail,
+	useOrderInfo,
+} from 'entities/orders';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { formatTime } from 'shared/lib/time';
 import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
@@ -138,6 +142,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 
 	const selectSlot = (slot: TimeslotMapItem) => {
 		dispatch(clearLoadedTable());
+		dispatch(resetOrderDetail());
 		const formattedTime = formatTime({ time: slot.dt_start });
 
 		if (formattedTime) {

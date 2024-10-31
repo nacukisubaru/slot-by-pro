@@ -87,6 +87,12 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		[orderIsVisit, isLoadingVisit, isLoading],
 	);
 
+	useEffect(() => {
+		if (!order) {
+			close?.();
+		}
+	}, [order, close]);
+
 	return (
 		<Panel
 			isOpen={isOpen}
