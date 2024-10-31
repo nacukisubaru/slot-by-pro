@@ -67,9 +67,10 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 	const handleBtnTextClick = () => {
 		if (!applictionMod) {
 			openModal();
-		} else {
-
 		}
+		//  else {
+
+		// }
 	}
 
 	return (

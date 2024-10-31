@@ -1,7 +1,6 @@
 import { Container } from './styles';
 import { useAppSelector } from 'shared/lib/store';
 import {
-	compareOrderChanges,
 	selectBookingApplicationMod,
 	selectBookingThreadMod,
 	selectOrderBookingData,
@@ -20,7 +19,7 @@ import { OrderDetailWaitingConfirm } from 'widgets/orderDetail/ui/buttons/orderD
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { OrderDetailRemoveConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailRemoveConfirm';
 import { selectHallmapSelectedTables } from 'entities/hallmap';
-import { isArrayEquals } from 'shared/lib/core';
+import { useBookingReadyCheck } from 'widgets/booking/lib/hooks/useBookingReadyCheck';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
@@ -35,7 +34,7 @@ export const Footer: FC<FooterProps> = ({
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
-	const { isWaitingList, isVisitProgress } = useOrderState(orderDetail);
+	const { isWaitingList } = useOrderState(orderDetail);
 	const applicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const {
@@ -50,7 +49,6 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList,
 		bookingError,
 		clearError,
-		prevBookingData,
 	} = useBookingEffects(toProhibitClose);
 
 	const { bookingBtnIsActive } = useClientForm();
@@ -60,20 +58,13 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList();
 	};
 
-	const requireBook =
-		(prevBookingData &&
-			bookingData &&
-			!compareOrderChanges(prevBookingData, bookingData)) ||
-		!isArrayEquals(
-			selectedResources.map(table => table.id),
-			orderDetail?.appointment?.resources.map(table => table.id) || [],
-		);
+	const { readyBookingCheck, requireBook } = useBookingReadyCheck();
 
 	const buttonDisabled = useMemo(() => {
 		if (applicationMod) {
 			return false;
 		}
-		
+
 		if (bookingData.id) {
 			if (!selectedResources.length) {
 				return true;
@@ -87,7 +78,6 @@ export const Footer: FC<FooterProps> = ({
 		bookingBtnIsActive,
 		bookingData,
 		isDisabledBooking,
-		isWaitingList,
 		selectedResources,
 		applicationMod,
 	]);
@@ -98,10 +88,7 @@ export const Footer: FC<FooterProps> = ({
 		}
 
 		if (bookingData.id) {
-			if (
-				(requireBook || !selectedResources.length) &&
-				!isVisitProgress
-			) {
+			if (readyBookingCheck()) {
 				if (isWaitingList) {
 					return 'Создать бронирование';
 				}
@@ -120,11 +107,9 @@ export const Footer: FC<FooterProps> = ({
 	}, [
 		bookingData,
 		bookingThreadMod,
-		requireBook,
 		isWaitingList,
-		selectedResources,
 		applicationMod,
-		isVisitProgress,
+		readyBookingCheck,
 	]);
 
 	return (

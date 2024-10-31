@@ -5,7 +5,6 @@ import { FC } from 'react';
 import {
 	getOrdersByFilter,
 	OrderPersonNotes,
-	selectBookingApplicationMod,
 	useOrderInfo,
 } from 'entities/orders';
 import { Flex } from 'shared/ui/flex';

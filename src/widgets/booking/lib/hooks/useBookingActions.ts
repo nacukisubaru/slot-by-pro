@@ -1,6 +1,5 @@
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
-	compareOrderChanges,
 	createOrder,
 	editBooking,
 	editOrder,
@@ -14,22 +13,19 @@ import {
 	updateOrderDetail,
 	updateOrderGroupItem,
 	updateWaitingOrderItem,
-	useOrderState,
 } from 'entities/orders';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { useLocation } from 'react-router-dom';
 import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 import {
 	Order,
-	OrderBookingData,
 	PostOrderResponce,
 } from 'entities/orders/model/types';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { CustomError } from 'shared/api';
-import { selectHallmapSelectedTables } from 'entities/hallmap';
-import { isArrayEquals } from 'shared/lib/core';
+import { useBookingReadyCheck } from './useBookingReadyCheck';
 
 interface UseBookingActionsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -58,31 +54,21 @@ export const useBookingActions = ({
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const order = useAppSelector(selectOrderDetail);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
-	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const appMod = useAppSelector(selectBookingApplicationMod);
 	const dispatch = useAppDispatch();
-	const { isVisitProgress } = useOrderState(order);
 
 	const [toastAwaitId, setToastAwaitId] = useState<number | string>('');
-	const [prevBookingData, setPrevBookingData] = useState<OrderBookingData>();
 
 	const { formMethods } = useClientForm();
 	const { pathname } = useLocation();
 
 	const paginationFilter = usePaginationFilter();
 
-	const prevBookingDataIsLoaded = useRef(false);
-
-	const resourcesCompare = useMemo(() => {
-		if (selectedResources && order?.appointment?.resources) {
-			return isArrayEquals(
-				selectedResources.map(table => table.id),
-				order?.appointment?.resources.map(table => table.id) || [],
-			);
-		}
-
-		return true;
-	}, [selectedResources, order]);
+	const {
+		readyBookingCheck, 
+		readySaveCheck, 
+		readySaveOrBookingCheck 
+	} = useBookingReadyCheck();
 
 	const scrollToError = () => {
 		const errors = Object.keys(formMethods.formState.errors);
@@ -164,11 +150,8 @@ export const useBookingActions = ({
 	};
 
 	const saveOrderOrBook = async () => {
-		if (bookingData.id) {
-			if (
-				(compareOrderChanges(prevBookingData, bookingData) &&
-				resourcesCompare) || appMod
-			) {
+		if (bookingData.id && !readyBookingCheck()) {
+			if (readySaveCheck()) {
 				return await fastSaveOrder();
 			} else {
 				showConfirm();
@@ -287,23 +270,8 @@ export const useBookingActions = ({
 		}
 	};
 
-	useEffect(() => {
-		if (
-			bookingData.dt_start &&
-			bookingData.duration &&
-			bookingData.participants_count &&
-			!prevBookingDataIsLoaded.current
-		) {
-			setPrevBookingData(bookingData);
-			prevBookingDataIsLoaded.current = true;
-		}
-	}, [bookingData]);
-
 	const saveOrderOrBooking = async () => {
-		if (
-			compareOrderChanges(prevBookingData, bookingData) &&
-			(resourcesCompare || isVisitProgress)
-		) {
+		if (readySaveOrBookingCheck()) {
 			return await fastSaveOrder();
 		} else {
 			return await book();
@@ -319,6 +287,5 @@ export const useBookingActions = ({
 		saveOrderOrBooking,
 		setToastAwaitId,
 		toastAwaitId,
-		prevBookingData,
 	};
 };

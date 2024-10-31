@@ -63,7 +63,7 @@ export const useBookingState = () => {
 				dispatch(setBookingThreadMod({ isWork: false }));
 			}
 		},
-		[closeModal, dispatch, isWaitingList, appMod, getWaitingOrdersList],
+		[closeModal, dispatch, isWaitingList, appMod],
 	);
 
 	const disableBooking = () => {

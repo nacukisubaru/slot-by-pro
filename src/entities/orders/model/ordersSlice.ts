@@ -1,11 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import {
-	getOrdersByFilter,
-	getOrdersByVisit,
-	getOrdersDelayed,
-	getWaitingOrders,
-} from './ordersThunk';
-import {
 	Order,
 	OrderBookingData,
 	OrdersState,

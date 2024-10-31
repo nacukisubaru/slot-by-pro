@@ -13,6 +13,7 @@ import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitc
 import { formatTime } from 'shared/lib/time';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { setSelectedGuestsTab, TGuestsTab } from 'entities/toolbar/guests';
+import { useBookingReadyCheck } from './useBookingReadyCheck';
 
 interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -33,6 +34,7 @@ export const useBookingEvents = ({
 	const { pathname } = useLocation();
 	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
+	const { readyBookingCheck } = useBookingReadyCheck();
 
 	const removeRestrictions = useCallback(() => {
 		toProhibitClose(false);
@@ -59,7 +61,7 @@ export const useBookingEvents = ({
 
 	const onSuccessBookingActions = useCallback(() => {
 		toast.success(
-			bookingData.id
+			bookingData.id && !readyBookingCheck()
 				? 'Бронирование изменено!'
 				: 'Бронирование успешно создано!',
 		);
@@ -92,6 +94,7 @@ export const useBookingEvents = ({
 		successClose,
 		dispatch,
 		switchTimelineAfterBooking,
+		readyBookingCheck,
 	]);
 
 	const onErrorBookingActions = useCallback(

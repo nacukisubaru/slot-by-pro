@@ -45,7 +45,6 @@ export const useBookingEffects = (
 		setToastAwaitId,
 		saveOrderOrBook,
 		saveOrderOrBooking,
-		prevBookingData,
 	} = useBookingActions({
 		toProhibitClose,
 		isNewBooking,
@@ -69,7 +68,6 @@ export const useBookingEffects = (
 	});
 
 	return {
-		prevBookingData,
 		isDisabledBooking,
 		addToWaitingList,
 		removeFromWaitingList,

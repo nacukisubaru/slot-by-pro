@@ -42,7 +42,7 @@ export const PersonBook = () => {
 			setOpenPersonBook(true);
 			fetchDataWithDispatch({ search: '', page: 1 });
 		}
-	}, [bookingApplicationMod]);
+	}, [bookingApplicationMod, fetchDataWithDispatch, setOpenPersonBook]);
 
 	useEffect(() => {
 		if (persons.length) {
