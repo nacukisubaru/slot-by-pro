@@ -65,8 +65,7 @@ export const useBookingActions = ({
 	const paginationFilter = usePaginationFilter();
 
 	const {
-		readyBookingCheck, 
-		readySaveCheck, 
+		readySaveCheck,
 		readySaveOrBookingCheck 
 	} = useBookingReadyCheck();
 
@@ -150,7 +149,7 @@ export const useBookingActions = ({
 	};
 
 	const saveOrderOrBook = async () => {
-		if (bookingData.id && !readyBookingCheck()) {
+		if (bookingData.id) {
 			if (readySaveCheck()) {
 				return await fastSaveOrder();
 			} else {
@@ -235,7 +234,7 @@ export const useBookingActions = ({
 		}
 		
 		const conditionBookingDataId = bookingData.id && isValid;
-		const conditionBookingDataAndAppMod =  bookingData.id && isValid && appMod;
+		const conditionBookingDataAndAppMod = bookingData.id && isValid && appMod;
 
 		if (conditionBookingDataId || conditionBookingDataAndAppMod) {
 			await toProhibitClose();

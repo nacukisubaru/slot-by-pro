@@ -14,6 +14,7 @@ import {
 	resetOrderDetail,
 	resetOrderVisit,
 	selectBookingApplicationMod,
+	selectOrderBookingData,
 	selectOrderDetail,
 	setBookingApplicationMod,
 	setBookingThreadMod,
@@ -44,6 +45,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	const { isWaitingList } = useOrderState(orderDetail);
 	const { fetchDataWithDispatch } = usePaginationFilterPersons() as PaginationHook;
 	const applicationMod = useAppSelector(selectBookingApplicationMod);
+	const bookingData = useAppSelector(selectOrderBookingData);
 
 	const showHidePersonBookHandler = () => {
 		if (!applicationMod) {
@@ -97,7 +99,11 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 		}
 
 		if (applicationMod) {
-			setHeaderTitle('Новая заявка');
+			if (bookingData?.id) {
+				setHeaderTitle(`Заявка № ${bookingData.id}`);
+			} else {
+				setHeaderTitle('Новая заявка');
+			}
 		}
 	}, [orderDetail, applicationMod]);
 
