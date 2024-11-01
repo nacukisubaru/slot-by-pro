@@ -36,6 +36,11 @@ export const selectQuanOrdersByStatus = createSelector(
 	(state: OrdersState) => state.quantityOrdersByStatus,
 );
 
+export const selectQuanOrdersTable = createSelector(
+	selectBase,
+	(state: OrdersState) => state.quantityTableOrders,
+);
+
 export const selectQuanOrdersDelayed = createSelector(
 	selectBase,
 	(state: OrdersState) => state.quantityDelayedOrders,
