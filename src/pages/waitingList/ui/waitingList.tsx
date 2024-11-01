@@ -19,6 +19,7 @@ export const WaitingList = () => {
 						чтобы вы смогли увидеть более полную информацию о бронировании"
 					orderDetailInfoTitle={'Детали заявки'}
 					updateOrderInPersonModal={'waitingOrders'}
+					newApplicationBtn={true}
 				>
 					<OrderWaitingList />
 				</OrderDashboard>

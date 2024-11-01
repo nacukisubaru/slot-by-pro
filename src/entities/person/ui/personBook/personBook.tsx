@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	selectPersonsError,
@@ -14,19 +14,22 @@ import { PersonBookHeader } from './personBookHeader';
 import { GridRows } from 'shared/ui/gridTable/types';
 import { Truncate } from 'shared/ui/truncate';
 import { Typography } from 'shared/ui/typography';
-import { usePaginationFilter } from 'shared/lib/pagination';
+import { usePaginationFilterPersons } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
 import { useModal } from 'shared/lib/modal';
 import { setSelectedPerson } from 'entities/person/model/personSlice';
+import { selectBookingApplicationMod } from 'entities/orders';
 
 export const PersonBook = () => {
 	const persons = useAppSelector(selectPersonBookList);
 	const personsMap = useAppSelector(selectPersonsMap);
 	const isLoadingGeneral = useAppSelector(selectPersonListLoader);
 	const error = useAppSelector(selectPersonsError);
-	const { isOpenPersonBook } = usePerson();
+	const { isOpenPersonBook, setOpenPersonBook } = usePerson();
+	const bookingApplicationMod = useAppSelector(selectBookingApplicationMod);
 
-	const { loadMore, isLoading } = usePaginationFilter() as PaginationHook;
+	const { loadMore, isLoading, fetchDataWithDispatch } = usePaginationFilterPersons() as PaginationHook;
+	const personBookingOpened = useRef(false);
 
 	const [rows, setRows] = useState<GridRows[]>([]);
 	const [headers] = useState([
@@ -34,6 +37,21 @@ export const PersonBook = () => {
 		'Номер телефона',
 		'Комментарий',
 	]);
+
+	useEffect(() => {
+		if (bookingApplicationMod && !personBookingOpened.current) {
+			fetchDataWithDispatch({ search: '', page: 1 });
+			personBookingOpened.current = true;
+		}
+	}, [bookingApplicationMod, fetchDataWithDispatch ]);
+
+	useEffect(() => {
+		if (bookingApplicationMod) {
+			setOpenPersonBook(true);
+		} else {
+			setOpenPersonBook(false);
+		}
+	}, [setOpenPersonBook, bookingApplicationMod]);
 
 	useEffect(() => {
 		if (persons.length) {
@@ -59,8 +77,10 @@ export const PersonBook = () => {
 			setRows([]);
 		}
 	}, [persons]);
+
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
+
 	const selectPerson = (personId: number) => {
 		const person = personsMap.get(String(personId));
 		if (person) {

@@ -17,6 +17,7 @@ import { useUpdateHallmapTables } from './useUpdateHallmapTables';
 import { MODES } from 'shared/lib/core/constants';
 import { useTableOrders } from './useTableOrders';
 import { useLayoutItems } from './useLayoutItems';
+import { selectBookingApplicationMod } from 'entities/orders';
 
 export const useCanvasGame = ({
 	setHallmap,
@@ -26,6 +27,7 @@ export const useCanvasGame = ({
 }: CanvasGameProps) => {
 	const dispatch = useAppDispatch();
 	const tables = useAppSelector(selectHallmapTables);
+	const applictionMod = useAppSelector(selectBookingApplicationMod);
 
 	const [isInitHallmap, setHallmapInit] = useState(false);
 	const [game, setGame] = useState<Game | undefined>();
@@ -121,9 +123,11 @@ export const useCanvasGame = ({
 
 	useEffect(() => {
 		if (tables.length && stage && !isInitHallmap) {
-			createGame(stage, tables);
+			if (!applictionMod) {
+				createGame(stage, tables);
+			}
 		}
-	}, [tables, stage, isInitHallmap, createGame]);
+	}, [tables, stage, isInitHallmap, applictionMod, createGame]);
 
 	return { game, createGame };
 };

@@ -13,13 +13,16 @@ import {
 	resetBookingData,
 	resetOrderDetail,
 	resetOrderVisit,
+	selectBookingApplicationMod,
+	selectOrderBookingData,
 	selectOrderDetail,
+	setBookingApplicationMod,
 	setBookingThreadMod,
 	useOrderInfoWithoutError,
 	useOrderState,
 } from 'entities/orders';
 import { FC, useEffect, useState } from 'react';
-import { usePaginationFilter } from 'shared/lib/pagination';
+import { usePaginationFilterPersons } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
 
 interface HeaderProps {
@@ -40,21 +43,25 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const { isWaitingList } = useOrderState(orderDetail);
-	const { fetchDataWithDispatch } = usePaginationFilter() as PaginationHook;
+	const { fetchDataWithDispatch } = usePaginationFilterPersons() as PaginationHook;
+	const applicationMod = useAppSelector(selectBookingApplicationMod);
+	const bookingData = useAppSelector(selectOrderBookingData);
 
 	const showHidePersonBookHandler = () => {
-		if (searchMode === 'searchByName') {
-			if (isOpenPersonBook) {
-				setOpenPersonBook(false);
+		if (!applicationMod) {
+			if (searchMode === 'searchByName') {
+				if (isOpenPersonBook) {
+					setOpenPersonBook(false);
+				} else {
+					setOpenPersonBook(true);
+				}
 			} else {
 				setOpenPersonBook(true);
+				setSearchMode('searchByName');
 			}
-		} else {
-			setOpenPersonBook(true);
-			setSearchMode('searchByName');
-		}
 
-		fetchDataWithDispatch({ search: '', page: 1 });
+			fetchDataWithDispatch({ search: '', page: 1 });
+		}
 	};
 
 	const closeBooking = () => {
@@ -62,6 +69,12 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 			return;
 		}
 
+		if (applicationMod) {
+			dispatch(setBookingApplicationMod({isWork: false}));
+		}
+
+		//TODO нужно сделать чтобы сброс работал но чтобы окно заказа оставалось
+		//открытым после выхода
 		if (!isWaitingList) {
 			orderInfo?.close();
 			dispatch(resetBookingData());
@@ -70,11 +83,12 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 			setPerson(null);
 			dispatch(setBookingThreadMod({ isWork: false }));
 		}
+		
 		closeModal();
 	};
 
 	useEffect(() => {
-		if (orderDetail) {
+		if (orderDetail && !applicationMod) {
 			setHeaderTitle(
 				`${
 					orderDetail.status === 'waiting_list'
@@ -83,12 +97,21 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 				} ${orderDetail.id.toString()}`,
 			);
 		}
-	}, [orderDetail]);
+
+		if (applicationMod) {
+			if (bookingData?.id) {
+				setHeaderTitle(`Заявка № ${bookingData.id}`);
+			} else {
+				setHeaderTitle('Новая заявка');
+			}
+		}
+	}, [orderDetail, applicationMod]);
 
 	return (
 		<Container>
 			<Container>
 				<Flex $justify="space-between">
+					{/* TODO отрефакторить сделать один компонент разные кейсы разные пропсы */}
 					{!isOpenPersonBook || searchMode === 'searchByPhone' ? (
 						<ButtonOutlined
 							color={'main'}

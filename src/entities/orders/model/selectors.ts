@@ -131,12 +131,12 @@ export const selectOrderForBooking = createSelector(
 	(state: OrdersState) => state.orderVisit || state.orderDetail,
 );
 
-export const selectOrderEditData = createSelector(
-	selectBase,
-	(state: OrdersState) => state.orderEditData,
-);
-
 export const selectBookingThreadMod = createSelector(
 	selectBase,
 	(state: OrdersState) => state.bookingThreadMod,
+);
+
+export const selectBookingApplicationMod = createSelector(
+	selectBase,
+	(state: OrdersState) => state.bookingApplicationMod,
 );

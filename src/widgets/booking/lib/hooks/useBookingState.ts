@@ -6,8 +6,11 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	getWaitingOrders,
 	resetBookingData,
+	resetOrderDetail,
 	resetOrderVisit,
+	selectBookingApplicationMod,
 	selectOrderDetail,
+	setBookingApplicationMod,
 	setBookingThreadMod,
 	updateBookingId,
 	useOrderState,
@@ -32,6 +35,7 @@ export const useBookingState = () => {
 	const [isShowConfirm, setShowConfirm] = useState(false);
 	const [bookingError, setBookingError] = useState<string | null>(null);
 	const { isWaitingList } = useOrderState(order);
+	const appMod = useAppSelector(selectBookingApplicationMod);
 
 	const getWaitingOrdersList = useCallback(() => {
 		const [start, end] = getDateRangeFromToday(true);
@@ -47,18 +51,19 @@ export const useBookingState = () => {
 		(force = false) => {
 			closeModal();
 
+			if (appMod) {
+				dispatch(setBookingApplicationMod({isWork: false}));
+			}
+
 			if (!isWaitingList || force) {
+				dispatch(resetOrderDetail());
 				dispatch(resetBookingData());
 				dispatch(resetOrderVisit());
 				setShowConfirm(false);
 				dispatch(setBookingThreadMod({ isWork: false }));
 			}
-
-			if (isWaitingList) {
-				getWaitingOrdersList();
-			}
 		},
-		[closeModal, dispatch, isWaitingList, getWaitingOrdersList],
+		[closeModal, dispatch, isWaitingList, appMod],
 	);
 
 	const disableBooking = () => {

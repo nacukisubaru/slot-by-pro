@@ -1,14 +1,14 @@
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
-import { FC } from 'react';
+import { FC, useMemo } from 'react';
 
 import { useModal } from 'shared/lib/modal';
 import { Confirm } from 'shared/ui/confirm';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { getWaitingOrders } from 'entities/orders';
+import { getWaitingOrders, selectBookingApplicationMod } from 'entities/orders';
 
 import { Filters } from 'shared/lib/pagination';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
@@ -33,6 +33,7 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 }) => {
 	const { openModal, closeModal } = useModal();
 	const dispatch = useAppDispatch();
+	const applictionMod = useAppSelector(selectBookingApplicationMod);
 	const defaultPersonId = useAppSelector(selectSettingDefaultPerson);
 
 	const getDateParams = () => {
@@ -55,6 +56,20 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 		return dispatchToWaitingList();
 	};
 
+	const buttonTextName = useMemo(() => {
+		if (applictionMod) {
+			return 'Перейти к бронированию';
+		} else {
+			return 'В лист ожидания';
+		}
+	}, [applictionMod]);
+
+	const handleBtnTextClick = () => {
+		if (!applictionMod) {
+			openModal();
+		}
+	}
+
 	return (
 		<>
 			<Confirm
@@ -70,13 +85,14 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 				}
 				cancelButtonLabel="Нет, оставить бронирование"
 			/>
-			<ButtonText
-				color="main"
-				isFullWidth={true}
-				onClick={openModal}
-				disabled={!person?.name || person?.id === defaultPersonId}
+			{!applictionMod}
+			<ButtonText 
+				color="main" 
+				isFullWidth={true} 
+				onClick={handleBtnTextClick}
+				disabled={!applictionMod && (!person?.name || person?.id === defaultPersonId)}
 			>
-				В лист ожидания
+				{buttonTextName}
 			</ButtonText>
 		</>
 	);

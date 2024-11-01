@@ -2,15 +2,9 @@ import { Flex } from 'shared/ui/flex';
 import { BookingSlot } from './BookingSlot';
 import { FC } from 'react';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
-import { format, isAfter } from 'date-fns';
 import { Typography } from 'shared/ui/typography';
-import { useAppSelector } from 'shared/lib/store';
-import {
-	selectOrderBookingData,
-	selectOrderDetail,
-	useOrderState,
-} from 'entities/orders';
 import { useSlots } from '../../lib/hooks/useSlots';
+import { useBookingTimeExpired } from '../../lib/hooks/useBookingTimeExpired';
 
 interface BookingSlotsListProps extends WithPreloaderHOC {
 	changeSlotsLabelText: (text: string) => void;
@@ -19,26 +13,14 @@ interface BookingSlotsListProps extends WithPreloaderHOC {
 export const BookingSlotsList: FC<BookingSlotsListProps> = ({
 	changeSlotsLabelText,
 }) => {
-	const bookingData = useAppSelector(selectOrderBookingData);
-
 	const { bookingTimes, currentActive, disabledBookingTime, activeSlot } =
 		useSlots();
+	const { isBookingTimeExpired, formatedTime } = useBookingTimeExpired();
 
-	const orderDetail = useAppSelector(selectOrderDetail);
-	const { isWaitingList } = useOrderState(orderDetail);
-
-	const datePassed = bookingData?.dt_start
-		? isAfter(new Date().toISOString(), bookingData.dt_start)
-		: false;
-
-	const formatedTime = bookingData?.dt_start
-		? format(bookingData.dt_start, 'yyyy-MM-dd HH:mm')
-		: null;
-
-	if (isWaitingList && datePassed && formatedTime) {
+	if (isBookingTimeExpired()) {
 		return (
 			<Typography colorVariant="danger">
-				Выберите актуальные дату и время, так как {formatedTime} уже
+				Выберите актуальные дату и время, так как {formatedTime()} уже
 				прошло
 			</Typography>
 		);

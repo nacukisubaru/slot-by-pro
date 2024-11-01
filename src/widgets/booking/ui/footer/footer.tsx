@@ -1,13 +1,13 @@
 import { Container } from './styles';
 import { useAppSelector } from 'shared/lib/store';
 import {
-	compareOrderChanges,
+	selectBookingApplicationMod,
 	selectBookingThreadMod,
 	selectOrderBookingData,
 	selectOrderDetail,
 	useOrderState,
 } from 'entities/orders';
-import { FC, useMemo } from 'react';
+import { FC, useCallback, useEffect, useMemo } from 'react';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -19,7 +19,9 @@ import { OrderDetailWaitingConfirm } from 'widgets/orderDetail/ui/buttons/orderD
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { OrderDetailRemoveConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailRemoveConfirm';
 import { selectHallmapSelectedTables } from 'entities/hallmap';
-import { isArrayEquals } from 'shared/lib/core';
+import { useBookingReadyCheck } from 'widgets/booking/lib/hooks/useBookingReadyCheck';
+import { useBookingSlots, useBookingTimeExpired } from 'features/booking/slots';
+import { selectDisableBookingTime } from 'entities/toolbar/timeslots';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
@@ -28,14 +30,14 @@ interface FooterProps extends BookingProps {
 }
 
 export const Footer: FC<FooterProps> = ({
-	fetchDataAfterBooking,
 	toProhibitClose,
 }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
-	const { isWaitingList, isVisitProgress } = useOrderState(orderDetail);
+	const { isWaitingList } = useOrderState(orderDetail);
+	const applicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const {
 		isDisabledBooking,
@@ -49,8 +51,7 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList,
 		bookingError,
 		clearError,
-		prevBookingData,
-	} = useBookingEffects(toProhibitClose, fetchDataAfterBooking);
+	} = useBookingEffects(toProhibitClose);
 
 	const { bookingBtnIsActive } = useClientForm();
 
@@ -59,41 +60,61 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList();
 	};
 
-	const requireBook =
-		(prevBookingData &&
-			bookingData &&
-			!compareOrderChanges(prevBookingData, bookingData)) ||
-		!isArrayEquals(
-			selectedResources.map(table => table.id),
-			orderDetail?.appointment?.resources.map(table => table.id) || [],
-		);
+	const { readyBookingCheck, requireBook } = useBookingReadyCheck();
+	const { isBookingTimeExpired } = useBookingTimeExpired();
+	const disableBookingTime = useAppSelector(selectDisableBookingTime);
+	const { currentActive } = useBookingSlots();
+
+	const checkDisabledBookingTime = useCallback(() => {
+		let isDisabled = disableBookingTime && currentActive &&
+		disableBookingTime.date !== currentActive;
+
+		if (isDisabled && selectedResources.length) {
+			return false;
+		} else if (disableBookingTime || !selectedResources.length) {
+			return true;
+		}
+		
+	}, [
+		disableBookingTime,
+		currentActive,
+		selectedResources
+	]);
 
 	const buttonDisabled = useMemo(() => {
-		if (bookingData.id) {
-			if (!isWaitingList) {
-				if (!selectedResources.length) {
-					return true;
-				}
-			}
-
-			return bookingBtnIsActive;
+		if (applicationMod) {
+			return false;
 		}
 
-		return isDisabledBooking;
+		if (bookingData.id && bookingBtnIsActive) {
+			return true
+		}
+
+		if (isDisabledBooking) {
+			return true
+		}
+
+		if (isBookingTimeExpired()) {
+			return true;
+		}
+
+		checkDisabledBookingTime();
 	}, [
 		bookingBtnIsActive,
 		bookingData,
 		isDisabledBooking,
-		isWaitingList,
 		selectedResources,
+		applicationMod,
+		checkDisabledBookingTime,
 	]);
 
 	const nameForBookingBtn = useMemo(() => {
+		if (applicationMod) {
+			return 'Сохранить заявку';
+		}
+
 		if (bookingData.id) {
-			if (
-				(requireBook || !selectedResources.length) &&
-				!isVisitProgress
-			) {
+			if (readyBookingCheck()) {
 				if (isWaitingList) {
 					return 'Создать бронирование';
 				}
@@ -112,10 +133,9 @@ export const Footer: FC<FooterProps> = ({
 	}, [
 		bookingData,
 		bookingThreadMod,
-		requireBook,
 		isWaitingList,
-		selectedResources,
-		isVisitProgress,
+		applicationMod,
+		readyBookingCheck,
 	]);
 
 	return (
@@ -153,7 +173,7 @@ export const Footer: FC<FooterProps> = ({
 						onClose={clearError}
 					/>
 				</ModalProvider>
-			)}
+			)}	
 			{!isWaitingList && (
 				<ModalProvider>
 					<OrderDetailWaitingConfirm

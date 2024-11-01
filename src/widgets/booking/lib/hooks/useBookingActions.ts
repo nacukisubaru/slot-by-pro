@@ -1,9 +1,9 @@
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
-	compareOrderChanges,
 	createOrder,
 	editBooking,
 	editOrder,
+	selectBookingApplicationMod,
 	selectBookingThreadMod,
 	selectOrderBookingData,
 	selectOrderDetail,
@@ -13,22 +13,19 @@ import {
 	updateOrderDetail,
 	updateOrderGroupItem,
 	updateWaitingOrderItem,
-	useOrderState,
 } from 'entities/orders';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { useLocation } from 'react-router-dom';
 import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 import {
 	Order,
-	OrderBookingData,
 	PostOrderResponce,
 } from 'entities/orders/model/types';
-import { Filters } from 'shared/lib/pagination';
+import { usePaginationFilter } from 'shared/lib/pagination';
 import { CustomError } from 'shared/api';
-import { selectHallmapSelectedTables } from 'entities/hallmap';
-import { isArrayEquals } from 'shared/lib/core';
+import { useBookingReadyCheck } from './useBookingReadyCheck';
 
 interface UseBookingActionsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -36,11 +33,11 @@ interface UseBookingActionsParams {
 	onErrorBookingActions: (errors: string) => void;
 	disableBooking: () => void;
 	isNewBooking: boolean;
-	fetchDataAfterBooking?: (filtersParam?: Filters) => void;
 	showConfirm: () => void;
 	successClose: (force?: boolean) => void;
 	idempotencyKey: string;
 	prohibitBookingAgain?: boolean;
+	getWaitingOrdersList: () => void;
 }
 
 export const useBookingActions = ({
@@ -50,7 +47,6 @@ export const useBookingActions = ({
 	prohibitBookingAgain = false,
 	onErrorBookingActions,
 	disableBooking,
-	fetchDataAfterBooking,
 	showConfirm,
 	successClose,
 	toProhibitBooking,
@@ -58,28 +54,20 @@ export const useBookingActions = ({
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const order = useAppSelector(selectOrderDetail);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
-	const selectedResources = useAppSelector(selectHallmapSelectedTables);
+	const appMod = useAppSelector(selectBookingApplicationMod);
 	const dispatch = useAppDispatch();
-	const { isVisitProgress } = useOrderState(order);
 
 	const [toastAwaitId, setToastAwaitId] = useState<number | string>('');
-	const [prevBookingData, setPrevBookingData] = useState<OrderBookingData>();
 
 	const { formMethods } = useClientForm();
 	const { pathname } = useLocation();
 
-	const prevBookingDataIsLoaded = useRef(false);
+	const paginationFilter = usePaginationFilter();
 
-	const resourcesCompare = useMemo(() => {
-		if (selectedResources && order?.appointment?.resources) {
-			return isArrayEquals(
-				selectedResources.map(table => table.id),
-				order?.appointment?.resources.map(table => table.id) || [],
-			);
-		}
-
-		return true;
-	}, [selectedResources, order]);
+	const {
+		readySaveCheck,
+		readySaveOrBookingCheck 
+	} = useBookingReadyCheck();
 
 	const scrollToError = () => {
 		const errors = Object.keys(formMethods.formState.errors);
@@ -102,11 +90,13 @@ export const useBookingActions = ({
 			...bookingData,
 			idempotencyKey,
 		};
+
 		if (isNewBooking) {
 			if (bookingThreadMod) {
 				prepareData.auto_start_visit = true;
 			}
-			result = await dispatch(toBook(prepareData));
+
+			result = await dispatch(toBook(prepareData));			
 		} else {
 			result = await dispatch(editBooking(prepareData));
 		}
@@ -139,35 +129,43 @@ export const useBookingActions = ({
 			const responseStatus = response?.status;
 
 			if (pathname === '/waiting-list') {
-				fetchDataAfterBooking?.();
+				paginationFilter?.fetchDataWithDispatch();
 			}
 
 			if (responseStatus === 99) {
 				onErrorBookingActions(response?.errors);
 			} else {
-				const toastId = toast.info(
-					'Проверяем доступность ресурсов...',
-					{ autoClose: false },
-				);
-				setToastAwaitId(toastId);
-				disableBooking();
-				toProhibitClose();
+				if (!appMod) {
+					const toastId = toast.info(
+						'Проверяем доступность ресурсов...',
+						{ autoClose: false },
+					);
+					setToastAwaitId(toastId);
+					disableBooking();
+					toProhibitClose();
+				}
 			}
 		}
 	};
 
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
-			if (
-				compareOrderChanges(prevBookingData, bookingData) &&
-				resourcesCompare
-			) {
+			if (readySaveCheck()) {
 				return await fastSaveOrder();
 			} else {
 				showConfirm();
 			}
 		} else {
-			return await book();
+			if (appMod) {
+			 	const result = await addToWaitingList();
+				if (!isRejectedWithValue(result)) {
+					toast.success('Заявка сохранена!');
+					successClose();
+					paginationFilter?.fetchDataWithDispatch();
+				}
+			} else {
+				return await book();
+			}
 		}
 	};
 
@@ -221,31 +219,48 @@ export const useBookingActions = ({
 		return result;
 	};
 
+	const canFetchAfterSave = () => {
+		return paginationFilter?.filters['status'] || 
+			paginationFilter?.filters['tags'] || 
+			paginationFilter?.filters['participants_count__gte'] || 
+			paginationFilter?.filters['participants_count__lte']
+	}
+
+	//TODO рефактор разбить на функции поменьше
 	const saveOrder = async () => {
 		const isValid = await formMethods.trigger(['phone', 'name']);
 		if (!isValid) {
 			scrollToError();
 		}
-		if (bookingData.id && isValid) {
+		
+		const conditionBookingDataId = bookingData.id && isValid;
+		const conditionBookingDataAndAppMod = bookingData.id && isValid && appMod;
+
+		if (conditionBookingDataId || conditionBookingDataAndAppMod) {
 			await toProhibitClose();
 			const responce = await dispatch(editOrder(bookingData));
-			dispatch(updateOrderDetail(responce.payload as any as Order));
-			if (pathname === '/waiting-list' || pathname === '/bookings') {
-				if (!fetchDataAfterBooking?.()) {
-					if (pathname === '/bookings') {
-						dispatch(
-							updateOrderGroupItem({
-								id: bookingData.id,
-								updates: bookingData,
-							}),
-						);
+			if (!isRejectedWithValue(responce)) {
+				const responcePayload = responce.payload as any as Order;
+				dispatch(updateOrderDetail(responcePayload));
+				if (pathname === '/waiting-list' || pathname === '/bookings') {
+					if (canFetchAfterSave()) {
+						paginationFilter?.fetchDataWithDispatch();
 					} else {
-						dispatch(
-							updateWaitingOrderItem({
-								id: bookingData.id,
-								updates: bookingData,
-							}),
-						);
+						if (pathname === '/bookings') {
+							dispatch(
+								updateOrderGroupItem({
+									id: responcePayload.id,
+									updates: bookingData,
+								}),
+							);
+						} else {
+							dispatch(
+								updateWaitingOrderItem({
+									id: responcePayload.id,
+									updates: bookingData,
+								}),
+							);
+						}
 					}
 				}
 			}
@@ -254,23 +269,8 @@ export const useBookingActions = ({
 		}
 	};
 
-	useEffect(() => {
-		if (
-			bookingData.dt_start &&
-			bookingData.duration &&
-			bookingData.participants_count &&
-			!prevBookingDataIsLoaded.current
-		) {
-			setPrevBookingData(bookingData);
-			prevBookingDataIsLoaded.current = true;
-		}
-	}, [bookingData]);
-
 	const saveOrderOrBooking = async () => {
-		if (
-			compareOrderChanges(prevBookingData, bookingData) &&
-			(resourcesCompare || isVisitProgress)
-		) {
+		if (readySaveOrBookingCheck()) {
 			return await fastSaveOrder();
 		} else {
 			return await book();
@@ -286,6 +286,5 @@ export const useBookingActions = ({
 		saveOrderOrBooking,
 		setToastAwaitId,
 		toastAwaitId,
-		prevBookingData,
 	};
 };

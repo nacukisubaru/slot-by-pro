@@ -14,10 +14,13 @@ import { BookingProps } from '../types';
 import { ModalProvider } from 'shared/ui/modal';
 import { PersonModalCard } from 'widgets/personModalCard';
 import { BookingManualOrder } from 'features/booking/bookingManualOrder';
+import { useAppSelector } from 'shared/lib/store';
+import { selectBookingApplicationMod } from 'entities/orders';
 
 export const BookingPanel: FC<BookingProps> = props => {
 	const [prohibitToClose, setProhibitToClose] = useState(false);
 	const { resetPersonAfterClose } = props;
+	const applicationMod = useAppSelector(selectBookingApplicationMod);
 
 	const toProhibitClose = (isClose: boolean = true) => {
 		setProhibitToClose(isClose);
@@ -31,7 +34,9 @@ export const BookingPanel: FC<BookingProps> = props => {
 					<Content>
 						<BookingDateTime />
 						<BookingManualOrder />
-						<BookingSlots />
+						{!applicationMod && (
+							<BookingSlots />
+						)}
 						<BookingForm />
 						<ModalProvider>
 							<BookingClientForm />

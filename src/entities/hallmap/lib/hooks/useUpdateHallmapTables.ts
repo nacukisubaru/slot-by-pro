@@ -123,6 +123,8 @@ export const useUpdateHallmapTables = ({
 			game.resources.forEach(resource => {
 				if (orderResources.includes(resource.id)) {
 					resource.setActive(true);
+				} else {
+					resource.setActive(false);
 				}
 			});
 
