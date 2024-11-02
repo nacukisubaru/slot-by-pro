@@ -55,27 +55,33 @@ export const useBookingReadyCheck = () => {
 	}, [selectedResources, order]);
 
 	const readyBookingCheck = (waiting?: boolean) => {
-		const isReady = (requireBook || !selectedResources.length) && !isVisitProgress;
+		const isReady =
+			(requireBook || !selectedResources.length) && !isVisitProgress;
 		if (waiting !== undefined) {
 			return isReady && waiting;
 		}
 		return isReady;
-	}
+	};
 
 	const readySaveCheck = () => {
-		return (compareOrderChanges(prevBookingData, bookingData) &&
-			resourcesCompare) || appMod
-	}
+		return (
+			(compareOrderChanges(prevBookingData, bookingData) &&
+				!resourcesCompare) ||
+			appMod
+		);
+	};
 
 	const readySaveOrBookingCheck = () => {
-		return compareOrderChanges(prevBookingData, bookingData) &&
+		return (
+			compareOrderChanges(prevBookingData, bookingData) &&
 			(resourcesCompare || isVisitProgress)
-	}
-
-	return { 
-		readyBookingCheck, 
-		readySaveCheck, 
-		readySaveOrBookingCheck, 
-		requireBook 
+		);
 	};
-}	
+
+	return {
+		readyBookingCheck,
+		readySaveCheck,
+		readySaveOrBookingCheck,
+		requireBook,
+	};
+};
