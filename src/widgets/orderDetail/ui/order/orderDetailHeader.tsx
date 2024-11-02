@@ -8,7 +8,6 @@ import { OrderDetailHeaderProps } from '../types';
 import { useOrderDetailHeader } from 'widgets/orderDetail/lib/hooks/useOrderDetailHeader';
 import { OrderDetailHeaderTitle } from './orderDetailHeaderTitle';
 import { OrderDetailHeaderTimer } from './orderDetailHeaderTimer';
-
 export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 	includeCloseButton = false,
 	includePenButton = false,

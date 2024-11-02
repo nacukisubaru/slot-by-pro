@@ -28,15 +28,16 @@ export const BookingPanel: FC<BookingProps> = props => {
 
 	return (
 		<Panel height={'97vh'} mediaHeight={false}>
-			<Header prohibitToClose={prohibitToClose} />
 			<BookingSlotsProvider>
 				<ClientFormProvider>
+					<Header
+						prohibitToClose={prohibitToClose}
+						toProhibitClose={toProhibitClose}
+					/>
 					<Content>
 						<BookingDateTime />
 						<BookingManualOrder />
-						{!applicationMod && (
-							<BookingSlots />
-						)}
+						{!applicationMod && <BookingSlots />}
 						<BookingForm />
 						<ModalProvider>
 							<BookingClientForm />
