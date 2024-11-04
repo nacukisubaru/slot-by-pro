@@ -32,7 +32,6 @@ export const useBookingState = () => {
 	const dispatch = useAppDispatch();
 	const order = useAppSelector(selectOrderDetail);
 	const { closeModal } = useModal();
-	const [isShowConfirm, setShowConfirm] = useState(false);
 	const [bookingError, setBookingError] = useState<string | null>(null);
 	const { isWaitingList } = useOrderState(order);
 	const appMod = useAppSelector(selectBookingApplicationMod);
@@ -52,14 +51,13 @@ export const useBookingState = () => {
 			closeModal();
 
 			if (appMod) {
-				dispatch(setBookingApplicationMod({isWork: false}));
+				dispatch(setBookingApplicationMod({ isWork: false }));
 			}
 
 			if (!isWaitingList || force) {
 				dispatch(resetOrderDetail());
 				dispatch(resetBookingData());
 				dispatch(resetOrderVisit());
-				setShowConfirm(false);
 				dispatch(setBookingThreadMod({ isWork: false }));
 			}
 		},
@@ -72,14 +70,6 @@ export const useBookingState = () => {
 
 	const enableBooking = () => {
 		setDisableBooking(false);
-	};
-
-	const showConfirm = () => {
-		setShowConfirm(true);
-	};
-
-	const hideConfirm = () => {
-		setShowConfirm(false);
 	};
 
 	const clearError = () => {
@@ -108,11 +98,8 @@ export const useBookingState = () => {
 		setDisableBooking,
 		disableBooking,
 		enableBooking,
-		showConfirm,
-		hideConfirm,
 		isDisabledBooking,
 		isNewBooking,
-		isShowConfirm,
 		idempotencyKey,
 		bookingError,
 		setBookingError,

@@ -39,10 +39,8 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 
 	const {
 		isDisabledBooking,
-		isShowConfirm,
 		saveOrderOrBook,
 		saveOrderOrBooking,
-		hideConfirm,
 		addToWaitingList,
 		removeFromWaitingList,
 		successClose,
@@ -148,25 +146,6 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 			>
 				{nameForBookingBtn}
 			</ActionButtonWithFeedback>
-
-			{bookingData.id && isShowConfirm && (
-				<ModalProvider openByDefault>
-					<Confirm
-						title={
-							'Вы действительно хотите сохранить бронирование?'
-						}
-						confirmButton={
-							<ActionButtonWithFeedback
-								onClick={saveOrderOrBooking}
-							>
-								Да
-							</ActionButtonWithFeedback>
-						}
-						canClose={false}
-						onClose={hideConfirm}
-					/>
-				</ModalProvider>
-			)}
 
 			{Boolean(bookingError) && (
 				<ModalProvider openByDefault>
