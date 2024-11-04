@@ -74,7 +74,7 @@ export const useBookingReadyCheck = () => {
 	const readySaveOrBookingCheck = () => {
 		return (
 			compareOrderChanges(prevBookingData, bookingData) &&
-			(resourcesCompare || isVisitProgress)
+			(!resourcesCompare || isVisitProgress)
 		);
 	};
 

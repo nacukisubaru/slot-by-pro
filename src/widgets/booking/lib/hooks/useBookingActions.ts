@@ -144,6 +144,7 @@ export const useBookingActions = ({
 
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
+			console.log('sdfsdfsdf', readySaveCheck());
 			if (readySaveCheck()) {
 				return await fastSaveOrder();
 			} else {
