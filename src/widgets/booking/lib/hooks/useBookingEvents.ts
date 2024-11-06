@@ -5,6 +5,8 @@ import {
 	getOrdersByVisit,
 	selectBookingThreadMod,
 	selectOrderBookingData,
+	selectOrderDetail,
+	useOrderState,
 } from 'entities/orders';
 import { useCallback, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -30,6 +32,8 @@ export const useBookingEvents = ({
 }: UseBookingEventsParams) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
+	const order = useAppSelector(selectOrderDetail);
+	const { isWaitingList } = useOrderState(order);
 	const dispatch = useAppDispatch();
 	const { pathname } = useLocation();
 	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
@@ -61,7 +65,7 @@ export const useBookingEvents = ({
 
 	const onSuccessBookingActions = useCallback(() => {
 		toast.success(
-			bookingData.id && !readyBookingCheck()
+			bookingData.id && !isWaitingList
 				? `Бронирование для гостя ${bookingData?.person?.name} изменено!`
 				: `Бронирование для гостя ${bookingData?.person?.name} успешно создано!`,
 		);
