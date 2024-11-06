@@ -16,6 +16,7 @@ export interface GridRowsProps extends WithPreloaderHOC {
 
 export interface GridTableProps extends Omit<GridRowsProps, 'isLoading'> {
 	headers?: string[];
+	isFixedHeader?: boolean;
 	isLoading?: boolean;
 }
 
@@ -62,11 +63,14 @@ export interface RowContainerProps {
 	$specificColumnSizes?: ColumnSize[];
 	$padding?: string;
 	$height?: string;
+	isFixedHeader?: boolean;
 }
 
 export interface TableHeaderProps {
 	headers: string[];
+	isFixedHeader?: boolean;
 	gridSettings?: GridSetting;
+	specificColumnSizes?: ColumnSize[];
 }
 
 export interface CardProps {

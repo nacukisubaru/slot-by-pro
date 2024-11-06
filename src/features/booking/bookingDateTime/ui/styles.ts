@@ -12,7 +12,7 @@ export const InputDateContainer = styled.div`
 `;
 
 export const InputTimeContainer = styled.div`
-	flex-grow: 10;
+	flex-grow: 1;
 `;
 
 export const DateContainer = styled.div`

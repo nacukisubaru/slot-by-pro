@@ -29,6 +29,7 @@ export const GridTable: FC<GridTableProps> = ({
 	onScrollEnd,
 	columnCount,
 	notFoundText = 'К сожалению мы не нашли информацию по заданным фильтрам',
+	isFixedHeader = false,
 }) => {
 	return (
 		<Container>
@@ -36,7 +37,13 @@ export const GridTable: FC<GridTableProps> = ({
 				$rowsHeight={gridStyles.rowsHeight}
 				$rowsPadding={gridStyles.rowsPadding}
 			>
-				{headers && <TableHeader headers={headers} />}
+				{headers && (
+					<TableHeader
+						headers={headers}
+						specificColumnSizes={specificColumnSizes}
+						isFixedHeader={isFixedHeader}
+					/>
+				)}
 				<GridRowsWithLoader
 					isLoading={isLoading}
 					isLoadingBottom={isLoadingBottom}

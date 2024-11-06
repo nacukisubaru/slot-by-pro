@@ -14,7 +14,7 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({
 	prohibitOpening = false,
 }) => {
 	const [dateString, setDateString] = useState<string>(
-		formatWithLocale(new Date(), 'dd MMMM yyyy'),
+		formatWithLocale(new Date(), 'dd MMMM (EEE) yyyy'),
 	);
 	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
 	const [isOpenCalendar, setOpenCalendar] = useState(false);
@@ -38,7 +38,7 @@ export const SelectCalendarProvider: FC<SelectCalendarProviderProps> = ({
 	useEffect(() => {
 		if (date) {
 			const day = new Date(date);
-			setDateString(formatWithLocale(day, 'dd MMMM yyyy'));
+			setDateString(formatWithLocale(day, 'dd MMMM (EEE) yyyy'));
 			setSelectedDate(day);
 		}
 	}, [date]);
