@@ -19,10 +19,7 @@ import { useClientForm } from 'features/booking/BookingClientForm';
 import { useLocation } from 'react-router-dom';
 import { isRejectedWithValue, PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
-import {
-	Order,
-	PostOrderResponce,
-} from 'entities/orders/model/types';
+import { Order, PostOrderResponce } from 'entities/orders/model/types';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { CustomError } from 'shared/api';
 import { useBookingReadyCheck } from './useBookingReadyCheck';
@@ -64,10 +61,7 @@ export const useBookingActions = ({
 
 	const paginationFilter = usePaginationFilter();
 
-	const {
-		readySaveCheck,
-		readySaveOrBookingCheck 
-	} = useBookingReadyCheck();
+	const { readySaveCheck, readySaveOrBookingCheck } = useBookingReadyCheck();
 
 	const scrollToError = () => {
 		const errors = Object.keys(formMethods.formState.errors);
@@ -96,7 +90,7 @@ export const useBookingActions = ({
 				prepareData.auto_start_visit = true;
 			}
 
-			result = await dispatch(toBook(prepareData));			
+			result = await dispatch(toBook(prepareData));
 		} else {
 			result = await dispatch(editBooking(prepareData));
 		}
@@ -151,17 +145,31 @@ export const useBookingActions = ({
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
 			if (readySaveCheck()) {
-				return await fastSaveOrder();
+				const isValid = await formMethods.trigger(['phone', 'name']);
+				if (!isValid) {
+					scrollToError();
+				}
+
+				if (isValid) {
+					return await fastSaveOrder();
+				}
 			} else {
 				showConfirm();
 			}
 		} else {
 			if (appMod) {
-			 	const result = await addToWaitingList();
-				if (!isRejectedWithValue(result)) {
-					toast.success('Заявка сохранена!');
-					successClose();
-					paginationFilter?.fetchDataWithDispatch();
+				const isValid = await formMethods.trigger(['phone', 'name']);
+				if (!isValid) {
+					scrollToError();
+				}
+
+				if (isValid) {
+					const result = await addToWaitingList();
+					if (!isRejectedWithValue(result)) {
+						toast.success('Заявка сохранена!');
+						successClose();
+						paginationFilter?.fetchDataWithDispatch();
+					}
 				}
 			} else {
 				return await book();
@@ -220,11 +228,13 @@ export const useBookingActions = ({
 	};
 
 	const canFetchAfterSave = () => {
-		return paginationFilter?.filters['status'] || 
-			paginationFilter?.filters['tags'] || 
-			paginationFilter?.filters['participants_count__gte'] || 
+		return (
+			paginationFilter?.filters['status'] ||
+			paginationFilter?.filters['tags'] ||
+			paginationFilter?.filters['participants_count__gte'] ||
 			paginationFilter?.filters['participants_count__lte']
-	}
+		);
+	};
 
 	//TODO рефактор разбить на функции поменьше
 	const saveOrder = async () => {
@@ -232,9 +242,10 @@ export const useBookingActions = ({
 		if (!isValid) {
 			scrollToError();
 		}
-		
+
 		const conditionBookingDataId = bookingData.id && isValid;
-		const conditionBookingDataAndAppMod = bookingData.id && isValid && appMod;
+		const conditionBookingDataAndAppMod =
+			bookingData.id && isValid && appMod;
 
 		if (conditionBookingDataId || conditionBookingDataAndAppMod) {
 			await toProhibitClose();

@@ -57,18 +57,14 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 	};
 
 	const buttonTextName = useMemo(() => {
-		if (applictionMod) {
-			return 'Перейти к бронированию';
-		} else {
-			return 'В лист ожидания';
-		}
-	}, [applictionMod]);
+		return 'В лист ожидания';
+	}, []);
 
 	const handleBtnTextClick = () => {
 		if (!applictionMod) {
 			openModal();
 		}
-	}
+	};
 
 	return (
 		<>
@@ -85,15 +81,16 @@ export const OrderDetailWaitingConfirm: FC<OrderDetailWaitingConfirmProps> = ({
 				}
 				cancelButtonLabel="Нет, оставить бронирование"
 			/>
-			{!applictionMod}
-			<ButtonText 
-				color="main" 
-				isFullWidth={true} 
-				onClick={handleBtnTextClick}
-				disabled={!applictionMod && (!person?.name || person?.id === defaultPersonId)}
-			>
-				{buttonTextName}
-			</ButtonText>
+			{!applictionMod && (
+				<ButtonText
+					color="main"
+					isFullWidth={true}
+					onClick={handleBtnTextClick}
+					disabled={!person?.name || person?.id === defaultPersonId}
+				>
+					{buttonTextName}
+				</ButtonText>
+			)}
 		</>
 	);
 };
