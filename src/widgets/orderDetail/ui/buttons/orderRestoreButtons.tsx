@@ -1,5 +1,6 @@
 import {
 	getOrdersByVisit,
+	Order,
 	Status,
 	toWaitingList,
 	useOrderInfo,
@@ -26,11 +27,13 @@ interface OrderRestoreButtonsProps {
 	status: Status;
 	dateEnd: string;
 	orderId: number;
+	order: Order;
 }
 export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 	status,
 	dateEnd,
 	orderId,
+	order,
 }) => {
 	const filter = usePaginationFilter();
 	const dispatch = useAppDispatch();
@@ -83,14 +86,14 @@ export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 					onClick={restore}
 					successToastLabel={
 						status === 'visit_ended'
-							? 'Визит успешно востановлен'
-							: 'Вернули заказ в бронирование'
+							? `Визит для гостя ${order?.person?.name} успешно востановлен`
+							: `Вернули заказ для гостя ${order?.person?.name} в бронирование`
 					}
 					onSuccess={handleSuccess}
 					children={
 						status === 'visit_ended'
-							? 'Востановить визит'
-							: 'Вернуть в бронирование'
+							? `Востановить визит`
+							: `Вернуть в бронирование`
 					}
 					disabled={isDisableRestoreVisit()}
 				/>
@@ -100,7 +103,7 @@ export const OrderRestoreButtons: FC<OrderRestoreButtonsProps> = ({
 				<ActionButtonContainedWithFeedback
 					isFullWidth={true}
 					onClick={restore}
-					successToastLabel={'Бронирвоание востановлено'}
+					successToastLabel={`Бронирвоание для гостя ${order?.person?.name} востановлено`}
 					onSuccess={handleSuccess}
 				>
 					Востановить бронирование
