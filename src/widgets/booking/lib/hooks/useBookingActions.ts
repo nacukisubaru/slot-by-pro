@@ -144,17 +144,31 @@ export const useBookingActions = ({
 		if (bookingData.id) {
 			console.log('sdfsdfsdf', readySaveCheck());
 			if (readySaveCheck()) {
-				return await fastSaveOrder();
+				const isValid = await formMethods.trigger(['phone', 'name']);
+				if (!isValid) {
+					scrollToError();
+				}
+
+				if (isValid) {
+					return await fastSaveOrder();
+				}
 			} else {
 				saveOrderOrBooking();
 			}
 		} else {
 			if (appMod) {
-				const result = await addToWaitingList();
-				if (!isRejectedWithValue(result)) {
-					toast.success('Заявка сохранена!');
-					successClose();
-					paginationFilter?.fetchDataWithDispatch();
+				const isValid = await formMethods.trigger(['phone', 'name']);
+				if (!isValid) {
+					scrollToError();
+				}
+
+				if (isValid) {
+					const result = await addToWaitingList();
+					if (!isRejectedWithValue(result)) {
+						toast.success('Заявка сохранена!');
+						successClose();
+						paginationFilter?.fetchDataWithDispatch();
+					}
 				}
 			} else {
 				return await book();
