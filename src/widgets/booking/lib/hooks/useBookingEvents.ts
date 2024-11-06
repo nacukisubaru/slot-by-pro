@@ -60,7 +60,6 @@ export const useBookingEvents = ({
 	}, [bookingData, selectedTimeslot, openSlotsAndScrollTimeline]);
 
 	const onSuccessBookingActions = useCallback(() => {
-		bookingData.person.name;
 		toast.success(
 			bookingData.id && !readyBookingCheck()
 				? `Бронирование для гостя ${bookingData?.person?.name} изменено!`
