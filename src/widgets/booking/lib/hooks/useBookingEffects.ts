@@ -10,13 +10,10 @@ export const useBookingEffects = (
 ) => {
 	const {
 		successClose,
-		showConfirm,
 		isDisabledBooking,
 		isNewBooking,
 		disableBooking,
 		enableBooking,
-		isShowConfirm,
-		hideConfirm,
 		idempotencyKey,
 		getWaitingOrdersList,
 		bookingError,
@@ -51,7 +48,6 @@ export const useBookingEffects = (
 		prohibitBookingAgain,
 		onErrorBookingActions,
 		disableBooking,
-		showConfirm,
 		successClose,
 		toProhibitBooking,
 		getWaitingOrdersList,
@@ -73,11 +69,9 @@ export const useBookingEffects = (
 		removeFromWaitingList,
 		saveOrderOrBook,
 		saveOrderOrBooking,
-		hideConfirm,
 		clearError,
 		successClose,
 		getWaitingOrdersList,
-		isShowConfirm,
 		bookingError,
 	};
 };

@@ -7,7 +7,7 @@ import {
 	selectOrderDetail,
 	useOrderState,
 } from 'entities/orders';
-import { FC, useCallback, useEffect, useMemo } from 'react';
+import { FC, useCallback, useMemo } from 'react';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
@@ -16,12 +16,12 @@ import { ModalNotification, ModalProvider } from 'shared/ui/modal';
 import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { OrderDetailWaitingConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailWaitingConfirm';
-import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { OrderDetailRemoveConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailRemoveConfirm';
 import { selectHallmapSelectedTables } from 'entities/hallmap';
 import { useBookingReadyCheck } from 'widgets/booking/lib/hooks/useBookingReadyCheck';
 import { useBookingSlots, useBookingTimeExpired } from 'features/booking/slots';
 import { selectDisableBookingTime } from 'entities/toolbar/timeslots';
+import { compareOrderChanges } from 'widgets/booking/lib/utils/compareOrderChanges';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
@@ -29,9 +29,7 @@ interface FooterProps extends BookingProps {
 	toProhibitClose: (isClose?: boolean) => void;
 }
 
-export const Footer: FC<FooterProps> = ({
-	toProhibitClose,
-}) => {
+export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const orderDetail = useAppSelector(selectOrderDetail);
@@ -41,10 +39,8 @@ export const Footer: FC<FooterProps> = ({
 
 	const {
 		isDisabledBooking,
-		isShowConfirm,
 		saveOrderOrBook,
 		saveOrderOrBooking,
-		hideConfirm,
 		addToWaitingList,
 		removeFromWaitingList,
 		successClose,
@@ -60,38 +56,38 @@ export const Footer: FC<FooterProps> = ({
 		getWaitingOrdersList();
 	};
 
-	const { readyBookingCheck, requireBook } = useBookingReadyCheck();
+	const { readyBookingCheck } = useBookingReadyCheck();
 	const { isBookingTimeExpired } = useBookingTimeExpired();
 	const disableBookingTime = useAppSelector(selectDisableBookingTime);
 	const { currentActive } = useBookingSlots();
 
 	const checkDisabledBookingTime = useCallback(() => {
-		let isDisabled = disableBookingTime && currentActive &&
-		disableBookingTime.date !== currentActive;
+		const isDisabled =
+			disableBookingTime &&
+			currentActive &&
+			disableBookingTime.date !== currentActive;
 
 		if (isDisabled && selectedResources.length) {
 			return false;
 		} else if (disableBookingTime || !selectedResources.length) {
 			return true;
 		}
-		
-	}, [
-		disableBookingTime,
-		currentActive,
-		selectedResources
-	]);
+	}, [disableBookingTime, currentActive, selectedResources]);
 
 	const buttonDisabled = useMemo(() => {
 		if (applicationMod) {
+			if (compareOrderChanges(orderDetail, bookingData)) {
+				return true;
+			}
 			return false;
 		}
 
 		if (bookingData.id && bookingBtnIsActive) {
-			return true
+			return true;
 		}
 
 		if (isDisabledBooking) {
-			return true
+			return true;
 		}
 
 		if (isBookingTimeExpired()) {
@@ -110,6 +106,10 @@ export const Footer: FC<FooterProps> = ({
 
 	const nameForBookingBtn = useMemo(() => {
 		if (applicationMod) {
+			if (bookingData.id) {
+				return 'Сохранить изменения';
+			}
+
 			return 'Сохранить заявку';
 		}
 
@@ -147,25 +147,6 @@ export const Footer: FC<FooterProps> = ({
 				{nameForBookingBtn}
 			</ActionButtonWithFeedback>
 
-			{bookingData.id && isShowConfirm && (
-				<ModalProvider openByDefault>
-					<Confirm
-						title={
-							'Вы действительно хотите сохранить бронирование?'
-						}
-						confirmButton={
-							<ActionButtonWithFeedback
-								onClick={saveOrderOrBooking}
-							>
-								Да
-							</ActionButtonWithFeedback>
-						}
-						canClose={false}
-						onClose={hideConfirm}
-					/>
-				</ModalProvider>
-			)}
-
 			{Boolean(bookingError) && (
 				<ModalProvider openByDefault>
 					<ModalNotification
@@ -173,7 +154,7 @@ export const Footer: FC<FooterProps> = ({
 						onClose={clearError}
 					/>
 				</ModalProvider>
-			)}	
+			)}
 			{!isWaitingList && (
 				<ModalProvider>
 					<OrderDetailWaitingConfirm
@@ -182,15 +163,6 @@ export const Footer: FC<FooterProps> = ({
 						person={bookingData?.person}
 					/>
 				</ModalProvider>
-			)}
-			{isWaitingList && requireBook && (
-				<ButtonText
-					color="main"
-					isFullWidth={true}
-					onClick={successClose}
-				>
-					Оставить в листе ожидания
-				</ButtonText>
 			)}
 			{isWaitingList && (
 				<ModalProvider>
