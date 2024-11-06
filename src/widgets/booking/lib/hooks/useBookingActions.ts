@@ -120,7 +120,7 @@ export const useBookingActions = ({
 			const response = result?.payload as PostOrderResponce;
 			const responseStatus = response?.status;
 
-			if (pathname === '/waiting-list') {
+			if (pathname === '/waiting-list' || pathname === '/bookings') {
 				paginationFilter?.fetchDataWithDispatch();
 			}
 
