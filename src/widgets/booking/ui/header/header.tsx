@@ -60,7 +60,7 @@ export const Header: FC<HeaderProps> = ({
 	const hasChanges = !compareOrderChanges(orderDetail, bookingData);
 
 	const { saveOrderOrBook } = useBookingEffects(toProhibitClose);
-	const { requireBook } = useBookingReadyCheck();
+	const { requireBook, resourcesCompare } = useBookingReadyCheck();
 
 	const showHidePersonBookHandler = () => {
 		if (!applicationMod) {
@@ -111,6 +111,12 @@ export const Header: FC<HeaderProps> = ({
 			}
 
 			if (!applicationMod && (hasChanges || requireBook)) {
+				setOpenModalClose(true);
+
+				return;
+			}
+		} else {
+			if (hasChanges || !resourcesCompare) {
 				setOpenModalClose(true);
 
 				return;
@@ -206,7 +212,7 @@ export const Header: FC<HeaderProps> = ({
 					{orderDetail && isOpenModalClose && (
 						<ModalProvider openByDefault>
 							<OrderDetailCloseConfirm
-								orderId={orderDetail?.id}
+								order={orderDetail}
 								applicationMod={applicationMod}
 								save={saveOrder}
 								back={backToEdit}

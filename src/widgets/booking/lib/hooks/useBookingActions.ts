@@ -142,7 +142,6 @@ export const useBookingActions = ({
 
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
-			console.log('sdfsdfsdf', readySaveCheck());
 			if (readySaveCheck()) {
 				const isValid = await formMethods.trigger(['phone', 'name']);
 				if (!isValid) {

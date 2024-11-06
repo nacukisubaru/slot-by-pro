@@ -56,7 +56,7 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 		getWaitingOrdersList();
 	};
 
-	const { readyBookingCheck } = useBookingReadyCheck();
+	const { readyBookingCheck, resourcesCompare } = useBookingReadyCheck();
 	const { isBookingTimeExpired } = useBookingTimeExpired();
 	const disableBookingTime = useAppSelector(selectDisableBookingTime);
 	const { currentActive } = useBookingSlots();
@@ -91,6 +91,14 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 		}
 
 		if (isBookingTimeExpired()) {
+			return true;
+		}
+
+		if (
+			!applicationMod &&
+			compareOrderChanges(orderDetail, bookingData) &&
+			resourcesCompare
+		) {
 			return true;
 		}
 
