@@ -1,11 +1,10 @@
-import { format, isAfter } from 'date-fns';
+import { addMinutes, format, isAfter } from 'date-fns';
 import { useAppSelector } from 'shared/lib/store';
 import {
 	selectOrderBookingData,
 	selectOrderDetail,
 	useOrderState,
 } from 'entities/orders';
-
 
 export const useBookingTimeExpired = () => {
 	const bookingData = useAppSelector(selectOrderBookingData);
@@ -16,15 +15,18 @@ export const useBookingTimeExpired = () => {
 		return bookingData?.dt_start
 			? format(bookingData.dt_start, 'yyyy-MM-dd HH:mm')
 			: null;
-	}
+	};
 
 	const isBookingTimeExpired = () => {
 		const datePassed = bookingData?.dt_start
-			? isAfter(new Date().toISOString(), bookingData.dt_start)
+			? isAfter(
+					addMinutes(new Date(), -15).toISOString(),
+					bookingData.dt_start,
+			  )
 			: false;
 
 		return isWaitingList && datePassed && formatedTime();
-	}
+	};
 
 	return { isBookingTimeExpired, formatedTime };
-}
+};
