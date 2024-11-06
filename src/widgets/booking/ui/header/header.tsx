@@ -24,12 +24,21 @@ import {
 import { FC, useEffect, useState } from 'react';
 import { usePaginationFilterPersons } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
+import { compareOrderChanges } from 'widgets/booking/lib/utils/compareOrderChanges';
+import { ModalProvider } from 'shared/ui/modal';
+import { OrderDetailCloseConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailCloseConfirm';
+import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
+import { useBookingReadyCheck } from 'widgets/booking/lib/hooks/useBookingReadyCheck';
 
 interface HeaderProps {
 	prohibitToClose: boolean;
+	toProhibitClose: (isClose?: boolean) => void;
 }
 
-export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
+export const Header: FC<HeaderProps> = ({
+	prohibitToClose,
+	toProhibitClose,
+}) => {
 	const { closeModal } = useModal();
 	const {
 		setOpenPersonBook,
@@ -43,9 +52,15 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 	const [headerTitle, setHeaderTitle] = useState('Новое бронирование');
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const { isWaitingList } = useOrderState(orderDetail);
-	const { fetchDataWithDispatch } = usePaginationFilterPersons() as PaginationHook;
+	const { fetchDataWithDispatch } =
+		usePaginationFilterPersons() as PaginationHook;
 	const applicationMod = useAppSelector(selectBookingApplicationMod);
 	const bookingData = useAppSelector(selectOrderBookingData);
+	const [isOpenModalClose, setOpenModalClose] = useState(false);
+	const hasChanges = !compareOrderChanges(orderDetail, bookingData);
+
+	const { saveOrderOrBook } = useBookingEffects(toProhibitClose);
+	const { requireBook } = useBookingReadyCheck();
 
 	const showHidePersonBookHandler = () => {
 		if (!applicationMod) {
@@ -70,7 +85,7 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 		}
 
 		if (applicationMod) {
-			dispatch(setBookingApplicationMod({isWork: false}));
+			dispatch(setBookingApplicationMod({ isWork: false }));
 		}
 
 		//TODO нужно сделать чтобы сброс работал но чтобы окно заказа оставалось
@@ -83,8 +98,39 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 			setPerson(null);
 			dispatch(setBookingThreadMod({ isWork: false }));
 		}
-		
+
 		closeModal();
+	};
+
+	const handleClose = () => {
+		if (isWaitingList) {
+			if (applicationMod && hasChanges) {
+				setOpenModalClose(true);
+
+				return;
+			}
+
+			if (!applicationMod && (hasChanges || requireBook)) {
+				setOpenModalClose(true);
+
+				return;
+			}
+		}
+
+		closeBooking();
+	};
+
+	const backToEdit = () => {
+		setOpenModalClose(false);
+	};
+
+	const closeEdit = () => {
+		closeBooking();
+		setOpenModalClose(false);
+	};
+
+	const saveOrder = async () => {
+		await saveOrderOrBook();
 	};
 
 	useEffect(() => {
@@ -156,7 +202,18 @@ export const Header: FC<HeaderProps> = ({ prohibitToClose }) => {
 							</ButtonContained>
 						)
 					)}
-					<CloseIconButton onClick={closeBooking} />
+					<CloseIconButton onClick={handleClose} />
+					{orderDetail && isOpenModalClose && (
+						<ModalProvider openByDefault>
+							<OrderDetailCloseConfirm
+								orderId={orderDetail?.id}
+								applicationMod={applicationMod}
+								save={saveOrder}
+								back={backToEdit}
+								close={closeEdit}
+							/>
+						</ModalProvider>
+					)}
 				</Flex>
 			</Container>
 			<BasicCard fitContent={true}>

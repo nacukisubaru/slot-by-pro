@@ -30,7 +30,6 @@ interface UseBookingActionsParams {
 	onErrorBookingActions: (errors: string) => void;
 	disableBooking: () => void;
 	isNewBooking: boolean;
-	showConfirm: () => void;
 	successClose: (force?: boolean) => void;
 	idempotencyKey: string;
 	prohibitBookingAgain?: boolean;
@@ -44,7 +43,6 @@ export const useBookingActions = ({
 	prohibitBookingAgain = false,
 	onErrorBookingActions,
 	disableBooking,
-	showConfirm,
 	successClose,
 	toProhibitBooking,
 }: UseBookingActionsParams) => {
@@ -144,6 +142,7 @@ export const useBookingActions = ({
 
 	const saveOrderOrBook = async () => {
 		if (bookingData.id) {
+			console.log('sdfsdfsdf', readySaveCheck());
 			if (readySaveCheck()) {
 				const isValid = await formMethods.trigger(['phone', 'name']);
 				if (!isValid) {
@@ -154,7 +153,7 @@ export const useBookingActions = ({
 					return await fastSaveOrder();
 				}
 			} else {
-				showConfirm();
+				saveOrderOrBooking();
 			}
 		} else {
 			if (appMod) {
