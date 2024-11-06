@@ -1,6 +1,11 @@
 import styled, { css } from 'styled-components';
 import { CardProps, RowContainerProps } from './types';
-import { DEFAULT_BG_COLOR, SECONDARY_BG_COLOR } from 'shared/consts';
+import {
+	DEFAULT_BG_COLOR,
+	MAIN_BG_COLOR,
+	MAIN_COLOR,
+	SECONDARY_BG_COLOR,
+} from 'shared/consts';
 
 export const GridContainer = styled.div<RowContainerProps>`
 	display: grid;
@@ -25,6 +30,21 @@ export const GridContainer = styled.div<RowContainerProps>`
 	min-height: ${props => props.$height || 'auto'};
 	box-sizing: border-box;
 	padding: ${props => props.$padding || '16px 12px'};
+	${props =>
+		props.isFixedHeader &&
+		css`
+			top: -1px;
+			position: sticky;
+			background: #ffffff;
+			border-radius: 10px;
+			padding: 8px 16px;
+			margin-bottom: 8px;
+		`};
+
+	&.is-pinned {
+		box-shadow: 0px 10px 20px rgba(87, 124, 240, 0.3);
+		transition-duration: 0.7s;
+	}
 `;
 
 export const Container = styled.div``;
@@ -87,4 +107,14 @@ export const NotFound = styled.span`
 	height: 100%;
 	align-items: center;
 	text-align: center;
+`;
+
+export const HiddenContainer = styled.div`
+	background: ${MAIN_BG_COLOR};
+	display: flex;
+	width: 100%;
+	height: 20px;
+	margin-bottom: -16px;
+	position: sticky;
+	top: 0px;
 `;

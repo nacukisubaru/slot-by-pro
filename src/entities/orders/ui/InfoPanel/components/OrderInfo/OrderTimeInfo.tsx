@@ -20,7 +20,7 @@ export const OrderTimeInfo: FC<{ order: Order | null }> = ({ order }) => {
 					setVisitStart(
 						`${formatWithLocale(
 							new Date(order.dt_start),
-							'd MMM (EEE)',
+							'd MMMM (EEE)',
 						)} ${start.time}`,
 					);
 				}
@@ -37,7 +37,7 @@ export const OrderTimeInfo: FC<{ order: Order | null }> = ({ order }) => {
 							<EnhancedTypography mode="small">
 								Дата и время
 							</EnhancedTypography>
-							<TextCard>{visitStart}</TextCard>
+							<TextCard padding="4px 24px">{visitStart}</TextCard>
 						</div>
 
 						{order.participants_count && (

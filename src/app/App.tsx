@@ -9,7 +9,7 @@ function App() {
 		<>
 			<GlobalStyle />
 			<ToastContainer
-				position="top-left"
+				position="bottom-left"
 				autoClose={5000}
 				hideProgressBar={false}
 				newestOnTop={false}

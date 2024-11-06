@@ -20,6 +20,4 @@ export const Header = styled.div`
 	margin-bottom: 25px;
 `;
 
-export const PersonName = styled.div`
-	width: 150px;
-`;
+export const PersonName = styled.div``;
