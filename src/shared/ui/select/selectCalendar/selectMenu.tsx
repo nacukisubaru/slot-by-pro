@@ -14,7 +14,7 @@ export const SelectMenu = () => {
 
 	const handleDateChange = (date: TDay) => {
 		if (date) {
-			const dateString = formatWithLocale(date, 'dd MMMM yyyy');
+			const dateString = formatWithLocale(date, 'dd MMMM (EEE) yyyy');
 			setDateString(dateString);
 			setSelectedDate(date);
 			setDate?.(date);
