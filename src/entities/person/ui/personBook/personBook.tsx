@@ -19,6 +19,7 @@ import { PaginationHook } from 'shared/lib/pagination';
 import { useModal } from 'shared/lib/modal';
 import { setSelectedPerson } from 'entities/person/model/personSlice';
 import { selectBookingApplicationMod } from 'entities/orders';
+import { formatPhoneNumber } from 'shared/lib/string';
 
 export const PersonBook = () => {
 	const persons = useAppSelector(selectPersonBookList);
@@ -28,7 +29,8 @@ export const PersonBook = () => {
 	const { isOpenPersonBook, setOpenPersonBook } = usePerson();
 	const bookingApplicationMod = useAppSelector(selectBookingApplicationMod);
 
-	const { loadMore, isLoading, fetchDataWithDispatch } = usePaginationFilterPersons() as PaginationHook;
+	const { loadMore, isLoading, fetchDataWithDispatch } =
+		usePaginationFilterPersons() as PaginationHook;
 	const personBookingOpened = useRef(false);
 
 	const [rows, setRows] = useState<GridRows[]>([]);
@@ -43,7 +45,7 @@ export const PersonBook = () => {
 			fetchDataWithDispatch({ search: '', page: 1 });
 			personBookingOpened.current = true;
 		}
-	}, [bookingApplicationMod, fetchDataWithDispatch ]);
+	}, [bookingApplicationMod, fetchDataWithDispatch]);
 
 	useEffect(() => {
 		if (bookingApplicationMod) {
@@ -66,7 +68,7 @@ export const PersonBook = () => {
 								</Typography>
 							</PersonName>
 						</Truncate>,
-						person.phone,
+						formatPhoneNumber(person.phone),
 						person.notes,
 					],
 				};
@@ -95,8 +97,9 @@ export const PersonBook = () => {
 				<PersonBookHeader />
 				<GridTable
 					headers={headers}
+					isFixedHeader
 					tableRows={rows}
-					columnCount={3}
+					columnCount={2}
 					onClickOnCard={selectPerson}
 					onScrollEnd={loadMore}
 					isLoading={isLoadingGeneral}
@@ -107,7 +110,7 @@ export const PersonBook = () => {
 						trackSize: 3,
 					}}
 					specificColumnSizes={[
-						{ index: 1, size: 2 },
+						{ index: 1, size: 3 },
 						{ index: 2, size: 2 },
 						{ index: 3, size: 3 },
 					]}

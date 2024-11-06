@@ -1,4 +1,4 @@
-import { MAIN_BG_COLOR, MAIN_COLOR } from 'shared/consts';
+import { MAIN_BG_COLOR } from 'shared/consts';
 import styled from 'styled-components';
 
 export const MarginBottom = styled.div`
@@ -16,7 +16,7 @@ export const Wrapper = styled.div`
 	overflow-anchor: none;
 
 	&.is-pinned {
-		box-shadow: 0px 10px 20px ${MAIN_COLOR};
+		box-shadow: 0px 10px 20px rgba(87, 124, 240, 0.3);
 		transition-duration: 0.7s;
 	}
 `;
