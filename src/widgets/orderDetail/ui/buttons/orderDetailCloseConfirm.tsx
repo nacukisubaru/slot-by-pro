@@ -11,7 +11,7 @@ interface OrderDetailCloseConfirmProps {
 	save: () => Promise<PayloadAction<unknown> | void>;
 	close?: () => void;
 	back: () => void;
-	order?: Order;
+	order?: Order | null;
 	applicationMod?: boolean;
 }
 
@@ -27,12 +27,16 @@ export const OrderDetailCloseConfirm: FC<OrderDetailCloseConfirmProps> = ({
 
 	const title = useMemo(() => {
 		if (applicationMod) {
-			return `У заявки ${order?.id} есть несохраненные изменения!`;
+			return `У заявки ${order?.id || ''} есть несохраненные изменения!`;
 		} else {
 			if (isWaitingList) {
-				return `Все изменения заявки ${order?.id} буду потеряны. Вы уверены, что хотите выйти из бронирования?`;
+				return `Все изменения заявки ${
+					order?.id || ''
+				} буду потеряны. Вы уверены, что хотите выйти из бронирования?`;
 			} else {
-				return `У бронирования ${order?.id} есть несохраненные изменения!`;
+				return `У бронирования ${
+					order?.id || ''
+				} есть несохраненные изменения!`;
 			}
 		}
 	}, []);
