@@ -27,8 +27,8 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 
 	const isVisitStarted = order?.status === 'visit_started';
 	const successLabel = isVisitStarted
-		? 'Визит завершился!'
-		: 'Визит начался!';
+		? `Визит гостя ${order?.person?.name} завершился!`
+		: `Визит гостя ${order?.person?.name} начался!`;
 
 	useEffect(() => {
 		if (isVisitStarted) {

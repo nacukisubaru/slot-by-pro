@@ -13,6 +13,7 @@ import {
 	updateOrderDetail,
 	updateOrderGroupItem,
 	updateWaitingOrderItem,
+	useOrderState,
 } from 'entities/orders';
 import { useCallback, useState } from 'react';
 import { useClientForm } from 'features/booking/BookingClientForm';
@@ -48,6 +49,7 @@ export const useBookingActions = ({
 }: UseBookingActionsParams) => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const order = useAppSelector(selectOrderDetail);
+	const { isWaitingList } = useOrderState(order);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const appMod = useAppSelector(selectBookingApplicationMod);
 	const dispatch = useAppDispatch();
@@ -164,7 +166,9 @@ export const useBookingActions = ({
 				if (isValid) {
 					const result = await addToWaitingList();
 					if (!isRejectedWithValue(result)) {
-						toast.success('Заявка сохранена!');
+						toast.success(
+							`Заявка на имя ${bookingData?.person?.name} успешно создана!`,
+						);
 						successClose();
 						paginationFilter?.fetchDataWithDispatch();
 					}
@@ -182,7 +186,11 @@ export const useBookingActions = ({
 		}
 		if (!isRejectedWithValue(saveResult)) {
 			successClose();
-			toast.success('Изменения сохранены!');
+			toast.success(
+				`Изменения в ${
+					isWaitingList ? 'заявке' : 'бронировани'
+				} на имя ${bookingData?.person?.name} сохранены!`,
+			);
 		}
 
 		return saveResult;

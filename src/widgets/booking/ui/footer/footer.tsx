@@ -177,6 +177,7 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 					<OrderDetailRemoveConfirm
 						removeFromWaitingList={removeFromWaitingList}
 						onSuccessFetchData={waitingListOnSuccess}
+						person={bookingData?.person}
 					/>
 				</ModalProvider>
 			)}
