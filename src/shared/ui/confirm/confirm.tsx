@@ -7,6 +7,7 @@ import { ButtonsContainer, Circle, MarginBottom } from './styles';
 import { Img } from '../imgStyledComponent';
 import marker from 'assets/icons/exclamation-mark.svg';
 import { FC, ReactNode } from 'react';
+import { ButtonContained } from '../buttons/buttonContained';
 
 interface ConfirmProps {
 	confirmButton?: ReactNode;
@@ -14,6 +15,8 @@ interface ConfirmProps {
 	title: string;
 	canClose?: boolean;
 	onClose?: () => void;
+	cancelButtonContained?: boolean;
+	buttonsReversed?: boolean;
 }
 
 export const Confirm: FC<ConfirmProps> = ({
@@ -22,6 +25,8 @@ export const Confirm: FC<ConfirmProps> = ({
 	title,
 	canClose = true,
 	onClose,
+	cancelButtonContained = false,
+	buttonsReversed,
 }) => {
 	const { closeModal } = useModal();
 
@@ -53,15 +58,25 @@ export const Confirm: FC<ConfirmProps> = ({
 				</Flex>
 			</MarginBottom>
 			<ButtonsContainer>
-				<Flex $justify="center" $direction="column" $gap="15px">
+				<Flex
+					$justify="center"
+					$direction={buttonsReversed ? 'column-reverse' : 'column'}
+					$gap="15px"
+				>
 					{confirmButton ? (
 						confirmButton
 					) : (
 						<ButtonOutlined>Да</ButtonOutlined>
 					)}
-					<ButtonOutlined onClick={close}>
-						{cancelButtonLabel}
-					</ButtonOutlined>
+					{cancelButtonContained ? (
+						<ButtonContained onClick={close}>
+							{cancelButtonLabel}
+						</ButtonContained>
+					) : (
+						<ButtonOutlined onClick={close}>
+							{cancelButtonLabel}
+						</ButtonOutlined>
+					)}
 				</Flex>
 			</ButtonsContainer>
 		</ModalCard>

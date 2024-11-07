@@ -6,6 +6,7 @@ import { useModal } from 'shared/lib/modal';
 import { Confirm } from 'shared/ui/confirm';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { Order, useOrderState } from 'entities/orders';
+import { ButtonOutlined } from 'shared/ui/buttons/buttonOutlined';
 
 interface OrderDetailCloseConfirmProps {
 	save: () => Promise<PayloadAction<unknown> | void>;
@@ -80,13 +81,13 @@ export const OrderDetailCloseConfirm: FC<OrderDetailCloseConfirmProps> = ({
 					) : (
 						<>
 							{isWaitingList ? (
-								<ButtonText
+								<ButtonOutlined
 									color="danger"
 									isFullWidth
 									onClick={handleCloseOrder}
 								>
 									Да
-								</ButtonText>
+								</ButtonOutlined>
 							) : (
 								<>
 									<ButtonContained
@@ -115,6 +116,8 @@ export const OrderDetailCloseConfirm: FC<OrderDetailCloseConfirmProps> = ({
 						? 'Нет'
 						: 'Вернуться к редактированию'
 				}
+				cancelButtonContained={!applicationMod && isWaitingList}
+				buttonsReversed={!applicationMod && isWaitingList}
 				onClose={handleCloseModal}
 			/>
 		</>
