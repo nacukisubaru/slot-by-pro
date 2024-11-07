@@ -63,7 +63,7 @@ export const OrderDetailRemoveConfirm: FC<OrderDetailRemoveConfirmProps> = ({
 					<ActionButtonTextWithFeedback
 						onClick={handleClick}
 						onSuccess={handleSuccess}
-						successToastLabel={`Заявка гостя ${person?.name} удалена!`}
+						successToastLabel={`Заявка на имя ${person?.name} удалена!`}
 					>
 						Да, удалить
 					</ActionButtonTextWithFeedback>

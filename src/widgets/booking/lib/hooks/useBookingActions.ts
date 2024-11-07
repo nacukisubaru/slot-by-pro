@@ -165,7 +165,7 @@ export const useBookingActions = ({
 					const result = await addToWaitingList();
 					if (!isRejectedWithValue(result)) {
 						toast.success(
-							`Заявка для гостя ${bookingData?.person?.name} сохранена!`,
+							`Заявка на имя ${bookingData?.person?.name} успешно создана!`,
 						);
 						successClose();
 						paginationFilter?.fetchDataWithDispatch();
@@ -184,7 +184,9 @@ export const useBookingActions = ({
 		}
 		if (!isRejectedWithValue(saveResult)) {
 			successClose();
-			toast.success('Изменения сохранены!');
+			toast.success(
+				`Изменения в заявке на имя ${bookingData?.person?.name} сохранены!`,
+			);
 		}
 
 		return saveResult;

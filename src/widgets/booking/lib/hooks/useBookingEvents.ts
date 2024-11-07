@@ -66,8 +66,8 @@ export const useBookingEvents = ({
 	const onSuccessBookingActions = useCallback(() => {
 		toast.success(
 			bookingData.id && !isWaitingList
-				? `Бронирование для гостя ${bookingData?.person?.name} изменено!`
-				: `Бронирование для гостя ${bookingData?.person?.name} успешно создано!`,
+				? `Изменения в бронировании на имя ${bookingData?.person?.name} сохранены!`
+				: `Бронирование на имя ${bookingData?.person?.name} успешно создано!`,
 		);
 
 		if (pathname === '/') {
