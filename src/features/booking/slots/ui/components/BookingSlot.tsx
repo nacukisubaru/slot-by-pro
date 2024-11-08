@@ -4,7 +4,7 @@ import {
 	selectSelectedTimeslot,
 } from 'entities/toolbar/timeslots';
 import { useClientForm } from 'features/booking/BookingClientForm';
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { FULL_SLOT } from 'shared/consts';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { TColorText } from 'shared/types';
@@ -42,6 +42,16 @@ export const BookingSlot: FC<SlotProps> = ({
 		}
 	};
 
+	const background = useMemo(() => {
+		if (currentSlot !== bookingTime.time) {
+			return 'white';
+		}
+
+		if (order?.id) {
+			return 'white';
+		}
+	}, [bookingTime, currentSlot, order]);
+
 	useEffect(() => {
 		if (bookingTime.time === disabledSlot?.time) {
 			setColorText('danger');
@@ -58,7 +68,7 @@ export const BookingSlot: FC<SlotProps> = ({
 	return (
 		<ButtonContained
 			padding="8px 12px"
-			background={currentSlot !== bookingTime.time && 'white'}
+			background={background}
 			color={colorText}
 			borderColor={borderColor}
 			onClick={clickBySlotHandler}
