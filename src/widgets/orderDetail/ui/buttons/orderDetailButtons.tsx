@@ -42,6 +42,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 					</ButtonContainer>
 					<OrderRestoreButtons
 						orderId={order.id}
+						order={order}
 						status={order.status}
 						dateEnd={order.dt_end}
 					/>
@@ -72,6 +73,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 							<OrderDetailRemoveConfirm
 								removeFromWaitingList={cancelBook}
 								onSuccessFetchData={fetchAfterAction}
+								person={order?.person}
 							/>
 						</ModalProvider>
 					)}

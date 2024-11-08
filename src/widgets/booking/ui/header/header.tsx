@@ -21,7 +21,7 @@ import {
 	useOrderInfoWithoutError,
 	useOrderState,
 } from 'entities/orders';
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { usePaginationFilterPersons } from 'shared/lib/pagination';
 import { PaginationHook } from 'shared/lib/pagination';
 import { compareOrderChanges } from 'widgets/booking/lib/utils/compareOrderChanges';
@@ -29,6 +29,9 @@ import { ModalProvider } from 'shared/ui/modal';
 import { OrderDetailCloseConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailCloseConfirm';
 import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
 import { useBookingReadyCheck } from 'widgets/booking/lib/hooks/useBookingReadyCheck';
+import { useClientForm } from 'features/booking/BookingClientForm';
+import { useBookingTimeExpired } from 'features/booking/slots';
+import { existsChanges } from 'widgets/booking/lib/utils/existsChanges';
 
 interface HeaderProps {
 	prohibitToClose: boolean;
@@ -58,9 +61,12 @@ export const Header: FC<HeaderProps> = ({
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const [isOpenModalClose, setOpenModalClose] = useState(false);
 	const hasChanges = !compareOrderChanges(orderDetail, bookingData);
+	const { isBookingTimeExpired } = useBookingTimeExpired();
 
-	const { saveOrderOrBook } = useBookingEffects(toProhibitClose);
+	const { saveOrderOrBook, isDisabledBooking } =
+		useBookingEffects(toProhibitClose);
 	const { requireBook, resourcesCompare } = useBookingReadyCheck();
+	const { bookingBtnIsActive } = useClientForm();
 
 	const showHidePersonBookHandler = () => {
 		if (!applicationMod) {
@@ -103,23 +109,39 @@ export const Header: FC<HeaderProps> = ({
 	};
 
 	const handleClose = () => {
-		if (isWaitingList) {
-			if (applicationMod && hasChanges) {
-				setOpenModalClose(true);
+		if (orderDetail) {
+			if (isWaitingList) {
+				if (applicationMod && hasChanges) {
+					setOpenModalClose(true);
 
-				return;
-			}
+					return;
+				}
 
-			if (!applicationMod && (hasChanges || requireBook)) {
-				setOpenModalClose(true);
+				if (!applicationMod && (hasChanges || requireBook)) {
+					setOpenModalClose(true);
 
-				return;
+					return;
+				}
+			} else {
+				if (hasChanges || !resourcesCompare) {
+					setOpenModalClose(true);
+
+					return;
+				}
 			}
 		} else {
-			if (hasChanges || !resourcesCompare) {
-				setOpenModalClose(true);
+			if (applicationMod) {
+				if (existsChanges(bookingData)) {
+					setOpenModalClose(true);
 
-				return;
+					return;
+				}
+			} else {
+				if (!buttonDisabled) {
+					setOpenModalClose(true);
+
+					return;
+				}
 			}
 		}
 
@@ -138,6 +160,43 @@ export const Header: FC<HeaderProps> = ({
 	const saveOrder = async () => {
 		await saveOrderOrBook();
 	};
+
+	const buttonDisabled = useMemo(() => {
+		if (applicationMod) {
+			if (compareOrderChanges(orderDetail, bookingData)) {
+				return true;
+			}
+			return false;
+		}
+
+		if (bookingData.id && bookingBtnIsActive) {
+			return true;
+		}
+
+		if (isDisabledBooking) {
+			return true;
+		}
+
+		if (isBookingTimeExpired()) {
+			return true;
+		}
+
+		if (
+			!applicationMod &&
+			compareOrderChanges(orderDetail, bookingData) &&
+			resourcesCompare
+		) {
+			return true;
+		}
+	}, [
+		bookingBtnIsActive,
+		bookingData,
+		isDisabledBooking,
+		applicationMod,
+		isBookingTimeExpired,
+		orderDetail,
+		resourcesCompare,
+	]);
 
 	useEffect(() => {
 		if (orderDetail && !applicationMod) {
@@ -209,7 +268,7 @@ export const Header: FC<HeaderProps> = ({
 						)
 					)}
 					<CloseIconButton onClick={handleClose} />
-					{orderDetail && isOpenModalClose && (
+					{isOpenModalClose && (
 						<ModalProvider openByDefault>
 							<OrderDetailCloseConfirm
 								order={orderDetail}

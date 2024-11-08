@@ -12,6 +12,8 @@ import { getWaitingOrders } from 'entities/orders';
 
 import { Filters } from 'shared/lib/pagination';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
+import { OrderBookingPerson } from 'entities/orders/model/types';
+import { Person } from 'entities/person';
 
 const ActionButtonTextWithFeedback = withAsyncActionFeedback(ButtonContained);
 
@@ -19,12 +21,14 @@ interface OrderDetailRemoveConfirmProps {
 	removeFromWaitingList: () => Promise<PayloadAction<unknown> | void>;
 	onSuccessFetchData?: (filtersParam?: Filters) => void;
 	onClose?: () => void;
+	person: Person | OrderBookingPerson;
 }
 
 export const OrderDetailRemoveConfirm: FC<OrderDetailRemoveConfirmProps> = ({
 	removeFromWaitingList,
 	onSuccessFetchData,
 	onClose,
+	person,
 }) => {
 	const { openModal, closeModal } = useModal();
 	const dispatch = useAppDispatch();
@@ -59,7 +63,7 @@ export const OrderDetailRemoveConfirm: FC<OrderDetailRemoveConfirmProps> = ({
 					<ActionButtonTextWithFeedback
 						onClick={handleClick}
 						onSuccess={handleSuccess}
-						successToastLabel={`Заявка удалена!`}
+						successToastLabel={`Заявка на имя ${person?.name} удалена!`}
 					>
 						Да, удалить
 					</ActionButtonTextWithFeedback>

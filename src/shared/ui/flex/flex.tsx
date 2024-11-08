@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 interface Flex {
 	$justify?: string;
-	$direction?: 'row' | 'column';
+	$direction?: 'row' | 'column' | 'column-reverse';
 	$height?: string;
 	$width?: string;
 	$top?: string;

@@ -72,7 +72,7 @@ export const OrderDetailCancelConfirm: FC<OrderDetailCancelConfirmProps> = ({
 						<ActionButtonContainedWithFeedback
 							onClick={orderToVisitMissed}
 							onSuccess={handleSuccess}
-							successToastLabel={`Бронирование для гостя ${order?.person?.name} отменено!`}
+							successToastLabel={`Отмена! Гость ${order?.person?.name} не пришёл!`}
 						>
 							Да, гость не пришёл
 						</ActionButtonContainedWithFeedback>
@@ -80,7 +80,7 @@ export const OrderDetailCancelConfirm: FC<OrderDetailCancelConfirmProps> = ({
 						<ActionButtonOutlinedWithFeedback
 							onClick={handleClick}
 							onSuccess={handleSuccess}
-							successToastLabel={`Бронирование для гостя ${order?.person?.name} отменено!`}
+							successToastLabel={`Отмена! Бронирование на имя ${order?.person?.name} удалено!`}
 						>
 							Да, удалить бронирование
 						</ActionButtonOutlinedWithFeedback>
