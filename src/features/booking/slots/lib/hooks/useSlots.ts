@@ -37,16 +37,20 @@ export const useSlots = () => {
 	);
 
 	const setResourcesByBookingTime = useCallback(
-		(bookingTime: BookingTime, updateDateOfBooking: boolean = false, resetCurrentActive = false) => {
+		(
+			bookingTime: BookingTime,
+			updateDateOfBooking: boolean = false,
+			resetCurrentActive = false,
+		) => {
 			//TODO попросить исправить на бэкенде букинг слоты должны приходить в соответствии с переданной
 			//длительностью сейчас какую длительность мы бы не передали всегда придет 150 как только исправить убрать
 			//если так и нужно то тогда оставить как есть
-			bookingTime = {...bookingTime, duration: bookingData.duration};
+			bookingTime = { ...bookingTime, duration: bookingData.duration };
 			if (bookingTime) {
 				if (updateDateOfBooking) {
 					updateBookingDataAndChangeSlot(bookingTime);
 				}
-				
+
 				let time = bookingTime.time;
 				if (resetCurrentActive) {
 					time = '';
@@ -83,7 +87,7 @@ export const useSlots = () => {
 		if (bookingTime.time !== disabledBookingTime?.time) {
 			setResourcesByBookingTime(bookingTime, true);
 		} else {
-			setResourcesByBookingTime(bookingTime, true, true);
+			setResourcesByBookingTime(bookingTime, true, !bookingData?.id);
 		}
 	};
 
@@ -92,7 +96,11 @@ export const useSlots = () => {
 			disabledBookingTime &&
 			disabledBookingTime !== prevActiveBookingTimeRef.current
 		) {
-			setResourcesByBookingTime(disabledBookingTime, false, true)
+			setResourcesByBookingTime(
+				disabledBookingTime,
+				false,
+				!bookingData?.id,
+			);
 			prevActiveBookingTimeRef.current = disabledBookingTime;
 		}
 	}, [disabledBookingTime, setResourcesByBookingTime]);
@@ -106,7 +114,6 @@ export const useSlots = () => {
 			prevActiveBookingTimeRef.current = activeBookingTime;
 		}
 	}, [activeBookingTime, setResourcesByBookingTime]);
-
 
 	useEffect(() => {
 		if (bookingStreamMod) {
