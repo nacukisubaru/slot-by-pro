@@ -41,7 +41,7 @@ export const mapResourcesHallmap = ({
 			config = null;
 		}
 
-		const resourceType = resourceTypesMap.get(resource.resource_type) as ResourceType;
+		const resourceType = {...resourceTypesMap.get(resource.resource_type) || {} as ResourceType};
 
 		if (resourceType.form === 'square') {
 			resourceType.form = TABLE.FORMS.QUAD;
@@ -59,6 +59,8 @@ export const mapResourcesHallmap = ({
 			config,
 			layout: layoutItem,
 		};
+
+		console.log(resourceType)
 
 		hallmapTables.push(hallmapTable);
 	});
