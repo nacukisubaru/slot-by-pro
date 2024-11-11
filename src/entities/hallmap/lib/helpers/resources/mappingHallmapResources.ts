@@ -45,6 +45,7 @@ export const mapResourcesHallmap = ({
 			resourceType,
 			resource,
 			config,
+			layout: layoutItem,
 		};
 
 		hallmapTables.push(hallmapTable);

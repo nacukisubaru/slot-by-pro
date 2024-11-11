@@ -15,6 +15,7 @@ export interface HallmapTable {
 	resourceType: ResourceType;
 	resource: Resource;
 	config: TConfig;
+	layout: LayoutItem;
 }
 
 export interface HallmapState extends HallmapResources {
