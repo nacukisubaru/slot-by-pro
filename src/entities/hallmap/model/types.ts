@@ -48,6 +48,7 @@ export interface ResourceType {
 	capacity: number;
 	size: TSize;
 	form: string;
+	rotation?: 'recth' | 'rectv'
 }
 
 export type TConfig = Config | null;

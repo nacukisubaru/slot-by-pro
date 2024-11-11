@@ -1,7 +1,9 @@
+import { TABLE } from 'shared/lib/core/constants';
 import {
 	HallmapResources,
 	HallmapTable,
 	LayoutItem,
+	ResourceType,
 } from '../../../model/types';
 
 export const mapResourcesHallmap = ({
@@ -39,7 +41,17 @@ export const mapResourcesHallmap = ({
 			config = null;
 		}
 
-		const resourceType = resourceTypesMap.get(resource.resource_type);
+		const resourceType = resourceTypesMap.get(resource.resource_type) as ResourceType;
+
+		if (resourceType.form === 'square') {
+			resourceType.form = TABLE.FORMS.QUAD;
+			resourceType.size = 'L'
+		}
+
+		if (resourceType.form === 'recth' || resourceType.form === 'rectv') {
+			resourceType.rotation = resourceType.form;
+			resourceType.form = TABLE.FORMS.SQUARE;
+		}
 
 		const hallmapTable: HallmapTable = {
 			resourceType,
