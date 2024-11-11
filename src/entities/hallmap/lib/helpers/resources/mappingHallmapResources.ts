@@ -60,8 +60,6 @@ export const mapResourcesHallmap = ({
 			layout: layoutItem,
 		};
 
-		console.log(resourceType)
-
 		hallmapTables.push(hallmapTable);
 	});
 
