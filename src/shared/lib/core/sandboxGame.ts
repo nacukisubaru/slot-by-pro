@@ -10,6 +10,33 @@ export class SandboxGame {
 	}
 
 	createGameField() {
+		this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
+
+		// this.testMain();
+		this.testBoundingEdges();
+	}
+
+	testBoundingEdges(){
+
+		let index = 0;
+		for (let i = 0; i < 5; i++) {
+			for (let j = 0; j < 5; j++) {
+				const t = this.game.addTable({
+					form: TABLE.FORMS.SQUARE,
+					capacity: 2,
+					name: index++,
+					booked: 4,
+					size: TABLE.SIZES.S,
+				});
+	
+				t.element.x(120 * i);
+				t.element.y(120 * j);
+			}
+		}
+
+	}
+
+	testMain(){
 		const t1 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
 			capacity: 2,
@@ -19,8 +46,12 @@ export class SandboxGame {
 		});
 		t1.setStatus(STATUSES.FREE);
 		t1.isActive = false;
-		t1.element.y(-500);
+		// t1.element.y(100);
 		t1.setInactiveAppearence();
+
+		// t1.element.x(-300);
+		
+
 
 		console.log(this.game);
 
@@ -39,9 +70,15 @@ export class SandboxGame {
 			size: TABLE.SIZES.S,
 		});
 		t2.setStatus(STATUSES.WAITING);
-		t2.element.x(100);
-		t2.element.y(-500);
+		// t2.element.x(100);
+		// t2.element.y(-500);
 		t2.setSelectable(false);
+
+		t1.element.x(-500);
+		t1.element.y(-500);
+
+		t2.element.x(500);
+		t2.element.y(500 );
 
 		const t3 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
@@ -132,8 +169,6 @@ export class SandboxGame {
 		});
 		t74.element.y(-200);
 		t74.element.x(450);
-
-		this.game.changeStageByY(500);
 
 		const t7 = this.game.addTable({
 			form: TABLE.FORMS.QUAD,
@@ -379,31 +414,31 @@ export class SandboxGame {
 		this.game?.resources.forEach(r => r.setActive(true));
 		// this.game?.setScale(MAP_SCALES[2]);
 
-		t1.setStatus(STATUSES.FREE);
-		t1.setBooked(4);
-		t1.setGuestName('ALLLA');
-		t1.setDiagram('busy', 0.5);
+		// t1.setStatus(STATUSES.FREE);
+		// t1.setBooked(4);
+		// t1.setGuestName('ALLLA');
+		// t1.setDiagram('busy', 0.5);
 
-		t2.setStatus(STATUSES.BUSY);
-		t2.setBooked(4);
-		t2.setGuestName('ALLLA');
-		t2.setDiagram('delay', 0.6);
+		// t2.setStatus(STATUSES.BUSY);
+		// t2.setBooked(4);
+		// t2.setGuestName('ALLLA');
+		// t2.setDiagram('delay', 0.6);
 
-		t3.setStatus(STATUSES.DELAY);
-		t3.setBooked(4);
-		t3.setGuestName('ALLLA');
-		t3.setDiagram('exceeding', 0.4);
+		// t3.setStatus(STATUSES.DELAY);
+		// t3.setBooked(4);
+		// t3.setGuestName('ALLLA');
+		// t3.setDiagram('exceeding', 0.4);
 
-		t4.setStatus(STATUSES.WAITING);
-		t4.setBooked(4);
-		t4.setGuestName('Sergey');
+		// t4.setStatus(STATUSES.WAITING);
+		// t4.setBooked(4);
+		// t4.setGuestName('Sergey');
 
-		t5.setStatus(STATUSES.WAITING);
-		t5.setBooked(4);
-		t5.setGuestName('Sergey');
-		t5.setDiagram('exceeding', 0.4);
+		// t5.setStatus(STATUSES.WAITING);
+		// t5.setBooked(4);
+		// t5.setGuestName('Sergey');
+		// t5.setDiagram('exceeding', 0.4);
 
-		t71.setGuestName('Sergey');
+		// t71.setGuestName('Sergey');
 		t8.setGuestName('Sergey');
 
 		//circles
@@ -430,5 +465,19 @@ export class SandboxGame {
 		t21.setStatus(STATUSES.WAITING);
 		t21.setBooked(4);
 		t21.setGuestName('Sergey');
+
+		t21.element.x(-300);
+		// t21.element.y(1500);
+		// t21.element.x(0);
+		// t21.element.y(0);
+		// t7.element.x(-300);
+		console.log(t21.element.getClientRect());
+		// t2.element.x(1300);
+		// t2.element.x(0);
+		// t2.element.y(0);
+		
+		// console.log(t1.element);
+
+		
 	}
 }

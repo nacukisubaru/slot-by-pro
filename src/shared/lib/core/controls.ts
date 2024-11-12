@@ -1,3 +1,4 @@
+import { table } from 'assets/icons/table-icon-white.svg';
 import { MAP_SCALES } from './constants';
 import gsap from 'gsap';
 import Table from './table/table';
@@ -10,18 +11,30 @@ export default class Controls {
 	private isAlreadyScaling = false;
 	private tl = gsap.timeline();
 	private boundingBox = {
-		maxX: 0,
-		maxY: 0,
-		extraX: 0,
-		extraY: 0,
+		maxX: 100,
+		minX: -100,
+		maxY: 100,
+		minY: -100,
+		extra: 100,
 	};
+	private currentScale = 1;
+
 
 	private tables: Table[] | undefined;
 
 	constructor(stage: Stage) {
 		this.tables;
 		this.stage = stage;
-		this.setScale(1);
+		// this.setScale(1);
+
+		this.boundingBox = {
+			maxX: this.stage.width(),
+			minX: 0,
+			maxY: this.stage.height(),
+			minY: 0,
+			extra: 100,
+		};
+
 		this.initBoundingBox();
 	}
 
@@ -48,29 +61,47 @@ export default class Controls {
 			return;
 		}
 
-		this.scaleTo(this.scales[this.currentScaleIndex]);
+		let scaleToFit = (this.boundingBox.maxX * 2) / window.innerWidth;
+		console.log(scaleToFit);
+		let factor = this.scales[this.currentScaleIndex];
+		
+		if(scaleToFit < factor){
+			factor = scaleToFit;
+		}
+
+		this.currentScale = factor;
+		this.scaleTo(factor);
+
+		console.log(this.stage.scale());
 	}
 
 	private initBoundingBox() {
-		// const { extraX, extraY } = this.boundingBox;
+		const width = this.stage.width();
+		const height = this.stage.height();
 
 		this.stage.on('dragmove', () => {
-			const bb = {
-				maxX: this.boundingBox.maxX,
-				maxY: this.boundingBox.maxY,
-			};
+			const {maxX, maxY, minX, minY, extra} = this.boundingBox
+			const stageX = -this.stage.x();
+			const stageY = -this.stage.y();
+			// console.log(this.stage.x(), this.stage.y());
+			// console.log(stageX, stageY);
+			// console.log(object);
 
-			if (this.stage.x() > bb.maxX) {
-				this.stage.x(bb.maxX);
+			if (stageX > (maxX - width + extra) * this.currentScale) {
+				this.stage.x((-maxX + width - extra) * this.currentScale);
+				console.log('maxX');
 			}
-			if (this.stage.x() < -bb.maxX) {
-				this.stage.x(-bb.maxX);
+			if (stageX < (minX - extra) * this.currentScale) {
+				this.stage.x((-minX + extra) * this.currentScale);
+				console.log('minX');
 			}
-			if (this.stage.y() > bb.maxY + window.innerHeight / 2) {
-				this.stage.y(bb.maxY + window.innerHeight / 2);
+			if (stageY > (maxY - height + extra) * this.currentScale) {
+				this.stage.y((-maxY + height - extra)  * this.currentScale);
+				console.log('maxY');
 			}
-			if (this.stage.y() < -bb.maxY) {
-				this.stage.y(-bb.maxY);
+			if (stageY < (minY - extra) * this.currentScale) {
+				console.log('minY');
+				this.stage.y((-minY + extra)  * this.currentScale);
 			}
 		});
 	}
@@ -79,34 +110,48 @@ export default class Controls {
 		return this.boundingBox;
 	}
 
-	checkBoundings(x: number, y: number) {
-		const absX = Math.abs(x);
-		const absY = Math.abs(y);
+	checkBoundings(x: number, y: number, rect: any) {
+		console.log(rect);
+		const tableWidth = parseInt(rect.width); 
+		const tableHeight = parseInt(rect.height); 
 		const bbBox = this.boundingBox;
+		const maxX = Math.max(x, bbBox.maxX);
+		const minX = Math.min(x, bbBox.minX);
 
-		const xMoreThenMax = absX > bbBox.maxX;
-		const yMoreThenMax = absY > bbBox.maxY;
-		// console.log(this.boundingBox);
-		//console.log(this.boundingBox, absX, absY);
-		if (xMoreThenMax) {
-			this.updateBoundingBox(absX);
+		const maxY = Math.max(y + tableHeight, bbBox.maxY);
+		const minY = Math.min(y, bbBox.minY);
+		
+		if(maxX > bbBox.maxX){
+			bbBox.maxX = maxX;
 		}
-		if (yMoreThenMax) {
-			this.updateBoundingBox(undefined, absY);
+		if(minX < bbBox.minX){
+			bbBox.minX = minX;
 		}
+
+		if(maxY > bbBox.maxY){
+			bbBox.maxY = maxY;
+		}
+		if(minY < bbBox.minY){
+			bbBox.minY = minY;
+		}
+
+		console.log(this.boundingBox);
+
 	}
 
-	updateBoundingBox(maxX?: number, maxY?: number) {
-		if (maxX) {
-			this.boundingBox.maxX = maxX;
-		}
-		if (maxY) {
-			this.boundingBox.maxY = maxY;
-		}
-	}
+	// updateBoundingBox(maxX?: number, maxY?: number) {
+	// 	if (maxX) {
+	// 		this.boundingBox.maxX = maxX;
+	// 	}
+	// 	if (maxY) {
+	// 		this.boundingBox.maxY = maxY;
+	// 	}
+
+	// 	console.log(this.boundingBox);
+	// }
 
 	setScale(factor: number) {
-		const pos = this.getScalePosition(factor);
+		const pos = this.computeScalePosition(factor);
 
 		this.stage.scaleX(factor);
 		this.stage.scaleY(factor);
@@ -115,10 +160,10 @@ export default class Controls {
 	}
 
 	scaleTo(factor: number) {
-		const newPos = this.getScalePosition(factor);
+		const newPos = this.computeScalePosition(factor);
 
 		this.tl.to(this.stage, {
-			duration: 0.5,
+			duration: 0.33,
 			scaleX: factor,
 			scaleY: factor,
 			x: newPos.x,
@@ -132,7 +177,7 @@ export default class Controls {
 		});
 	}
 
-	private getScalePosition (factor: number){
+	private computeScalePosition (factor: number){
 		const { stage } = this
 		const oldScale = stage.scale().x || 1;
 
