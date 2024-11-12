@@ -28,9 +28,9 @@ export default class Controls {
 		// this.setScale(1);
 
 		this.boundingBox = {
-			maxX: this.stage.width(),
+			maxX: 0,
 			minX: 0,
-			maxY: this.stage.height(),
+			maxY: 0,
 			minY: 0,
 			extra: 100,
 		};
@@ -83,26 +83,29 @@ export default class Controls {
 			const {maxX, maxY, minX, minY, extra} = this.boundingBox
 			const stageX = -this.stage.x();
 			const stageY = -this.stage.y();
-			// console.log(this.stage.x(), this.stage.y());
+			console.log(this.stage.x(), this.stage.y());
 			// console.log(stageX, stageY);
 			// console.log(object);
+			console.log(maxX);
 
-			if (stageX > (maxX - width + extra) * this.currentScale) {
-				this.stage.x((-maxX + width - extra) * this.currentScale);
+			if (stageX > (maxX - width) * this.currentScale) {
+				this.stage.x((-maxX + width) * this.currentScale);
 				console.log('maxX');
 			}
-			if (stageX < (minX - extra) * this.currentScale) {
-				this.stage.x((-minX + extra) * this.currentScale);
-				console.log('minX');
+			if (stageX < (minX) * this.currentScale) {
+				this.stage.x((-minX) * this.currentScale);
+				// console.log('minX');
 			}
-			if (stageY > (maxY - height + extra) * this.currentScale) {
-				this.stage.y((-maxY + height - extra)  * this.currentScale);
-				console.log('maxY');
+			if (stageY > (maxY - height) * this.currentScale) {
+				this.stage.y((-maxY + height)  * this.currentScale);
+				// console.log('maxY');
 			}
-			if (stageY < (minY - extra) * this.currentScale) {
-				console.log('minY');
-				this.stage.y((-minY + extra)  * this.currentScale);
+			if (stageY < (minY) * this.currentScale) {
+				// console.log('minY');
+				this.stage.y((-minY)  * this.currentScale);
 			}
+
+			console.log(this.boundingBox);
 		});
 	}
 
@@ -115,9 +118,9 @@ export default class Controls {
 		const tableWidth = parseInt(rect.width); 
 		const tableHeight = parseInt(rect.height); 
 		const bbBox = this.boundingBox;
-		const maxX = Math.max(x, bbBox.maxX);
-		const minX = Math.min(x, bbBox.minX);
 
+		const maxX = Math.max(x + tableWidth, bbBox.maxX);
+		const minX = Math.min(x, bbBox.minX);
 		const maxY = Math.max(y + tableHeight, bbBox.maxY);
 		const minY = Math.min(y, bbBox.minY);
 		

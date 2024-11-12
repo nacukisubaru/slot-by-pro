@@ -26,8 +26,8 @@ class TableSquare {
 
 	private initShape() {
 		this.shape = new Rect({
-			x: 20,
-			y: 20,
+			x: 0,
+			y: 0,
 			width: 60,
 			height: 60,
 			fill: 'white',
@@ -46,8 +46,8 @@ class TableSquare {
 		const initialX = this.shape.x();
 		for (let i = 0; i < this.options.capacity; i++) {
 			const seat = new Circle({
-				x: 20,
-				y: 20,
+				x: 0,
+				y: 0,
 				radius: 10,
 				fill: COLORS.SEATS.INACTIVE,
 			});
@@ -56,15 +56,15 @@ class TableSquare {
 				seat.y(this.shape.y() + this.shape.height() / 2);
 			}
 			if (i == 1) {
-				seat.x(this.shape.width() + 20);
+				seat.x(this.shape.width());
 				seat.y(this.shape.y() + this.shape.height() / 2);
 			}
 			if (i >= 2) {
-				seat.x((initialX + step) * (i - 1));
+				seat.x((initialX + step + 20) * (i - 1) - 20);
 			}
 			if (i >= 2 + this.options.capacity / 2 - 1) {
 				const half = i - this.options.capacity / 2;
-				seat.x(initialX * half + step * half);
+				seat.x(((initialX * half + step + 20) * half) - 20);
 				seat.y(this.shape.y() + this.shape.height());
 			}
 			seats.add(seat);

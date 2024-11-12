@@ -17,20 +17,28 @@ export class SandboxGame {
 	}
 
 	testBoundingEdges(){
-
+		this.game?.setMode(MODES.STATIC);
 		let index = 0;
 		for (let i = 0; i < 5; i++) {
 			for (let j = 0; j < 5; j++) {
+				const x = (400 * j) - 1000;
+				const y = (400 * i) - 1000;
+				
 				const t = this.game.addTable({
 					form: TABLE.FORMS.SQUARE,
-					capacity: 2,
-					name: index++,
-					booked: 4,
-					size: TABLE.SIZES.S,
+					capacity: 4,
+					name: `${index++}`,
+					booked: 0,
+					size: TABLE.SIZES.L,
 				});
+				t.setActive(true);
 	
-				t.element.x(120 * i);
-				t.element.y(120 * j);
+				t.element.x(x);
+				t.element.y(y);
+
+				// t.setDiagram('exceeding', .5);
+				// t.setGuestName('guest ' + j);
+				// t.setStatus(STATUSES.ENDING);
 			}
 		}
 

@@ -185,8 +185,8 @@ class ImageStatus {
 		let res = { x: 0, y: 0 };
 
 		if (isCircle) {
-			res.x = 0;
-			res.y = 0;
+			res.x = tableShape.x();
+			res.y = tableShape.y();
 		} else {
 			res.x = tableShape.x() + tableWidth / 2;
 			res.y = tableShape.y() + tableHeight / 2;
@@ -224,8 +224,8 @@ class ImageStatus {
 		guestNameNode.absolutePosition(tableAbsolutePosition);
 
 		if (isCircle) {
-			guestNameNode.x(-(textWidth / 2));
-			guestNameNode.y(-(this.tableShapeNode.radius() + 21));
+			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
+			guestNameNode.y(- 21);
 		} else {
 			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 			guestNameNode.y(guestNameNode.y() - 21);
