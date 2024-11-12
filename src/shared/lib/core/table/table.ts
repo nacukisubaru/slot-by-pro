@@ -121,6 +121,7 @@ export class Table {
 		let checkCapacity = SIZE_MATRIX[`${form}`][size.toUpperCase()].some(
 			(v: any) => v == this.options.capacity,
 		);
+
 		if (!checkCapacity) {
 			capacity = SIZE_MATRIX[`${form}`][size.toUpperCase()][0];
 			this.options.capacity = capacity;
