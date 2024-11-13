@@ -14,6 +14,7 @@ import TableCircle from './tableCircle';
 import { Rect } from 'konva/lib/shapes/Rect';
 import Controls from '../controls';
 import { icon } from '../types';
+import { LayoutItem } from 'entities/hallmap/model/types';
 
 export class Table {
 	options: any = {
@@ -27,11 +28,13 @@ export class Table {
 		state: 'free',
 		notes: ['note', 'note'],
 		config: {},
+		layout: null,
 	};
 	status: TableStatusType = 'free';
 	isActive = false;
 	isSelectable = true;
 	isSelected = false;
+	layout: LayoutItem | null = null;
 	canSelect = true;
 	id = 0;
 	name: string = '';
@@ -61,6 +64,7 @@ export class Table {
 		this.setBooked(this.options.booked);
 		this.setGuestName(this.options.guestName);
 		this.setSelectable(this.isSelectable);
+		this.setLayout(this.options.layout);
 		this.snapToGrid();
 	}
 
@@ -117,6 +121,7 @@ export class Table {
 		let checkCapacity = SIZE_MATRIX[`${form}`][size.toUpperCase()].some(
 			(v: any) => v == this.options.capacity,
 		);
+
 		if (!checkCapacity) {
 			capacity = SIZE_MATRIX[`${form}`][size.toUpperCase()][0];
 			this.options.capacity = capacity;
@@ -396,6 +401,10 @@ export class Table {
 
 	setSelectable(state: boolean) {
 		this.isSelectable = state;
+	}
+
+	setLayout(layout: LayoutItem) {
+		this.layout = layout;
 	}
 
 	setDiagram(state: string, progress: number) {

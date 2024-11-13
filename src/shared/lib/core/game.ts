@@ -296,6 +296,7 @@ export class Game {
 			const name = table.resource.name;
 			const id = table.resource.id;
 			const size: TSize = table.resourceType.size;
+			const layout = table.layout;
 
 			const isActive = table.resource.is_active;
 			const place = table.resource.place;
@@ -324,6 +325,7 @@ export class Game {
 					size: tableSizes[size],
 					booked: 0,
 					config: table,
+					layout,
 				});
 
 				newTable.onClick = (table: Table) => {

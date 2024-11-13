@@ -15,6 +15,7 @@ export interface HallmapTable {
 	resourceType: ResourceType;
 	resource: Resource;
 	config: TConfig;
+	layout: LayoutItem;
 }
 
 export interface HallmapState extends HallmapResources {
@@ -47,6 +48,7 @@ export interface ResourceType {
 	capacity: number;
 	size: TSize;
 	form: string;
+	rotation?: 'recth' | 'rectv'
 }
 
 export type TConfig = Config | null;

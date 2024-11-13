@@ -9,9 +9,13 @@ export const useLayoutItems = () => {
 
 	const updateLayoutConfig = useCallback(
 		async (table: Table) => {
+			if (!table.layout) {
+				return;
+			}
+
 			await dispatch(
 				updateLayoutItem({
-					id: table.id,
+					id: table.layout.id,
 					config: {
 						x: table.element.attrs.x,
 						y: table.element.attrs.y,
