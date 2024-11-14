@@ -54,6 +54,17 @@ export const Card = styled.div<CardProps>`
 			border-radius: ${props.$borderRadius || '24px'};
 		`}
 
+	${props =>
+		props.$borderTopLeftRadius &&
+		css`
+			border-top-left-radius: ${props.$borderTopLeftRadius};
+		`}
+	${props =>
+		props.$borderTopRightRadius &&
+		css`
+			border-top-right-radius: ${props.$borderTopRightRadius};
+		`}
+
 	padding: ${props => props.$padding || 'initial'};
 
 	width: ${props => (props.$fitContent ? 'fit-content' : 'initial')};

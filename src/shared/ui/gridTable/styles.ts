@@ -62,6 +62,7 @@ export const Rows = styled.div<{ $rowsHeight?: string; $rowsPadding?: string }>`
 	overflow: auto;
 	height: ${props => props.$rowsHeight || '83vh'};
 	padding-right: ${props => props.$rowsPadding || '0px'};
+	border-radius: 12px;
 `;
 
 export const Card = styled.div<CardProps>`
@@ -81,6 +82,18 @@ export const Card = styled.div<CardProps>`
 			background: ${props.$bgColor};
 		`};
 
+	&:last-child {
+		border-bottom-left-radius: 12px;
+		border-bottom-right-radius: 12px;
+	}
+
+	&:hover {
+		.edit-order {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
+
 	@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
 		width: fit-content;
 	}
@@ -92,7 +105,6 @@ export const Card = styled.div<CardProps>`
 
 export const CardGroup = styled.div`
 	border-radius: 12px;
-	overflow: hidden;
 	margin-bottom: 12px;
 `;
 

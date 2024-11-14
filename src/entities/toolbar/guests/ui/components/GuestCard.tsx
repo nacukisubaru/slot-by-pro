@@ -69,7 +69,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({ select, order }) => {
 									</Tooltip>
 								)}
 							</TimeContent>
-							<OrderResources order={order} />
+							<OrderResources order={order} row />
 						</Flex>
 					</CardInfo>
 				</CardContent>

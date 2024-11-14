@@ -12,6 +12,8 @@ export const TypographyText = styled.p<TypographyTextProps>`
 	font-family: Open Sans;
 	font-size: ${props => {
 		switch (props.$mode) {
+			case 'smaller':
+				return '12px';
 			case 'small':
 				return '14px';
 			case 'medium':
