@@ -1,7 +1,6 @@
 import { COLORS } from '../constants';
 import { Group } from 'konva/lib/Group';
 import { Circle } from 'konva/lib/shapes/Circle';
-import { Rect } from 'konva/lib/shapes/Rect';
 
 class TableCircle {
 	options: any = {};
@@ -30,18 +29,6 @@ class TableCircle {
 		this.initShape();
 		this.initSeats();
 		this.reorder();
-
-		// this.debugRect();
-	}
-
-	private debugRect(){
-		const debugRect = new Rect({
-			width: this.element.getClientRect().width,
-			height: this.element.getClientRect().height,
-			stroke: 'green',
-		}); 
-
-		this.element.add(debugRect);
 	}
 
 	private initShape() {

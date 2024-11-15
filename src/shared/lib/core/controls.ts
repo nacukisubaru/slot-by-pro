@@ -1,4 +1,3 @@
-import { table } from 'assets/icons/table-icon-white.svg';
 import { MAP_SCALES } from './constants';
 import gsap from 'gsap';
 import Table from './table/table';
@@ -75,18 +74,15 @@ export default class Controls {
 		console.log(this.stage.scale());
 	}
 
-	private initBoundingBox() {
+	private initBoundingBox(): void {
 		const width = this.stage.width();
 		const height = this.stage.height();
 
 		this.stage.on('dragmove', () => {
-			const {maxX, maxY, minX, minY, extra} = this.boundingBox
+			const {maxX, maxY, minX, minY} = this.boundingBox
 			const stageX = -this.stage.x();
 			const stageY = -this.stage.y();
 			console.log(this.stage.x(), this.stage.y());
-			// console.log(stageX, stageY);
-			// console.log(object);
-			console.log(maxX);
 
 			if (stageX > (maxX - width) * this.currentScale) {
 				this.stage.x((-maxX + width) * this.currentScale);
@@ -94,22 +90,22 @@ export default class Controls {
 			}
 			if (stageX < (minX) * this.currentScale) {
 				this.stage.x((-minX) * this.currentScale);
-				// console.log('minX');
+				console.log('minX');
 			}
 			if (stageY > (maxY - height) * this.currentScale) {
 				this.stage.y((-maxY + height)  * this.currentScale);
-				// console.log('maxY');
+				console.log('maxY');
 			}
 			if (stageY < (minY) * this.currentScale) {
-				// console.log('minY');
 				this.stage.y((-minY)  * this.currentScale);
+				console.log('minY');
 			}
 
 			console.log(this.boundingBox);
 		});
 	}
 
-	getBoundingBox() {
+	getBoundingBox(): any {
 		return this.boundingBox;
 	}
 
@@ -142,17 +138,6 @@ export default class Controls {
 
 	}
 
-	// updateBoundingBox(maxX?: number, maxY?: number) {
-	// 	if (maxX) {
-	// 		this.boundingBox.maxX = maxX;
-	// 	}
-	// 	if (maxY) {
-	// 		this.boundingBox.maxY = maxY;
-	// 	}
-
-	// 	console.log(this.boundingBox);
-	// }
-
 	setScale(factor: number) {
 		const pos = this.computeScalePosition(factor);
 
@@ -181,8 +166,9 @@ export default class Controls {
 	}
 
 	private computeScalePosition (factor: number){
-		const { stage } = this
-		const oldScale = stage.scale().x || 1;
+		const { stage } = this;
+		const scaleX: any= stage.scale()?.x
+		const oldScale = scaleX || 1;
 
 		const center = {
 			x: stage.width() / 2,
