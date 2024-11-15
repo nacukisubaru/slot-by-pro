@@ -1,7 +1,9 @@
 import styled from "styled-components";
 
 export const EditContainer = styled.div`
-	opacity: 0;
+	display: flex;
+    position: relative;
+    opacity: 0;
     visibility: hidden;
-    transition-duration: .1s;
+    transition-duration: .2s;
 `;

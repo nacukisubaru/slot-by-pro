@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const NotesContainer = styled.div`
 	display: flex;
     position: relative;
+    min-width: 24px;
 
     &:hover {
         & > div {

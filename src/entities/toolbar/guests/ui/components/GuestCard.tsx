@@ -20,6 +20,7 @@ import { MenComingIcon } from 'shared/ui/icons/menComing';
 import { TimerIcon } from 'shared/ui/icons/timer/timer';
 import { Tooltip } from 'shared/ui/tooltip';
 import { Flex } from 'shared/ui/flex';
+import { OrderConfirm } from 'entities/orders/ui/ordersTableColumns/orderConfirm/orderConfirm';
 
 export const GuestsCard: FC<GuestsCardProps> = ({ select, order }) => {
 	const [visitStart, setVisitStart] = useState('');
@@ -43,11 +44,12 @@ export const GuestsCard: FC<GuestsCardProps> = ({ select, order }) => {
 			<BasicCard>
 				<CardContent onClick={selectCardId}>
 					<CardInfo>
-						<div>
+						<Flex $justify="space-between">
 							<Title>
 								<Truncate>{order.person.name}</Truncate>
 							</Title>
-						</div>
+							<OrderConfirm order={order} mode="small" />
+						</Flex>
 						<Flex $justify="space-between" $cursor="pointer">
 							<TimeContent>
 								<TimeIcon size="verySmall" />

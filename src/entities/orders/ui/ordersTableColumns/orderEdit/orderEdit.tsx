@@ -5,20 +5,28 @@ import { useModal } from 'shared/lib/modal';
 import { useAppDispatch } from 'shared/lib/store';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { EditContainer } from './styles';
+import { useOrderInfo } from 'entities/orders/lib/hooks/order/useOrderInfo';
 
 export const OrderEdit: FC<{ order: Order }> = ({ order }) => {
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
+	const { open, setSelectedId } = useOrderInfo();
 
-	const editBooking = async() => {
+	const selectOrder = (id: number) => {
+		open();
+		setSelectedId(id);
+		openModal();
+	};
+
+	const editBooking = async () => {
 		if (order) {
+			selectOrder(order.id);
+
 			if (!order.appointment) {
 				await dispatch(setBookingApplicationMod({isWork: true}));
 			} else {
 				await dispatch(setBookingApplicationMod({isWork: false}));
 			}
-			
-			openModal();
 		}
 	};
 

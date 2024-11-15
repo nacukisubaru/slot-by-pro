@@ -92,6 +92,11 @@ export const Card = styled.div<CardProps>`
 			opacity: 1;
 			visibility: visible;
 		}
+
+		.confirm-order {
+			opacity: 1;
+			visibility: visible;
+		}
 	}
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {

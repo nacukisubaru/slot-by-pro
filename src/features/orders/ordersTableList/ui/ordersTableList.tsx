@@ -19,6 +19,7 @@ import { OrderNotesMarker } from 'entities/orders';
 import { Tags } from 'entities/tags';
 import { Flex } from 'shared/ui/flex';
 import { OrderEdit } from 'entities/orders/ui/ordersTableColumns/orderEdit/orderEdit';
+import { OrderConfirm } from 'entities/orders/ui/ordersTableColumns/orderConfirm/orderConfirm';
 
 export const OrdersTableList = () => {
 	const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -54,6 +55,7 @@ export const OrdersTableList = () => {
 											tagsFor={'order'}
 											currentEntityId={order.id}
 										/>,
+										<OrderConfirm order={order}/>,
 										<OrderEdit order={order} />,
 										<OrderNotesMarker order={order} />
 									],
@@ -73,7 +75,7 @@ export const OrdersTableList = () => {
 	return (
 		<OrderGridTable
 			tableRows={rows}
-			columnCount={6}
+			columnCount={7}
 			gridSettings={{
 				moreSpaceForLastColumn: false,
 				columnSize: 8,
@@ -85,6 +87,7 @@ export const OrdersTableList = () => {
 				{ index: 4, size: 9 },
 				{ index: 5, size: 0.5 },
 				{ index: 6, size: 0.5 },
+				{ index: 7, size: 0.5 },
 			]}
 			gridStyles={{
 				rowPadding: '8px 10px',
