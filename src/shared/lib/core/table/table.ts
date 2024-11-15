@@ -156,10 +156,10 @@ export class Table {
 		this.table = table;
 
 		this.element.on('xChange', () => {
-			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
+			this.controlsRef.checkBoundings(this.element.x(), this.element.y(), this.getSize());
 		});
 		this.element.on('yChange', () => {
-			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
+			this.controlsRef.checkBoundings(this.element.x(), this.element.y(), this.getSize());
 		});
 
 		if (this.options.hasOwnProperty('isSelectable')) {
@@ -183,7 +183,7 @@ export class Table {
 
 		this.element.on('dragend', (_: any) => {
 			// bBox optimization
-			this.controlsRef.checkBoundings(this.element.x(), this.element.y());
+			this.controlsRef.checkBoundings(this.element.x(), this.element.y(), this.getSize());
 
 			if (self.onUpdate) {
 				self.onUpdate(self);
@@ -260,6 +260,22 @@ export class Table {
 		if (this.imageStatus) {
 			this.imageStatus.setIcon(iconAsset);
 		}
+	}
+
+	private getSize(){
+		const isCircle = this.shape.constructor.name == 'Circle';
+		const size = {width: 0, height: 0};
+		const shape = this.shape
+
+		if(isCircle){
+			size.width = shape.radius() * 2;
+			size.height = shape.radius() * 2;
+        } else {
+			size.width = shape.width();
+			size.height = shape.height();
+        }
+
+		return size;
 	}
 
 	rotate(rType: string) {

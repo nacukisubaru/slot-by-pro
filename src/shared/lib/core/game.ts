@@ -252,7 +252,6 @@ export class Game {
 			this.layer.add(table.element);
 		}
 		this.attachEventsTable(table);
-		// this.controls.checkBoundings(table.element.x(), table.element.y());
 		this.setMode(this.mode);
 		return table;
 	}

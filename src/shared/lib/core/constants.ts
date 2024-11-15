@@ -130,6 +130,6 @@ export const GRID_QUAD = 25;
 
 export const MAX_SCALE = 1.5;
 export const MIN_SCALE = 0.5;
-export const MAP_SCALES = [0.5, 1, 1.5];
+export const MAP_SCALES = [0.5, 0.75, 1, 1.25, 1.5];
 
 export { FONT, TABLE, COLORS, STATUSES, SIZE_MATRIX, SQUARE_ROTATION };

@@ -23,6 +23,9 @@ class TableCircle {
 	constructor(options = {}) {
 		this.options = options;
 
+		this.element.x(-this.radius)
+		this.element.y(-this.radius)
+
 		this.initShape();
 		this.initSeats();
 		this.reorder();
@@ -32,8 +35,8 @@ class TableCircle {
 		this.radius = this.sizes[`${this.options.size}`];
 
 		this.shape = new Circle({
-			x: 0,
-			y: 0,
+			x: this.radius,
+			y: this.radius,
 			radius: this.radius,
 			fill: 'white',
 			stroke: 'black',
@@ -55,8 +58,8 @@ class TableCircle {
 				radius: 10,
 				fill: COLORS.SEATS.INACTIVE,
 			});
-			seat.y(Math.cos(i * (TAU / this.options.capacity)) * this.radius);
-			seat.x(Math.sin(i * (TAU / this.options.capacity)) * this.radius);
+			seat.y(this.radius + Math.cos(i * (TAU / this.options.capacity)) * this.radius);
+			seat.x(this.radius + Math.sin(i * (TAU / this.options.capacity)) * this.radius);
 
 			seats.add(seat);
 		}
