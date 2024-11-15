@@ -60,13 +60,13 @@ export default class Controls {
 			return;
 		}
 
-		let scaleToFit = (this.boundingBox.maxX * 2) / window.innerWidth;
-		console.log(scaleToFit);
+		// let scaleToFit = (this.boundingBox.maxX * 2) / window.innerWidth;
+		// console.log(scaleToFit);
 		let factor = this.scales[this.currentScaleIndex];
 		
-		if(scaleToFit < factor){
-			factor = scaleToFit;
-		}
+		// if(scaleToFit < factor){
+		// 	factor = scaleToFit;
+		// }
 
 		this.currentScale = factor;
 		this.scaleTo(factor);
@@ -79,27 +79,27 @@ export default class Controls {
 		const height = this.stage.height();
 
 		this.stage.on('dragmove', () => {
-			const {maxX, maxY, minX, minY} = this.boundingBox
-			const stageX = -this.stage.x();
-			const stageY = -this.stage.y();
-			console.log(this.stage.x(), this.stage.y());
+			// const {maxX, maxY, minX, minY} = this.boundingBox
+			// const stageX = -this.stage.x();
+			// const stageY = -this.stage.y();
+			// console.log(this.stage.x(), this.stage.y());
 
-			if (stageX > (maxX - width) * this.currentScale) {
-				this.stage.x((-maxX + width) * this.currentScale);
-				console.log('maxX');
-			}
-			if (stageX < (minX) * this.currentScale) {
-				this.stage.x((-minX) * this.currentScale);
-				console.log('minX');
-			}
-			if (stageY > (maxY - height) * this.currentScale) {
-				this.stage.y((-maxY + height)  * this.currentScale);
-				console.log('maxY');
-			}
-			if (stageY < (minY) * this.currentScale) {
-				this.stage.y((-minY)  * this.currentScale);
-				console.log('minY');
-			}
+			// if (stageX > (maxX - width) * this.currentScale) {
+			// 	this.stage.x((-maxX + width) * this.currentScale);
+			// 	console.log('maxX');
+			// }
+			// if (stageX < (minX) * this.currentScale) {
+			// 	this.stage.x((-minX) * this.currentScale);
+			// 	console.log('minX');
+			// }
+			// if (stageY > (maxY - height) * this.currentScale) {
+			// 	this.stage.y((-maxY + height)  * this.currentScale);
+			// 	console.log('maxY');
+			// }
+			// if (stageY < (minY) * this.currentScale) {
+			// 	this.stage.y((-minY)  * this.currentScale);
+			// 	console.log('minY');
+			// }
 
 			console.log(this.boundingBox);
 		});
@@ -167,7 +167,7 @@ export default class Controls {
 
 	private computeScalePosition (factor: number){
 		const { stage } = this;
-		const scaleX: any= stage.scale()?.x
+		const scaleX: any = stage.scale()?.x
 		const oldScale = scaleX || 1;
 
 		const center = {

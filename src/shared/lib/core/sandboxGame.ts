@@ -11,7 +11,7 @@ export class SandboxGame {
 
 	createGameField() {
 		// this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
-		
+
 		this.game?.setMode(MODES.EDITOR);
 		// this.testMain();
 		// this.testBoundingEdges();
@@ -24,7 +24,7 @@ export class SandboxGame {
 	// 		for (let j = 0; j < 5; j++) {
 	// 			const x = (500 * j) - 1000;
 	// 			const y = (500 * i) - 1000;
-				
+
 	// 			const table = this.game.addTable({
 	// 				form: TABLE.FORMS.SQUARE,
 	// 				capacity: 4,
@@ -33,7 +33,7 @@ export class SandboxGame {
 	// 				size: TABLE.SIZES.L,
 	// 			});
 	// 			table.setActive(true);
-	
+
 	// 			table.element.x(x);
 	// 			table.element.y(y);
 
@@ -45,12 +45,12 @@ export class SandboxGame {
 
 	// }
 
-	private testRotations(): void{
+	private testRotations(): void {
 		for (let i = 0; i < 5; i++) {
 			for (let j = 0; j < 5; j++) {
 				const x = (300 * j) - 1000;
 				const y = (300 * i) - 1000;
-				
+
 				const table = this.game.addTable({
 					form: TABLE.FORMS.SQUARE,
 					capacity: 8,
@@ -59,7 +59,7 @@ export class SandboxGame {
 					size: TABLE.SIZES.L,
 				});
 				table.setActive(true);
-	
+
 				table.element.x(x);
 				table.element.y(y);
 
@@ -83,7 +83,7 @@ export class SandboxGame {
 	// 	t1.setInactiveAppearence();
 
 	// 	// t1.element.x(-300);
-		
+
 
 
 	// 	console.log(this.game);
@@ -504,9 +504,9 @@ export class SandboxGame {
 	// 	// t2.element.x(1300);
 	// 	// t2.element.x(0);
 	// 	// t2.element.y(0);
-		
+
 	// 	// console.log(t1.element);
 
-		
+
 	// }
 }
