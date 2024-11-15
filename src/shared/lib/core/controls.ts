@@ -16,7 +16,7 @@ export default class Controls {
 		minY: -100,
 		extra: 100,
 	};
-	private currentScale = 1;
+	// private currentScale = 1;
 
 
 	private tables: Table[] | undefined;
@@ -68,7 +68,7 @@ export default class Controls {
 		// 	factor = scaleToFit;
 		// }
 
-		this.currentScale = factor;
+		// this.currentScale = factor;
 		this.scaleTo(factor);
 
 		console.log(this.stage.scale());
