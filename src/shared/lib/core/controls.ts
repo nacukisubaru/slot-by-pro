@@ -75,8 +75,8 @@ export default class Controls {
 	}
 
 	private initBoundingBox(): void {
-		const width = this.stage.width();
-		const height = this.stage.height();
+		// const width = this.stage.width();
+		// const height = this.stage.height();
 
 		this.stage.on('dragmove', () => {
 			// const {maxX, maxY, minX, minY} = this.boundingBox
