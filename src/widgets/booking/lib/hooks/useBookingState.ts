@@ -33,7 +33,7 @@ export const useBookingState = () => {
 	const order = useAppSelector(selectOrderDetail);
 	const { closeModal } = useModal();
 	const [bookingError, setBookingError] = useState<string | null>(null);
-	const { isWaitingList } = useOrderState(order);
+	const { isWaitingList, isVisitProgress } = useOrderState(order);
 	const appMod = useAppSelector(selectBookingApplicationMod);
 
 	const getWaitingOrdersList = useCallback(() => {
@@ -77,7 +77,7 @@ export const useBookingState = () => {
 	};
 
 	useEffect(() => {
-		if (isConflict || !currentActive || !selectedResources.length) {
+		if (isConflict || (isVisitProgress ? false : !currentActive) || !selectedResources.length) {
 			setDisableBooking(true);
 			idempotencyKey.current = crypto.randomUUID();
 		} else {
