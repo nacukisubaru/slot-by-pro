@@ -10,7 +10,9 @@ class ImageStatus {
 		guestName: '',
 	};
 
-	element = new Konva.Group();
+	origin: any;
+
+	element = new Konva.Group({name: 'imageStatus'});
 	nameNode: any;
 	bookedNode: any;
 	iconNode: any;
@@ -26,6 +28,7 @@ class ImageStatus {
 		this.nameWidth;
 		this.options = options;
 		this.tableShapeNode = tableShapeNode;
+		this.origin = this.getTableCenter();
 
 		this.initDiagram();
 		this.setDiagram('free', 0);

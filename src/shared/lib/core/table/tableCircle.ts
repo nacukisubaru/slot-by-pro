@@ -48,7 +48,7 @@ class TableCircle {
 
 	private initSeats() {
 		const TAU = Math.PI * 2;
-		let seats = new Group();
+		let seats = new Group({name: 'seats'});
 		this.seats = seats;
 
 		for (let i = 0; i < this.options.capacity; i++) {

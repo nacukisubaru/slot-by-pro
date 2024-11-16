@@ -48,8 +48,8 @@ export class SandboxGame {
 	private testRotations(): void {
 		for (let i = 0; i < 5; i++) {
 			for (let j = 0; j < 5; j++) {
-				const x = (300 * j) - 1000;
-				const y = (300 * i) - 1000;
+				const x = (300 * j);
+				const y = (300 * i);
 
 				const table = this.game.addTable({
 					form: TABLE.FORMS.SQUARE,
@@ -64,9 +64,34 @@ export class SandboxGame {
 				table.element.y(y);
 
 				table.setGuestName('guest ' + j);
-				table.rotate('rectv')
+				table.rotate(Math.ceil(Math.random() * 360));
+				
 			}
 		}
+
+		const t8 = this.game.addTable({
+			form: TABLE.FORMS.QUAD,
+			capacity: 8,
+			name: 1,
+			booked: 4,
+			size: TABLE.SIZES.L,
+		});
+		// t8.setStatus(STATUSES.WAITING);
+		t8.setActive(true);
+		t8.setName('1011');
+		t8.element.x(200);
+		t8.element.y(200);
+		t8.rotate(35);
+
+		const t13 = this.game.addTable({
+			form: TABLE.FORMS.CIRCLE,
+			capacity: 3,
+			name: 1,
+			booked: 4,
+			size: TABLE.SIZES.M,
+		});
+
+		t13.rotate(130)
 	}
 
 	// private testMain() : void{
