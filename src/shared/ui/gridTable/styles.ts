@@ -3,7 +3,6 @@ import { CardProps, RowContainerProps } from './types';
 import {
 	DEFAULT_BG_COLOR,
 	MAIN_BG_COLOR,
-	MAIN_COLOR,
 	SECONDARY_BG_COLOR,
 } from 'shared/consts';
 

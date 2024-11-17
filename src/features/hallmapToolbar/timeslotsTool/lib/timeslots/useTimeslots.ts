@@ -22,7 +22,6 @@ import { selectGuestsTab, setSelectedGuestsTab } from 'entities/toolbar/guests';
 import {
 	clearLoadedTable,
 	resetOrderDetail,
-	useOrderInfo,
 } from 'entities/orders';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { formatTime } from 'shared/lib/time';
