@@ -12,6 +12,7 @@ const TABLE = {
 		CIRCLE: 'circle',
 		SQUARE: 'square',
 		QUAD: 'quad',
+		RECT: 'rect',
 	},
 	ROTATIONS: {
 		RECTH: 'recth',
@@ -45,9 +46,9 @@ const SIZE_MATRIX: any = {
 		XL: [6, 8, 10, 12],
 	},
 	QUAD: {
-		// S: [2,4],
-		// M: [4,8],
-		L: [4, 8, 12], // TODO двойка ламает стол
+		S: [4],
+		M: [4],
+		L: [4], // TODO двойка ламает стол
 		// XL: [8,12],
 	},
 	SQUARE: {
@@ -56,6 +57,11 @@ const SIZE_MATRIX: any = {
 		L: [6, 8, 10],
 		XL: [8, 10, 12, 24],
 	},
+	RECT: {
+		S: [2, 3, 4, 5, 6, 7, 8],
+		M: [2, 3, 4, 5, 6, 7, 8],
+		L: [2, 3, 4, 5, 6, 7, 8],
+	}
 };
 
 const COLORS = {

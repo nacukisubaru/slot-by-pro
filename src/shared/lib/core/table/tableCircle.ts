@@ -12,9 +12,9 @@ class TableCircle {
 	seats: any;
 
 	sizes: any = {
-		s: 30,
+		s: 25,
 		m: 35,
-		l: 40,
+		l: 45,
 		xl: 50,
 	};
 

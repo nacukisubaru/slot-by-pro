@@ -16,6 +16,7 @@ import Controls from '../controls';
 import { icon } from '../types';
 import { LayoutItem } from 'entities/hallmap/model/types';
 import { rotateAroundCenter } from '../lib/utils';
+import TableRect from './tableRect';
 
 export class Table {
 	options: any = {
@@ -149,6 +150,9 @@ export class Table {
 		}
 		if (options.form == TABLE.FORMS.CIRCLE) {
 			table = new TableCircle(options);
+		}
+		if (options.form == TABLE.FORMS.RECT) {
+			table = new TableRect(options);
 		}
 
 		this.element = table.element;

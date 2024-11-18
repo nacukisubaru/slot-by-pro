@@ -11,6 +11,11 @@ class TableQuad {
 	});
 	shape: any;
 	seats: any;
+	sizes = {
+		s: 50,
+        m: 70,
+        l: 90,
+	}
 
 	constructor(options = {}) {
 		this.options = options;
@@ -21,11 +26,12 @@ class TableQuad {
 	}
 
 	private initShape() {
+		const size: any = this.sizes[`${this.options.size}`]; 
 		this.shape = new Rect({
 			x: 0,
 			y: 0,
-			width: 100,
-			height: 100,
+			width: size,
+			height: size,
 			fill: 'white',
 			stroke: 'black',
 			strokeWidth: 2,
