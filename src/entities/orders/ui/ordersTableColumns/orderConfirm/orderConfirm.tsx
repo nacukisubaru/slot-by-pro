@@ -1,18 +1,22 @@
 import { Order } from 'entities/orders/model/types';
-import { FC, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { ConfirmOrderButton, TColorText } from './styles';
 
 import checkIcon from 'assets/icons/small-check-icon.svg';
 import checkWhiteIcon from 'assets/icons/small-check-icon-white.svg';
 import closeWhiteIcon from 'assets/icons/small-close-white-icon.svg';
 import { Img } from 'shared/ui/imgStyledComponent';
-import { useAppDispatch } from 'shared/lib/store';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { editOrderConfirmed } from 'entities/orders/model/ordersThunk';
+import { selectOrderForBooking } from 'entities/orders/model/selectors';
+import { updateOrderDetail } from 'entities/orders/model/ordersSlice';
 
 export const OrderConfirm: FC<{ order: Order; mode?: 'default' | 'small' | 'medium' }> = ({ order, mode = 'default' }) => {
+	const orderBooking = useAppSelector(selectOrderForBooking);
+
 	const dispatch = useAppDispatch();
 	const [confirmedStatus, setConfirmedStatus] = useState(order.is_confirmed);
-	
+
 	const variant = useMemo(() => {
 		if (confirmedStatus === null) {
 			return 'outlined';
@@ -32,10 +36,19 @@ export const OrderConfirm: FC<{ order: Order; mode?: 'default' | 'small' | 'medi
 
 		const newStatus = variant === 'outlined' ? true : variant === 'main' ? false : null;
 
-		dispatch(editOrderConfirmed({ is_confirmed: newStatus, id: order.id }));
-
-		setConfirmedStatus(newStatus);
+		dispatch(editOrderConfirmed({ is_confirmed: newStatus, id: order.id })).then(res => {
+			if ((res.payload as unknown as Order)?.id) {
+				setConfirmedStatus(newStatus);
+				dispatch(updateOrderDetail(res.payload as unknown as Order))
+			}
+		})
 	}
+
+	useEffect(() => {
+		if (orderBooking?.id === order?.id) {
+			setConfirmedStatus(orderBooking?.is_confirmed)
+		}
+	}, [orderBooking, order?.id])
 
 	return (
 		<ConfirmOrderButton className="confirm-order"

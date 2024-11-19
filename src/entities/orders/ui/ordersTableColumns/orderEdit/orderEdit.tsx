@@ -6,27 +6,27 @@ import { useAppDispatch } from 'shared/lib/store';
 import { PenIconButton } from 'shared/ui/buttons/iconButtons/penButton';
 import { EditContainer } from './styles';
 import { useOrderInfo } from 'entities/orders/lib/hooks/order/useOrderInfo';
+import { getOrder } from 'entities/orders/model/ordersThunk';
 
 export const OrderEdit: FC<{ order: Order }> = ({ order }) => {
 	const dispatch = useAppDispatch();
 	const { openModal } = useModal();
-	const { open, setSelectedId } = useOrderInfo();
+	const { open } = useOrderInfo();
 
-	const selectOrder = (id: number) => {
-		open();
-		setSelectedId(id);
-		openModal();
-	};
+	const editBooking = async (event?: React.SyntheticEvent) => {
+		event?.stopPropagation();
 
-	const editBooking = async () => {
 		if (order) {
-			selectOrder(order.id);
+			await dispatch(getOrder({ id: order?.id }));
 
 			if (!order.appointment) {
-				await dispatch(setBookingApplicationMod({isWork: true}));
+				await dispatch(setBookingApplicationMod({ isWork: true }));
 			} else {
-				await dispatch(setBookingApplicationMod({isWork: false}));
+				await dispatch(setBookingApplicationMod({ isWork: false }));
 			}
+
+			open();
+			openModal();
 		}
 	};
 

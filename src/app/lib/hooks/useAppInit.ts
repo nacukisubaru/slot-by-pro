@@ -26,27 +26,31 @@ export const useAppInit = () => {
 
 	useEffect(() => {
 		if (!isInitApp.current) {
-			if (!tagsForPerson.length) {
-				dispatch(getTagsForPerson());
+			const loadApp = async () => {
+				if (!localStorage.getItem('access')) {
+					await dispatch(authorize({ username: 'admin', password: 'admin' }));
+				}
+	
+				if (!tagsForPerson.length) {
+					dispatch(getTagsForPerson());
+				}
+	
+				if (!tagsForOrder.length) {
+					dispatch(getTagsForOrder());
+				}
+	
+				dispatch(
+					getTimeslots({
+						date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
+					}),
+				);
+	
+				dispatch(getHallmapResources());
+				dispatch(getPlaces());
+				dispatch(getSettings());
 			}
 
-			if (!tagsForOrder.length) {
-				dispatch(getTagsForOrder());
-			}
-
-			dispatch(
-				getTimeslots({
-					date_slot: formatWithLocale(new Date(), 'yyyy-MM-dd'),
-				}),
-			);
-
-			dispatch(getHallmapResources());
-			dispatch(getPlaces());
-			dispatch(getSettings());
-
-			if (!localStorage.getItem('access')) {
-				dispatch(authorize({ username: 'admin', password: 'admin' }));
-			}
+			loadApp();
 		}
 
 		isInitApp.current = true;
@@ -62,4 +66,6 @@ export const useAppInit = () => {
 			);
 		}
 	}, [dispatch, defaultPersonId]);
+
+	return isInitApp.current;
 };
