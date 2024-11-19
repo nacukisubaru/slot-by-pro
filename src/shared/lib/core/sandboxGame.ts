@@ -48,9 +48,9 @@ export class SandboxGame {
 	// }
 
 	private testTableRects(): void {
-		const capacity = 5;
+		const capacity = 10;
 		const t1 = this.game.addTable({
-			form: TABLE.FORMS.RECT,
+			form: TABLE.FORMS.SQUARE,
 			capacity: capacity,
 			name: 1,
 			booked: 4,
@@ -62,7 +62,7 @@ export class SandboxGame {
 		t1.element.y(200);
 
 		const t2 = this.game.addTable({
-			form: TABLE.FORMS.RECT,
+			form: TABLE.FORMS.SQUARE,
 			capacity: capacity,
 			name: 1,
 			booked: 4,
@@ -74,7 +74,7 @@ export class SandboxGame {
 		t2.element.y(200);
 
 		const t3 = this.game.addTable({
-			form: TABLE.FORMS.RECT,
+			form: TABLE.FORMS.SQUARE,
 			capacity: capacity,
 			name: 1,
 			booked: 4,
@@ -84,6 +84,8 @@ export class SandboxGame {
 		t3.setName('3');
 		t3.element.x(450);
 		t3.element.y(200);
+
+		// this.game.resources.forEach(t => t.rotate(45))
 	}
 
 	private testRotations(): void {

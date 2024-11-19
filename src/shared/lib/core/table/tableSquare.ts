@@ -25,11 +25,16 @@ class TableSquare {
 	}
 
 	private initShape() {
+		let height = 60;
+		if(this.options.size == 'm'){
+			height = 80;
+		}
+
 		this.shape = new Rect({
 			x: 0,
 			y: 0,
 			width: 60,
-			height: 60,
+			height: height,
 			fill: 'white',
 			stroke: 'black',
 			strokeWidth: 2,

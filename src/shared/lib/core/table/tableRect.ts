@@ -125,20 +125,6 @@ class TableRect {
         }
 	}
 
-	private placeSeats4() {
-		let seats = this.seats.children;
-
-		seats[0].y(this.shape.height() / 2);
-
-		seats[1].x(this.shape.width() / 2);
-
-		seats[2].x(this.shape.width());
-		seats[2].y(this.shape.height() / 2);
-
-		seats[3].x(this.shape.width() / 2);
-		seats[3].y(this.shape.height());
-	}
-
 	private reorder() {
 		this.element.children[1].zIndex(0);
 	}

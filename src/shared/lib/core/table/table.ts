@@ -275,8 +275,10 @@ export class Table {
 		const shape = tableElement.children[1];
 		console.log(shape, seats);
 
+		if(shape.constructor.name != "Circle"){
+			rotateAroundCenter(shape, angle);
+		}
 
-		rotateAroundCenter(shape, angle);
 		rotateAroundCenter(seats, angle, shape);
 	}
 

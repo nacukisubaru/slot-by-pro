@@ -62,6 +62,9 @@ class TableQuad {
 	}
 
 	private placeSeats() {
+		if (this.options.capacity == 2) {
+			this.placeSeats2();
+		}
 		if (this.options.capacity == 4) {
 			this.placeSeats4();
 		}
@@ -71,6 +74,15 @@ class TableQuad {
 		if (this.options.capacity == 12) {
 			this.placeSeats12();
 		}
+	}
+
+	private placeSeats2() {
+		let seats = this.seats.children;
+
+		seats[0].y(this.shape.height() / 2);
+
+		seats[1].x(this.shape.width());
+		seats[1].y(this.shape.height() / 2);
 	}
 
 	private placeSeats4() {
