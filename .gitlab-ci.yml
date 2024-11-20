@@ -1,8 +1,21 @@
 stages:
+  - lint
   - build
 
 variables:
   IMAGE_BASEPATH: $CI_REGISTRY_IMAGE/webapp
+
+lint:
+  image: node
+  stage: lint
+  interruptible: true
+  rules:
+    - if: |
+        $CI_PIPELINE_SOURCE == "merge_request_event"
+        && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
+  script:
+    - npm i --include=dev
+    - npm run lint
 
 build:
   stage: build
