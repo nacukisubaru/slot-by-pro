@@ -37,6 +37,18 @@ class ImageStatus {
 		this.initBooked(this.options.booked);
 		this.initIcon(this.options.soon);
 		// this.updatePositions();
+		// this.debug();
+	}
+
+	debug(){
+		let rect = new Konva.Rect({
+			x: 0,
+			y: 0,
+			width: this.element.getClientRect().width,
+			height: this.element.getClientRect().height,
+			stroke: 'green',
+		});
+		this.element.add(rect);
 	}
 
 	private initName(name: string) {
@@ -52,7 +64,7 @@ class ImageStatus {
 			align: 'center',
 			name: 'text',
 		});
-		var bg = new Konva.Rect({
+		const bg = new Konva.Rect({
 			x: 0,
 			y: 0,
 			width: 24,

@@ -61,7 +61,6 @@ export class Table {
 		this.init();
 		this.initOptionProperties();
 		this.initImageStatus();
-		// this.updatePositionImageStatus(this.options.form);
 		this.setStatus(this.options.status);
 		this.setBooked(this.options.booked);
 		this.setGuestName(this.options.guestName);
@@ -152,7 +151,11 @@ export class Table {
 			table = new TableCircle(options);
 		}
 		if (options.form == TABLE.FORMS.RECT) {
-			table = new TableRect(options);
+			if(options.capacity == 10 && options.size == TABLE.SIZES.M){
+				table = new TableSquare(options);
+			} else {
+				table = new TableRect(options);
+			}
 		}
 
 		this.element = table.element;
@@ -273,13 +276,17 @@ export class Table {
 		const tableElement = this.table.element;
 		const seats = tableElement.find('.seats')[0];
 		const shape = tableElement.children[1];
-		console.log(shape, seats);
+		const imageStatus = this.imageStatus?.element;
 
 		if(shape.constructor.name != "Circle"){
 			rotateAroundCenter(shape, angle);
 		}
-
+		
 		rotateAroundCenter(seats, angle, shape);
+		
+		// this.table.element.rotate(angle);
+		// rotateAroundCenter(shape, angle);
+		// rotateAroundCenter(imageStatus, angle);
 	}
 
 	changeAppearence(

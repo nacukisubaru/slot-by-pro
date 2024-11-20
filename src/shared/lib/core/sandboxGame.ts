@@ -12,12 +12,13 @@ export class SandboxGame {
 	createGameField() {
 		this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
 		
-		this.game?.setMode(MODES.EDITOR);
+		this.game?.setMode(MODES.STATIC);
 		// this.testMain();
+		this.testRotations();
 		// this.testBoundingEdges();
-		// this.testRotations();
-		this.testTableRects();
-		this.game.resources.forEach(r => r.setActive(true))
+		// this.testTableRects();
+		// this.game.resources.forEach(r => r.setActive(true))
+		// this.game.resources.forEach(t => t.rotate(90))
 	}
 
 	// private testBoundingEdges(): void{
@@ -50,7 +51,7 @@ export class SandboxGame {
 	private testTableRects(): void {
 		const capacity = 10;
 		const t1 = this.game.addTable({
-			form: TABLE.FORMS.SQUARE,
+			form: TABLE.FORMS.RECT,
 			capacity: capacity,
 			name: 1,
 			booked: 4,
@@ -58,23 +59,28 @@ export class SandboxGame {
 		});
 		t1.setStatus(STATUSES.WAITING);
 		t1.setName('1');
+		t1.setGuestName('vldsfj fdsdf');
+
 		t1.element.x(100);
 		t1.element.y(200);
 
 		const t2 = this.game.addTable({
-			form: TABLE.FORMS.SQUARE,
+			form: TABLE.FORMS.RECT,
 			capacity: capacity,
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.M,
 		});
-		t2.setStatus(STATUSES.WAITING);
+		t2.setStatus(STATUSES.ENDING);
 		t2.setName('2');
+		t2.setBooked(5);
+		t2.setGuestName('vldsfj fdsdf');
+
 		t2.element.x(250);
 		t2.element.y(200);
 
 		const t3 = this.game.addTable({
-			form: TABLE.FORMS.SQUARE,
+			form: TABLE.FORMS.RECT,
 			capacity: capacity,
 			name: 1,
 			booked: 4,
@@ -82,10 +88,10 @@ export class SandboxGame {
 		});
 		t3.setStatus(STATUSES.WAITING);
 		t3.setName('3');
+		t3.setGuestName('vldsfj fdsdf');
+
 		t3.element.x(450);
 		t3.element.y(200);
-
-		// this.game.resources.forEach(t => t.rotate(45))
 	}
 
 	private testRotations(): void {
@@ -95,23 +101,30 @@ export class SandboxGame {
 				const y = (300 * i);
 
 				const table = this.game.addTable({
-					form: TABLE.FORMS.SQUARE,
-					capacity: 8,
-					name: `${x}, ${y}`,
-					booked: 0,
-					size: TABLE.SIZES.L,
+					form: TABLE.FORMS.RECT,
+					capacity: 10,
+					name: `${i}, ${j}`,
+					booked: 5,
+					size: TABLE.SIZES.M,
 				});
 				table.setActive(true);
 
 				table.element.x(x);
 				table.element.y(y);
-
+				
+				// table.rotate(Math.ceil(Math.random() * 360));
+				
+				table.setStatus(STATUSES.WAITING)
 				table.setGuestName('guest ' + j);
-				table.rotate(Math.ceil(Math.random() * 360));
+				table.rotate(90);
+				// table.setDiagram('exceeding',.5);
 				
 			}
+
 		}
 
+		this.game.resources[6].setGuestName('guest 123a');
+		
 		const t8 = this.game.addTable({
 			form: TABLE.FORMS.QUAD,
 			capacity: 8,
