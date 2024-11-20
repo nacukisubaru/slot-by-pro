@@ -3,7 +3,6 @@ import {
 	OrderParticipants,
 	OrderPerson,
 	OrderResources,
-	OrderStatus,
 	OrderTime,
 } from 'entities/orders';
 import {
@@ -55,7 +54,7 @@ export const OrdersTableList = () => {
 											tagsFor={'order'}
 											currentEntityId={order.id}
 										/>,
-										<OrderConfirm order={order}/>,
+										<OrderConfirm order={order} />,
 										<OrderEdit order={order} />,
 										<OrderNotesMarker order={order} />
 									],
