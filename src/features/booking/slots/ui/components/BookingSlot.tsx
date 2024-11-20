@@ -47,10 +47,10 @@ export const BookingSlot: FC<SlotProps> = ({
 			return 'white';
 		}
 
-		if (order?.id) {
+		if (bookingTime.time === disabledSlot?.time) {
 			return 'white';
 		}
-	}, [bookingTime, currentSlot, order]);
+	}, [bookingTime, currentSlot, disabledSlot]);
 
 	useEffect(() => {
 		if (bookingTime.time === disabledSlot?.time) {

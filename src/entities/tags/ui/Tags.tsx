@@ -70,6 +70,7 @@ export const Tags: FC<TagsProps> = ({
 							colorVariant: index === 3 ? 'main' : 'default',
 							isBold: index === 3,
 							pointer: true,
+							mode: "smaller"
 						}}
 					/>
 				);

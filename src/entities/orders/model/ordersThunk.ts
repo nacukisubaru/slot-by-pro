@@ -228,6 +228,23 @@ export const editOrder = createAsyncThunk<
 	});
 });
 
+export const editOrderConfirmed = createAsyncThunk<
+	PostOrderResponce,
+	{ is_confirmed: boolean | null; id?: number; },
+	{ rejectValue: CustomError }
+>('editOrder', async (params, { rejectWithValue }) => {
+	if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
+		return true;
+	}
+
+	return await thunkAxiosRequest({
+		method: 'patch',
+		path: `/api/v1/orders/${params.id}`,
+		params: { is_confirmed: params.is_confirmed },
+		rejectWithValue,
+	});
+});
+
 export const toBook = createAsyncThunk<
 	PostOrderResponce,
 	OrderBookingData,

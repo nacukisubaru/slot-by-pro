@@ -8,6 +8,7 @@ import { OrderDetailHeaderProps } from '../types';
 import { useOrderDetailHeader } from 'widgets/orderDetail/lib/hooks/useOrderDetailHeader';
 import { OrderDetailHeaderTitle } from './orderDetailHeaderTitle';
 import { OrderDetailHeaderTimer } from './orderDetailHeaderTimer';
+import { OrderConfirm } from 'entities/orders/ui/ordersTableColumns/orderConfirm/orderConfirm';
 export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 	includeCloseButton = false,
 	includePenButton = false,
@@ -28,6 +29,7 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 			<Flex $gap="4px" $alignItems="center">
 				<OrderDetailHeaderTitle order={order} variant={variant} />
 				<OrderDetailHeaderTimer order={order} variant={variant} />
+				<OrderConfirm order={order} mode="medium" />
 			</Flex>
 			<Flex>
 				{hasEditIcon && (

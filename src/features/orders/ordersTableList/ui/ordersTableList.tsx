@@ -18,6 +18,8 @@ import { OrderDateHeader } from './headers/orderDateHeader/orderDateHeader';
 import { OrderNotesMarker } from 'entities/orders';
 import { Tags } from 'entities/tags';
 import { Flex } from 'shared/ui/flex';
+import { OrderEdit } from 'entities/orders/ui/ordersTableColumns/orderEdit/orderEdit';
+import { OrderConfirm } from 'entities/orders/ui/ordersTableColumns/orderConfirm/orderConfirm';
 
 export const OrdersTableList = () => {
 	const ordersGroups = useAppSelector(selectOrdersGroups);
@@ -53,19 +55,9 @@ export const OrdersTableList = () => {
 											tagsFor={'order'}
 											currentEntityId={order.id}
 										/>,
-										<Flex
-											$direction="column"
-											$height="100%"
-										>
-											<OrderNotesMarker order={order} />
-											<OrderStatus
-												order={order}
-												enabledStatuses={[
-													'visit_missed',
-													'cancelled',
-												]}
-											/>
-										</Flex>,
+										<OrderConfirm order={order}/>,
+										<OrderEdit order={order} />,
+										<OrderNotesMarker order={order} />
 									],
 								};
 							}),
@@ -83,7 +75,7 @@ export const OrdersTableList = () => {
 	return (
 		<OrderGridTable
 			tableRows={rows}
-			columnCount={5}
+			columnCount={7}
 			gridSettings={{
 				moreSpaceForLastColumn: false,
 				columnSize: 8,
@@ -91,9 +83,11 @@ export const OrdersTableList = () => {
 			specificColumnSizes={[
 				{ index: 1, size: 4 },
 				{ index: 2, size: 2 },
-				{ index: 3, size: 2 },
+				{ index: 3, size: 1 },
 				{ index: 4, size: 9 },
-				{ index: 5, size: 1 },
+				{ index: 5, size: 0.5 },
+				{ index: 6, size: 0.5 },
+				{ index: 7, size: 0.5 },
 			]}
 			gridStyles={{
 				rowPadding: '8px 10px',
