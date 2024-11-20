@@ -1,0 +1,23 @@
+stages:
+  - build
+
+variables:
+  IMAGE_BASEPATH: $CI_REGISTRY_IMAGE/webapp
+
+build:
+  stage: build
+  image: docker:27.2.1-alpine3.20
+  services:
+    - docker:27.2.1-dind-alpine3.20
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build .
+        -f $CI_PROJECT_DIR/compose/prod/Dockerfile
+        --build-arg COMMIT_HASH="$CI_COMMIT_SHORT_SHA"
+        -t "$IMAGE_BASEPATH"
+        -t "$IMAGE_BASEPATH:$CI_COMMIT_SHORT_SHA"
+        -t "$IMAGE_BASEPATH:latest"
+    - docker push --all-tags $IMAGE_BASEPATH
+
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
