@@ -11,15 +11,10 @@ import {
 	ResourceType,
 	UpdateLayoutParams,
 } from './types';
-import { mockHallmapResources } from './mock';
 
 export const getHallmapResources = createAsyncThunk<HallmapResources>(
 	'/api/v1/resources',
 	async (_, { rejectWithValue }) => {
-		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-			return mockHallmapResources;
-		}
-
 		const resources: Resource[] = await thunkAxiosRequest({
 			path: `/api/v1/resources`,
 			rejectWithValue,

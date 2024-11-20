@@ -103,6 +103,7 @@ export const useSlots = () => {
 			);
 			prevActiveBookingTimeRef.current = disabledBookingTime;
 		}
+		// eslint-disable-next-line
 	}, [disabledBookingTime, setResourcesByBookingTime]);
 
 	useEffect(() => {

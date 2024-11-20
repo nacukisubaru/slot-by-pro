@@ -105,9 +105,11 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 		bookingBtnIsActive,
 		bookingData,
 		isDisabledBooking,
-		selectedResources,
 		applicationMod,
 		checkDisabledBookingTime,
+		isBookingTimeExpired,
+		orderDetail,
+		resourcesCompare
 	]);
 
 	const nameForBookingBtn = useMemo(() => {
