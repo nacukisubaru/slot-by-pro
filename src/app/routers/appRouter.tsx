@@ -28,7 +28,6 @@ const Applications = lazy(() =>
 
 const AppInit = ({ children }: { children: ReactNode }) => {
 	const isInit = useAppInit();
-	console.log('isInitisInit', isInit)
 
 	if (!isInit) {
 		return (
