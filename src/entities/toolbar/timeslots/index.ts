@@ -1,6 +1,5 @@
 export { TimeslotsList } from './ui/timeslotsList/timeslotsList';
 export { getTimeslots, getBookingTimeslots } from './model/timeslotsThunk';
-export { mockData } from './model/mock';
 export {
 	selectTimeslotsMap,
 	selectTimeslots,

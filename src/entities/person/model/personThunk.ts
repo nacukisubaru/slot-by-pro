@@ -6,20 +6,10 @@ import {
 	PersonResponse,
 	UpdatePersonParams,
 } from './types';
-import { data } from './data';
 
 export const getPersons = createAsyncThunk<PersonResponse, PersonParams>(
 	'getPersons',
 	async (params, { rejectWithValue }) => {
-		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-			let page: number = 1;
-			if (params.page) {
-				page = params.page;
-			}
-			const data2: any = data;
-			return data2[page];
-		}
-
 		const search = params.search;
 		if (search && search.includes('+7') && search.length <= 5) {
 			return;
@@ -42,15 +32,6 @@ export const getPersonsBookList = createAsyncThunk<
 >(
 	'getPersonsBookList',
 	async (params, { rejectWithValue }) => {
-		if (import.meta.env.VITE_MOCK_DATA_INSTEAD_QUERIES) {
-			let page: number = 1;
-			if (params.page) {
-				page = params.page;
-			}
-			const data2: any = data;
-			return data2[page];
-		}
-
 		return await thunkAxiosRequest({
 			path: `/api/v1/persons`,
 			params,

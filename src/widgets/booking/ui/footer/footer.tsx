@@ -95,7 +95,7 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 		if (
 			!applicationMod &&
 			compareOrderChanges(orderDetail, bookingData) &&
-			resourcesCompare
+			resourcesCompare && !isWaitingList
 		) {
 			return true;
 		}
@@ -105,9 +105,12 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 		bookingBtnIsActive,
 		bookingData,
 		isDisabledBooking,
-		selectedResources,
 		applicationMod,
 		checkDisabledBookingTime,
+		isBookingTimeExpired,
+		orderDetail,
+		resourcesCompare,
+		isWaitingList
 	]);
 
 	const nameForBookingBtn = useMemo(() => {
