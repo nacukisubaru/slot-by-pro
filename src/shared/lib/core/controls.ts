@@ -100,8 +100,6 @@ export default class Controls {
 			// 	this.stage.y((-minY)  * this.currentScale);
 			// 	console.log('minY');
 			// }
-
-			console.log(this.boundingBox);
 		});
 	}
 
@@ -110,7 +108,6 @@ export default class Controls {
 	}
 
 	checkBoundings(x: number, y: number, rect: any) {
-		console.log(rect);
 		const tableWidth = parseInt(rect.width); 
 		const tableHeight = parseInt(rect.height); 
 		const bbBox = this.boundingBox;
@@ -133,8 +130,6 @@ export default class Controls {
 		if(minY < bbBox.minY){
 			bbBox.minY = minY;
 		}
-
-		console.log(this.boundingBox);
 
 	}
 
