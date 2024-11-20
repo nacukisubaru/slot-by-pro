@@ -23,12 +23,17 @@ class ImageStatus {
 
 	private isIconVisible = false;
 	private nameWidth: any;
+	private initialTableShapeSize = {
+		width: 0,
+		height: 0,
+	}
 
 	constructor(options = {}, tableShapeNode: any) {
 		this.nameWidth;
 		this.options = options;
 		this.tableShapeNode = tableShapeNode;
 		this.origin = this.getTableCenter();
+		this.initialTableShapeSize = this.initTableShapeSize();
 
 		this.initDiagram();
 		this.setDiagram('free', 0);
@@ -49,6 +54,8 @@ class ImageStatus {
 			stroke: 'green',
 		});
 		this.element.add(rect);
+
+		console.log(this.element);
 	}
 
 	private initName(name: string) {
@@ -153,6 +160,8 @@ class ImageStatus {
 
 		this.guestNameNode = guestName;
 		this.element.add(guestName);
+
+		this.updateGuestNamePosition();
 	}
 
 	private initDiagram() {
@@ -193,21 +202,35 @@ class ImageStatus {
 
 	private getTableCenter() {
 		const tableShape = this.tableShapeNode;
-		const tableWidth = tableShape.width();
-		const tableHeight = tableShape.height();
+		const tableWidth = this.initialTableShapeSize.width;
+		const tableHeight = this.initialTableShapeSize.height;
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
 
 		let res = { x: 0, y: 0 };
 
-		if (isCircle) {
-			res.x = tableShape.x();
-			res.y = tableShape.y();
-		} else {
-			res.x = tableShape.x() + tableWidth / 2;
-			res.y = tableShape.y() + tableHeight / 2;
-		}
+		res.x = tableWidth / 2;
+		res.y = tableHeight / 2;
+
+		console.log(this.initialTableShapeSize);
 
 		return res;
+
+	}
+
+	private initTableShapeSize(){
+		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
+		const size = {width: 0, height: 0};
+		const shape = this.tableShapeNode
+
+		if(isCircle){
+			size.width = shape.radius() * 2;
+			size.height = shape.radius() * 2;
+        } else {
+			size.width = shape.width();
+			size.height = shape.height();
+        }
+
+		return size;
 	}
 
 	private updatePositions() {
@@ -243,7 +266,7 @@ class ImageStatus {
 			guestNameNode.y(- 21);
 		} else {
 			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
-			guestNameNode.y(guestNameNode.y() - 21);
+			guestNameNode.y(- 21);
 		}
 	}
 
@@ -319,10 +342,7 @@ class ImageStatus {
 		arcBack.fill(DIAGRAM_STATE[state.toLocaleUpperCase()]);
 	}
 
-	setGuestName(
-		name: string,
-		//posY?: number
-	) {
+	setGuestName(name: string) {
 		this.options.guestName = name;
 		if (name == '') {
 			this.guestNameNode.hide();

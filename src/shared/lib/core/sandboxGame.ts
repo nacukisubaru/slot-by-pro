@@ -112,33 +112,30 @@ export class SandboxGame {
 				table.element.x(x);
 				table.element.y(y);
 				
-				// table.rotate(Math.ceil(Math.random() * 360));
-				
+				table.rotate(Math.ceil(Math.random() * 360));
 				table.setStatus(STATUSES.WAITING)
 				table.setGuestName('guest ' + j);
-				table.rotate(90);
 				// table.setDiagram('exceeding',.5);
 				
 			}
 
 		}
-
-		this.game.resources[6].setGuestName('guest 123a');
 		
 		const t8 = this.game.addTable({
-			form: TABLE.FORMS.QUAD,
-			capacity: 8,
+			form: TABLE.FORMS.RECT,
+			capacity: 10,
 			name: 1,
 			booked: 4,
-			size: TABLE.SIZES.L,
+			size: TABLE.SIZES.M,
 		});
-		// t8.setStatus(STATUSES.WAITING);
 		t8.setActive(true);
-		t8.setName('1011');
 		t8.element.x(200);
 		t8.element.y(200);
-		t8.rotate(35);
-
+		t8.rotate(40);
+		t8.setGuestName(`guest quad`);
+		t8.setStatus(STATUSES.WAITING);
+		t8.setBooked(4)
+		
 		const t13 = this.game.addTable({
 			form: TABLE.FORMS.CIRCLE,
 			capacity: 3,
@@ -146,8 +143,22 @@ export class SandboxGame {
 			booked: 4,
 			size: TABLE.SIZES.M,
 		});
+		t13.setActive(true);
+		t13.setGuestName(`guest quad`);
+		t13.setStatus(STATUSES.WAITING);
+		t13.setBooked(4)
 
 		t13.rotate(130)
+		let r = 0;
+		const animation = () => {
+			requestAnimationFrame(animation);
+			t8.rotate(r++);
+			t8.setGuestName(`guest quad ${r}`);
+			t8.setName('1011');
+		}
+
+		// animation();
+
 	}
 
 	private testMain() : void{

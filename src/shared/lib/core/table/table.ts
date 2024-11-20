@@ -258,10 +258,6 @@ export class Table {
 	}
 
 	rotate(rType: string | number) {
-		// if (!this.table.rotate) {
-		// 	return;
-		// }
-		
 		let angle: any = 0;
 		
 		if(rType == SQUARE_ROTATION.HORIZONTAL){
@@ -283,10 +279,7 @@ export class Table {
 		}
 		
 		rotateAroundCenter(seats, angle, shape);
-		
-		// this.table.element.rotate(angle);
-		// rotateAroundCenter(shape, angle);
-		// rotateAroundCenter(imageStatus, angle);
+
 	}
 
 	changeAppearence(
