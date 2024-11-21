@@ -1,3 +1,5 @@
+import Konva from "konva";
+
 export const toCapitalize = (str: string) => {
 	return str.charAt(0).toUpperCase() + str.slice(1);
 };
@@ -16,3 +18,27 @@ export const isArrayEquals = (
 		})
 	);
 };
+
+const rotatePoint = ({ x, y }, rad) => {
+	const rcos = Math.cos(rad);
+	const rsin = Math.sin(rad);
+	return { x: x * rcos - y * rsin, y: y * rcos + x * rsin };
+};
+  
+export const rotateAroundCenter = (node, rotation, pivotNode?) => {
+	let n = node;
+
+	if(pivotNode){
+		n = pivotNode;
+	}
+
+	const topLeft = { x: -n.width() / 2, y: -n.height() / 2 };
+	const current = rotatePoint(topLeft, Konva.getAngle(node.rotation()));
+	const rotated = rotatePoint(topLeft, Konva.getAngle(rotation));
+	const dx = rotated.x - current.x;
+	const dy = rotated.y - current.y;
+	
+	node.rotation(rotation);
+	node.x(node.x() + dx);
+	node.y(node.y() + dy);
+}

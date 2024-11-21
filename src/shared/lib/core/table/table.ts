@@ -15,6 +15,8 @@ import { Rect } from 'konva/lib/shapes/Rect';
 import Controls from '../controls';
 import { icon } from '../types';
 import { LayoutItem } from 'entities/hallmap/model/types';
+import { rotateAroundCenter } from '../lib/utils';
+import TableRect from './tableRect';
 
 export class Table {
 	options: any = {
@@ -36,6 +38,7 @@ export class Table {
 	isSelected = false;
 	layout: LayoutItem | null = null;
 	canSelect = true;
+	angle = 0;
 	id = 0;
 	name: string = '';
 
@@ -59,7 +62,6 @@ export class Table {
 		this.init();
 		this.initOptionProperties();
 		this.initImageStatus();
-		this.updatePositionImageStatus(this.options.form);
 		this.setStatus(this.options.status);
 		this.setBooked(this.options.booked);
 		this.setGuestName(this.options.guestName);
@@ -149,6 +151,13 @@ export class Table {
 		if (options.form == TABLE.FORMS.CIRCLE) {
 			table = new TableCircle(options);
 		}
+		if (options.form == TABLE.FORMS.RECT) {
+			if(options.capacity == 10 && options.size == TABLE.SIZES.M){
+				table = new TableSquare(options);
+			} else {
+				table = new TableRect(options);
+			}
+		}
 
 		this.element = table.element;
 		this.element.table = this;
@@ -218,35 +227,6 @@ export class Table {
 		this.element.add(imageStatus.element);
 	}
 
-	private updatePositionImageStatus(type: string) {
-		const imageStatus: any = this.imageStatus;
-		//const imageStatusRect = imageStatus.element.getClientRect();
-
-		if (type == TABLE.FORMS.SQUARE) {
-			imageStatus.element.rotate(
-				-imageStatus.element.getAbsoluteRotation(),
-			);
-
-			if (this.table.rotation == SQUARE_ROTATION.VERTICAL) {
-				imageStatus.element.rotation(-90);
-				imageStatus.element.y(
-					this.shape.height() - imageStatus.element.height() / 2,
-				);
-			}
-		}
-
-		if (type == TABLE.FORMS.QUAD) {
-			// console.log(this);
-			// imageStatus.element.x((this.shape.width()) / 2 - imageStatus.bookedBGNode.width() / 2)
-			// imageStatus.element.y((this.shape.height()) / 2 - imageStatusRect.height / 2 - 5)
-		}
-		if (type == TABLE.FORMS.CIRCLE) {
-			// console.log(this);
-			// imageStatus.element.x(0 - imageStatus.bookedBGNode.width() / 2)
-			// imageStatus.element.y(0 - imageStatusRect.height / 2 - 5)
-		}
-	}
-
 	private snapToGrid() {
 		this.element.on('dragend', (_: any) => {
 			this.element.position({
@@ -278,13 +258,32 @@ export class Table {
 		return size;
 	}
 
-	rotate(rType: string) {
-		if (!this.table.rotate) {
-			return;
+	rotate(rType: string | number) {
+		let angle: any = 0;
+		
+		if(rType == SQUARE_ROTATION.HORIZONTAL){
+			angle = 0;
 		}
+		else if(rType == SQUARE_ROTATION.VERTICAL){
+			angle = 90;
+        } else {
+			angle = rType;
+		}
+		
+		this.angle = angle
 
-		this.table.rotate(rType);
-		this.updatePositionImageStatus(TABLE.FORMS.SQUARE);
+		const tableElement = this.table.element;
+		const seats = tableElement.find('.seats')[0];
+		const shape = tableElement.children[1];
+		const imageStatus = this.imageStatus?.element;
+
+		if(shape.constructor.name != "Circle"){
+			rotateAroundCenter(shape, angle);
+		}
+		
+		rotateAroundCenter(seats, angle, shape);
+
+		
 	}
 
 	changeAppearence(

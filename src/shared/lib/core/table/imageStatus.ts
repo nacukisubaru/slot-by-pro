@@ -10,7 +10,9 @@ class ImageStatus {
 		guestName: '',
 	};
 
-	element = new Konva.Group();
+	origin: any;
+
+	element = new Konva.Group({name: 'imageStatus'});
 	nameNode: any;
 	bookedNode: any;
 	iconNode: any;
@@ -21,11 +23,17 @@ class ImageStatus {
 
 	private isIconVisible = false;
 	private nameWidth: any;
+	private initialTableShapeSize = {
+		width: 0,
+		height: 0,
+	}
 
 	constructor(options = {}, tableShapeNode: any) {
 		this.nameWidth;
 		this.options = options;
 		this.tableShapeNode = tableShapeNode;
+		this.origin = this.getTableCenter();
+		this.initialTableShapeSize = this.initTableShapeSize();
 
 		this.initDiagram();
 		this.setDiagram('free', 0);
@@ -34,6 +42,20 @@ class ImageStatus {
 		this.initBooked(this.options.booked);
 		this.initIcon(this.options.soon);
 		// this.updatePositions();
+		// this.debug();
+	}
+
+	debug(){
+		let rect = new Konva.Rect({
+			x: 0,
+			y: 0,
+			width: this.element.getClientRect().width,
+			height: this.element.getClientRect().height,
+			stroke: 'green',
+		});
+		this.element.add(rect);
+
+		console.log(this.element);
 	}
 
 	private initName(name: string) {
@@ -49,7 +71,7 @@ class ImageStatus {
 			align: 'center',
 			name: 'text',
 		});
-		var bg = new Konva.Rect({
+		const bg = new Konva.Rect({
 			x: 0,
 			y: 0,
 			width: 24,
@@ -138,6 +160,8 @@ class ImageStatus {
 
 		this.guestNameNode = guestName;
 		this.element.add(guestName);
+
+		this.updateGuestNamePosition();
 	}
 
 	private initDiagram() {
@@ -178,21 +202,34 @@ class ImageStatus {
 
 	private getTableCenter() {
 		const tableShape = this.tableShapeNode;
-		const tableWidth = tableShape.width();
-		const tableHeight = tableShape.height();
+		const tableWidth = this.initialTableShapeSize.width;
+		const tableHeight = this.initialTableShapeSize.height;
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
 
 		let res = { x: 0, y: 0 };
 
-		if (isCircle) {
-			res.x = tableShape.x();
-			res.y = tableShape.y();
-		} else {
-			res.x = tableShape.x() + tableWidth / 2;
-			res.y = tableShape.y() + tableHeight / 2;
-		}
+		res.x = tableWidth / 2;
+		res.y = tableHeight / 2;
 
+		// console.log(this.initialTableShapeSize, this.table.angle);
 		return res;
+
+	}
+
+	private initTableShapeSize(){
+		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
+		const size = {width: 0, height: 0};
+		const shape = this.tableShapeNode
+
+		if(isCircle){
+			size.width = shape.radius() * 2;
+			size.height = shape.radius() * 2;
+        } else {
+			size.width = shape.width();
+			size.height = shape.height();
+        }
+
+		return size;
 	}
 
 	private updatePositions() {
@@ -221,6 +258,8 @@ class ImageStatus {
 		const textWidth = guestNameNode.getTextWidth();
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
 
+		const rotation = this.tableShapeNode.rotation() % 360;
+
 		guestNameNode.absolutePosition(tableAbsolutePosition);
 
 		if (isCircle) {
@@ -228,8 +267,14 @@ class ImageStatus {
 			guestNameNode.y(- 21);
 		} else {
 			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
-			guestNameNode.y(guestNameNode.y() - 21);
+			guestNameNode.y(this.getTableCenter().y + 
+				Math.min(-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10,
+				-this.initialTableShapeSize.height / 2 - 30)
+			);
 		}
+
+		console.log(this.initialTableShapeSize);
+		console.log((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2));
 	}
 
 	setName(name: string) {
@@ -304,10 +349,7 @@ class ImageStatus {
 		arcBack.fill(DIAGRAM_STATE[state.toLocaleUpperCase()]);
 	}
 
-	setGuestName(
-		name: string,
-		//posY?: number
-	) {
+	setGuestName(name: string) {
 		this.options.guestName = name;
 		if (name == '') {
 			this.guestNameNode.hide();

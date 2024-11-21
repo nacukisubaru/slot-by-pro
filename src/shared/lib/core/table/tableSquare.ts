@@ -25,11 +25,16 @@ class TableSquare {
 	}
 
 	private initShape() {
+		let height = 60;
+		if(this.options.size == 'm'){
+			height = 80;
+		}
+
 		this.shape = new Rect({
 			x: 0,
 			y: 0,
 			width: 60,
-			height: 60,
+			height: height,
 			fill: 'white',
 			stroke: 'black',
 			strokeWidth: 2,
@@ -40,7 +45,7 @@ class TableSquare {
 	}
 
 	private initSeats() {
-		let seats = new Group();
+		let seats = new Group({name: 'seats'});
 		this.seats = seats;
 		const step = this.step;
 		const initialX = this.shape.x();
@@ -96,13 +101,13 @@ class TableSquare {
 
 		this.rotation = rType;
 
-		this.element.rotate(-this.element.rotation());
+		// this.element.rotate(-this.element.rotation());
 
 		if (rType == SQUARE_ROTATION.HORIZONTAL) {
 			return;
 		}
 		if (rType == SQUARE_ROTATION.VERTICAL) {
-			this.element.rotate(90);
+			// this.element.rotate(90);
 			return;
 		}
 	}

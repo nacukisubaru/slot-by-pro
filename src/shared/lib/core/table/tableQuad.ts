@@ -11,6 +11,11 @@ class TableQuad {
 	});
 	shape: any;
 	seats: any;
+	sizes = {
+		s: 50,
+        m: 70,
+        l: 90,
+	}
 
 	constructor(options = {}) {
 		this.options = options;
@@ -21,11 +26,12 @@ class TableQuad {
 	}
 
 	private initShape() {
+		const size: any = this.sizes[`${this.options.size}`]; 
 		this.shape = new Rect({
 			x: 0,
 			y: 0,
-			width: 100,
-			height: 100,
+			width: size,
+			height: size,
 			fill: 'white',
 			stroke: 'black',
 			strokeWidth: 2,
@@ -36,7 +42,7 @@ class TableQuad {
 	}
 
 	private initSeats() {
-		let seats = new Group();
+		let seats = new Group({name: 'seats'});
 		this.seats = seats;
 
 		for (let i = 0; i < this.options.capacity; i++) {
@@ -56,6 +62,9 @@ class TableQuad {
 	}
 
 	private placeSeats() {
+		if (this.options.capacity == 2) {
+			this.placeSeats2();
+		}
 		if (this.options.capacity == 4) {
 			this.placeSeats4();
 		}
@@ -65,6 +74,15 @@ class TableQuad {
 		if (this.options.capacity == 12) {
 			this.placeSeats12();
 		}
+	}
+
+	private placeSeats2() {
+		let seats = this.seats.children;
+
+		seats[0].y(this.shape.height() / 2);
+
+		seats[1].x(this.shape.width());
+		seats[1].y(this.shape.height() / 2);
 	}
 
 	private placeSeats4() {
