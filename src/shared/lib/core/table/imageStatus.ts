@@ -201,19 +201,15 @@ class ImageStatus {
 	}
 
 	private getTableCenter() {
-		const tableShape = this.tableShapeNode;
 		const tableWidth = this.initialTableShapeSize.width;
 		const tableHeight = this.initialTableShapeSize.height;
-		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
 
 		let res = { x: 0, y: 0 };
 
 		res.x = tableWidth / 2;
 		res.y = tableHeight / 2;
 
-		// console.log(this.initialTableShapeSize, this.table.angle);
 		return res;
-
 	}
 
 	private initTableShapeSize(){

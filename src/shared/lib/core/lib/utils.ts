@@ -19,13 +19,14 @@ export const isArrayEquals = (
 	);
 };
 
-const rotatePoint = ({ x, y }, rad) => {
+type coord = {x: number, y: number};
+const rotatePoint = ({ x, y }: coord, rad: number) => {
 	const rcos = Math.cos(rad);
 	const rsin = Math.sin(rad);
 	return { x: x * rcos - y * rsin, y: y * rcos + x * rsin };
 };
   
-export const rotateAroundCenter = (node, rotation, pivotNode?) => {
+export const rotateAroundCenter = (node: any, rotation: number, pivotNode?: any) => {
 	let n = node;
 
 	if(pivotNode){

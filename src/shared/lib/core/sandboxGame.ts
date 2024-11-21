@@ -10,13 +10,13 @@ export class SandboxGame {
 	}
 
 	createGameField() {
-		this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
+		// this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
 		
 		this.game?.setMode(MODES.STATIC);
-		// this.testMain();
+		this.testMain();
 		this.testRotations();
 		// this.testBoundingEdges();
-		// this.testTableRects();
+		this.testTableRects();
 		// this.game.resources.forEach(r => r.setActive(true))
 		// this.game.resources.forEach(t => t.rotate(90))
 	}

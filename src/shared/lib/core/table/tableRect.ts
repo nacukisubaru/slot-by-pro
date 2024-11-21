@@ -11,7 +11,7 @@ class TableRect {
 	});
 	shape: any;
 	seats: any;
-	private sizes = {
+	private sizes: any = {
 		s: {
 			width: 75,
             height: 50,
@@ -55,7 +55,7 @@ class TableRect {
 		this.seats = seats;
 
 		let fakeCapacity = 6
-		for (let i = 0; i < 6; i++) {
+		for (let i = 0; i < fakeCapacity; i++) {
 			const seat = new Circle({
 				x: 0,
 				y: 0,
@@ -74,12 +74,12 @@ class TableRect {
 
 	private placeSeats() {
 		let seats = this.seats.children;
-		let fakeCapacity = 6
-		let seatsOnSide = (fakeCapacity - 2) / 2;
+		// let fakeCapacity = 6
+		// let seatsOnSide = (fakeCapacity - 2) / 2;
 		let shapeWidth = this.shape.width();
 		let shapeHeight = this.shape.height();
 		let size = this.options.size;
-		let offsets = {
+		let offsets: any = {
 			s: { start: 20 , step: 35 },
 			m: { start: 30 , step: 45 },
 			l: { start: 37 , step: 60 },

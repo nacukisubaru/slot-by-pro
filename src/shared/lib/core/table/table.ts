@@ -275,7 +275,6 @@ export class Table {
 		const tableElement = this.table.element;
 		const seats = tableElement.find('.seats')[0];
 		const shape = tableElement.children[1];
-		const imageStatus = this.imageStatus?.element;
 
 		if(shape.constructor.name != "Circle"){
 			rotateAroundCenter(shape, angle);
