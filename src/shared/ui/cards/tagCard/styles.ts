@@ -32,7 +32,7 @@ export const TagContainer = styled.div<TagContainerProps>`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 5px 12px;
+	padding: 4px 10px;
 	gap: 8px;
 
 	background: ${props => getVariantStyles(props.$variant).background};

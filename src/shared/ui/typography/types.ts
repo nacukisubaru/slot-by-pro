@@ -35,7 +35,7 @@ export interface TypographyTextProps {
 	$textAlignCenter?: boolean;
 }
 
-export type TMode = 'small' | 'medium' | 'large' | 'h3' | 'h2' | 'h1';
+export type TMode = 'smaller' | 'small' | 'medium' | 'large' | 'h3' | 'h2' | 'h1';
 export type TColorVariant =
 	| 'white'
 	| 'main'

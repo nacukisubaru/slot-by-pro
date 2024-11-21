@@ -31,16 +31,14 @@ export const OrderDetailCloseConfirm: FC<OrderDetailCloseConfirmProps> = ({
 			return `У заявки ${order?.id || ''} есть несохраненные изменения!`;
 		} else {
 			if (isWaitingList) {
-				return `Все изменения заявки ${
-					order?.id || ''
-				} буду потеряны. Вы уверены, что хотите выйти из бронирования?`;
+				return `Все изменения заявки ${order?.id || ''
+					} буду потеряны. Вы уверены, что хотите выйти из бронирования?`;
 			} else {
-				return `У бронирования ${
-					order?.id || ''
-				} есть несохраненные изменения!`;
+				return `У бронирования ${order?.id || ''
+					} есть несохраненные изменения!`;
 			}
 		}
-	}, []);
+	}, [isWaitingList, applicationMod, order]);
 
 	const handleCloseOrder = async () => {
 		close?.();
@@ -54,6 +52,7 @@ export const OrderDetailCloseConfirm: FC<OrderDetailCloseConfirmProps> = ({
 
 	useEffect(() => {
 		openModal();
+		// eslint-disable-next-line
 	}, []);
 
 	return (
@@ -113,8 +112,8 @@ export const OrderDetailCloseConfirm: FC<OrderDetailCloseConfirmProps> = ({
 					applicationMod
 						? 'Вернуться к редактированию'
 						: isWaitingList
-						? 'Нет'
-						: 'Вернуться к редактированию'
+							? 'Нет'
+							: 'Вернуться к редактированию'
 				}
 				cancelButtonContained={!applicationMod && isWaitingList}
 				buttonsReversed={!applicationMod && isWaitingList}

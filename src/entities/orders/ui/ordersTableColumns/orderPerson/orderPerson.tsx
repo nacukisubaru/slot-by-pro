@@ -34,7 +34,7 @@ export const OrderPerson: FC<OrderPersonProps> = ({
 							isBold
 							pointer={true}
 							colorVariant="main"
-							style={{ marginTop: '4px' }}
+							style={{ marginTop: '12px' }}
 						>
 							{formatPhoneNumber(person.phone)}
 						</Typography>

@@ -11,7 +11,6 @@ import { FC, useCallback, useMemo } from 'react';
 import { BookingProps } from '../types';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { Confirm } from 'shared/ui/confirm';
 import { ModalNotification, ModalProvider } from 'shared/ui/modal';
 import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
 import { useClientForm } from 'features/booking/BookingClientForm';
@@ -40,7 +39,6 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 	const {
 		isDisabledBooking,
 		saveOrderOrBook,
-		saveOrderOrBooking,
 		addToWaitingList,
 		removeFromWaitingList,
 		successClose,
@@ -97,7 +95,7 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 		if (
 			!applicationMod &&
 			compareOrderChanges(orderDetail, bookingData) &&
-			resourcesCompare
+			resourcesCompare && !isWaitingList
 		) {
 			return true;
 		}
@@ -107,9 +105,12 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 		bookingBtnIsActive,
 		bookingData,
 		isDisabledBooking,
-		selectedResources,
 		applicationMod,
 		checkDisabledBookingTime,
+		isBookingTimeExpired,
+		orderDetail,
+		resourcesCompare,
+		isWaitingList
 	]);
 
 	const nameForBookingBtn = useMemo(() => {

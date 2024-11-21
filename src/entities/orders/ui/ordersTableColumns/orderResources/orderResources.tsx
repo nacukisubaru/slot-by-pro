@@ -3,20 +3,40 @@ import { Order } from 'entities/orders/model/types';
 import { FC } from 'react';
 import { Flex } from 'shared/ui/flex';
 import { RecourceButton } from '../../buttons/resourceButton';
+import { RecourcesContainer } from './styles';
 
 export const OrderResources: FC<{
 	order: Order;
-}> = ({ order }) => {
+	row?: boolean;
+}> = ({ order, row }) => {
 	const {
 		isOverflowTables,
 		overflowTablesCount,
 		showAllTables,
 		showTables,
-		isShowAllTables,
+		isShowAllTables
 	} = useOrderTables(order);
 
+
+	if (row) {
+		return (
+			<Flex $gap="4px" $wrap={isShowAllTables ? 'wrap' : 'nowrap'}>
+				{showTables?.map(table => (
+					<RecourceButton key={table} order={order}>
+						{table}
+					</RecourceButton>
+				))}
+				{isOverflowTables && (
+					<RecourceButton onClick={showAllTables}>
+						+{overflowTablesCount}
+					</RecourceButton>
+				)}
+			</Flex>
+		)
+	}
+
 	return (
-		<Flex $gap="4px" $wrap={isShowAllTables ? 'wrap' : 'nowrap'}>
+		<RecourcesContainer>
 			{showTables?.map(table => (
 				<RecourceButton key={table} order={order}>
 					{table}
@@ -27,6 +47,6 @@ export const OrderResources: FC<{
 					+{overflowTablesCount}
 				</RecourceButton>
 			)}
-		</Flex>
+		</RecourcesContainer>
 	);
 };

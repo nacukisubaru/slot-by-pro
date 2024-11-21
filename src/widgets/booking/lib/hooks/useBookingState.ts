@@ -83,6 +83,7 @@ export const useBookingState = () => {
 		} else {
 			setDisableBooking(false);
 		}
+		// eslint-disable-next-line
 	}, [isConflict, currentActive, selectedResources]);
 
 	useEffect(() => {

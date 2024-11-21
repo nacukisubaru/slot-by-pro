@@ -201,10 +201,9 @@ export const Header: FC<HeaderProps> = ({
 	useEffect(() => {
 		if (orderDetail && !applicationMod) {
 			setHeaderTitle(
-				`${
-					orderDetail.status === 'waiting_list'
-						? 'Заявка'
-						: 'Бронирование'
+				`${orderDetail.status === 'waiting_list'
+					? 'Заявка'
+					: 'Бронирование'
 				} ${orderDetail.id.toString()}`,
 			);
 		}
@@ -216,6 +215,7 @@ export const Header: FC<HeaderProps> = ({
 				setHeaderTitle('Новая заявка');
 			}
 		}
+		// eslint-disable-next-line
 	}, [orderDetail, applicationMod]);
 
 	return (
