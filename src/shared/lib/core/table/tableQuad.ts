@@ -11,7 +11,7 @@ class TableQuad {
 	});
 	shape: any;
 	seats: any;
-	sizes = {
+	sizes: any = {
 		s: 50,
         m: 70,
         l: 90,
