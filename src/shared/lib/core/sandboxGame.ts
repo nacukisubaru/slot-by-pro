@@ -123,10 +123,10 @@ export class SandboxGame {
 		
 		const t8 = this.game.addTable({
 			form: TABLE.FORMS.RECT,
-			capacity: 10,
+			capacity: 6,
 			name: 1,
 			booked: 4,
-			size: TABLE.SIZES.M,
+			size: TABLE.SIZES.S,
 		});
 		t8.setActive(true);
 		t8.element.x(200);
@@ -153,7 +153,7 @@ export class SandboxGame {
 		const animation = () => {
 			requestAnimationFrame(animation);
 			t8.rotate(r++);
-			t8.setGuestName(`guest quad ${r}`);
+			t8.setGuestName(`guest quad ${r % 360}`);
 			t8.setName('1011');
 		}
 

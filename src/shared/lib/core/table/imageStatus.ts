@@ -211,8 +211,7 @@ class ImageStatus {
 		res.x = tableWidth / 2;
 		res.y = tableHeight / 2;
 
-		console.log(this.initialTableShapeSize);
-
+		// console.log(this.initialTableShapeSize, this.table.angle);
 		return res;
 
 	}
@@ -259,6 +258,8 @@ class ImageStatus {
 		const textWidth = guestNameNode.getTextWidth();
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
 
+		const rotation = this.tableShapeNode.rotation() % 360;
+
 		guestNameNode.absolutePosition(tableAbsolutePosition);
 
 		if (isCircle) {
@@ -266,8 +267,14 @@ class ImageStatus {
 			guestNameNode.y(- 21);
 		} else {
 			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
-			guestNameNode.y(- 21);
+			guestNameNode.y(this.getTableCenter().y + 
+				Math.min(-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10,
+				-this.initialTableShapeSize.height / 2 - 30)
+			);
 		}
+
+		console.log(this.initialTableShapeSize);
+		console.log((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2));
 	}
 
 	setName(name: string) {

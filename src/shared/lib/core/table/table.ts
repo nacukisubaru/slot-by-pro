@@ -38,6 +38,7 @@ export class Table {
 	isSelected = false;
 	layout: LayoutItem | null = null;
 	canSelect = true;
+	angle = 0;
 	id = 0;
 	name: string = '';
 
@@ -264,10 +265,12 @@ export class Table {
 			angle = 0;
 		}
 		else if(rType == SQUARE_ROTATION.VERTICAL){
-            angle = 90;
+			angle = 90;
         } else {
 			angle = rType;
 		}
+		
+		this.angle = angle
 
 		const tableElement = this.table.element;
 		const seats = tableElement.find('.seats')[0];
@@ -280,6 +283,7 @@ export class Table {
 		
 		rotateAroundCenter(seats, angle, shape);
 
+		
 	}
 
 	changeAppearence(
