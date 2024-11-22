@@ -4,7 +4,7 @@ services:
   main:
     image: ${IMAGE}
     environment:
-      - API_URL=https://${SERVER_HOST}/
+      - API_URL=https://${SERVER_HOST}
     healthcheck:
       test: curl -f http://localhost
       interval: 5s
