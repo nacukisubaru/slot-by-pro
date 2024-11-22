@@ -5,6 +5,12 @@ services:
     image: ${IMAGE}
     environment:
       - API_URL=https://${SERVER_HOST}/
+    healthcheck:
+      test: curl -f http://localhost:5173
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     deploy:
       restart_policy:
         condition: any
