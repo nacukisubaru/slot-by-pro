@@ -6,8 +6,13 @@ services:
     environment:
       - API_URL=https://${SERVER_HOST}/
     deploy:
-      <<: *common-deploy
-      replicas: 2
+      restart_policy:
+        condition: any
+        delay: 1s
+      update_config:
+        failure_action: rollback
+        parallelism: 1
+        delay: 10s
       labels:
         - traefik.enable=true
 
