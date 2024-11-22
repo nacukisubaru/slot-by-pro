@@ -11,6 +11,11 @@ export const selectSettingDefaultPerson = createSelector(
 	(state: SettingsState) => state.settings?.default_person_id,
 );
 
+export const selectMapBackgroundImage = createSelector(
+	selectSettingsBase,
+	(state: SettingsState) => state.settings?.background_image_url,
+);
+
 export const selectRestoreToVisitCountdown = createSelector(
 	selectSettingsBase,
 	(state: SettingsState) => state.settings?.restore_to_visit_countdown,
