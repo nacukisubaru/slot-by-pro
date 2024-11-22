@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  main:
+    image: ${IMAGE}
+    environment:
+      - API_URL=https://${SERVER_HOST}/
+    deploy:
+      <<: *common-deploy
+      replicas: 2
+      labels:
+        - traefik.enable=true
+
+        - traefik.http.routers.webserver.entrypoints=websecure
+        - traefik.http.routers.webserver.rule=Host(`${WEBAPP_HOST}`)
+
+        - traefik.http.services.webserver.loadbalancer.server.port=5173
+    networks:
+      - swarm-internal
+
+networks:
+  swarm-internal:
+    external: true
