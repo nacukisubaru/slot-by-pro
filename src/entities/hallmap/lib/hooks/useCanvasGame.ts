@@ -18,6 +18,7 @@ import { MODES } from 'shared/lib/core/constants';
 import { useTableOrders } from './useTableOrders';
 import { useLayoutItems } from './useLayoutItems';
 import { selectBookingApplicationMod } from 'entities/orders';
+import { selectMapBackgroundImage } from 'entities/settings/model/selector';
 
 export const useCanvasGame = ({
 	setHallmap,
@@ -28,6 +29,7 @@ export const useCanvasGame = ({
 	const dispatch = useAppDispatch();
 	const tables = useAppSelector(selectHallmapTables);
 	const applictionMod = useAppSelector(selectBookingApplicationMod);
+	const background = useAppSelector(selectMapBackgroundImage);
 
 	const [isInitHallmap, setHallmapInit] = useState(false);
 	const [game, setGame] = useState<Game | undefined>();
@@ -72,6 +74,13 @@ export const useCanvasGame = ({
 					dispatch(setConflitedTable({ table }));
 				}
 			};
+
+			if (background) {
+				const bgImage = new Image();
+				bgImage.src = background;
+
+				game.setBg(bgImage as any)
+			}
 
 			setResourcesByOrder(game);
 
@@ -118,6 +127,7 @@ export const useCanvasGame = ({
 			setResourcesByOrder,
 			fetchTableOrders,
 			clearTableOrders,
+			background
 		],
 	);
 
