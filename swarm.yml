@@ -6,7 +6,7 @@ services:
     environment:
       - API_URL=https://${SERVER_HOST}/
     healthcheck:
-      test: curl -f http://localhost:5173
+      test: curl -f http://localhost
       interval: 5s
       timeout: 5s
       retries: 5
@@ -25,7 +25,7 @@ services:
         - traefik.http.routers.webapp.entrypoints=websecure
         - traefik.http.routers.webapp.rule=Host(`${WEBAPP_HOST}`)
 
-        - traefik.http.services.webapp.loadbalancer.server.port=5173
+        - traefik.http.services.webapp.loadbalancer.server.port=80
     networks:
       - swarm-internal
 
