@@ -56,6 +56,7 @@ export type TConfig = Config | null;
 export interface Config {
 	x: number;
 	y: number;
+	rotation?: number;
 }
 
 export interface LayoutItem {

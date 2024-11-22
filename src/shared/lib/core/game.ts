@@ -363,6 +363,10 @@ export class Game {
 				newTable.element.x(coord.x);
 				newTable.element.y(coord.y);
 
+				if (table.config && table.config.rotation) {
+					newTable.rotate(table.config.rotation)
+				}
+
 				newTable.isActive = isActive;
 
 				this.resourcesMapByName.set(name, newTable);

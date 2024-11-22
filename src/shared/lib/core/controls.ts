@@ -70,8 +70,6 @@ export default class Controls {
 
 		// this.currentScale = factor;
 		this.scaleTo(factor);
-
-		console.log(this.stage.scale());
 	}
 
 	private initBoundingBox(): void {

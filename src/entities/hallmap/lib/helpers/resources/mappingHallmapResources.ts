@@ -45,12 +45,10 @@ export const mapResourcesHallmap = ({
 
 		if (resourceType.form === 'square') {
 			resourceType.form = TABLE.FORMS.QUAD;
-			resourceType.size = 'L'
 		}
 
-		if (resourceType.form === 'recth' || resourceType.form === 'rectv') {
-			resourceType.rotation = resourceType.form;
-			resourceType.form = TABLE.FORMS.SQUARE;
+		if (resourceType.form === 'rect' || resourceType.form === 'recth' || resourceType.form === 'rectv') {
+			resourceType.form = TABLE.FORMS.RECT;
 		}
 
 		const hallmapTable: HallmapTable = {
