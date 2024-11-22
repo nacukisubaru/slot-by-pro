@@ -44,8 +44,6 @@ deploy:
   variables:
     IMAGE: $IMAGE_BASEPATH:$CI_COMMIT_SHORT_SHA
   script:
-    - echo "Retrieve .env file..."
-    - cp $ENVIRONFILE .env
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
     - docker stack deploy -c swarm.yml --prune --with-registry-auth webapp
   tags:
