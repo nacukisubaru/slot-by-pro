@@ -269,8 +269,8 @@ class ImageStatus {
 			);
 		}
 
-		console.log(this.initialTableShapeSize);
-		console.log((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2));
+		// console.log(this.initialTableShapeSize);
+		// console.log((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2));
 	}
 
 	setName(name: string) {

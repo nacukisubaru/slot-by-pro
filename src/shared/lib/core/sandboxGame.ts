@@ -178,13 +178,9 @@ export class SandboxGame {
 
 
 
-		console.log(this.game);
-
 		t1.onClick = () => {
-			console.log('click handler');
 		};
 		t1.onUpdate = () => {
-			console.log('position update');
 		};
 
 		const t2 = this.game.addTable({
@@ -593,7 +589,7 @@ export class SandboxGame {
 		// t21.element.x(0);
 		// t21.element.y(0);
 		// t7.element.x(-300);
-		console.log(t21.element.getClientRect());
+		// console.log(t21.element.getClientRect());
 		// t2.element.x(1300);
 		// t2.element.x(0);
 		// t2.element.y(0);
