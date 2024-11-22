@@ -5,16 +5,27 @@ services:
     image: ${IMAGE}
     environment:
       - API_URL=https://${SERVER_HOST}/
+    healthcheck:
+      test: curl -f http://localhost:5173
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     deploy:
-      <<: *common-deploy
-      replicas: 2
+      restart_policy:
+        condition: any
+        delay: 1s
+      update_config:
+        failure_action: rollback
+        parallelism: 1
+        delay: 10s
       labels:
         - traefik.enable=true
 
-        - traefik.http.routers.webserver.entrypoints=websecure
-        - traefik.http.routers.webserver.rule=Host(`${WEBAPP_HOST}`)
+        - traefik.http.routers.webapp.entrypoints=websecure
+        - traefik.http.routers.webapp.rule=Host(`${WEBAPP_HOST}`)
 
-        - traefik.http.services.webserver.loadbalancer.server.port=5173
+        - traefik.http.services.webapp.loadbalancer.server.port=5173
     networks:
       - swarm-internal
 
