@@ -183,12 +183,16 @@ export const FilterManager: FC<FilterManagerProps> = ({
 		[dateFilter, defaultFilters, calcExcludeFiltersCount],
 	);
 
-	const formatStat = (value: number | null) => {
+	const formatStat = (value: number | string | null) => {
 		if (value === 0) {
 			return 0;
 		}
 
 		if (!value) {
+			return 0;
+		}
+
+		if (value === 'error') {
 			return '—';
 		}
 

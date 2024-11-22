@@ -103,8 +103,8 @@ export interface OrdersState {
 	errorOrdersByPerson: CustomError | null;
 	error: CustomError | null;
 	stats: {
-		appointments: number | null;
-		participants: number | null;
+		appointments: number | null | string;
+		participants: number | null | string;
 	}
 }
 

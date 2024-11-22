@@ -36,8 +36,8 @@ export const getOrdersByFilterReducer = (builder: ActionReducerMapBuilder<Orders
 		.addCase(getOrdersByFilter.rejected, (state, action) => {
 			state.loadingOrderGroups = false;
 			state.stats = {
-				appointments: null,
-				participants: null,
+				appointments: 'error',
+				participants: 'error',
 			};
 			state.error = action.payload as CustomError;
 		})
