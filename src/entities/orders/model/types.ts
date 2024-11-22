@@ -50,6 +50,10 @@ export interface OrdersByStatusParams {
 
 export interface OrdersResponce {
 	results: Order[];
+	stats: {
+		appointments: number | null;
+		participants: number | null;
+	}
 }
 
 export interface PostOrderResponce {
@@ -98,6 +102,10 @@ export interface OrdersState {
 	loadingOrdersByPerson: boolean;
 	errorOrdersByPerson: CustomError | null;
 	error: CustomError | null;
+	stats: {
+		appointments: number | null | string;
+		participants: number | null | string;
+	}
 }
 
 export interface OrderBookingData {

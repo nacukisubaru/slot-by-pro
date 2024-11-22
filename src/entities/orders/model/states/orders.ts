@@ -13,4 +13,8 @@ export const ordersStates: Partial<OrdersState> = {
 	quantityOrdersByStatus: 0,
 	quantityDelayedOrders: 0,
 	selectedOrderId: 0,
+	stats: {
+		appointments: null,
+		participants: null,
+	}
 }

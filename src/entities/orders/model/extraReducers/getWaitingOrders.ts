@@ -24,11 +24,17 @@ export const getWaitingOrdersReducer = (builder: ActionReducerMapBuilder<OrdersS
 				state.waitingOrders = results;
 			}
 
+			state.stats = action.payload.stats;
+
 			state.error = null;
 		})
 
 		.addCase(getWaitingOrders.rejected, (state, action) => {
 			state.loadingWaitingOrders = false;
+			state.stats = {
+				appointments: 'error',
+				participants: 'error',
+			};
 			state.error = action.payload as CustomError;
 		})
 };

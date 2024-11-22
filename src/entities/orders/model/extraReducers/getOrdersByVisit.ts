@@ -15,11 +15,16 @@ export const getOrdersByVisitReducer = (builder: ActionReducerMapBuilder<OrdersS
 			(state, action: PayloadAction<OrdersResponce>) => {
 				state.loading = false;
 				state.ordersByVisit = action.payload.results;
+				state.stats = action.payload.stats;
 				state.error = null;
 			},
 		)
 		.addCase(getOrdersByVisit.rejected, (state, action) => {
 			state.loading = false;
+			state.stats = {
+				appointments: 'error',
+				participants: 'error',
+			};
 			if (action.payload) {
 				state.error = action.payload;
 			}

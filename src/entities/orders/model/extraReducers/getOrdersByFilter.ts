@@ -28,11 +28,17 @@ export const getOrdersByFilterReducer = (builder: ActionReducerMapBuilder<Orders
 				state.ordersGroups = groupedOrders;
 			}
 
+			state.stats = action.payload.stats;
+
 			state.error = null;
 		})
 
 		.addCase(getOrdersByFilter.rejected, (state, action) => {
 			state.loadingOrderGroups = false;
+			state.stats = {
+				appointments: 'error',
+				participants: 'error',
+			};
 			state.error = action.payload as CustomError;
 		})
 }

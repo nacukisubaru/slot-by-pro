@@ -8,10 +8,15 @@ import { Flex } from 'shared/ui/flex';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { Filter } from 'entities/orders';
+import guests from 'assets/icons/Guests.svg';
+import openBook from 'assets/icons/open-book.svg';
 
 import { FilterButton } from 'shared/ui/pagination';
 import { PaginationHook, TNameMapValue } from 'shared/lib/pagination';
 import { FilterTags } from './filterTags';
+import { useAppSelector } from 'shared/lib/store';
+import { selectStats } from 'entities/orders/model/selectors';
+import { Typography } from 'shared/ui/typography';
 
 interface FilterManagerProps {
 	dateFilter?: { start: string; end: string };
@@ -26,6 +31,8 @@ export const FilterManager: FC<FilterManagerProps> = ({
 }) => {
 	const { fetchDataWithDispatch, resetFilters } =
 		usePaginationFilter() as PaginationHook;
+
+	const stats = useAppSelector(selectStats);
 
 	const filter = usePaginationFilter()?.displayFilters as Filter;
 
@@ -176,6 +183,22 @@ export const FilterManager: FC<FilterManagerProps> = ({
 		[dateFilter, defaultFilters, calcExcludeFiltersCount],
 	);
 
+	const formatStat = (value: number | string | null) => {
+		if (value === 0) {
+			return 0;
+		}
+
+		if (!value) {
+			return 0;
+		}
+
+		if (value === 'error') {
+			return '—';
+		}
+
+		return value.toLocaleString()
+	}
+
 	useEffect(() => {
 		setVisibleResetBtn(calcBooleanVisibleReset(filter));
 	}, [filter, calcBooleanVisibleReset]);
@@ -198,15 +221,31 @@ export const FilterManager: FC<FilterManagerProps> = ({
 							</Flex>
 						</Flex>
 						{resetBtnIsVisible && (
-							<MarginLeftAuto>
-								<ButtonText
-									onClick={resetAllFilters}
-									padding="5px"
-								>
-									Сбросить
-								</ButtonText>
-							</MarginLeftAuto>
+							<ButtonText
+								onClick={resetAllFilters}
+								padding="5px"
+							>
+								Сбросить
+							</ButtonText>
 						)}
+						<MarginLeftAuto>
+							<Flex $gap="16px">
+								<Typography
+									icon={{ src: openBook, align: 'center', size: 'medium' }}
+									pointer={true}
+									style={{ minWidth: '24px' }}
+								>
+									{formatStat(stats.appointments)}
+								</Typography>
+								<Typography
+									icon={{ src: guests, align: 'center', size: 'medium' }}
+									pointer={true}
+									style={{ minWidth: '24px' }}
+								>
+									{formatStat(stats.participants)}
+								</Typography>
+							</Flex>
+						</MarginLeftAuto>
 					</Flex>
 				</CardContent>
 			</BasicCard>

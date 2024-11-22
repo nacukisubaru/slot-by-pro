@@ -91,6 +91,11 @@ export const selectOrderId = createSelector(
 	(state: OrdersState) => state.selectedOrderId,
 );
 
+export const selectStats = createSelector(
+	selectBase,
+	(state: OrdersState) => state.stats,
+);
+
 export const selectWaitingOrders = createSelector(
 	selectBase,
 	(state: OrdersState) => state.waitingOrders,
