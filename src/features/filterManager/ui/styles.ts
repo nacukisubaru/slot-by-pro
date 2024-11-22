@@ -12,4 +12,5 @@ export const FilterPanel = styled.div`
 
 export const MarginLeftAuto = styled.div`
 	margin-left: auto;
+	margin-right: 4px;
 `;

@@ -17,11 +17,16 @@ export const getOrderByDateTimeReducer = (builder: ActionReducerMapBuilder<Order
 				state.loading = false;
 				state.orders = action.payload.results;
 				state.quantityOrdersByStatus = state.orders.length;
+				state.stats = action.payload.stats;
 				state.error = null;
 			},
 		)
 		.addCase(getOrdersByDateTime.rejected, (state, action) => {
 			state.loading = false;
+			state.stats = {
+				appointments: null,
+				participants: null,
+			};
 			state.error = action.payload as CustomError;
 		})
 }
