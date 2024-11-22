@@ -13,13 +13,23 @@ export const useLayoutItems = () => {
 				return;
 			}
 
+			const config: {
+				x: number;
+				y: number;
+				rotation?: number;
+			} = {
+				x: table.element.attrs.x,
+				y: table.element.attrs.y,
+			}
+
+			if (table.angle !== 0) {
+				config.rotation = table.angle
+			}
+
 			await dispatch(
 				updateLayoutItem({
 					id: table.layout.id,
-					config: {
-						x: table.element.attrs.x,
-						y: table.element.attrs.y,
-					},
+					config,
 				}),
 			);
 
