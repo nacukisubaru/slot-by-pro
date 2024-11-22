@@ -1,6 +1,7 @@
 stages:
   - lint
   - build
+  - deploy
 
 variables:
   IMAGE_BASEPATH: $CI_REGISTRY_IMAGE/webapp
