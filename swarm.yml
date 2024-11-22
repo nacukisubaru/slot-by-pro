@@ -16,10 +16,10 @@ services:
       labels:
         - traefik.enable=true
 
-        - traefik.http.routers.webserver.entrypoints=websecure
-        - traefik.http.routers.webserver.rule=Host(`${WEBAPP_HOST}`)
+        - traefik.http.routers.webapp.entrypoints=websecure
+        - traefik.http.routers.webapp.rule=Host(`${WEBAPP_HOST}`)
 
-        - traefik.http.services.webserver.loadbalancer.server.port=5173
+        - traefik.http.services.webapp.loadbalancer.server.port=5173
     networks:
       - swarm-internal
 
