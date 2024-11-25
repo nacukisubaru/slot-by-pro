@@ -1,5 +1,5 @@
 stages:
-  - lint
+  - test
   - build
   - deploy
 
@@ -17,7 +17,7 @@ include:
 
 lint:
   image: node
-  stage: lint
+  stage: test
   interruptible: true
   rules:
     - if: |
