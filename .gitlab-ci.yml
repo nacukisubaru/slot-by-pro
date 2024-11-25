@@ -42,8 +42,11 @@ build:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-deploy:
-  stage: deploy
+setup-docker-staging:
+  extends: [tpl-job-setup_docker]
+  rules: !reference [tpl-on-default, rules]
+  tags: [swarm-staging]
+
   environment: staging
   needs:
     - job: build
