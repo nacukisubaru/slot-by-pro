@@ -14,7 +14,7 @@ export class SandboxGame {
 		
 		this.game?.setMode(MODES.SELECT);
 		this.testMain();
-		// this.testRotations();
+		this.testRotations();
 		// this.testBoundingEdges();
 		this.testTableRects();
 		// this.game.resources.forEach(r => r.setActive(true))
