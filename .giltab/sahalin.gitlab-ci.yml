@@ -1,0 +1,4 @@
+deploy-prod-sahalin:
+  extends: [tpl-job-deploy, deploy-staging]
+  environment: production/sahalin
+  tags: [swarm-prod-sahalin]
