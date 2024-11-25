@@ -6,6 +6,12 @@ stages:
 variables:
   IMAGE_BASEPATH: $CI_REGISTRY_IMAGE/webapp
 
+include:
+  - project: 'helltraitor/templates'
+    file:
+      - 'jobs.gitlab-ci.yml'
+      - 'rules.gitlab-ci.yml'
+
 lint:
   image: node
   stage: lint
