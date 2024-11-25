@@ -17,3 +17,8 @@ export interface GameConstructorParams {
 
 type emptyIcon = '';
 export type icon = 'iconTimer' | 'iconPerson' | emptyIcon;
+
+export type position = {
+	x: number,
+	y: number
+}

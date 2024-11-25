@@ -1,5 +1,5 @@
 import { Group } from 'konva/lib/Group';
-import { COLORS, SQUARE_ROTATION } from '../constants';
+import { COLORS, SEAT_SIZE, SQUARE_ROTATION } from '../constants';
 import { Rect } from 'konva/lib/shapes/Rect';
 import { Circle } from 'konva/lib/shapes/Circle';
 
@@ -53,7 +53,7 @@ class TableSquare {
 			const seat = new Circle({
 				x: 0,
 				y: 0,
-				radius: 10,
+				radius: SEAT_SIZE,
 				fill: COLORS.SEATS.INACTIVE,
 			});
 

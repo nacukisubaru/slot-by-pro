@@ -12,7 +12,7 @@ export class SandboxGame {
 	createGameField() {
 		// this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
 		
-		this.game?.setMode(MODES.STATIC);
+		this.game?.setMode(MODES.SELECT);
 		this.testMain();
 		this.testRotations();
 		// this.testBoundingEdges();
@@ -92,6 +92,8 @@ export class SandboxGame {
 
 		t3.element.x(450);
 		t3.element.y(200);
+
+		[t1,t2,t3].forEach(t => t.setActive(true))
 	}
 
 	private testRotations(): void {
@@ -101,9 +103,9 @@ export class SandboxGame {
 				const y = (300 * i);
 
 				const table = this.game.addTable({
-					form: TABLE.FORMS.RECT,
+					form: TABLE.FORMS.CIRCLE,
 					capacity: 10,
-					name: `${i}, ${j}`,
+					name: `${i},${j}`,
 					booked: 5,
 					size: TABLE.SIZES.M,
 				});
@@ -122,8 +124,8 @@ export class SandboxGame {
 		}
 		
 		const t8 = this.game.addTable({
-			form: TABLE.FORMS.RECT,
-			capacity: 6,
+			form: TABLE.FORMS.QUAD,
+			capacity: 4,
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.S,
@@ -132,12 +134,12 @@ export class SandboxGame {
 		t8.element.x(200);
 		t8.element.y(200);
 		t8.rotate(40);
-		t8.setGuestName(`guest quad`);
+		t8.setGuestName(`guest`);
 		t8.setStatus(STATUSES.WAITING);
 		t8.setBooked(4)
 		
 		const t13 = this.game.addTable({
-			form: TABLE.FORMS.CIRCLE,
+			form: TABLE.FORMS.RECT,
 			capacity: 3,
 			name: 1,
 			booked: 4,
@@ -153,11 +155,11 @@ export class SandboxGame {
 		const animation = () => {
 			requestAnimationFrame(animation);
 			t8.rotate(r++);
-			t8.setGuestName(`guest quad ${r % 360}`);
+			t8.setGuestName(`guest ${r % 360}`);
 			t8.setName('1011');
 		}
 
-		// animation();
+		animation();
 
 	}
 
