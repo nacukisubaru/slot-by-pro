@@ -1,4 +1,4 @@
-deploy-staging:
+deploy-prod-sahalin:
   extends: [tpl-job-deploy]
   variables:
     DEPLOY_STACKNAME: 'webapp'
