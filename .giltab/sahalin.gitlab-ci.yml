@@ -1,8 +1,4 @@
 deploy-prod-sahalin:
-  extends: [tpl-job-deploy]
-  variables:
-    DEPLOY_STACKNAME: 'webapp'
-    EXPORT_ENVIRONFILES: '.env'
+  extends: [tpl-job-deploy, deploy-staging]
   environment: production/sahalin
   tags: [swarm-prod-sahalin]
-  rules: !reference [tpl-on-default_manually, rules]
