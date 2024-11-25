@@ -64,7 +64,7 @@ class ImageStatus {
 			x: 0,
 			y: 0,
 			text: name,
-			fontSize: 10,
+			fontSize: 14,
 			fontFamily: FONT.REGULAR,
 			fill: 'black',
 			fontStyle: '600',
@@ -74,8 +74,8 @@ class ImageStatus {
 		const bg = new Konva.Rect({
 			x: 0,
 			y: 0,
-			width: 24,
-			height: 12,
+			width: 28,
+			height: 16,
 			fill: '#F3F4F7',
 			cornerRadius: 20,
 		});

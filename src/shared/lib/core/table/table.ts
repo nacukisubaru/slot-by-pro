@@ -13,7 +13,7 @@ import TableQuad from './tableQuad';
 import TableCircle from './tableCircle';
 import { Rect } from 'konva/lib/shapes/Rect';
 import Controls from '../controls';
-import { icon } from '../types';
+import { icon, position } from '../types';
 import { LayoutItem } from 'entities/hallmap/model/types';
 import { rotateAroundCenter } from '../lib/utils';
 import TableRect from './tableRect';
@@ -199,19 +199,24 @@ export class Table {
 			}
 		});
 
-		this.element.on('click', (_: any) => {
-			// if(self.isActive == false){
-			// 	return;
-			// }
+		const events = ['click', 'touchstart']; 
 
-			if (self.canSelect) {
-				self.select();
-			}
-
-			if (self.onClick) {
-				self.onClick(self);
-			}
+		events.forEach((event: string) => {
+			this.element.on(event, (_: any) => {
+				// if(self.isActive == false){
+				// 	return;
+				// }
+	
+				if (self.canSelect) {
+					self.select();
+				}
+	
+				if (self.onClick) {
+					self.onClick(self);
+				}
+			});
 		});
+
 	}
 
 	private initImageStatus() {
@@ -258,6 +263,12 @@ export class Table {
 		return size;
 	}
 
+	getPosition(): position {
+		return {
+			x: Math.round(this.element.x() / GRID_QUAD) * GRID_QUAD,
+			y: Math.round(this.element.y() / GRID_QUAD) * GRID_QUAD,
+		};
+	}
 	rotate(rType: string | number) {
 		let angle: any = 0;
 		

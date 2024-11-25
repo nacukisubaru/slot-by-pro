@@ -132,7 +132,8 @@ export const MODES = {
 	SELECT: 'select',
 };
 
-export const GRID_QUAD = 25;
+export const GRID_QUAD = 10;
+export const SEAT_SIZE = 5;
 
 export const MAX_SCALE = 1.5;
 export const MIN_SCALE = 0.5;
