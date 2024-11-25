@@ -13,6 +13,8 @@ include:
       - 'jobs.gitlab-ci.yml'
       - 'rules.gitlab-ci.yml'
 
+  - '.gitlab/**.gitlab-ci.yml'
+
 lint:
   image: node
   stage: lint
