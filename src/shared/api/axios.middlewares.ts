@@ -27,6 +27,13 @@ $api.interceptors.response.use(
 		) {
 			originalRequest._isRetry = true;
 			try {
+				const refresh = localStorage.getItem('refresh');
+
+				if (!refresh) {
+					window.location.pathname = '/login'
+					return Promise.reject(error);
+				}
+
 				const response = await axios.post(
 					`${HTTP_HOST}/api/token/refresh/`,
 					{ refresh: localStorage.getItem('refresh') },
@@ -37,6 +44,7 @@ $api.interceptors.response.use(
 				}
 			} catch (e) {
 				localStorage.clear();
+				window.location.pathname = '/login'
 				return Promise.reject(error);
 			}
 		}
