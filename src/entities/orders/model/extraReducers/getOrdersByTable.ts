@@ -9,8 +9,8 @@ export const getOrdersByTableReducer = (builder: ActionReducerMapBuilder<OrdersS
 	builder
 		.addCase(getOrdersByTable.pending, state => {
 			state.loading = true;
-			state.ordersByTable = [];
 			state.loadedTable = null;
+			state.loadingError = ''
 		})
 		.addCase(getOrdersByTable.fulfilled, (state, action) => {
 			state.loading = false;
@@ -29,6 +29,7 @@ export const getOrdersByTableReducer = (builder: ActionReducerMapBuilder<OrdersS
 		
 		.addCase(getOrdersByTable.rejected, (state, action) => {
 			state.loading = false;
+			state.loadingError = 'Произошла ошибка загрузки данных'
 			state.error = action.payload as CustomError;
 		})
 }

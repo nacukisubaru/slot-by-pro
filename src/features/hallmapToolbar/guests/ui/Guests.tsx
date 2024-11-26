@@ -13,7 +13,7 @@ import {
 	setSelectedGuestsTab,
 	TGuestsTab,
 } from 'entities/toolbar/guests';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FULL_SLOT, MAIN_COLOR } from 'shared/consts/styleValues';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { SmallCircleButton } from 'shared/ui/buttons/iconButtons/circleButtons';
@@ -23,7 +23,8 @@ import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { GuestsWaiting } from './tabs/GuestsWaiting';
 import { GuestsDelayed } from './tabs/GuestsDelayed';
 import { GuestsVisited } from './tabs/GuestsVisited';
-import { selectQuanOrdersTable } from 'entities/orders/model/selectors';
+import { selectOrdersDelayedLoader, selectOrdersLoader, selectQuanOrdersTable } from 'entities/orders/model/selectors';
+import { Preloader } from 'shared/ui/spinner';
 
 export const Guests = () => {
 	const currentTab = useAppSelector(selectGuestsTab);
@@ -32,6 +33,8 @@ export const Guests = () => {
 	const quanOrders = useAppSelector(selectQuanOrdersDelayed);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const loadedTable = useAppSelector(selectLoadedTable);
+	const isLoading = useAppSelector(selectOrdersLoader);
+	const isDelayedLoading = useAppSelector(selectOrdersDelayedLoader);
 	const dispatch = useAppDispatch();
 	const { toggleOpen, setSelectedId, isOpen, close } = useOrderInfo();
 	const [isGuestsInit, setGuestsInit] = useState(false);
@@ -68,6 +71,16 @@ export const Guests = () => {
 		toggleOpen();
 		setSelectedId(selectedId);
 	};
+
+	const count = useMemo(() => {
+		if (isLoading) {
+			return null;
+		}
+
+		return loadedTable
+			? quanOrdersTable
+			: quanOrdersByStatus
+	}, [isLoading, loadedTable, quanOrdersTable, quanOrdersByStatus])
 
 	useEffect(() => {
 		if (isGuestsInit) {
@@ -119,7 +132,9 @@ export const Guests = () => {
 							</Tab>
 							{quanOrders > 0 && (
 								<TabCounter $left="127px">
-									<SmallCircleButton color={FULL_SLOT} />
+									<SmallCircleButton color={FULL_SLOT}>
+										{isDelayedLoading && <Preloader $borderTopColor="#fff" $width="8px" $height="8px" />}
+									</SmallCircleButton>
 								</TabCounter>
 							)}
 						</TabContainer>
@@ -134,9 +149,8 @@ export const Guests = () => {
 							</Tab>
 							<TabCounter>
 								<SmallCircleButton color={MAIN_COLOR}>
-									{loadedTable
-										? quanOrdersTable
-										: quanOrdersByStatus}
+									{isLoading && <Preloader $borderTopColor="#fff" $width="8px" $height="8px" />}
+									{count}
 								</SmallCircleButton>
 							</TabCounter>
 						</TabContainer>

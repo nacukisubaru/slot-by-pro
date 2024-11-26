@@ -9,4 +9,5 @@ export const loadersStates: Partial<OrdersState> = {
 	loadingOrderVisit: true,
 	loadingOrderDelayed: true,
 	loadingOrdersByPerson: true,
+	loadingError: ''
 };
