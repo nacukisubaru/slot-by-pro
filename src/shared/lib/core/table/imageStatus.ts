@@ -260,12 +260,12 @@ class ImageStatus {
 
 		if (isCircle) {
 			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
-			guestNameNode.y(- 21);
+			guestNameNode.y(- 15);
 		} else {
 			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 			guestNameNode.y(this.getTableCenter().y + 
 				Math.min(-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10,
-				-this.initialTableShapeSize.height / 2 - 30)
+				-this.initialTableShapeSize.height / 2 - 15)
 			);
 		}
 
