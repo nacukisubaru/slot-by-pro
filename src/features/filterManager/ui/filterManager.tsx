@@ -22,12 +22,14 @@ interface FilterManagerProps {
 	dateFilter?: { start: string; end: string };
 	filterTagsNames: Map<string, TNameMapValue>;
 	defaultFilters?: { [key: string]: any };
+	showStat?: boolean;
 }
 
 export const FilterManager: FC<FilterManagerProps> = ({
 	dateFilter,
 	filterTagsNames,
 	defaultFilters,
+	showStat = false
 }) => {
 	const { fetchDataWithDispatch, resetFilters } =
 		usePaginationFilter() as PaginationHook;
@@ -228,24 +230,26 @@ export const FilterManager: FC<FilterManagerProps> = ({
 								Сбросить
 							</ButtonText>
 						)}
-						<MarginLeftAuto>
-							<Flex $gap="16px">
-								<Typography
-									icon={{ src: openBook, align: 'center', size: 'medium' }}
-									pointer={true}
-									style={{ minWidth: '24px' }}
-								>
-									{formatStat(stats.appointments)}
-								</Typography>
-								<Typography
-									icon={{ src: guests, align: 'center', size: 'medium' }}
-									pointer={true}
-									style={{ minWidth: '24px' }}
-								>
-									{formatStat(stats.participants)}
-								</Typography>
-							</Flex>
-						</MarginLeftAuto>
+						{showStat && (
+							<MarginLeftAuto>
+								<Flex $gap="16px">
+									<Typography
+										icon={{ src: openBook, align: 'center', size: 'medium' }}
+										pointer={true}
+										style={{ minWidth: '24px' }}
+									>
+										{formatStat(stats.appointments)}
+									</Typography>
+									<Typography
+										icon={{ src: guests, align: 'center', size: 'medium' }}
+										pointer={true}
+										style={{ minWidth: '24px' }}
+									>
+										{formatStat(stats.participants)}
+									</Typography>
+								</Flex>
+							</MarginLeftAuto>
+						)}
 					</Flex>
 				</CardContent>
 			</BasicCard>
