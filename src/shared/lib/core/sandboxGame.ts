@@ -523,6 +523,17 @@ export class SandboxGame {
 		t25.element.x(700);
 		t25.element.y(750);
 
+		const t26 = this.game.addTable({
+			form: TABLE.FORMS.CIRCLE,
+			capacity: 1,
+			name: 's1',
+			booked: 0,
+			size: TABLE.SIZES.S,
+			status: 'ending',
+		});
+		t26.element.x(0);
+		t26.element.y(750);
+
 		// const z1 = this.game.addZone([t1, t2, t4, t6], '#E9F6DB')
 		// const z2 = this.game.addZone([t3], 'pink')
 

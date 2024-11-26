@@ -40,7 +40,7 @@ const SQUARE_ROTATION = {
 
 const SIZE_MATRIX: any = {
 	CIRCLE: {
-		S: [2, 3, 4, 5, 6, 8],
+		S: [1, 2, 3, 4, 5, 6, 8],
 		M: [2, 3, 4, 5, 6, 8],
 		L: [2, 3, 4, 5, 6, 8],
 		XL: [2, 3, 4, 5, 6, 8],
