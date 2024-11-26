@@ -142,6 +142,7 @@ export const OrderFilterPanel = () => {
 				}}
 				filterTagsNames={nameMap}
 				defaultFilters={getDefaultFilters()}
+				showStat
 			/>
 		</ModalProvider>
 	);
