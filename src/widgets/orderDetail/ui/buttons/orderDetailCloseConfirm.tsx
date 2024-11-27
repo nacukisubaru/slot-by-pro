@@ -31,7 +31,7 @@ export const OrderDetailCloseConfirm: FC<OrderDetailCloseConfirmProps> = ({
 			return `У заявки ${order?.id || ''} есть несохраненные изменения!`;
 		} else {
 			if (isWaitingList) {
-				return `Все изменения в заявки ${order?.id || ''
+				return `Все изменения в заявке ${order?.id || ''
 					} будут потеряны. \n Вы уверены, что хотите выйти из бронирования?`;
 			} else {
 				return `У бронирования ${order?.id || ''
