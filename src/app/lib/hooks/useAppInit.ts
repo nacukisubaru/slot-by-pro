@@ -51,7 +51,11 @@ export const useAppInit = () => {
 					return;
 				}
 
-				await dispatch(getSettings());
+				const response = await dispatch(getSettings())
+
+				if(response?.type === 'getSettings/rejected') {
+					return;
+				}
 
 				if (!tagsForPerson.length) {
 					dispatch(getTagsForPerson());
