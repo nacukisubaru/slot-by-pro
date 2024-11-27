@@ -8,7 +8,7 @@ export interface Button {
 
 export const Container = styled.div`
 	display: flex;
-	position: absolute;
+	position: fixed;
 	bottom: 16px;
 	z-index: 1;
 	padding: 3px 5px;
