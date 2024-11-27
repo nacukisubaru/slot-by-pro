@@ -22,10 +22,10 @@ export const Login = () => {
     return (
         <LoginContainer>
             <LoginForm onSubmit={handleSubmit}>
-                <Typography mode="medium" style={{ margin: 'auto' }}>Авторизация</Typography>
-                <Input placeholder="Пользователь" value={login} onChange={e => setLogin(e.target.value)} />
+                <Typography mode="medium" style={{ margin: 'auto' }}>Войти в аккаунт SlotBy</Typography>
+                <Input placeholder="Имя пользователя" value={login} onChange={e => setLogin(e.target.value)} />
                 <Input placeholder="Пароль" type="password" value={password} onChange={e => setPassword(e.target.value)} />
-                <ButtonContained>Авторизоваться</ButtonContained>
+                <ButtonContained>Войти →</ButtonContained>
             </LoginForm>
         </LoginContainer>
     )
