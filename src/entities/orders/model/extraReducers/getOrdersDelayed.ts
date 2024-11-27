@@ -7,7 +7,6 @@ export const getOrdersDelayedReducer = (builder: ActionReducerMapBuilder<OrdersS
 	builder
 		.addCase(getOrdersDelayed.pending, state => {
 			state.loadingOrderDelayed = true;
-			state.ordersDelayed = [];
 			state.loadedTable = null;
 			state.ordersByTable = [];
 		})

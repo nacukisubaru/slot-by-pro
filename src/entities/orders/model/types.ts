@@ -100,6 +100,7 @@ export interface OrdersState {
 	loadingOrderVisit: boolean;
 	loadingOrderDelayed: boolean;
 	loadingOrdersByPerson: boolean;
+	loadingError: string;
 	errorOrdersByPerson: CustomError | null;
 	error: CustomError | null;
 	stats: {

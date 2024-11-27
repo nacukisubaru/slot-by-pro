@@ -7,9 +7,9 @@ export const getOrderByDateTimeReducer = (builder: ActionReducerMapBuilder<Order
 	builder
 		.addCase(getOrdersByDateTime.pending, state => {
 			state.loading = true;
-			state.orders = [];
 			state.loadedTable = null;
 			state.ordersByTable = [];
+			state.loadingError = ''
 		})
 		.addCase(
 			getOrdersByDateTime.fulfilled,
@@ -27,6 +27,7 @@ export const getOrderByDateTimeReducer = (builder: ActionReducerMapBuilder<Order
 				appointments: 'error',
 				participants: 'error',
 			};
+			state.loadingError = 'Произошла ошибка загрузки данных'
 			state.error = action.payload as CustomError;
 		})
 }

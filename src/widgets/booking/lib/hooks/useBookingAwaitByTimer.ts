@@ -14,6 +14,7 @@ interface UseBookingAwaitByTimerParams {
 	onSuccessBookingActions: () => void;
 	onErrorBookingActions: (errors: string) => void;
 	toastAwaitId: number | string;
+	idempotencyKeyRef: React.MutableRefObject<`${string}-${string}-${string}-${string}-${string}`>
 }
 
 export const useBookingAwaitByTimer = ({
@@ -23,6 +24,7 @@ export const useBookingAwaitByTimer = ({
 	onSuccessBookingActions,
 	onErrorBookingActions,
 	toastAwaitId,
+	idempotencyKeyRef
 }: UseBookingAwaitByTimerParams) => {
 	const handleBookingStatusCheck = useCallback(
 		async (intervalId: NodeJS.Timeout) => {
@@ -44,6 +46,7 @@ export const useBookingAwaitByTimer = ({
 				if (responseStatus === 1) {
 					onSuccessBookingActions();
 				} else if (responseStatus === 99) {
+					idempotencyKeyRef.current = crypto.randomUUID();
 					onErrorBookingActions(response?.errors);
 				}
 			}
@@ -55,6 +58,7 @@ export const useBookingAwaitByTimer = ({
 			onSuccessBookingActions,
 			onErrorBookingActions,
 			setToastAwaitId,
+			idempotencyKeyRef
 		],
 	);
 
@@ -62,7 +66,7 @@ export const useBookingAwaitByTimer = ({
 		if (toastAwaitId) {
 			const intervalId = setInterval(async () => {
 				await handleBookingStatusCheck(intervalId);
-			}, 5000);
+			}, 1000);
 
 			return () => clearInterval(intervalId);
 		}

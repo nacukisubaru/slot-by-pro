@@ -4,12 +4,15 @@ import { GuestsCard } from './GuestCard';
 import { GuestsCardsListProps } from '../types/components';
 import { Typography } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
-import { withPreloader } from 'shared/ui/spinner';
+import { useAppSelector } from 'shared/lib/store';
+import { selectLoadingError } from 'entities/orders/model/selectors';
 
 const GuestsCardsListComponent: FC<GuestsCardsListProps> = ({
 	orders,
 	select,
 }) => {
+	const loadingError = useAppSelector(selectLoadingError)
+
 	return (
 		<GuestCardContainer>
 			{orders.length ? (
@@ -18,11 +21,11 @@ const GuestsCardsListComponent: FC<GuestsCardsListProps> = ({
 				))
 			) : (
 				<Flex $justify="center" $height="100%" $alignItems="center">
-					<Typography mode={'large'}>Нет данных</Typography>
+					<Typography mode={'large'}>{loadingError || 'Нет данных'}</Typography>
 				</Flex>
 			)}
 		</GuestCardContainer>
 	);
 };
 
-export const GuestsCardsList = withPreloader(GuestsCardsListComponent);
+export const GuestsCardsList = GuestsCardsListComponent;

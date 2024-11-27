@@ -6,7 +6,6 @@ import {
 	selectOrdersByTable,
 	selectLoadedTable,
 	selectOrdersError,
-	selectOrdersLoader,
 } from 'entities/orders';
 import { useAppSelector } from 'shared/lib/store';
 import { Typography } from 'shared/ui/typography';
@@ -22,7 +21,6 @@ export const GuestsWaiting: FC<GuestsTabProps> = ({ select }) => {
 	const loadedTable = useAppSelector(selectLoadedTable);
 
 	const error = useAppSelector(selectOrdersError);
-	const isLoading = useAppSelector(selectOrdersLoader);
 
 	if (loadedTable) {
 		return (
@@ -40,7 +38,7 @@ export const GuestsWaiting: FC<GuestsTabProps> = ({ select }) => {
 				<GroupedGuestsCardsList
 					orderGroups={ordersByTable}
 					select={select}
-					isLoading={isLoading}
+					isLoading={false}
 					error={error}
 				/>
 			</>
@@ -53,7 +51,7 @@ export const GuestsWaiting: FC<GuestsTabProps> = ({ select }) => {
 			<GuestsCardsList
 				orders={orders}
 				select={select}
-				isLoading={isLoading}
+				isLoading={false}
 				error={error}
 			/>
 		</>

@@ -145,3 +145,8 @@ export const selectBookingApplicationMod = createSelector(
 	selectBase,
 	(state: OrdersState) => state.bookingApplicationMod,
 );
+
+export const selectLoadingError = createSelector(
+	selectBase,
+	(state: OrdersState) => state.loadingError,
+);

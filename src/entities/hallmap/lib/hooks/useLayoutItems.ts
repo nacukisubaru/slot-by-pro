@@ -18,8 +18,7 @@ export const useLayoutItems = () => {
 				y: number;
 				rotation?: number;
 			} = {
-				x: table.element.attrs.x,
-				y: table.element.attrs.y,
+				...table.getPosition(),
 			}
 
 			if (table.angle !== 0) {

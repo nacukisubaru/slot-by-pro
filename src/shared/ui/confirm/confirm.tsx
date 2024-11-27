@@ -52,6 +52,7 @@ export const Confirm: FC<ConfirmProps> = ({
 						mode={'large'}
 						isBold={true}
 						textAlignCenter={true}
+						whiteSpace="break-spaces"
 					>
 						{title}
 					</Typography>

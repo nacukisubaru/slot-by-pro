@@ -127,6 +127,7 @@ export const useBookingActions = ({
 			}
 
 			if (responseStatus === 99) {
+
 				onErrorBookingActions(response?.errors);
 			} else {
 				if (!appMod) {
