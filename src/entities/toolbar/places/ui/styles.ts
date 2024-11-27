@@ -8,13 +8,13 @@ export interface Button {
 
 export const Container = styled.div`
 	display: flex;
-	position: absolute;
-	top: 25px;
+	position: fixed;
+	bottom: 16px;
 	z-index: 1;
 	padding: 3px 5px;
 	background: ${SECONDARY_BG_COLOR};
 	border-radius: 17px;
-	left: 15px;
+	left: 16px;
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 768px) {
 		left: 10px;
