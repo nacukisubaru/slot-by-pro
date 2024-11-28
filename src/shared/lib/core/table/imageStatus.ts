@@ -1,6 +1,7 @@
 import Konva from 'konva';
 import { assets } from '../game';
-import { COLORS, DIAGRAM_STATE, FONT } from '../constants';
+import { COLORS, DIAGRAM_STATE, FONT, TABLE } from '../constants';
+import Table from './table';
 
 class ImageStatus {
 	options: any = {
@@ -19,6 +20,7 @@ class ImageStatus {
 	guestNameNode: any;
 	diagramNode: any;
 
+	private table: Table;
 	private tableShapeNode: any;
 
 	private isIconVisible = false;
@@ -28,10 +30,11 @@ class ImageStatus {
 		height: 0,
 	}
 
-	constructor(options = {}, tableShapeNode: any) {
+	constructor(options = {}, table: Table) {
 		this.nameWidth;
 		this.options = options;
-		this.tableShapeNode = tableShapeNode;
+		this.table = table;
+		this.tableShapeNode = table.shape;
 		this.origin = this.getTableCenter();
 		this.initialTableShapeSize = this.initTableShapeSize();
 
@@ -253,24 +256,36 @@ class ImageStatus {
 		const guestNameNode = this.guestNameNode;
 		const textWidth = guestNameNode.getTextWidth();
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
+		const isQuad = this.table.options.form == TABLE.FORMS.QUAD;
 
 		const rotation = this.tableShapeNode.rotation() % 360;
+		const quadRotation = this.tableShapeNode.rotation() % 90;
 
 		guestNameNode.absolutePosition(tableAbsolutePosition);
+
 
 		if (isCircle) {
 			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 			guestNameNode.y(- 15);
+		} else if (isQuad){
+			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
+			guestNameNode.y(this.getTableCenter().y + 
+				Math.min(
+					-Math.abs((Math.sin(Math.PI / 180 * (quadRotation + 35)) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 5
+					,
+					-this.initialTableShapeSize.height / 2 - 15
+				)
+			);
 		} else {
 			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 			guestNameNode.y(this.getTableCenter().y + 
-				Math.min(-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10,
-				-this.initialTableShapeSize.height / 2 - 15)
+				Math.min(
+					-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10
+					,
+					-this.initialTableShapeSize.height / 2 - 21
+				)
 			);
 		}
-
-		// console.log(this.initialTableShapeSize);
-		// console.log((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2));
 	}
 
 	setName(name: string) {

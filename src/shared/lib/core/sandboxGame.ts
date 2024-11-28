@@ -103,7 +103,7 @@ export class SandboxGame {
 				const y = (300 * i);
 
 				const table = this.game.addTable({
-					form: TABLE.FORMS.CIRCLE,
+					form: TABLE.FORMS.RECT,
 					capacity: 10,
 					name: `${i},${j}`,
 					booked: 5,
@@ -124,11 +124,11 @@ export class SandboxGame {
 		}
 		
 		const t8 = this.game.addTable({
-			form: TABLE.FORMS.RECT,
+			form: TABLE.FORMS.QUAD,
 			capacity: 10,
 			name: 1,
 			booked: 4,
-			size: TABLE.SIZES.M,
+			size: TABLE.SIZES.L,
 		});
 		t8.setActive(true);
 		t8.element.x(200);
@@ -139,7 +139,7 @@ export class SandboxGame {
 		t8.setBooked(4)
 		
 		const t13 = this.game.addTable({
-			form: TABLE.FORMS.RECT,
+			form: TABLE.FORMS.CIRCLE,
 			capacity: 3,
 			name: 1,
 			booked: 4,
@@ -154,7 +154,7 @@ export class SandboxGame {
 		let r = 0;
 		const animation = () => {
 			requestAnimationFrame(animation);
-			t8.rotate(r++);
+			t8.rotate(r++ * 2);
 			t8.setGuestName(`guest ${r % 360}`);
 			t8.setName('101');
 		}
