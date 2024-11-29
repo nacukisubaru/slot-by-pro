@@ -6,6 +6,7 @@ import {
 	INFO_COLOR,
 	MAIN_COLOR,
 	MAIN_TEXT_COLOR,
+	TEXT_COLOR,
 } from 'shared/consts/styleValues';
 
 interface ButtonProps {
@@ -22,12 +23,12 @@ const getVariantStyles = (variant?: BasicCircleButtonVariant) => {
 		case 'warning':
 			return {
 				background: WARNING_COLOR,
-				color: DARK_TEXT_COLOR,
+				color: TEXT_COLOR,
 			};
 		case 'info':
 			return {
 				background: INFO_COLOR,
-				color: DARK_TEXT_COLOR,
+				color: TEXT_COLOR,
 			};
 		case 'light-danger':
 			return {

@@ -3,6 +3,7 @@ import { PreloaderContainer } from 'app/routers/styles';
 import { ContactBook } from 'pages/contactBook';
 import { HallmapEditor } from 'pages/hallmapEditor';
 import { HallmapGameLab } from 'pages/hallmapGameLab';
+import { LoginPage } from 'pages/login/ui';
 import { WaitingList } from 'pages/waitingList';
 import { lazy, ReactNode, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
@@ -29,7 +30,7 @@ const Applications = lazy(() =>
 const AppInit = ({ children }: { children: ReactNode }) => {
 	const isInit = useAppInit();
 
-	if (!isInit) {
+	if (!isInit && window.location.pathname !== '/login') {
 		return (
 			<PreloaderContainer>
 				<Preloader
@@ -146,6 +147,12 @@ export const AppRouter = () => {
 							>
 								<HallmapEditor />
 							</Suspense>
+						}
+					/>
+					<Route
+						path='/login'
+						element={
+							<LoginPage />
 						}
 					/>
 				</Routes>

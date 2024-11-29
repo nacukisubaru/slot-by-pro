@@ -33,6 +33,7 @@ export const TypographyText = styled.p<TypographyTextProps>`
 
 	font-weight: ${props => (props.$isBold ? '600' : '400')};
 	white-space: ${props => props.$whiteSpace || 'initial'};
+	word-break: ${props => props.$wordBreak || 'initial'};
 	cursor: ${props => (props.$pointer ? 'pointer' : 'initial')};
 	color: ${props => {
 		switch (props.$colorVariant) {

@@ -17,3 +17,21 @@ export const Wrapper = styled.div`
 `;
 
 export const Column = styled.div``;
+
+export const ProfileContainer = styled.div`
+	position: relative;
+`;
+
+export const ProfilePopover = styled.div`
+	position: absolute;
+	top: 50px;
+	right: 0px;
+	background: #fff;
+	width: 180px;
+	z-index: 2;
+	padding: 8px;
+	border-radius: 10px;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+`;

@@ -1,7 +1,7 @@
 import { Search } from 'features/searchTables';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { Logo } from 'shared/ui/logo';
-import { Column, Wrapper } from './styles';
+import { Column, ProfileContainer, ProfilePopover, Wrapper } from './styles';
 import { Menu, MenuItem } from 'shared/ui/menu';
 import { ProfileButton } from 'shared/ui/buttons/profileButton/profileButton';
 
@@ -32,6 +32,10 @@ import { selectTimeslots } from 'entities/toolbar/timeslots';
 import { useLocation } from 'react-router-dom';
 import { Flex } from 'shared/ui/flex';
 import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
+import { useCallback, useRef, useState } from 'react';
+import { useOutClick } from 'app/lib/hooks/useOutClick';
+import { ModalProvider } from 'shared/ui/modal';
+import { LogoutConfirm } from './logoutConfirm';
 
 const ButtonWithLoader = withAsyncActionFeedback(ButtonContained, false, true);
 
@@ -40,6 +44,9 @@ export const Header = () => {
 	const dispatch = useAppDispatch();
 	const orders = useAppSelector(selectWaitingOrders);
 	const timeslots = useAppSelector(selectTimeslots);
+	const [isOpenProfile, setOpenProfile] = useState(false);
+	const [isOpenConfirm, setOpenConfirm] = useState(false);
+	const ref = useRef(null)
 
 	const { pathname } = useLocation();
 	const { openSlotsAndScrollTimeline } = useManageSlotAndOrders();
@@ -59,6 +66,12 @@ export const Header = () => {
 		await dispatch(setBookingThreadMod({ isWork: true }));
 		toBooking();
 	};
+
+	const toggleProfile = useCallback(() => {
+		setOpenProfile(prev => !prev);
+	}, [])
+
+	useOutClick(ref, () => setOpenProfile(false))
 
 	return (
 		<Wrapper>
@@ -117,9 +130,24 @@ export const Header = () => {
 				</Flex>
 			</Column>
 
-			<Column>
-				<ProfileButton>A</ProfileButton>
-			</Column>
+			<ProfileContainer ref={ref}>
+				<ProfileButton onClick={toggleProfile}>A</ProfileButton>
+				{isOpenProfile && (
+					<ProfilePopover>
+						<ButtonContained onClick={() => {
+							setOpenConfirm(true);
+							setOpenProfile(false);
+						}}>
+							Выйти из аккаунта
+						</ButtonContained>
+					</ProfilePopover>
+				)}
+			</ProfileContainer>
+			{isOpenConfirm && (
+				<ModalProvider openByDefault>
+					<LogoutConfirm onClose={() => setOpenConfirm(false)} />
+				</ModalProvider>
+			)}
 		</Wrapper>
 	);
 };

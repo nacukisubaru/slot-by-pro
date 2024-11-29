@@ -11,6 +11,7 @@ export const Typography: FC<TypographyProps> = ({
 	truncate = false,
 	colorVariant = 'default',
 	whiteSpace = '',
+	wordBreak = '',
 	pointer = false,
 	icon = {
 		src: '',
@@ -25,6 +26,7 @@ export const Typography: FC<TypographyProps> = ({
 			$colorVariant={colorVariant}
 			$truncate={truncate}
 			$whiteSpace={whiteSpace}
+			$wordBreak={wordBreak}
 			$pointer={pointer}
 			$textAlignCenter={textAlignCenter}
 			{...rest}
