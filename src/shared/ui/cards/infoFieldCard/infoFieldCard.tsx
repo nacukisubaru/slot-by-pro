@@ -37,7 +37,7 @@ export const InfoFieldCard: FC<InfoFieldCardProps> = ({
 					$padding={styles.padding}
 					$textAlign={styles.textAlign}
 				>
-					<Typography>{children || '—'}</Typography>
+					<Typography whiteSpace="break-spaces" wordBreak="break-all">{children || '—'}</Typography>
 				</TextContainer>
 			</BasicCard>
 		</div>

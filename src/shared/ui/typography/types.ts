@@ -8,6 +8,7 @@ export interface ITypography {
 	icon?: Icon;
 	pointer?: boolean;
 	whiteSpace?: string;
+	wordBreak?: string;
 	mode?: TMode;
 	textAlignCenter?: boolean;
 }
@@ -30,6 +31,7 @@ export interface TypographyTextProps {
 	$colorVariant?: TColorVariant;
 	$truncate?: boolean;
 	$whiteSpace?: string;
+	$wordBreak?: string;
 	$pointer?: boolean;
 	$icon?: string;
 	$textAlignCenter?: boolean;
