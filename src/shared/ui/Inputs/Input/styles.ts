@@ -2,6 +2,7 @@ import {
 	DISABLED_INPUT_COLOR,
 	MAIN_COLOR,
 	SHADOW_COLOR,
+	STAFF_COLOR,
 	TEXT_COLOR,
 } from 'shared/consts';
 import { styled, css } from 'styled-components';
@@ -41,6 +42,10 @@ export const sharedStyles = css<InputProps>`
 	&:focus {
 		border-color: ${MAIN_COLOR};
 		box-shadow: 0 0 5px ${SHADOW_COLOR};
+	}
+
+	&::placeholder {
+		color: ${STAFF_COLOR}
 	}
 `;
 

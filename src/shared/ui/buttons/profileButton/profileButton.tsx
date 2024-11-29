@@ -3,8 +3,9 @@ import { CircleButton } from './style';
 
 interface ProfileButton {
 	children: ReactNode;
+	onClick: () => void;
 }
 
-export const ProfileButton: FC<ProfileButton> = ({ children }) => {
-	return <CircleButton>{children}</CircleButton>;
+export const ProfileButton: FC<ProfileButton> = ({ children, onClick }) => {
+	return <CircleButton onClick={onClick}>{children}</CircleButton>;
 };
