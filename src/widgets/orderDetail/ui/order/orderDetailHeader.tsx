@@ -9,6 +9,7 @@ import { useOrderDetailHeader } from 'widgets/orderDetail/lib/hooks/useOrderDeta
 import { OrderDetailHeaderTitle } from './orderDetailHeaderTitle';
 import { OrderDetailHeaderTimer } from './orderDetailHeaderTimer';
 import { OrderConfirm } from 'entities/orders/ui/ordersTableColumns/orderConfirm/orderConfirm';
+import { useOrderState } from 'entities/orders';
 export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 	includeCloseButton = false,
 	includePenButton = false,
@@ -18,6 +19,7 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 	order,
 }) => {
 	const { variant, hasEdit } = useOrderDetailHeader(order);
+	const { isWaitingList } = useOrderState(order)
 
 	const hasEditIcon = hasEdit && includePenButton;
 
@@ -29,7 +31,7 @@ export const OrderDetailHeader: FC<OrderDetailHeaderProps> = ({
 			<Flex $gap="4px" $alignItems="center">
 				<OrderDetailHeaderTitle order={order} variant={variant} />
 				<OrderDetailHeaderTimer order={order} variant={variant} />
-				<OrderConfirm order={order} mode="medium" />
+				{!isWaitingList && <OrderConfirm order={order} mode="medium" />}
 			</Flex>
 			<Flex>
 				{hasEditIcon && (
