@@ -13,7 +13,7 @@ export const InputNumber: FC<InputNumberProps> = ({
 	const [value, setValue] = useState(defaultValue);
 
 	const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-		const inputValue = event.target.value;
+		const inputValue = event.target.value.replace(/[^\d]/, '');
 		let newValue = Math.max(1, Number(inputValue)).toString();
 		if (inputValue === '') {
 			newValue = '';
@@ -28,7 +28,7 @@ export const InputNumber: FC<InputNumberProps> = ({
 
 	return (
 		<InputText
-			type="number"
+			type="text"
 			min="1"
 			onChange={handleChange}
 			value={value}
