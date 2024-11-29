@@ -7,6 +7,8 @@ interface TextContainerProps {
 
 export const TextContainer = styled.div<TextContainerProps>`
 	padding: ${props => props.$padding || '8px 12px'};
-	width: 80%;
+	width: 91.4%;
 	text-align: ${props => props.$textAlign || 'initial'};
+	max-height: 80px;
+	overflow: auto;
 `;
