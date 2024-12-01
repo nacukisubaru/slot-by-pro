@@ -257,18 +257,20 @@ class ImageStatus {
 		const textWidth = guestNameNode.getTextWidth();
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
 		const isQuad = this.table.options.form == TABLE.FORMS.QUAD;
+		const isMsize = this.table.options.size == TABLE.SIZES.M;
+		const isLsize = this.table.options.size == TABLE.SIZES.L;
+
+		console.log(isMsize);
 
 		const rotation = this.tableShapeNode.rotation() % 360;
 		const quadRotation = this.tableShapeNode.rotation() % 90;
 
 		guestNameNode.absolutePosition(tableAbsolutePosition);
-
+		guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 
 		if (isCircle) {
-			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 			guestNameNode.y(- 15);
 		} else if (isQuad){
-			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 			guestNameNode.y(this.getTableCenter().y + 
 				Math.min(
 					-Math.abs((Math.sin(Math.PI / 180 * (quadRotation + 35)) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 5
@@ -277,7 +279,6 @@ class ImageStatus {
 				)
 			);
 		} else {
-			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 			guestNameNode.y(this.getTableCenter().y + 
 				Math.min(
 					-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10
@@ -285,6 +286,25 @@ class ImageStatus {
 					-this.initialTableShapeSize.height / 2 - 21
 				)
 			);
+
+			if(isMsize){
+				guestNameNode.y(this.getTableCenter().y + 
+					Math.min(
+						-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 20
+						,
+						-this.initialTableShapeSize.height / 2 - 21
+					)
+				);
+			}
+			else if(isLsize){
+				guestNameNode.y(this.getTableCenter().y + 
+					Math.min(
+						-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 30
+						,
+						-this.initialTableShapeSize.height / 2 - 21
+					)
+				);
+			}
 		}
 	}
 

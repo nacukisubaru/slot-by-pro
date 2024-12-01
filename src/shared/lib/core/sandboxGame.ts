@@ -13,9 +13,9 @@ export class SandboxGame {
 		// this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
 		
 		this.game?.setMode(MODES.SELECT);
-		this.testMain();
+		// this.testMain();
 		this.testRotations();
-		this.testTableRects();
+		// this.testTableRects();
 		// this.testBoundingEdges();
 		// this.game.resources.forEach(r => r.setActive(true))
 		// this.game.resources.forEach(t => t.rotate(90))
@@ -107,14 +107,15 @@ export class SandboxGame {
 					capacity: 10,
 					name: `${i},${j}`,
 					booked: 5,
-					size: TABLE.SIZES.M,
+					size: TABLE.SIZES.L,
 				});
 				table.setActive(true);
 
 				table.element.x(x);
 				table.element.y(y);
 				
-				table.rotate(Math.ceil(Math.random() * 360));
+				// table.rotate(Math.ceil(Math.random() * 360));
+				table.rotate(90);
 				table.setStatus(STATUSES.WAITING)
 				table.setGuestName('guest ' + j);
 				// table.setDiagram('exceeding',.5);
@@ -124,8 +125,8 @@ export class SandboxGame {
 		}
 		
 		const t8 = this.game.addTable({
-			form: TABLE.FORMS.QUAD,
-			capacity: 10,
+			form: TABLE.FORMS.RECT,
+			capacity: 6,
 			name: 1,
 			booked: 4,
 			size: TABLE.SIZES.L,
