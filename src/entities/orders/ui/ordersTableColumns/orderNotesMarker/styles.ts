@@ -22,6 +22,7 @@ export const NotesTooltip = styled.div`
     border-radius: 24px;
     color: #fff;
     max-width: 250px;
+    min-width: 24px;
     width: max-content;
     opacity: 0;
     visibility: hidden;
