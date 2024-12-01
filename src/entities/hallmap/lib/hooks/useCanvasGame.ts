@@ -17,7 +17,7 @@ import { useUpdateHallmapTables } from './useUpdateHallmapTables';
 import { MODES } from 'shared/lib/core/constants';
 import { useTableOrders } from './useTableOrders';
 import { useLayoutItems } from './useLayoutItems';
-import { selectBookingApplicationMod } from 'entities/orders';
+import { selectBookingApplicationMod, useOrderInfo } from 'entities/orders';
 import { selectMapBackgroundImage } from 'entities/settings/model/selector';
 
 export const useCanvasGame = ({
@@ -30,6 +30,7 @@ export const useCanvasGame = ({
 	const tables = useAppSelector(selectHallmapTables);
 	const applictionMod = useAppSelector(selectBookingApplicationMod);
 	const background = useAppSelector(selectMapBackgroundImage);
+	const { open, close, setSelectedId } = useOrderInfo()
 
 	const [isInitHallmap, setHallmapInit] = useState(false);
 	const [game, setGame] = useState<Game | undefined>();
@@ -94,10 +95,40 @@ export const useCanvasGame = ({
 				stage.on('click', event => {
 					if (event.target instanceof Stage) {
 						clearTableOrders();
+						// TODO add clear target
 					}
 				});
 
 				game.onClickTable = (table: Table) => {
+					if (table.order) {
+						open();
+						setSelectedId(table.order.id);
+						if (table.isSelected) {
+							clearTableOrders();
+	
+							return;
+						}
+
+						game?.deselect();
+
+						return;
+					}
+
+					close();
+
+					if (table.isSelected) {
+						clearTableOrders();
+
+						return;
+					}
+
+					game?.deselect();
+					table.select();
+					fetchTableOrders(table);
+				};
+
+				game.onDblClickTable = (table: Table) => {
+					close()
 					if (table.isSelected) {
 						clearTableOrders();
 
@@ -127,7 +158,10 @@ export const useCanvasGame = ({
 			setResourcesByOrder,
 			fetchTableOrders,
 			clearTableOrders,
-			background
+			background,
+			setSelectedId,
+			close,
+			open
 		],
 	);
 

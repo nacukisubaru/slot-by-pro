@@ -1,5 +1,5 @@
 import { Container } from './styles';
-import { useAppSelector } from 'shared/lib/store';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	selectBookingApplicationMod,
 	selectBookingThreadMod,
@@ -21,6 +21,7 @@ import { useBookingReadyCheck } from 'widgets/booking/lib/hooks/useBookingReadyC
 import { useBookingSlots, useBookingTimeExpired } from 'features/booking/slots';
 import { selectDisableBookingTime } from 'entities/toolbar/timeslots';
 import { compareOrderChanges } from 'widgets/booking/lib/utils/compareOrderChanges';
+import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 
 const ActionButtonWithFeedback = withAsyncActionFeedback(ButtonContained, true);
 
@@ -29,6 +30,7 @@ interface FooterProps extends BookingProps {
 }
 
 export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
+	const dispatch = useAppDispatch();
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
 	const orderDetail = useAppSelector(selectOrderDetail);
@@ -51,6 +53,7 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 
 	const waitingListOnSuccess = () => {
 		successClose();
+		dispatch(getOrdersNext({}));
 		getWaitingOrdersList();
 	};
 

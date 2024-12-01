@@ -66,6 +66,7 @@ export const useUpdateHallmapTables = ({
 			const duration = resource.order?.duration;
 			let state = resource.state;
 			const orderStatus = resource.order?.status;
+			table.setOrder(resource.order);
 
 			resetTableState(table);
 
