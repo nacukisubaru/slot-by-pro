@@ -173,25 +173,21 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 
 	useEffect(() => {
 		if (selectedTimeslot?.dt_start) {
+			dispatch(
+				getResourcesState({ dt_requested: selectedTimeslot?.dt_start }),
+			);
+
 			const intervalId = setInterval(() => {
 				dispatch(
 					getResourcesState({
 						dt_requested: selectedTimeslot?.dt_start,
 					}),
 				);
-			}, 30000);
+			}, 5_000);
 
 			return () => {
 				clearInterval(intervalId);
 			};
-		}
-	}, [selectedTimeslot, dispatch]);
-
-	useEffect(() => {
-		if (selectedTimeslot) {
-			dispatch(
-				getResourcesState({ dt_requested: selectedTimeslot?.dt_start }),
-			);
 		}
 	}, [selectedTimeslot, dispatch]);
 
