@@ -103,13 +103,13 @@ export const useCanvasGame = ({
 				game.onClickTable = (table: Table) => {
 					if (table.order) {
 						if (table.isSelected) {
-							game?.deselect();
 							close();
 							clearTableOrders();
-	
+							
 							return;
 						}
-
+						game?.deselect();
+						
 						open();
 						setSelectedId(table.order.id);
 
