@@ -41,6 +41,7 @@ export class Game {
 	zones: Zone[] = [];
 	onReady: ((game: Game) => void) | undefined;
 	onClickTable: ((table: Table) => void) | undefined;
+	onDblClickTable: ((table: Table) => void) | undefined;
 	onMoveTable: ((table: Table) => void) | undefined;
 	onSelectTable: ((table: Table, selected: boolean) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
@@ -57,6 +58,7 @@ export class Game {
 		onReady,
 		onMoveTable,
 		onClickTable,
+		onDblClickTable,
 		onSelectTable,
 		onDeselectTable,
 		onConflictTable,
@@ -71,6 +73,10 @@ export class Game {
 
 		if (onClickTable) {
 			this.onClickTable = onClickTable;
+		}
+
+		if (onDblClickTable) {
+			this.onDblClickTable = onDblClickTable;
 		}
 
 		if (onMoveTable) {
@@ -330,6 +336,12 @@ export class Game {
 				newTable.onClick = (table: Table) => {
 					if (this.onClickTable) {
 						this.onClickTable(table);
+					}
+				};
+
+				newTable.onDblClick = (table: Table) => {
+					if (this.onDblClickTable) {
+						this.onDblClickTable(table);
 					}
 				};
 

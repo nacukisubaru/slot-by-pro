@@ -17,6 +17,7 @@ import { icon, position } from '../types';
 import { LayoutItem } from 'entities/hallmap/model/types';
 import { rotateAroundCenter } from '../lib/utils';
 import TableRect from './tableRect';
+import { Order } from 'entities/orders';
 
 export class Table {
 	options: any = {
@@ -41,6 +42,7 @@ export class Table {
 	angle = 0;
 	id = 0;
 	name: string = '';
+	order: Order | null = null;
 
 	zoneHighlight: Rect | undefined;
 	element: any;
@@ -50,6 +52,7 @@ export class Table {
 	controlsRef: Controls;
 	draggable = true;
 	onClick: ((arg: any) => void) | undefined;
+	onDblClick: ((arg: any) => void) | undefined;
 	onUpdate: ((arg: any) => undefined) | undefined;
 	onSelect: ((table: Table, selected: boolean) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
@@ -201,22 +204,43 @@ export class Table {
 
 		const events = ['click', 'touchstart']; 
 
+		function singleClick() {
+			if (self.onClick) {
+				self.onClick(self);
+			}
+		}
+		
+		function doubleClick() {
+			if (self.onDblClick) {
+				self.onDblClick(self);
+			}
+		}
+
+		let timeout: any = null;
+
 		events.forEach((event: string) => {
-			this.element.on(event, (_: any) => {
-				// if(self.isActive == false){
-				// 	return;
-				// }
-	
+			this.element.on(event, (clickEvent: any) => {	
 				if (self.canSelect) {
 					self.select();
 				}
+
+				if (clickEvent.evt.detail === 1) {
+					timeout = setTimeout(() => {
+						singleClick();
+					}, 300);
+					return;
+				}
 	
-				if (self.onClick) {
-					self.onClick(self);
+				if (clickEvent.evt.detail === 2) {
+					if (timeout) {
+						clearTimeout(timeout);
+					}
+	
+					doubleClick();
+					return;
 				}
 			});
 		});
-
 	}
 
 	private initImageStatus() {
@@ -375,6 +399,10 @@ export class Table {
 		if (this.imageStatus) {
 			this.imageStatus.setGuestName(name);
 		}
+	}
+
+	setOrder(order: Order) {
+		this.order = order;
 	}
 
 	setInactiveAppearence() {

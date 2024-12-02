@@ -25,6 +25,7 @@ export const TooltipContainer = styled.div`
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
+	z-index: 2;
 
 	&:hover ${TooltipLabel} {
 		opacity: 1;

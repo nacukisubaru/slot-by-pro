@@ -10,7 +10,6 @@ import {
 } from 'entities/toolbar/timeslots';
 import { useCallback } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { selectGuestsTab } from 'entities/toolbar/guests';
 import { getOrdersByDateTime } from 'entities/orders';
 
 type SetCurrentSlotAndGetOrdersProps = {
@@ -22,7 +21,6 @@ type SetCurrentSlotAndGetOrdersProps = {
 export const useManageSlotAndOrders = () => {
 	const dispatch = useAppDispatch();
 	const timeslotsMap = useAppSelector(selectTimeslotsMap);
-	const currentTab = useAppSelector(selectGuestsTab);
 	const timeslots = useAppSelector(selectTimeslots);
 
 	const scrollByHours = (hours: string) => {
@@ -54,7 +52,7 @@ export const useManageSlotAndOrders = () => {
 							slot: findedSlot,
 						}),
 					);
-					if (currentTab !== 'Ожидание' && fetchOrders) {
+					if (fetchOrders) {
 						dispatch(
 							getOrdersByDateTime({
 								dt_start,
@@ -65,7 +63,7 @@ export const useManageSlotAndOrders = () => {
 				}
 			}
 		},
-		[dispatch, timeslotsMap, currentTab],
+		[dispatch, timeslotsMap],
 	);
 
 	const openSlotsAndScrollTimeline = useCallback(

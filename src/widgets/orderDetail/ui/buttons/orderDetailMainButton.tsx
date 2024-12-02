@@ -11,6 +11,7 @@ import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { useAppDispatch } from 'shared/lib/store';
 import { OrderDetailButtonsProps } from '../types';
+import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 
 const ActionButtonContainedWithFeedback =
 	withAsyncActionFeedback(ButtonContained);
@@ -53,7 +54,8 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 
 	const accomodateGuest = async () => {
 		if (selectedId) {
-			return await dispatch(toStartVisitForOrder({ id: selectedId }));
+			await dispatch(toStartVisitForOrder({ id: selectedId }));
+			return await dispatch(getOrdersNext({}));
 		}
 	};
 

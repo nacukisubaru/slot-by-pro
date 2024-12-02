@@ -36,9 +36,10 @@ export const OrderConfirm: FC<{ order: Order; mode?: 'default' | 'small' | 'medi
 
 		const newStatus = variant === 'outlined' ? true : variant === 'main' ? false : null;
 
+		setConfirmedStatus(newStatus);
+
 		dispatch(editOrderConfirmed({ is_confirmed: newStatus, id: order.id })).then(res => {
 			if ((res.payload as unknown as Order)?.id) {
-				setConfirmedStatus(newStatus);
 				dispatch(updateOrderDetail(res.payload as unknown as Order))
 			}
 		})

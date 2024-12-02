@@ -10,8 +10,9 @@ export const ordersStates: Partial<OrdersState> = {
 	ordersDelayed: [],
 	ordersByVisit: [],
 	ordersByPerson: [],
-	quantityOrdersByStatus: 0,
-	quantityDelayedOrders: 0,
+	ordersWaitingNext: [],
+	ordersDelayedNext: [],
+	ordersSearchNext: '',
 	selectedOrderId: 0,
 	stats: {
 		appointments: null,

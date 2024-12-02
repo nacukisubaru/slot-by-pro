@@ -7,7 +7,7 @@ export const loadersStates: Partial<OrdersState> = {
 	loadingDetail: true,
 	loadingWaitingOrders: true,
 	loadingOrderVisit: true,
-	loadingOrderDelayed: true,
 	loadingOrdersByPerson: true,
+	loadingNext: true,
 	loadingError: ''
 };

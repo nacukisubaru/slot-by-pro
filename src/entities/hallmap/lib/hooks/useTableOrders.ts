@@ -1,11 +1,9 @@
-import { addDays } from 'date-fns';
 import {
 	clearLoadedTable,
 	getOrdersByTable,
 	selectLoadedTable,
 	setLoadedTable,
 } from 'entities/orders';
-import { setSelectedGuestsTab } from 'entities/toolbar/guests';
 import { useCallback, useEffect, useState } from 'react';
 import { Table } from 'shared/lib/core';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -17,13 +15,9 @@ export const useTableOrders = () => {
 
 	const loadTables = useCallback(
 		(tableId: string) => {
-			const currentDate = new Date();
-
 			dispatch(
 				getOrdersByTable({
-					appointment__resources: [tableId],
-					dt_end__gte: currentDate.toISOString(),
-					dt_end__lte: addDays(currentDate, 1).toISOString(),
+					resource: tableId,
 				}),
 			);
 		},
@@ -33,7 +27,6 @@ export const useTableOrders = () => {
 	const fetchTableOrders = useCallback(
 		(table: Table) => {
 			setTableId(table.id?.toString());
-			dispatch(setSelectedGuestsTab({ selectedTab: 'Ожидание' }));
 
 			loadTables(table.id?.toString());
 

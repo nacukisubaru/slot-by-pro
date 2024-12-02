@@ -54,8 +54,6 @@ class ImageStatus {
 			stroke: 'green',
 		});
 		this.element.add(rect);
-
-		console.log(this.element);
 	}
 
 	private initName(name: string) {
