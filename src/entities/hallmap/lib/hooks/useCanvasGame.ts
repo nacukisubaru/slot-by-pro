@@ -96,20 +96,22 @@ export const useCanvasGame = ({
 				stage.on('click', event => {
 					if (event.target instanceof Stage || event.target.parent instanceof Layer) {
 						clearTableOrders();
+						close();
 					}
 				});
 
 				game.onClickTable = (table: Table) => {
 					if (table.order) {
-						open();
-						setSelectedId(table.order.id);
 						if (table.isSelected) {
+							game?.deselect();
+							close();
 							clearTableOrders();
 	
 							return;
 						}
 
-						game?.deselect();
+						open();
+						setSelectedId(table.order.id);
 
 						table.select();
 
