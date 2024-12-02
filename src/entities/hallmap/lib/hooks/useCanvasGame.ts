@@ -19,6 +19,7 @@ import { useTableOrders } from './useTableOrders';
 import { useLayoutItems } from './useLayoutItems';
 import { selectBookingApplicationMod, useOrderInfo } from 'entities/orders';
 import { selectMapBackgroundImage } from 'entities/settings/model/selector';
+import { Layer } from 'konva/lib/Layer';
 
 export const useCanvasGame = ({
 	setHallmap,
@@ -30,7 +31,7 @@ export const useCanvasGame = ({
 	const tables = useAppSelector(selectHallmapTables);
 	const applictionMod = useAppSelector(selectBookingApplicationMod);
 	const background = useAppSelector(selectMapBackgroundImage);
-	const { open, close, setSelectedId } = useOrderInfo()
+	const { open, close, setSelectedId, isOpen } = useOrderInfo()
 
 	const [isInitHallmap, setHallmapInit] = useState(false);
 	const [game, setGame] = useState<Game | undefined>();
@@ -48,10 +49,10 @@ export const useCanvasGame = ({
 	});
 
 	useEffect(() => {
-		if (!loadedTable && mode === MODES.STATIC) {
+		if (!isOpen && !loadedTable && mode === MODES.STATIC) {
 			game?.deselect();
 		}
-	}, [loadedTable, mode, game]);
+	}, [loadedTable, mode, game, isOpen]);
 
 	const createGame = useCallback(
 		(stage: Stage, tables: HallmapTable[]) => {
@@ -93,9 +94,8 @@ export const useCanvasGame = ({
 
 			if (mode === MODES.STATIC) {
 				stage.on('click', event => {
-					if (event.target instanceof Stage) {
+					if (event.target instanceof Stage || event.target.parent instanceof Layer) {
 						clearTableOrders();
-						// TODO add clear target
 					}
 				});
 
@@ -110,6 +110,8 @@ export const useCanvasGame = ({
 						}
 
 						game?.deselect();
+
+						table.select();
 
 						return;
 					}

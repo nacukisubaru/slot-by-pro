@@ -63,8 +63,7 @@ export const getOrdersByTable = createAsyncThunk<Order[], Filter>(
 	'getOrdersByTable',
 	async (params, { rejectWithValue }) => {
 		return await thunkAxiosRequest({
-			path: `/api/v1/orders/next`,
-			params,
+			path: `/api/v1/resources/${params.resource}/orders`,
 			rejectWithValue,
 			abortWithParams: true,
 		});
