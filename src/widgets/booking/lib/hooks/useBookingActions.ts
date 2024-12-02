@@ -24,6 +24,7 @@ import { Order, PostOrderResponce } from 'entities/orders/model/types';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { CustomError } from 'shared/api';
 import { useBookingReadyCheck } from './useBookingReadyCheck';
+import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 
 interface UseBookingActionsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -192,6 +193,7 @@ export const useBookingActions = ({
 					isWaitingList ? 'заявке' : 'бронировани'
 				} на имя ${bookingData?.person?.name} сохранены!`,
 			);
+			dispatch(getOrdersNext({}))
 		}
 
 		return saveResult;

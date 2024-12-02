@@ -7,7 +7,7 @@ export type TSize = 'default' | 'small' | 'medium';
 const getColor = (type: TColorText = 'outlined', mode: TSize = 'default') => {
 	switch (type) {
 		case 'outlined':
-			return { borderColor: MAIN_COLOR, background: 'transparent', visibility: mode === 'default' ? 'hidden' : 'visible', opacity: mode === 'default' ?  '0' : '1' };
+			return { borderColor: MAIN_COLOR, background: 'transparent', visibility: mode === 'medium' ? 'visible' : 'hidden', opacity: mode === 'medium' ?  '1' : '0' };
         case 'main':
             return { borderColor: MAIN_COLOR, background: MAIN_COLOR, visibility: 'visible', opacity: '1' };
         case 'danger':

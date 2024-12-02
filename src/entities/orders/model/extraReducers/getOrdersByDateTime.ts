@@ -16,7 +16,6 @@ export const getOrderByDateTimeReducer = (builder: ActionReducerMapBuilder<Order
 			(state, action: PayloadAction<OrdersResponce>) => {
 				state.loading = false;
 				state.orders = action.payload.results;
-				state.quantityOrdersByStatus = state.orders.length;
 				state.stats = action.payload.stats;
 				state.error = null;
 			},

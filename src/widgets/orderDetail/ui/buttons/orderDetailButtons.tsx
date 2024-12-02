@@ -11,6 +11,7 @@ import { useLocation } from 'react-router-dom';
 import { OrderDetailWaitingConfirm } from './orderDetailWaitingConfirm';
 import { OrderDetailRemoveConfirm } from './orderDetailRemoveConfirm';
 import { OrderRestoreButtons } from './orderRestoreButtons';
+import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
@@ -27,7 +28,13 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 		return await dispatch(toCancelBooking({ id: selectedId }));
 	};
 
+	const onCancelSuccessAction = () => {
+		fetchData?.();
+		dispatch(getOrdersNext({}));
+	}
+
 	const fetchAfterAction = () => {
+		dispatch(getOrdersNext({}));
 		if (pathname !== '/') {
 			fetchData?.();
 		}
@@ -51,7 +58,7 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 							<ModalProvider>
 								<OrderDetailCancelConfirm
 									cancelBook={cancelBook}
-									onSuccessFetchData={fetchData}
+									onSuccessFetchData={onCancelSuccessAction}
 									order={order}
 								/>
 							</ModalProvider>

@@ -8,8 +8,8 @@ import { OrderInfoProvider } from 'entities/orders';
 export const HallmapEventDashboard = () => {
 	return (
 		<Container>
-			<HallmapManager />
 			<OrderInfoProvider>
+				<HallmapManager />
 				<OrderDetail includePenButtonInPerson={false} />
 				<Guests />
 				<Booking resetPersonAfterClose={true} />

@@ -1,4 +1,4 @@
-import { Search } from 'features/searchTables';
+import { Search, SearchOrders } from 'features/searchTables';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
 import { Logo } from 'shared/ui/logo';
 import { Column, ProfileContainer, ProfilePopover, Wrapper } from './styles';
@@ -108,7 +108,7 @@ export const Header = () => {
 				</Menu>
 			</Column>
 
-			<Search hide={pathname === '/'} />
+			{pathname === '/' ? <SearchOrders hide={pathname !== '/'} /> : <Search hide={pathname === '/'} />}
 
 			<Column>
 				<Flex $gap="10px">

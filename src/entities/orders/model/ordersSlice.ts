@@ -16,10 +16,9 @@ import { getOrdersByPersonReducer } from './extraReducers/getOrdersByPerson';
 import { ordersStates } from './states/orders';
 import { bookingStates } from './states/booking';
 import { loadersStates } from './states/loaders';
-import { getOrdersDelayedReducer } from './extraReducers/getOrdersDelayed';
-import { getOrdersByVisitReducer } from './extraReducers/getOrdersByVisit';
 import { getWaitingOrdersReducer } from './extraReducers/getWaitingOrders';
 import { getOrdersByFilterReducer } from './extraReducers/getOrdersByFilter';
+import { getOrdersNextReducer } from './extraReducers/getOrdersNext';
 
 const initialState: OrdersState = {
 	...(ordersStates as OrdersState),
@@ -231,17 +230,19 @@ export const ordersSlice = createSlice({
 				}
 			}
 		},
+		updateOrdersSearchNext: (state, action: PayloadAction<string>) => {
+			state.ordersSearchNext = action.payload;
+		}
 	},
 	extraReducers: builder => {
 		getOrderByDateTimeReducer(builder)
 		getOrdersByFilterReducer(builder)
 		getOrdersByTableReducer(builder)
 		getWaitingOrdersReducer(builder)
-		getOrdersByVisitReducer(builder)
-		getOrdersDelayedReducer(builder)
 		getOrderReducer(builder)
 		getOrderVisitReducer(builder)
 		getOrdersByPersonReducer(builder)
+		getOrdersNextReducer(builder)
 	},
 });
 
@@ -273,4 +274,5 @@ export const {
 	updateWaitingOrderItem,
 	updatePersonDataInWaitingOrderItem,
 	setBookingApplicationMod,
+	updateOrdersSearchNext,
 } = ordersSlice.actions;
