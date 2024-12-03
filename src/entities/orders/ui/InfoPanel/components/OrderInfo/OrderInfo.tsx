@@ -33,7 +33,7 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 				<OrderResourcesInfo appointment={order?.appointment} />
 			)}
 			<OrderNotesInfo order={order} />
-			<OrderTags tags={order?.tags} forOrder={true} />
+			<OrderTags tags={order?.tags} forOrder={true} outputDashInsteadTags />
 
 			{order?.person && includeContactInfo && (
 				<div>

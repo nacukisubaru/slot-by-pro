@@ -14,9 +14,13 @@ export const OrderNotesInfo: FC<{ order: Order | null }> = ({ order }) => {
 					<EnhancedTypography mode="small">
 						Комментарий по бронированию
 					</EnhancedTypography>
-					<TextCard fitContent={false}>
-						{order?.notes || 'Нет комментария'}
-					</TextCard>
+					{order?.notes ? (
+						<TextCard fitContent={false}>
+							{order?.notes}
+						</TextCard>
+					) : (
+						<Typography style={{ marginLeft: '12px' }}>—</Typography>
+					)}
 				</MarginBottom>
 			)}
 		</Fragment>
