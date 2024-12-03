@@ -1,4 +1,4 @@
-import { MAIN_BG_COLOR, MAIN_COLOR } from 'shared/consts';
+import { MAIN_COLOR } from 'shared/consts';
 import styled from 'styled-components';
 
 export const Image = styled.img`
