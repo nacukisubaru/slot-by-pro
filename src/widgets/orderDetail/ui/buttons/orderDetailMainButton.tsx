@@ -9,11 +9,9 @@ import { useModal } from 'shared/lib/modal';
 import { PayloadAction } from '@reduxjs/toolkit';
 import { withAsyncActionFeedback } from 'shared/ui/asyncAction';
 import { ButtonContained } from 'shared/ui/buttons/buttonContained';
-import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import { useAppDispatch } from 'shared/lib/store';
 import { OrderDetailButtonsProps } from '../types';
 import { getOrdersNext } from 'entities/orders/model/ordersThunk';
-import { getResourcesState } from 'entities/hallmap';
-import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 
 const ActionButtonContainedWithFeedback =
 	withAsyncActionFeedback(ButtonContained);
@@ -27,7 +25,6 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 	const [nameButton, setNameButton] = useState('');
 	const { selectedId, close } = useOrderInfo();
 	const dispatch = useAppDispatch();
-	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 
 	const isVisitStarted = order?.status === 'visit_started';
 	const successLabel = isVisitStarted
@@ -76,14 +73,6 @@ export const OrderDetailMainButton: FC<OrderDetailButtonsProps> = ({
 				actionResult = await seeOffGuest();
 			} else {
 				actionResult = await accomodateGuest();
-			}
-
-			if (selectedTimeslot) {
-				dispatch(
-					getResourcesState({
-						dt_requested: selectedTimeslot.dt_start,
-					}),
-				);
 			}
 
 			return actionResult;

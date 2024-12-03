@@ -1,6 +1,6 @@
 import { Flex } from 'shared/ui/flex';
 import { FC, Fragment } from 'react';
-import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import { useAppDispatch } from 'shared/lib/store';
 import { toCancelBooking, toWaitingList, useOrderInfo } from 'entities/orders';
 import { ButtonContainer, Padding } from '../styles';
 import { OrderDetailButtonsProps } from '../types';
@@ -12,14 +12,11 @@ import { OrderDetailWaitingConfirm } from './orderDetailWaitingConfirm';
 import { OrderDetailRemoveConfirm } from './orderDetailRemoveConfirm';
 import { OrderRestoreButtons } from './orderRestoreButtons';
 import { getOrdersNext } from 'entities/orders/model/ordersThunk';
-import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
-import { getResourcesState } from 'entities/hallmap';
 
 export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const dispatch = useAppDispatch();
 	const { selectedId, close } = useOrderInfo();
 	const { pathname } = useLocation();
-	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 
 	const { order, fetchData } = props;
 
@@ -34,24 +31,10 @@ export const OrderDetailButtons: FC<OrderDetailButtonsProps> = props => {
 	const onCancelSuccessAction = () => {
 		fetchData?.();
 		dispatch(getOrdersNext({}));
-		if (selectedTimeslot) {
-			dispatch(
-				getResourcesState({
-					dt_requested: selectedTimeslot.dt_start,
-				}),
-			);
-		}
 	}
 
 	const fetchAfterAction = () => {
 		dispatch(getOrdersNext({}));
-		if (selectedTimeslot) {
-			dispatch(
-				getResourcesState({
-					dt_requested: selectedTimeslot.dt_start,
-				}),
-			);
-		}
 		if (pathname !== '/') {
 			fetchData?.();
 		}
