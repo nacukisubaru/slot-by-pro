@@ -29,7 +29,10 @@ install:
   image: node
   stage: .pre
   script:
-    - npm ci --cache .npm --prefer-offline --include=dev
+    - |
+      npm i --package-lock-only --include=dev
+      npm ci --cache .npm --prefer-offline --include=dev
+
   cache:
     # Package cache
     - <<: *global-cache-node-modules
