@@ -20,6 +20,9 @@ import { Typography } from 'shared/ui/typography';
 import { IconButton } from 'shared/ui/buttons/iconButtons/iconButton';
 import { clearLoadedTable, updateOrdersSearchNext } from 'entities/orders/model/ordersSlice';
 import { GuestsCard } from 'entities/toolbar/guests/ui/components/GuestCard';
+import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
+import { getResourcesState } from 'entities/hallmap';
+import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
 
 export const Guests = () => {
 	const loadedTable = useAppSelector(selectLoadedTable);
@@ -27,11 +30,14 @@ export const Guests = () => {
 	const ordersByTable = useAppSelector(selectOrdersByTable);
 	const dispatch = useAppDispatch();
 	const { toggleOpen, setSelectedId, isOpen, close } = useOrderInfo();
-
+	const { getSlotsByDate } = useGetSlotsByDate();
 	const delayedNext = useAppSelector(selectOrdersDelayedNext);
 	const waitingNext = useAppSelector(selectOrdersWaitingNext);
 	const ordersSearch = useAppSelector(selectOrdersSearchNext);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const ordersInterval = useRef<any>();
+	const slotsInterval = useRef<any>();
+	const stateInterval = useRef<any>();
 
 	const delayedNextFilteredOrders = delayedNext.filter(order => {
 		if (ordersSearch?.trim()) {
@@ -89,6 +95,16 @@ export const Guests = () => {
 		dispatch(getOrdersNext({}));
 	}, [dispatch])
 
+	const loadState = useCallback(() => {
+		dispatch(
+			getResourcesState({ dt_requested: selectedTimeslot?.dt_start as string }),
+		);
+	}, [selectedTimeslot, dispatch])
+
+	const loadSlots = useCallback(() => {
+		getSlotsByDate(new Date());
+	}, [getSlotsByDate])
+
 	useEffect(() => {
 		close();
 		if (loadedTable) {
@@ -118,13 +134,36 @@ export const Guests = () => {
 		}
 	}, [ordersSearch, close, dispatch])
 
+	useEffect(() => {
+		clearInterval(stateInterval.current);
+		stateInterval.current = setInterval(loadState, 5_000);
+		// eslint-disable-next-line
+	}, [selectedTimeslot])
+
+	useEffect(() => {
+		if (!isOpen) {
+			clearInterval(stateInterval.current);
+			clearInterval(slotsInterval.current);
+			loadState();
+			loadSlots();
+			stateInterval.current = setInterval(loadState, 5_000);
+			slotsInterval.current = setInterval(loadSlots, 5_000);
+		}
+		// eslint-disable-next-line
+	}, [isOpen])
+
 
 	useEffect(() => {
 		loadOrdersNext();
+		loadState();
 
 		return () => {
 			clearInterval(ordersInterval.current);
 			ordersInterval.current = null;
+			clearInterval(slotsInterval.current);
+			slotsInterval.current = null;
+			clearInterval(stateInterval.current);
+			stateInterval.current = null;
 		};
 		// eslint-disable-next-line
 	}, [])

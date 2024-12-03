@@ -9,13 +9,11 @@ import {
 	TimeslotMapItem,
 	TimeslotsMap,
 	UpdateTimeslotParams,
-	selectSelectedTimeslot,
 } from 'entities/toolbar/timeslots';
 import { LegacyRef, useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { addDays, subDays } from 'date-fns';
 
-import { getResourcesState } from 'entities/hallmap';
 import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
 import {
@@ -24,17 +22,15 @@ import {
 } from 'entities/orders';
 import { useDebounceCallback } from 'shared/lib/debounce';
 import { formatTime } from 'shared/lib/time';
-import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
+import { getResourcesState } from 'entities/hallmap';
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
 	const dispatch = useAppDispatch();
 	const timeslots = useAppSelector(selectTimeslotsMap);
 	const timeslotsList = useAppSelector(selectTimeslots);
-	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const error = useAppSelector(selectErrorTimeslots);
 	const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
-	const { getSlotsByDate } = useGetSlotsByDate();
 	const [scrollCoord, setScrollCoord] = useState(0);
 	const [isComponentInit, setComponentInit] = useState(false);
 	const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] =
@@ -134,6 +130,9 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const selectSlot = (slot: TimeslotMapItem) => {
 		dispatch(clearLoadedTable());
 		dispatch(resetOrderDetail());
+		dispatch(
+			getResourcesState({ dt_requested: slot?.dt_start as string }),
+		);
 		const formattedTime = formatTime({ time: slot.dt_start });
 
 		if (formattedTime) {
@@ -156,39 +155,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 				scrollContainer.removeEventListener('scroll', handleScroll);
 		}
 	}, [isLoadingTimeslots]);
-
-	useEffect(() => {
-		if (selectedTimeslot?.dt_start) {
-			const intervalId = setInterval(() => {
-				dispatch(
-					getResourcesState({
-						dt_requested: selectedTimeslot?.dt_start,
-					}),
-				);
-			}, 30000);
-
-			return () => {
-				clearInterval(intervalId);
-			};
-		}
-	}, [selectedTimeslot, dispatch]);
-
-	useEffect(() => {
-		if (selectedTimeslot) {
-			dispatch(
-				getResourcesState({ dt_requested: selectedTimeslot?.dt_start }),
-			);
-		}
-	}, [selectedTimeslot, dispatch]);
-
-	useEffect(() => {
-		const slotsInterval = setInterval(() => {
-			getSlotsByDate(new Date());
-		}, 30_000);
-
-		return () => clearInterval(slotsInterval);
-		// eslint-disable-next-line
-	}, []);
 
 	return {
 		timeslots,

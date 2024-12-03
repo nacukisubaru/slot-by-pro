@@ -1,4 +1,4 @@
-import { getResourcesFree } from 'entities/hallmap';
+import { getResourcesFree, getResourcesState } from 'entities/hallmap';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	getOrdersByDateTime,
@@ -15,6 +15,7 @@ import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitc
 import { formatTime } from 'shared/lib/time';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { getOrdersNext } from 'entities/orders/model/ordersThunk';
+import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
 
 interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -37,6 +38,7 @@ export const useBookingEvents = ({
 	const { pathname } = useLocation();
 	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
 	const bookingThreadMod = useAppSelector(selectBookingThreadMod);
+	const { getSlotsByDate } = useGetSlotsByDate();
 
 	const removeRestrictions = useCallback(() => {
 		toProhibitClose(false);
@@ -71,6 +73,10 @@ export const useBookingEvents = ({
 		if (pathname === '/') {
 			if (bookingThreadMod) {
 				dispatch(getOrdersByVisit({}));
+				dispatch(
+					getResourcesState({ dt_requested: selectedTimeslot?.dt_start as string })
+				);
+				getSlotsByDate(new Date());
 			} else {
 				dispatch(
 					getOrdersByDateTime({
@@ -92,6 +98,8 @@ export const useBookingEvents = ({
 		successClose,
 		dispatch,
 		switchTimelineAfterBooking,
+		getSlotsByDate,
+		selectedTimeslot
 	]);
 
 	const onErrorBookingActions = useCallback(
