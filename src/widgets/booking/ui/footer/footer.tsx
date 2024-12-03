@@ -16,10 +16,10 @@ import { useBookingEffects } from 'widgets/booking/lib/hooks/useBookingEffects';
 import { useClientForm } from 'features/booking/BookingClientForm';
 import { OrderDetailWaitingConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailWaitingConfirm';
 import { OrderDetailRemoveConfirm } from 'widgets/orderDetail/ui/buttons/orderDetailRemoveConfirm';
-import { selectHallmapSelectedTables } from 'entities/hallmap';
+import { getResourcesState, selectHallmapSelectedTables } from 'entities/hallmap';
 import { useBookingReadyCheck } from 'widgets/booking/lib/hooks/useBookingReadyCheck';
 import { useBookingSlots, useBookingTimeExpired } from 'features/booking/slots';
-import { selectDisableBookingTime } from 'entities/toolbar/timeslots';
+import { selectDisableBookingTime, selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 import { compareOrderChanges } from 'widgets/booking/lib/utils/compareOrderChanges';
 import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 
@@ -37,6 +37,7 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const { isWaitingList } = useOrderState(orderDetail);
 	const applicationMod = useAppSelector(selectBookingApplicationMod);
+	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 
 	const {
 		isDisabledBooking,
@@ -55,6 +56,13 @@ export const Footer: FC<FooterProps> = ({ toProhibitClose }) => {
 		successClose();
 		dispatch(getOrdersNext({}));
 		getWaitingOrdersList();
+		if (selectedTimeslot) {
+			dispatch(
+				getResourcesState({
+					dt_requested: selectedTimeslot.dt_start,
+				}),
+			);
+		}
 	};
 
 	const { readyBookingCheck, resourcesCompare } = useBookingReadyCheck();

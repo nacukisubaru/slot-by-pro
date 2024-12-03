@@ -15,7 +15,7 @@ import { LegacyRef, useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { addDays, subDays } from 'date-fns';
 
-import { getResourcesState } from 'entities/hallmap';
+import { getResourcesState, selectResourcesState } from 'entities/hallmap';
 import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
 import {
@@ -37,6 +37,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const { getSlotsByDate } = useGetSlotsByDate();
 	const [scrollCoord, setScrollCoord] = useState(0);
 	const [isComponentInit, setComponentInit] = useState(false);
+	const interval: any = useRef(null);
 	const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] =
 		useState<UpdateTimeslotParams>({
 			first: true,
@@ -163,7 +164,7 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 				getResourcesState({ dt_requested: selectedTimeslot?.dt_start }),
 			);
 
-			const intervalId = setInterval(() => {
+			interval.current = setInterval(() => {
 				dispatch(
 					getResourcesState({
 						dt_requested: selectedTimeslot?.dt_start,
@@ -172,15 +173,16 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 			}, 5_000);
 
 			return () => {
-				clearInterval(intervalId);
+				clearInterval(interval.current);
 			};
 		}
 	}, [selectedTimeslot, dispatch]);
 
+
 	useEffect(() => {
 		const slotsInterval = setInterval(() => {
 			getSlotsByDate(new Date());
-		}, 30_000);
+		}, 5_000);
 
 		return () => clearInterval(slotsInterval);
 		// eslint-disable-next-line

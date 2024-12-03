@@ -1,4 +1,4 @@
-import { getResourcesFree } from 'entities/hallmap';
+import { getResourcesFree, getResourcesState } from 'entities/hallmap';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	getOrdersByDateTime,
@@ -69,6 +69,13 @@ export const useBookingEvents = ({
 		);
 
 		if (pathname === '/') {
+			if (selectedTimeslot) {
+				dispatch(
+					getResourcesState({
+						dt_requested: selectedTimeslot.dt_start,
+					}),
+				);
+			}
 			if (bookingThreadMod) {
 				dispatch(getOrdersByVisit({}));
 			} else {
@@ -92,6 +99,7 @@ export const useBookingEvents = ({
 		successClose,
 		dispatch,
 		switchTimelineAfterBooking,
+		selectedTimeslot
 	]);
 
 	const onErrorBookingActions = useCallback(
