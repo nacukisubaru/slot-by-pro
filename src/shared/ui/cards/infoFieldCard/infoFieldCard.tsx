@@ -29,17 +29,21 @@ export const InfoFieldCard: FC<InfoFieldCardProps> = ({
 	return (
 		<div>
 			<EnhancedTypography mode="small">{title}</EnhancedTypography>
-			<BasicCard
-				variant={variant}
-				styles={{ padding: styles?.paddingCard }}
-			>
-				<TextContainer
-					$padding={styles.padding}
-					$textAlign={styles.textAlign}
+			{children ? (
+				<BasicCard
+					variant={variant}
+					styles={{ padding: styles?.paddingCard }}
 				>
-					<Typography whiteSpace="break-spaces" wordBreak="break-all">{children || '—'}</Typography>
-				</TextContainer>
-			</BasicCard>
+					<TextContainer
+						$padding={styles.padding}
+						$textAlign={styles.textAlign}
+					>
+						<Typography whiteSpace="break-spaces" wordBreak="break-all">{children || '—'}</Typography>
+					</TextContainer>
+				</BasicCard>
+			) : (
+				<Typography style={{ marginLeft: '12px' }}>—</Typography>
+			)}
 		</div>
 	);
 };
