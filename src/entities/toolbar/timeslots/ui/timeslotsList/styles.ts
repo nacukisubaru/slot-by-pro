@@ -27,5 +27,6 @@ export const Container = styled.div`
 	padding-right: 8px;
 
 	margin-top: -35px;
+	min-height: 28px;
 	padding-top: 35px;
 `;
