@@ -1,4 +1,3 @@
-import { Circle } from './../../ui/confirm/styles';
 import Konva from 'konva';
 import Game from './game';
 import { MODES, SIZE_MATRIX, STATUSES, TABLE } from './constants';
@@ -11,7 +10,7 @@ export class SandboxGame {
 	}
 
 	createGameField() {
-		this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
+		// this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
 		this.game?.setMode(MODES.SELECT);
 		this.testAllShapes(false);
 		this.testMain();
@@ -55,7 +54,7 @@ export class SandboxGame {
 		SIZE_MATRIX
 		console.log(SIZE_MATRIX);
 
-		const addTables = (type, sizesArray, size, y) => {
+		const addTables = (type: any, sizesArray: any, size: any, y: any) => {
 			for (let i = 0; i < sizesArray.length; i++) {
 				const table = this.game.addTable({
 					form: type,
