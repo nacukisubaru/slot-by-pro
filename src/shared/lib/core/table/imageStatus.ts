@@ -260,8 +260,6 @@ class ImageStatus {
 		const isMsize = this.table.options.size == TABLE.SIZES.M;
 		const isLsize = this.table.options.size == TABLE.SIZES.L;
 
-		console.log(isMsize);
-
 		const rotation = this.tableShapeNode.rotation() % 360;
 		const quadRotation = this.tableShapeNode.rotation() % 90;
 
@@ -283,7 +281,7 @@ class ImageStatus {
 				Math.min(
 					-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10
 					,
-					-this.initialTableShapeSize.height / 2 - 21
+					-this.initialTableShapeSize.height / 2 - 15
 				)
 			);
 
@@ -292,7 +290,7 @@ class ImageStatus {
 					Math.min(
 						-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 20
 						,
-						-this.initialTableShapeSize.height / 2 - 21
+						-this.initialTableShapeSize.height / 2 - 15
 					)
 				);
 			}
@@ -301,7 +299,7 @@ class ImageStatus {
 					Math.min(
 						-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 30
 						,
-						-this.initialTableShapeSize.height / 2 - 21
+						-this.initialTableShapeSize.height / 2 - 15
 					)
 				);
 			}

@@ -1,6 +1,7 @@
+import { Circle } from './../../ui/confirm/styles';
 import Konva from 'konva';
 import Game from './game';
-import { MODES, STATUSES, TABLE } from './constants';
+import { MODES, SIZE_MATRIX, STATUSES, TABLE } from './constants';
 
 export class SandboxGame {
 	game: Game;
@@ -10,12 +11,12 @@ export class SandboxGame {
 	}
 
 	createGameField() {
-		// this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
-		
+		this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
 		this.game?.setMode(MODES.SELECT);
-		this.testMain();
-		this.testRotations();
-		this.testTableRects();
+		this.testAllShapes(true);
+		// this.testMain();
+		// this.testRotations();
+		// this.testTableRects();
 		// this.testBoundingEdges();
 		// this.game.resources.forEach(r => r.setActive(true))
 		// this.game.resources.forEach(t => t.rotate(90))
@@ -47,6 +48,45 @@ export class SandboxGame {
 	// 	}
 
 	// }
+
+	private testAllShapes(enable = true): void {
+		if(!enable) return;
+
+		SIZE_MATRIX
+		console.log(SIZE_MATRIX);
+
+		const addTables = (type, sizesArray, size, y) => {
+			for (let i = 0; i < sizesArray.length; i++) {
+				const table = this.game.addTable({
+					form: type,
+					capacity: sizesArray[i],
+					name: `${i},${0}`,
+					booked: 5,
+					size: size,
+				});
+				table.setActive(true);
+				
+				table.element.x(200 * i);
+				table.element.y(y);
+				table.rotate(90);
+				table.setGuestName('guest'+ i);
+			}
+		}
+
+
+		addTables(TABLE.FORMS.CIRCLE, SIZE_MATRIX.CIRCLE.S, TABLE.SIZES.S, 0);
+		addTables(TABLE.FORMS.CIRCLE, SIZE_MATRIX.CIRCLE.M, TABLE.SIZES.M, 100);
+		addTables(TABLE.FORMS.CIRCLE, SIZE_MATRIX.CIRCLE.L, TABLE.SIZES.L, 200);
+		addTables(TABLE.FORMS.CIRCLE, SIZE_MATRIX.CIRCLE.L, TABLE.SIZES.XL, 320);
+
+		addTables(TABLE.FORMS.RECT, SIZE_MATRIX.RECT.S, TABLE.SIZES.S, 520);
+		addTables(TABLE.FORMS.RECT, SIZE_MATRIX.RECT.M, TABLE.SIZES.M, 600);
+		addTables(TABLE.FORMS.RECT, SIZE_MATRIX.RECT.L, TABLE.SIZES.L, 700);
+
+		addTables(TABLE.FORMS.QUAD, SIZE_MATRIX.RECT.S, TABLE.SIZES.S, 850);
+		addTables(TABLE.FORMS.QUAD, SIZE_MATRIX.RECT.M, TABLE.SIZES.M, 950);
+		addTables(TABLE.FORMS.QUAD, SIZE_MATRIX.RECT.L, TABLE.SIZES.L, 1050);
+	}
 
 	private testTableRects(): void {
 		const capacity = 10;
@@ -155,7 +195,7 @@ export class SandboxGame {
 		let r = 0;
 		const animation = () => {
 			requestAnimationFrame(animation);
-			t8.rotate(r++ * 2);
+			t8.rotate(r++);
 			t8.setGuestName(`guest ${r % 360}`);
 			t8.setName('101');
 		}
