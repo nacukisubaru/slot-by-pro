@@ -250,7 +250,7 @@ export class Table {
 			state: this.options.state,
 			guestName: this.options.guestName,
 		};
-		const imageStatus = new ImageStatus(options, this.shape);
+		const imageStatus = new ImageStatus(options, this);
 		this.imageStatus = imageStatus;
 
 		this.element.add(imageStatus.element);
