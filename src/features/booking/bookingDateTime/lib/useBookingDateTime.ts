@@ -189,15 +189,16 @@ export const useBookingDateTime = () => {
 	useEffect(() => {
 		if (selectedTimeslot) {
 			const formattedTime = formatTime({
-				time: selectedTimeslot.dt_start,
+				time: order ? order.dt_start :  selectedTimeslot.dt_start,
 				byUtc: true,
 			});
 			if (formattedTime) {
 				setTimeString(formattedTime.time);
 			}
 		}
+		//eslint-disable-next-line
 	}, [selectedTimeslot]);
-
+	
 	return {
 		setGuests,
 		setTime,
