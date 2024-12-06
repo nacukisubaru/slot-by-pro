@@ -144,14 +144,14 @@ class ImageStatus {
 		const tableShape = this.tableShapeNode;
 		const tableWidth =
 			tableShape.constructor.name == 'Circle'
-				? tableShape.radius() * 2
-				: tableShape.width();
+				? (tableShape.radius() * 2) + 20
+				: tableShape.width() + 10;
 
 		const guestName = new Konva.Text({
 			x: 0,
 			y: 0,
 			text: name,
-			fontSize: 10,
+			fontSize: 15,
 			fontFamily: FONT.SUBFACE,
 			fill: 'black',
 			ellipsis: true,
