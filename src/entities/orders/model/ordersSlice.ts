@@ -19,6 +19,7 @@ import { loadersStates } from './states/loaders';
 import { getWaitingOrdersReducer } from './extraReducers/getWaitingOrders';
 import { getOrdersByFilterReducer } from './extraReducers/getOrdersByFilter';
 import { getOrdersNextReducer } from './extraReducers/getOrdersNext';
+import { getOrderByDateReducer } from './extraReducers/getOrdersByDate';
 
 const initialState: OrdersState = {
 	...(ordersStates as OrdersState),
@@ -232,6 +233,9 @@ export const ordersSlice = createSlice({
 		},
 		updateOrdersSearchNext: (state, action: PayloadAction<string>) => {
 			state.ordersSearchNext = action.payload;
+		},
+		clearOrdersByDate: (state) => {
+			state.ordersByDate = [];
 		}
 	},
 	extraReducers: builder => {
@@ -243,6 +247,7 @@ export const ordersSlice = createSlice({
 		getOrderVisitReducer(builder)
 		getOrdersByPersonReducer(builder)
 		getOrdersNextReducer(builder)
+		getOrderByDateReducer(builder)
 	},
 });
 
@@ -275,4 +280,5 @@ export const {
 	updatePersonDataInWaitingOrderItem,
 	setBookingApplicationMod,
 	updateOrdersSearchNext,
+	clearOrdersByDate,
 } = ordersSlice.actions;

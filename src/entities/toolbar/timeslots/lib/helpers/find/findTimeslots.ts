@@ -40,8 +40,9 @@ export const prepareFuncForFindSlotByMinutesRange = (time: Date) => {
 		minute = minute - 1;
 	}
 
-	const findFunction = (item: TimeslotMapItem) =>
-		minute >= item.minuteBeginSlot && minute < item.minuteEndSlot;
+	const findFunction = (item: TimeslotMapItem) => {
+		return minute >= item.minuteBeginSlot && minute < item.minuteEndSlot
+	}
 	return findFunction;
 };
 

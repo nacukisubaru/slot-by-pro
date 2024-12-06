@@ -3,8 +3,10 @@ import {
 	getTimeslotByMinutesRange,
 	openSlots,
 	selectLastTimeUse,
+	selectSelectedTimeslot,
 	selectTimeslots,
 	selectTimeslotsMap,
+	useTimeslotZone,
 } from 'entities/toolbar/timeslots';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
@@ -17,6 +19,10 @@ import {
 import { TSwitchTimeFunction } from '../types';
 import { clearLoadedTable } from 'entities/orders';
 import { useManageSlotAndOrders } from './useManageSlotAndOrders';
+import { getResourcesState } from 'entities/hallmap';
+import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
+import { setSelectedDate } from 'entities/toolbar/timeslots/model/timeslotsSlice';
+import { isToday } from 'date-fns';
 
 export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	const dispatch = useAppDispatch();
@@ -25,6 +31,9 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 	const lastTimeUsed = useAppSelector(selectLastTimeUse);
 	const [currentTimeText, setCurrentTimeText] = useState<string>('');
 	const prevTimeText = useRef<string>(currentTimeText);
+	const { getSlotsByDate } = useGetSlotsByDate();
+	const { formatISODateBySlotZone } = useTimeslotZone();
+	const selectedTimeSlot = useAppSelector(selectSelectedTimeslot);
 	const { formattedTime, time } = useTime();
 
 	const memoizedSwitchTime = useCallback(
@@ -54,8 +63,22 @@ export const useCurrentTime = (switchTime: TSwitchTimeFunction) => {
 					scrollByHours(hours);
 				}
 
-				setCurrentSlotAndGetOrders({ hours });
+				dispatch(setSelectedDate(new Date()));
+
+				setCurrentSlotAndGetOrders({ day: new Date(), hours });
 			}
+		}
+
+		const currentDate = formatISODateBySlotZone(new Date());
+
+		dispatch(
+			getResourcesState({ dt_requested: currentDate }),
+		);
+
+		if (selectedTimeSlot && currentTimeText !== selectedTimeSlot?.time && isToday(selectedTimeSlot?.dt_start)) {
+			getSlotsByDate(new Date());
+			
+			return;
 		}
 	};
 

@@ -10,9 +10,9 @@ import {
 import { useCallback, useEffect, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { GuestsList, GuestsTitle, RightIcon } from './styles';
-import { selectOrdersByTable, selectOrdersDelayedNext, selectOrdersLoader, selectOrdersSearchNext, selectOrdersWaitingNext } from 'entities/orders/model/selectors';
+import { selectOrdersByDate, selectOrdersByTable, selectOrdersDelayedNext, selectOrdersLoader, selectOrdersSearchNext, selectOrdersWaitingNext } from 'entities/orders/model/selectors';
 import { Preloader } from 'shared/ui/spinner';
-import { getOrdersNext } from 'entities/orders/model/ordersThunk';
+import { getOrdersByDate, getOrdersNext } from 'entities/orders/model/ordersThunk';
 import { GuestsWaitingNext } from './tabs/GuestsWaitingNext';
 import { GuestsDelayedNext } from './tabs/GuestsDelayedNext';
 import { Flex } from 'shared/ui/flex';
@@ -20,9 +20,11 @@ import { Typography } from 'shared/ui/typography';
 import { IconButton } from 'shared/ui/buttons/iconButtons/iconButton';
 import { clearLoadedTable, updateOrdersSearchNext } from 'entities/orders/model/ordersSlice';
 import { GuestsCard } from 'entities/toolbar/guests/ui/components/GuestCard';
-import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
+import { selectSelectedDate, selectSelectedTimeslot, useTimeslotZone } from 'entities/toolbar/timeslots';
 import { getResourcesState } from 'entities/hallmap';
 import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
+import { isToday } from 'date-fns';
+import { GuestsDate } from './tabs/GuestsDate';
 
 export const Guests = () => {
 	const loadedTable = useAppSelector(selectLoadedTable);
@@ -31,13 +33,17 @@ export const Guests = () => {
 	const dispatch = useAppDispatch();
 	const { toggleOpen, setSelectedId, isOpen, close } = useOrderInfo();
 	const { getSlotsByDate } = useGetSlotsByDate();
+	const { formatISODateBySlotZone } = useTimeslotZone();
 	const delayedNext = useAppSelector(selectOrdersDelayedNext);
 	const waitingNext = useAppSelector(selectOrdersWaitingNext);
 	const ordersSearch = useAppSelector(selectOrdersSearchNext);
+	const ordersByDate = useAppSelector(selectOrdersByDate);
 	const selectedTimeslot = useAppSelector(selectSelectedTimeslot);
 	const ordersInterval = useRef<any>();
 	const slotsInterval = useRef<any>();
 	const stateInterval = useRef<any>();
+	const panelRef = useRef<HTMLDivElement>();
+	const selectedDate = useAppSelector(selectSelectedDate);
 
 	const delayedNextFilteredOrders = delayedNext.filter(order => {
 		if (ordersSearch?.trim()) {
@@ -74,6 +80,7 @@ export const Guests = () => {
 	const isEmptyWaitingNextOrders = !waitingNextFilteredOrders?.map(timeGroup => timeGroup.ordersList)?.flat()?.length;
 
 	const isEmptyOrders = !waitingNext?.length && !delayedNext?.length;
+	const isEmptyOrdersByDate = !ordersByDate?.map(timeGroup => timeGroup.ordersList)?.flat()?.length;
 	const isEmptySearchOrders = ordersSearch.trim() && isEmptyDelayedNextOrders && isEmptyWaitingNextOrders;
 	const isSearchOrdersExists = ordersSearch.trim() && (!isEmptyDelayedNextOrders || !isEmptyWaitingNextOrders);
 
@@ -100,6 +107,18 @@ export const Guests = () => {
 			getResourcesState({ dt_requested: selectedTimeslot?.dt_start as string }),
 		);
 	}, [selectedTimeslot, dispatch])
+
+	const loadOrdersByDate = useCallback((date: Date) => {
+		const dateStart = new Date(date);
+		dateStart.setHours(0, 0, 0, 0);
+		const dateEnd = new Date(date);
+		dateEnd.setHours(23, 59, 59, 59);
+
+		dispatch(getOrdersByDate({
+			dt_start__gte: formatISODateBySlotZone(dateStart),
+			dt_start__lte: formatISODateBySlotZone(dateEnd),
+		}))
+	}, [dispatch, formatISODateBySlotZone])
 
 	const loadSlots = useCallback(() => {
 		getSlotsByDate(new Date());
@@ -135,19 +154,27 @@ export const Guests = () => {
 	}, [ordersSearch, close, dispatch])
 
 	useEffect(() => {
+		if (!isToday(selectedDate)) {
+			return;
+		}
+
 		clearInterval(stateInterval.current);
 		stateInterval.current = setInterval(loadState, 5_000);
+		clearInterval(slotsInterval.current);
+		slotsInterval.current = setInterval(loadSlots, 5_000);
 		// eslint-disable-next-line
 	}, [selectedTimeslot])
 
 	useEffect(() => {
 		if (!isOpen) {
-			clearInterval(stateInterval.current);
-			clearInterval(slotsInterval.current);
-			loadState();
-			loadSlots();
-			stateInterval.current = setInterval(loadState, 5_000);
-			slotsInterval.current = setInterval(loadSlots, 5_000);
+			if (isToday(selectedDate)) {
+				clearInterval(stateInterval.current);
+				clearInterval(slotsInterval.current);
+				loadState();
+				loadSlots();
+				stateInterval.current = setInterval(loadState, 5_000);
+				slotsInterval.current = setInterval(loadSlots, 5_000);
+			}
 		}
 		// eslint-disable-next-line
 	}, [isOpen])
@@ -167,6 +194,60 @@ export const Guests = () => {
 		};
 		// eslint-disable-next-line
 	}, [])
+
+	function scrollToTimeGroup(elementId: string) {
+		const element = document.getElementById(elementId);
+		if (!element) {
+			return;
+		}
+
+		const offset = 220;
+		const elementPosition = element.offsetTop;
+
+		panelRef.current?.scrollTo({
+			top: elementPosition - offset,
+			behavior: "smooth"
+		});
+	}
+
+	useEffect(() => {
+		scrollToTimeGroup(`group-${selectedTimeslot?.time}`);
+		if (!isToday(selectedDate)) {
+			dispatch(
+				getResourcesState({ dt_requested: selectedTimeslot?.dt_start as string }),
+			);
+		}
+		// eslint-disable-next-line
+	}, [selectedTimeslot])
+
+
+	useEffect(() => {
+		if (selectedDate && !isToday(selectedDate)) {
+			loadOrdersByDate(selectedDate);
+			clearInterval(slotsInterval.current);
+			slotsInterval.current = null;
+			clearInterval(stateInterval.current);
+			stateInterval.current = null;
+		}
+		// eslint-disable-next-line
+	}, [selectedDate])
+
+	if (!isToday(selectedDate) && !isOpen && !loadedTable) {
+		return (
+			<GuestsPanel>
+				{isEmptyOrdersByDate && (
+					<Flex $justify="center" $height="100%" $alignItems="center">
+						<Typography mode={'large'}>Нет данных</Typography>
+					</Flex>
+				)}
+				{!isEmptyOrdersByDate && (
+					<GuestsList ref={panelRef}>
+						<GuestsDate select={select} orders={ordersByDate} isEmpty={isEmptyOrdersByDate} />
+					</GuestsList>
+				)}
+			</GuestsPanel>
+		)
+	}
 
 	return (
 		<>
@@ -199,7 +280,7 @@ export const Guests = () => {
 								</Flex>
 							)}
 							{!isEmptyOrders && (
-								<GuestsList>
+								<GuestsList ref={panelRef}>
 									{isSearchOrdersExists && (
 										<GuestsTitle variant="main" fontSize={12}>НАЙДЕНО ПО ЗАПРОСУ: {ordersSearch} <RightIcon><IconButton onClick={onClearSearch} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
 									)}

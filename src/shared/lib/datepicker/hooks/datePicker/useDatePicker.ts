@@ -6,9 +6,17 @@ import { useOutsideClickClose } from '../outsideClick/useOutsideClickClose';
 import { setTimeToDateObject } from '../../../time';
 import { TimeRange, useDatePickerParams } from './types';
 import { useDebounceCallback } from 'shared/lib/debounce';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
+import { selectSelectedDate } from 'entities/toolbar/timeslots';
+import { setSelectedDate as setSelectedDateValue } from 'entities/toolbar/timeslots/model/timeslotsSlice';
 
 export const useDatePicker = (params?: useDatePickerParams) => {
-	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
+	const dispatch = useAppDispatch();
+	const selectedDate = useAppSelector(selectSelectedDate);
+	const setSelectedDate = (date: Date) => {
+		dispatch(setSelectedDateValue(date))
+	}
+
 	const [daysRange, setDaysRange] = useState<DateRange>({
 		from: undefined,
 		to: undefined,

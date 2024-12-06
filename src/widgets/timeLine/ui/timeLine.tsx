@@ -7,7 +7,7 @@ import { SelectDayFunction } from 'features/hallmapToolbar/datePicker';
 import { CurrentTimeSwitch } from 'features/hallmapToolbar/currentTimeSwitch';
 
 export const TimeLine = () => {
-	const selectDayRef = useRef<SelectDayFunction>(() => {});
+	const selectDayRef = useRef<SelectDayFunction>(() => { });
 	const changeDay = (date: Date) => {
 		selectDayRef.current(date);
 	};

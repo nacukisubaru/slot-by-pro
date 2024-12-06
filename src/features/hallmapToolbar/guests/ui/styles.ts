@@ -62,7 +62,7 @@ export const GuestsTime = styled.div<{ variant: 'main' | 'danger' }>`
 	background: ${props => props.variant === 'main' ? MAIN_COLOR : DANGER_COLOR};
 `;
 
-export const GuestsList = styled.div`
+export const GuestsList = styled.div<{ref?: any}>`
 	overflow-y: auto;
 	overflow-x: hidden;
 	padding-bottom: 32px;

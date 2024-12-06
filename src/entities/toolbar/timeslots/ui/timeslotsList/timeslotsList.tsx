@@ -26,6 +26,7 @@ export const TimeslotsList: FC<TimeslotsListProps> = ({
 	selectSlot,
 }) => {
 	const selectedSlot = useAppSelector(selectSelectedTimeslot);
+
 	useEffect(() => {
 		if (time && slots.length) {
 			const formattedTime = formatTime({ byUtc: false });

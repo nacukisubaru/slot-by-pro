@@ -53,6 +53,7 @@ export const mappingTimeslots = (timeslots: Timeslot[]) => {
 					}
 
 					let is_open = false;
+
 					if (
 						currentHours.toString() == hours &&
 						isCurrentDateSlotDate(slot)
