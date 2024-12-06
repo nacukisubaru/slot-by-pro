@@ -12,6 +12,11 @@ export const selectTimeslotsMap = createSelector(
 	(state: TimeslotState) => state.timeslotsMap,
 );
 
+export const selectSelectedDate = createSelector(
+	selectBase,
+	(state: TimeslotState) => state.selectedDate,
+);
+
 export const selectTimeslots = createSelector(
 	selectBase,
 	(state: TimeslotState) => state.timeslots,

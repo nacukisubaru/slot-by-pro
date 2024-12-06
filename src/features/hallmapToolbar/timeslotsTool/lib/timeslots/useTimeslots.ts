@@ -14,15 +14,14 @@ import { LegacyRef, useCallback, useEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { addDays, subDays } from 'date-fns';
 
-import { getOrdersByDateTime } from 'entities/orders/model/ordersThunk';
 import { TChangeDayFunc } from './types';
 import {
 	clearLoadedTable,
 	resetOrderDetail,
 } from 'entities/orders';
-import { useDebounceCallback } from 'shared/lib/debounce';
 import { formatTime } from 'shared/lib/time';
 import { getResourcesState } from 'entities/hallmap';
+import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
@@ -33,9 +32,10 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
 	const [scrollCoord, setScrollCoord] = useState(0);
 	const [isComponentInit, setComponentInit] = useState(false);
+	const { getSlotsByDate } = useGetSlotsByDate();
 	const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] =
-		useState<UpdateTimeslotParams>({
-			first: true,
+	useState<UpdateTimeslotParams>({
+		first: true,
 			last: false,
 		});
 
@@ -53,18 +53,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		setComponentInit(true);
 	}, [isComponentInit, changeDayCallback]);
 
-	const debounceGetOrdersByDateTime = useDebounceCallback(
-		(dt_start: string) => {
-			dispatch(
-				getOrdersByDateTime({
-					dt_start,
-					status: 'appointed',
-				}),
-			);
-		},
-		300,
-	);
-
 	const openSlotsList = (timeslot: TimeslotsMap) => {
 		dispatch(clearLoadedTable());
 		const hours = timeslot[0];
@@ -76,7 +64,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 					slot: timeslotItem[0],
 				}),
 			);
-			debounceGetOrdersByDateTime(timeslotItem[0].dt_start);
 		}
 	};
 
@@ -133,14 +120,21 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		dispatch(
 			getResourcesState({ dt_requested: slot?.dt_start as string }),
 		);
+		getSlotsByDate(new Date(slot?.dt_start));
 		const formattedTime = formatTime({ time: slot.dt_start });
 
 		if (formattedTime) {
 			dispatch(openSlots({ hours: formattedTime.hours }));
 		}
+
 		dispatch(toSelectTimeslot({ slot, resetIfSlotMatches: true }));
-			debounceGetOrdersByDateTime(slot.dt_start);
 	};
+
+	useEffect(() => {
+		setScrollCoord(scrollCoord);
+		scroll({ left: scrollCoord });
+		// eslint-disable-next-line
+	}, [timeslots])
 
 	useEffect(() => {
 		if (!isLoadingTimeslots && ref.current) {

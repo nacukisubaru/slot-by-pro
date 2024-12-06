@@ -56,6 +56,11 @@ export const selectOrdersGroups = createSelector(
 	(state: OrdersState) => state.ordersGroups,
 );
 
+export const selectOrdersByDate = createSelector(
+	selectBase,
+	(state: OrdersState) => state.ordersByDate?.[0]?.orders,
+);
+
 export const selectOrdersGroupsLoader = createSelector(
 	selectBase,
 	(state: OrdersState) => state.loadingOrderGroups,

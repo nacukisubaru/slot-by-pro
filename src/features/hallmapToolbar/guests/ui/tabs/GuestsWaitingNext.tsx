@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, Fragment } from 'react';
 import { GuestsCard } from 'entities/toolbar/guests/ui/components/GuestCard';
 import { GuestsTime, GuestsTitle } from '../styles';
 import { Order } from 'entities/orders';
@@ -29,12 +29,12 @@ export const GuestsWaitingNext: FC<Props> = ({ select, orders, isEmpty }) => {
             {!hasSearchRequest && <GuestsTitle variant="main">Ожидаются</GuestsTitle>}
             {orders?.filter(timeGroup => timeGroup.ordersList?.length).map(timeGroup => {
                 return (
-                    <>
+                    <Fragment key={timeGroup.time}>
                         {!hasSearchRequest && <GuestsTime variant="main">{timeGroup.time}</GuestsTime>}
-                        {timeGroup.ordersList.map(order => (
-                            <GuestsCard key={order.id} select={select} order={order} />
+                        {timeGroup.ordersList.map((order, index) => (
+                            <GuestsCard id={index === 0 ? `group-${timeGroup.time}` : undefined} key={order.id} select={select} order={order} />
                         ))}
-                    </>
+                    </Fragment>
                 )
             })}
         </>

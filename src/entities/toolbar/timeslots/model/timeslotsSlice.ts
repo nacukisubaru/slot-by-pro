@@ -16,7 +16,8 @@ import {
 	isCurrentDateSlotDate,
 } from '../lib/helpers/timeslotDateTIme/timeslotDate';
 import { CustomError } from 'shared/api';
-import { getTimeslotByHours } from '../lib/helpers/find/findTimeslots';
+import { getTimeslotByHours, getTimeslotByMinutesRange } from '../lib/helpers/find/findTimeslots';
+import { isSameDay } from 'date-fns';
 
 const initialState: TimeslotState = {
 	timeslots: [],
@@ -30,6 +31,7 @@ const initialState: TimeslotState = {
 	error: null,
 	loadingBookingSlots: true,
 	errorBookingSlots: null,
+	selectedDate: new Date(),
 };
 
 const timeslotsSlice = createSlice({
@@ -100,6 +102,9 @@ const timeslotsSlice = createSlice({
 		setTimeslotsMapState(state, action) {
 			state.timeslotsMap = action.payload;
 		},
+		setSelectedDate(state, action) {
+			state.selectedDate = action.payload;
+		},
 		setSeletedTimeslot(
 			state,
 			action: PayloadAction<{ slot: TimeslotMapItem }>,
@@ -126,6 +131,7 @@ const timeslotsSlice = createSlice({
 					state.timeslotsMap = timeslotsMap;
 					state.timeslots = action.payload;
 
+					
 					if (isCurrentDateSlotDate(timeslots[0])) {
 						executeActionByCurrentTimeSlot(
 							timeslotsMap as TimeslotsMap,
@@ -135,11 +141,51 @@ const timeslotsSlice = createSlice({
 									state.selectedTimeslot ? new Date(state.selectedTimeslot?.dt_start).getHours().toString() : new Date().getHours().toString(),
 									true,
 								);
+
 								state.selectedTimeslot = state.selectedTimeslot || slot;
 
 								state.openedTimeslots = changedSlots;
+
+								if (state.selectedTimeslot) {
+									const date = new Date(state.selectedDate);
+									const slotDate = new Date(state.selectedTimeslot?.dt_start)
+
+									date.setHours(slotDate.getUTCHours());
+									date.setMinutes(slotDate.getUTCMinutes());
+
+									if (!isSameDay(state.selectedDate, new Date(state.selectedTimeslot.dt_start))) {
+										const findedSlot = getTimeslotByMinutesRange(changedSlots, date)
+										if (findedSlot) {
+											state.selectedTimeslot = findedSlot;
+										}
+									}
+								}
 							},
 						);
+
+					} else {
+						const changedSlots = changeOpenFieldByHour(
+							state.timeslotsMap,
+							state.selectedTimeslot ? new Date(state.selectedTimeslot?.dt_start).getHours().toString() : new Date().getHours().toString(),
+							true,
+						);
+
+						if (state.selectedTimeslot) {
+							const date = new Date(state.selectedDate);
+							const slotDate = new Date(state.selectedTimeslot?.dt_start)
+
+							date.setHours(slotDate.getUTCHours());
+							date.setMinutes(slotDate.getUTCMinutes());
+
+							if (!isSameDay(state.selectedDate, new Date(state.selectedTimeslot.dt_start))) {
+								const findedSlot = getTimeslotByMinutesRange(changedSlots, date)
+								if (findedSlot) {
+									state.selectedTimeslot = findedSlot;
+								}
+							}
+						}
+
+						state.openedTimeslots = changedSlots;
 					}
 
 					state.loading = false;
@@ -180,4 +226,5 @@ export const {
 	setTimeslotsState,
 	setTimeslotsMapState,
 	setOpenedSlotsByHours,
+	setSelectedDate,
 } = timeslotsSlice.actions;

@@ -84,6 +84,7 @@ export interface OrdersState {
 	ordersDelayed: Order[];
 	ordersByVisit: Order[];
 	ordersByPerson: Order[];
+	ordersByDate: OrderGroup[];
 	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
 	bookingThreadMod?: boolean;

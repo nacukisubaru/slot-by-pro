@@ -46,6 +46,21 @@ export const getOrdersByFilter = createAsyncThunk<OrdersResponce, Filter>(
 	},
 );
 
+export const getOrdersByDate = createAsyncThunk<OrdersResponce, { dt_start__gte: string; dt_start__lte: string }>(
+	'getOrdersByDate',
+	async (params, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders`,
+			abortWithParams: true,
+			params,
+			rejectWithValue,
+		});
+	},
+	{
+		getPendingMeta: params => params,
+	},
+);
+
 export const getOrdersByVisit = createAsyncThunk<
 	OrdersResponce,
 	unknown,

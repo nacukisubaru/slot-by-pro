@@ -5,6 +5,7 @@ import { WithPreloaderHOC } from 'shared/ui/spinner';
 export interface GuestsCardProps {
 	select?: (selectedId: number) => void;
 	order: Order;
+	id?: string;
 }
 
 export interface GuestsPanelProps {
