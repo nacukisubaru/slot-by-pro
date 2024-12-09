@@ -15,7 +15,7 @@ export const useBookingReadyCheck = () => {
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const orderDetail = useAppSelector(selectOrderDetail);
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
-	const { isVisitProgress, isWaitingList } = useOrderState(orderDetail);
+	const { isWaitingList } = useOrderState(orderDetail);
 	const order = useAppSelector(selectOrderDetail);
 	const appMod = useAppSelector(selectBookingApplicationMod);
 
@@ -56,7 +56,7 @@ export const useBookingReadyCheck = () => {
 
 	const readyBookingCheck = (waiting?: boolean) => {
 		const isReady =
-			(requireBook || !selectedResources.length) && !isVisitProgress;
+			(requireBook || !selectedResources.length);
 		if (waiting !== undefined) {
 			return isReady && waiting;
 		}
@@ -74,8 +74,7 @@ export const useBookingReadyCheck = () => {
 	const readySaveOrBookingCheck = () => {
 		return (
 			compareOrderChanges(prevBookingData, bookingData) &&
-			((isWaitingList ? !resourcesCompare : resourcesCompare) ||
-				isVisitProgress)
+			((isWaitingList ? !resourcesCompare : resourcesCompare))
 		);
 	};
 

@@ -10,19 +10,19 @@ import {
 } from 'entities/toolbar/timeslots';
 import { useCallback } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
-import { selectGuestsTab } from 'entities/toolbar/guests';
 import { getOrdersByDateTime } from 'entities/orders';
+import { getResourcesState } from 'entities/hallmap';
 
 type SetCurrentSlotAndGetOrdersProps = {
 	hours: string;
 	fetchOrders?: boolean;
+	fetchResources?: boolean;
 	day?: Date;
 };
 
 export const useManageSlotAndOrders = () => {
 	const dispatch = useAppDispatch();
 	const timeslotsMap = useAppSelector(selectTimeslotsMap);
-	const currentTab = useAppSelector(selectGuestsTab);
 	const timeslots = useAppSelector(selectTimeslots);
 
 	const scrollByHours = (hours: string) => {
@@ -39,6 +39,7 @@ export const useManageSlotAndOrders = () => {
 		async ({
 			hours,
 			fetchOrders,
+			fetchResources,
 			day,
 		}: SetCurrentSlotAndGetOrdersProps) => {
 			const openedTimeslots = getTimeslotByHours(timeslotsMap, hours);
@@ -47,6 +48,7 @@ export const useManageSlotAndOrders = () => {
 					openedTimeslots,
 					day || new Date(),
 				);
+
 				if (findedSlot) {
 					const dt_start = findedSlot.dt_start;
 					dispatch(
@@ -54,7 +56,7 @@ export const useManageSlotAndOrders = () => {
 							slot: findedSlot,
 						}),
 					);
-					if (currentTab !== 'Ожидание' && fetchOrders) {
+					if (fetchOrders) {
 						dispatch(
 							getOrdersByDateTime({
 								dt_start,
@@ -62,21 +64,28 @@ export const useManageSlotAndOrders = () => {
 							}),
 						);
 					}
+
+					if (fetchResources) {
+						dispatch(
+							getResourcesState({ dt_requested: dt_start })
+						);
+					}
 				}
 			}
 		},
-		[dispatch, timeslotsMap, currentTab],
+		[dispatch, timeslotsMap],
 	);
 
 	const openSlotsAndScrollTimeline = useCallback(
 		async ({
 			hours,
 			fetchOrders,
+			fetchResources,
 			day,
 		}: SetCurrentSlotAndGetOrdersProps) => {
 			if (checkCurrentDateSlotDate()) {
 				await dispatch(openSlots({ hours, isAuto: true }));
-				await setCurrentSlotAndGetOrders({ hours, fetchOrders, day });
+				await setCurrentSlotAndGetOrders({ hours, fetchOrders, fetchResources, day });
 				scrollByHours(hours);
 			}
 		},

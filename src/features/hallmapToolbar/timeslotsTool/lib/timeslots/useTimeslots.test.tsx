@@ -10,7 +10,6 @@ import {
 	timeslotsReducer,
 } from 'entities/toolbar/timeslots';
 import { useTimeslots } from './useTimeslots';
-import { guestsReducer } from 'entities/toolbar/guests/model/guestsSlice';
 
 const timeslotsMock = [
 	{
@@ -75,7 +74,7 @@ const mockMap: TimeslotsMap[] = [
 	],
 ];
 
-const store = configureStore({ reducer: { timeslotsReducer, guestsReducer } });
+const store = configureStore({ reducer: { timeslotsReducer } });
 
 function getWrapper(store: Store<any, UnknownAction>): React.FC {
 	return ({ children }: { children?: React.ReactNode }) => (

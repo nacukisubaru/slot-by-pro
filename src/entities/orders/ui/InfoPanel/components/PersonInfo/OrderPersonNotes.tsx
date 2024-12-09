@@ -23,13 +23,15 @@ export const OrderPersonNotes: FC<OrderPersonNotesProps> = ({
 			{!outputDashInsteadNotes && !person?.notes ? (
 				<></>
 			) : (
-				<InfoFieldCard
-					variant={variant}
-					title={title}
-					styles={{ padding }}
-				>
-					{person?.notes}
-				</InfoFieldCard>
+				<>
+					<InfoFieldCard
+						variant={variant}
+						title={title}
+						styles={{ padding }}
+					>
+						{person?.notes}
+					</InfoFieldCard>
+				</>
 			)}
 		</>
 	);

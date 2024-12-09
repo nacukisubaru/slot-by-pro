@@ -8,6 +8,7 @@ export interface GameConstructorParams {
 	onReady?: () => void;
 	onMoveTable?: (table: Table) => void;
 	onClickTable?: (table: Table) => void;
+	onDblClickTable?: (table: Table) => void;
 	onSelectTable?: (table: Table) => void;
 	onDeselectTable?: (table: Table) => void;
 	onConflictTable?: (table: Table) => void;

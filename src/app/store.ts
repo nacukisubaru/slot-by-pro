@@ -4,7 +4,6 @@ import { ordersReducer } from 'entities/orders';
 import { personReducer } from 'entities/person';
 import { settingsReducer } from 'entities/settings';
 import { tagsReducer } from 'entities/tags';
-import { guestsReducer } from 'entities/toolbar/guests/model/guestsSlice';
 import { placesReducer } from 'entities/toolbar/places/model/placesSlice';
 import { timeslotsReducer } from 'entities/toolbar/timeslots';
 import { authReducer } from 'entities/user/auth/model/authSlice';
@@ -34,7 +33,6 @@ export const makeStore = () =>
 			hallmapReducer,
 			placesReducer,
 			ordersReducer,
-			guestsReducer,
 			tagsReducer,
 			personReducer,
 			settingsReducer,

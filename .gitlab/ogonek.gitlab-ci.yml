@@ -1,0 +1,9 @@
+setup-docker-ogonek:
+  extends: [tpl-job-setup_docker]
+  rules: !reference [tpl-on-default, rules]
+  tags: [swarm-prod-ogonek]
+
+deploy-prod-ogonek:
+  extends: [tpl-job-deploy, deploy-staging]
+  environment: production/ogonek
+  tags: [swarm-prod-ogonek]

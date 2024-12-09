@@ -7,15 +7,16 @@ import { TimeIcon } from 'shared/ui/icons/time';
 interface TimeButtonProps {
 	onClick: () => void;
 	text: string;
+	selected: boolean;
 }
 
 const ImageContainer = styled.div`
 	height: 27px;
 `;
 
-export const TimeButton: FC<TimeButtonProps> = ({ onClick, text }) => {
+export const TimeButton: FC<TimeButtonProps> = ({ onClick, text, selected }) => {
 	return (
-		<Container onClick={onClick}>
+		<Container onClick={onClick} selected={selected}>
 			<Flex
 				$direction="column"
 				$alignItems="center"
@@ -23,7 +24,7 @@ export const TimeButton: FC<TimeButtonProps> = ({ onClick, text }) => {
 				$padding="3px"
 			>
 				<ImageContainer>
-					<TimeIcon />
+					<TimeIcon reverse={selected} />
 				</ImageContainer>
 				<div>{text}</div>
 			</Flex>

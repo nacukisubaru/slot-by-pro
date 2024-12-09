@@ -22,7 +22,7 @@ import { Tooltip } from 'shared/ui/tooltip';
 import { Flex } from 'shared/ui/flex';
 import { OrderConfirm } from 'entities/orders/ui/ordersTableColumns/orderConfirm/orderConfirm';
 
-export const GuestsCard: FC<GuestsCardProps> = ({ select, order }) => {
+export const GuestsCard: FC<GuestsCardProps> = ({ select, order, id }) => {
 	const [visitStart, setVisitStart] = useState('');
 	const [visitEnd, setVisitEnd] = useState('');
 
@@ -40,7 +40,7 @@ export const GuestsCard: FC<GuestsCardProps> = ({ select, order }) => {
 	}, [order]);
 
 	return (
-		<CardContainer>
+		<CardContainer id={id}>
 			<BasicCard>
 				<CardContent onClick={selectCardId}>
 					<CardInfo>

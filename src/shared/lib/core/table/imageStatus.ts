@@ -1,6 +1,7 @@
 import Konva from 'konva';
 import { assets } from '../game';
-import { COLORS, DIAGRAM_STATE, FONT } from '../constants';
+import { COLORS, DIAGRAM_STATE, FONT, TABLE } from '../constants';
+import Table from './table';
 
 class ImageStatus {
 	options: any = {
@@ -19,6 +20,7 @@ class ImageStatus {
 	guestNameNode: any;
 	diagramNode: any;
 
+	private table: Table;
 	private tableShapeNode: any;
 
 	private isIconVisible = false;
@@ -28,10 +30,11 @@ class ImageStatus {
 		height: 0,
 	}
 
-	constructor(options = {}, tableShapeNode: any) {
+	constructor(options = {}, table: Table) {
 		this.nameWidth;
 		this.options = options;
-		this.tableShapeNode = tableShapeNode;
+		this.table = table;
+		this.tableShapeNode = table.shape;
 		this.origin = this.getTableCenter();
 		this.initialTableShapeSize = this.initTableShapeSize();
 
@@ -54,8 +57,6 @@ class ImageStatus {
 			stroke: 'green',
 		});
 		this.element.add(rect);
-
-		console.log(this.element);
 	}
 
 	private initName(name: string) {
@@ -143,14 +144,14 @@ class ImageStatus {
 		const tableShape = this.tableShapeNode;
 		const tableWidth =
 			tableShape.constructor.name == 'Circle'
-				? tableShape.radius() * 2
-				: tableShape.width();
+				? (tableShape.radius() * 2) + 20
+				: tableShape.width() + 10;
 
 		const guestName = new Konva.Text({
 			x: 0,
 			y: 0,
 			text: name,
-			fontSize: 10,
+			fontSize: 15,
 			fontFamily: FONT.SUBFACE,
 			fill: 'black',
 			ellipsis: true,
@@ -253,24 +254,54 @@ class ImageStatus {
 		const guestNameNode = this.guestNameNode;
 		const textWidth = guestNameNode.getTextWidth();
 		const isCircle = this.tableShapeNode.constructor.name == 'Circle';
+		const isQuad = this.table.options.form == TABLE.FORMS.QUAD;
+		const isMsize = this.table.options.size == TABLE.SIZES.M;
+		const isLsize = this.table.options.size == TABLE.SIZES.L;
 
 		const rotation = this.tableShapeNode.rotation() % 360;
+		const quadRotation = this.tableShapeNode.rotation() % 90;
 
 		guestNameNode.absolutePosition(tableAbsolutePosition);
+		guestNameNode.x(this.getTableCenter().x - textWidth / 2);
 
 		if (isCircle) {
-			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
-			guestNameNode.y(- 21);
-		} else {
-			guestNameNode.x(this.getTableCenter().x - textWidth / 2);
+			guestNameNode.y(- 15);
+		} else if (isQuad){
 			guestNameNode.y(this.getTableCenter().y + 
-				Math.min(-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10,
-				-this.initialTableShapeSize.height / 2 - 30)
+				Math.min(
+					-Math.abs((Math.sin(Math.PI / 180 * (quadRotation + 35)) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 5
+					,
+					-this.initialTableShapeSize.height / 2 - 15
+				)
 			);
-		}
+		} else {
+			guestNameNode.y(this.getTableCenter().y + 
+				Math.min(
+					-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 10
+					,
+					-this.initialTableShapeSize.height / 2 - 15
+				)
+			);
 
-		// console.log(this.initialTableShapeSize);
-		// console.log((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2));
+			if(isMsize){
+				guestNameNode.y(this.getTableCenter().y + 
+					Math.min(
+						-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 20
+						,
+						-this.initialTableShapeSize.height / 2 - 15
+					)
+				);
+			}
+			else if(isLsize){
+				guestNameNode.y(this.getTableCenter().y + 
+					Math.min(
+						-Math.abs((Math.sin(Math.PI / 180 * rotation) * this.initialTableShapeSize.width / 2)) - this.initialTableShapeSize.height / 2 + 30
+						,
+						-this.initialTableShapeSize.height / 2 - 15
+					)
+				);
+			}
+		}
 	}
 
 	setName(name: string) {

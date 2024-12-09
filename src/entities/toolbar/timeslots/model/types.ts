@@ -68,6 +68,7 @@ export interface TimeslotState {
 	error: CustomError | null;
 	loadingBookingSlots: boolean;
 	errorBookingSlots: any;
+	selectedDate: Date;
 }
 
 export interface UpdateTimeslotParams {

@@ -79,18 +79,16 @@ export interface OrdersState {
 	orders: Order[];
 	waitingOrders: Order[];
 	ordersGroups: OrderGroup[];
-	ordersByTable: OrderGroupByDay[];
+	ordersByTable: Order[];
 	orderDetail: Order | null;
 	ordersDelayed: Order[];
 	ordersByVisit: Order[];
 	ordersByPerson: Order[];
+	ordersByDate: OrderGroup[];
 	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
 	bookingThreadMod?: boolean;
 	bookingApplicationMod?: boolean;
-	quantityTableOrders: number;
-	quantityOrdersByStatus: number;
-	quantityDelayedOrders: number;
 	selectedOrderId: number;
 	loadedTable: string | null;
 	loading: boolean;
@@ -98,9 +96,12 @@ export interface OrdersState {
 	loadingOrderGroups: boolean;
 	loadingWaitingOrders: boolean;
 	loadingOrderVisit: boolean;
-	loadingOrderDelayed: boolean;
 	loadingOrdersByPerson: boolean;
 	loadingError: string;
+	loadingNext: boolean;
+	ordersDelayedNext: Order[];
+	ordersWaitingNext: OrderGroup[];
+	ordersSearchNext: string;
 	errorOrdersByPerson: CustomError | null;
 	error: CustomError | null;
 	stats: {

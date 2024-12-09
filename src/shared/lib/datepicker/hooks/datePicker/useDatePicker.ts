@@ -9,6 +9,7 @@ import { useDebounceCallback } from 'shared/lib/debounce';
 
 export const useDatePicker = (params?: useDatePickerParams) => {
 	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
+
 	const [daysRange, setDaysRange] = useState<DateRange>({
 		from: undefined,
 		to: undefined,

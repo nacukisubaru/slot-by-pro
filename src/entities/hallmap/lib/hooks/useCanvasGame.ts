@@ -17,8 +17,9 @@ import { useUpdateHallmapTables } from './useUpdateHallmapTables';
 import { MODES } from 'shared/lib/core/constants';
 import { useTableOrders } from './useTableOrders';
 import { useLayoutItems } from './useLayoutItems';
-import { selectBookingApplicationMod } from 'entities/orders';
+import { selectBookingApplicationMod, useOrderInfo } from 'entities/orders';
 import { selectMapBackgroundImage } from 'entities/settings/model/selector';
+import { Layer } from 'konva/lib/Layer';
 
 export const useCanvasGame = ({
 	setHallmap,
@@ -30,6 +31,7 @@ export const useCanvasGame = ({
 	const tables = useAppSelector(selectHallmapTables);
 	const applictionMod = useAppSelector(selectBookingApplicationMod);
 	const background = useAppSelector(selectMapBackgroundImage);
+	const { open, close, setSelectedId, isOpen } = useOrderInfo()
 
 	const [isInitHallmap, setHallmapInit] = useState(false);
 	const [game, setGame] = useState<Game | undefined>();
@@ -47,10 +49,10 @@ export const useCanvasGame = ({
 	});
 
 	useEffect(() => {
-		if (!loadedTable && mode === MODES.STATIC) {
+		if (!isOpen && !loadedTable && mode === MODES.STATIC) {
 			game?.deselect();
 		}
-	}, [loadedTable, mode, game]);
+	}, [loadedTable, mode, game, isOpen]);
 
 	const createGame = useCallback(
 		(stage: Stage, tables: HallmapTable[]) => {
@@ -92,12 +94,45 @@ export const useCanvasGame = ({
 
 			if (mode === MODES.STATIC) {
 				stage.on('click', event => {
-					if (event.target instanceof Stage) {
+					if (event.target instanceof Stage || event.target.parent instanceof Layer) {
 						clearTableOrders();
+						close();
 					}
 				});
 
 				game.onClickTable = (table: Table) => {
+					if (table.order) {
+						if (table.isSelected) {
+							close();
+							clearTableOrders();
+							
+							return;
+						}
+						game?.deselect();
+						
+						open();
+						setSelectedId(table.order.id);
+
+						table.select();
+
+						return;
+					}
+
+					close();
+
+					if (table.isSelected) {
+						clearTableOrders();
+
+						return;
+					}
+
+					game?.deselect();
+					table.select();
+					fetchTableOrders(table);
+				};
+
+				game.onDblClickTable = (table: Table) => {
+					close()
 					if (table.isSelected) {
 						clearTableOrders();
 
@@ -127,7 +162,10 @@ export const useCanvasGame = ({
 			setResourcesByOrder,
 			fetchTableOrders,
 			clearTableOrders,
-			background
+			background,
+			setSelectedId,
+			close,
+			open
 		],
 	);
 

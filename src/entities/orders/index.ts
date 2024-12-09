@@ -9,7 +9,6 @@ export { useOrderInfoWithoutError } from './lib/hooks/order/useOrderInfo';
 export {
 	getOrdersByDateTime,
 	getOrdersByVisit,
-	getOrdersDelayed,
 	toStartVisitForOrder,
 	getOrder,
 	editBooking,
@@ -33,12 +32,8 @@ export {
 export {
 	selectOrders,
 	selectOrdersDelayed,
-	selectOrdersDelayedLoader,
-	selectQuanOrdersDelayed,
-	selectQuanOrdersByStatus,
 	selectOrdersError,
 	selectOrdersLoader,
-	selectOrdersByVisit,
 	selectOrderBookingData,
 	selectOrderDetail,
 	selectOrdersGroups,

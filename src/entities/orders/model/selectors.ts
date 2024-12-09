@@ -16,11 +16,6 @@ export const selectOrdersDelayed = createSelector(
 	(state: OrdersState) => state.ordersDelayed,
 );
 
-export const selectOrdersDelayedLoader = createSelector(
-	selectBase,
-	(state: OrdersState) => state.loadingOrderDelayed,
-);
-
 export const selectOrdersByTable = createSelector(
 	selectBase,
 	(state: OrdersState) => state.ordersByTable,
@@ -29,21 +24,6 @@ export const selectOrdersByTable = createSelector(
 export const selectLoadedTable = createSelector(
 	selectBase,
 	(state: OrdersState) => state.loadedTable,
-);
-
-export const selectQuanOrdersByStatus = createSelector(
-	selectBase,
-	(state: OrdersState) => state.quantityOrdersByStatus,
-);
-
-export const selectQuanOrdersTable = createSelector(
-	selectBase,
-	(state: OrdersState) => state.quantityTableOrders,
-);
-
-export const selectQuanOrdersDelayed = createSelector(
-	selectBase,
-	(state: OrdersState) => state.quantityDelayedOrders,
 );
 
 export const selectOrdersError = createSelector(
@@ -61,11 +41,6 @@ export const selectOrderLoader = createSelector(
 	(state: OrdersState) => state.loadingDetail,
 );
 
-export const selectOrdersByVisit = createSelector(
-	selectBase,
-	(state: OrdersState) => state.ordersByVisit,
-);
-
 export const selectOrderBookingData = createSelector(
 	selectBase,
 	(state: OrdersState) => state.orderBookingData,
@@ -79,6 +54,11 @@ export const selectOrderDetail = createSelector(
 export const selectOrdersGroups = createSelector(
 	selectBase,
 	(state: OrdersState) => state.ordersGroups,
+);
+
+export const selectOrdersByDate = createSelector(
+	selectBase,
+	(state: OrdersState) => state.ordersByDate?.[0]?.orders,
 );
 
 export const selectOrdersGroupsLoader = createSelector(
@@ -149,4 +129,24 @@ export const selectBookingApplicationMod = createSelector(
 export const selectLoadingError = createSelector(
 	selectBase,
 	(state: OrdersState) => state.loadingError,
+);
+
+export const selectOrdersWaitingNext = createSelector(
+	selectBase,
+	(state: OrdersState) => state.ordersWaitingNext?.[0]?.orders,
+);
+
+export const selectOrdersDelayedNext = createSelector(
+	selectBase,
+	(state: OrdersState) => state.ordersDelayedNext,
+);
+
+export const selectLoadingNext = createSelector(
+	selectBase,
+	(state: OrdersState) => state.loadingNext,
+);
+
+export const selectOrdersSearchNext = createSelector(
+	selectBase,
+	(state: OrdersState) => state.ordersSearchNext,
 );

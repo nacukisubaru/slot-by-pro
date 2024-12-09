@@ -17,6 +17,7 @@ export {
 	selectBookingSlotsLoader,
 	selectBookingSlotsError,
 	selectIsTimeslotUtc,
+	selectSelectedDate,
 } from './model/selectors';
 export {
 	timeslotsReducer,

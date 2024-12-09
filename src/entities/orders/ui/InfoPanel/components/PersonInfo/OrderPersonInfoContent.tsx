@@ -21,9 +21,13 @@ export const OrderPersonInfoContent: FC<OrderPersonInfoContentProps> = ({
 				<EnhancedTypography mode="small">
 					Номер телефона
 				</EnhancedTypography>
-				<EnhancedTypography isBold={true}>
-					{formatPhoneNumber(person.phone)}
-				</EnhancedTypography>
+				{person.phone ? (
+					<EnhancedTypography isBold={true}>
+						{formatPhoneNumber(person.phone)}
+					</EnhancedTypography>
+				) : (
+					<Typography style={{ marginLeft: '12px' }}>—</Typography>
+				)}
 			</MarginBottom>
 
 			<MarginBottom>

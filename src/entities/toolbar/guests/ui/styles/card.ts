@@ -7,7 +7,7 @@ export const GuestCardContainer = styled.div`
 `;
 
 export const CardContent = styled.div<CardContentProps>`
-	padding: 12px 16px;
+	padding: 8px 16px;
 	${props =>
 		props.$paddingBottom &&
 		css`
@@ -18,7 +18,14 @@ export const CardContent = styled.div<CardContentProps>`
 `;
 
 export const CardContainer = styled.div`
-	margin-bottom: 16px;
+	margin-bottom: 4px;
+
+	&:hover {
+		.confirm-order {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
 `;
 
 export const CardInfo = styled.div`
@@ -33,7 +40,8 @@ export const Title = styled.div`
 	font-size: 18px;
 	margin: 0;
 	line-height: 21.6px;
-	padding-bottom: 10px;
+	padding-bottom: 4px;
+	max-width: 341px;
 
 	@media only screen and (min-device-width: 768px) and (max-device-width: 768px) {
 		max-width: 180px;

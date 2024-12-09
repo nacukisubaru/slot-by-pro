@@ -23,6 +23,7 @@ import { PersonModalCard } from 'widgets/personModalCard';
 import { ModalProvider } from 'shared/ui/modal';
 import { OrderDetailHeader } from './orderDetailHeader';
 import { MAIN_BG_COLOR } from 'shared/consts';
+import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 
 export const OrderDetail: FC<OrderDetailProps> = ({
 	goToBookingBtn = false,
@@ -77,16 +78,17 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		close();
 		dispatch(resetOrderDetail());
 		dispatch(resetBookingData());
+		dispatch(getOrdersNext({}));
 	};
 
-	const editBooking = async() => {
+	const editBooking = async () => {
 		if (order) {
 			if (!order.appointment) {
-				await dispatch(setBookingApplicationMod({isWork: true}));
+				await dispatch(setBookingApplicationMod({ isWork: true }));
 			} else {
-				await dispatch(setBookingApplicationMod({isWork: false}));
+				await dispatch(setBookingApplicationMod({ isWork: false }));
 			}
-			
+
 			openModal();
 		}
 	};

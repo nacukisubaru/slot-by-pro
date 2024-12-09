@@ -9,6 +9,17 @@ import {
 	PostOrderResponce,
 } from './types';
 
+export const getOrdersNext = createAsyncThunk<
+	Order[],
+	unknown,
+	{ rejectValue: CustomError }
+>('getOrdersNext', async (_, { rejectWithValue }) => {
+	return await thunkAxiosRequest({
+		path: `/api/v1/orders/next`,
+		rejectWithValue,
+	});
+});
+
 export const getOrdersByDateTime = createAsyncThunk<
 	OrdersResponce,
 	OrdersByDateTimeParams
@@ -35,6 +46,21 @@ export const getOrdersByFilter = createAsyncThunk<OrdersResponce, Filter>(
 	},
 );
 
+export const getOrdersByDate = createAsyncThunk<OrdersResponce, { dt_start__gte: string; dt_start__lte: string }>(
+	'getOrdersByDate',
+	async (params, { rejectWithValue }) => {
+		return await thunkAxiosRequest({
+			path: `/api/v1/orders`,
+			abortWithParams: true,
+			params,
+			rejectWithValue,
+		});
+	},
+	{
+		getPendingMeta: params => params,
+	},
+);
+
 export const getOrdersByVisit = createAsyncThunk<
 	OrdersResponce,
 	unknown,
@@ -48,30 +74,19 @@ export const getOrdersByVisit = createAsyncThunk<
 	});
 });
 
-export const getOrdersByTable = createAsyncThunk<OrdersResponce, Filter>(
+export const getOrdersByTable = createAsyncThunk<Order[], Filter>(
 	'getOrdersByTable',
 	async (params, { rejectWithValue }) => {
 		return await thunkAxiosRequest({
-			path: `/api/v1/orders`,
-			params,
+			path: `/api/v1/resources/${params.resource}/orders`,
 			rejectWithValue,
+			abortWithParams: true,
 		});
 	},
 	{
 		getPendingMeta: params => params,
 	},
 );
-
-export const getOrdersDelayed = createAsyncThunk<
-	Order[],
-	unknown,
-	{ rejectValue: CustomError }
->('getOrdersDelayed', async (_, { rejectWithValue }) => {
-	return await thunkAxiosRequest({
-		path: `/api/v1/orders/delayed`,
-		rejectWithValue,
-	});
-});
 
 export const getOrder = createAsyncThunk<
 	Order,
