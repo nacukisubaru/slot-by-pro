@@ -13,7 +13,7 @@ import TableQuad from './tableQuad';
 import TableCircle from './tableCircle';
 import { Rect } from 'konva/lib/shapes/Rect';
 import Controls from '../controls';
-import { icon, position } from '../types';
+import { DiagramState, icon, position } from '../types';
 import { LayoutItem } from 'entities/hallmap/model/types';
 import { rotateAroundCenter } from '../lib/utils';
 import TableRect from './tableRect';
@@ -66,11 +66,13 @@ export class Table {
 		this.initOptionProperties();
 		this.initImageStatus();
 		this.setStatus(this.options.status);
-		this.setBooked(this.options.booked);
+		this.setBooked(this.options.booked, 'black');
+		this.setTimeLabel(this.options.timeLabel, 'black');
 		this.setGuestName(this.options.guestName);
 		this.setSelectable(this.isSelectable);
 		this.setLayout(this.options.layout);
 		this.snapToGrid();
+		this.setDiagram(DiagramState.hide, 0);
 	}
 
 	private validate() {
@@ -265,7 +267,7 @@ export class Table {
 		});
 	}
 
-	private setIcon(iconAsset: icon) {
+	setIcon(iconAsset: icon) {
 		if (this.imageStatus) {
 			this.imageStatus.setIcon(iconAsset);
 		}
@@ -323,13 +325,14 @@ export class Table {
 	changeAppearence(
 		bgColor: string | false,
 		borderColor: string,
-		seatsColor: string | false,
+		seatsColor?: string | false,
 		opacity?: number,
 	) {
 		const resetToDefaults = () => {
 			this.shape.opacity(1);
 			this.table.seats.children.forEach((seat: any) => {
 				seat.opacity(1);
+				this.shape.fill('white');
 			});
 		};
 
@@ -338,14 +341,17 @@ export class Table {
 		if (bgColor) {
 			this.shape.fill(bgColor);
 		}
+
 		if (borderColor) {
 			this.shape.stroke(borderColor);
 		}
+
 		if (seatsColor) {
 			this.table.seats.children.forEach((seat: any) => {
 				seat.fill(seatsColor);
 			});
 		}
+
 		if (opacity) {
 			this.shape.opacity(opacity);
 			this.table.seats.children.forEach((seat: any) => {
@@ -383,9 +389,15 @@ export class Table {
 		this.changeAppearence(false, COLORS.BORDER, false);
 	}
 
-	setBooked(number: number) {
+	setBooked(number: number, color?: string) {
 		if (this.imageStatus) {
-			this.imageStatus.setBooked(number);
+			this.imageStatus.setBooked(number, color);
+		}
+	}
+
+	setTimeLabel(text: string, color?: string) {
+		if (this.imageStatus) {
+			this.imageStatus.setTimeLabel(text, color);
 		}
 	}
 
@@ -460,7 +472,11 @@ export class Table {
 		this.layout = layout;
 	}
 
-	setDiagram(state: string, progress: number) {
+	setDiagramColors(arcFront: string, arcBack: string): void{
+		this.imageStatus?.setDiagramColors(arcFront, arcBack);
+	}
+
+	setDiagram(state: number, progress: number) {
 		this.imageStatus?.setDiagram(state, progress);
 	}
 

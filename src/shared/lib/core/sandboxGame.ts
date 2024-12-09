@@ -1,6 +1,7 @@
 import Konva from 'konva';
 import Game from './game';
 import { MODES, SIZE_MATRIX, STATUSES, TABLE } from './constants';
+import { DiagramState } from './types';
 
 export class SandboxGame {
 	game: Game;
@@ -11,42 +12,14 @@ export class SandboxGame {
 
 	createGameField() {
 		// this.game.stage.content.childNodes[0].style = "border: 1px solid green;";
-		this.game?.setMode(MODES.SELECT);
-		this.testAllShapes(false);
-		this.testMain();
-		this.testRotations();
-		this.testTableRects();
-		// this.testBoundingEdges();
+		this.game?.setMode(MODES.STATIC);
+		this.testAllShapes(true);
+		this.testMain(false);
+		this.testRotations(false);
+		this.testTableRects(false);
 		// this.game.resources.forEach(r => r.setActive(true))
 		// this.game.resources.forEach(t => t.rotate(90))
 	}
-
-	// private testBoundingEdges(): void{
-	// 	this.game?.setMode(MODES.STATIC);
-	// 	for (let i = 0; i < 5; i++) {
-	// 		for (let j = 0; j < 5; j++) {
-	// 			const x = (500 * j) - 1000;
-	// 			const y = (500 * i) - 1000;
-
-	// 			const table = this.game.addTable({
-	// 				form: TABLE.FORMS.SQUARE,
-	// 				capacity: 4,
-	// 				name: `${x}, ${y}`,
-	// 				booked: 0,
-	// 				size: TABLE.SIZES.L,
-	// 			});
-	// 			table.setActive(true);
-
-	// 			table.element.x(x);
-	// 			table.element.y(y);
-
-	// 			// t.setDiagram('exceeding', .5);
-	// 			table.setGuestName('guest ' + j);
-	// 			// t.setStatus(STATUSES.ENDING);
-	// 		}
-	// 	}
-
-	// }
 
 	private testAllShapes(enable = true): void {
 		if(!enable) return;
@@ -62,6 +35,7 @@ export class SandboxGame {
 					name: `${i},${0}`,
 					booked: 5,
 					size: size,
+					timeLabel: '20:00',
 				});
 				table.setActive(true);
 				
@@ -85,9 +59,27 @@ export class SandboxGame {
 		addTables(TABLE.FORMS.QUAD, SIZE_MATRIX.RECT.S, TABLE.SIZES.S, 850);
 		addTables(TABLE.FORMS.QUAD, SIZE_MATRIX.RECT.M, TABLE.SIZES.M, 950);
 		addTables(TABLE.FORMS.QUAD, SIZE_MATRIX.RECT.L, TABLE.SIZES.L, 1050);
+
+		this.game.resources.forEach(table => {
+			table.changeAppearence('', '');
+			table.setDiagramColors('pink', 'green')
+			table.setDiagram(DiagramState.hide, .5);
+
+			table.setIcon('https://png.pngtree.com/element_our/20190530/ourmid/pngtree-correct-icon-image_1267804.jpg');
+
+			table.setTimeLabel('18:00asdasd', 'red');
+		})
+		
+		// setInterval(() => {
+		// 	this.game.resources.forEach(table => {
+		// 		table.setIcon('http://localhost:5173/hallmap/icons/natural.png');
+		// 	})
+		// }, 1000);
 	}
 
-	private testTableRects(): void {
+	private testTableRects(enable = true): void {
+		if(!enable) return;
+
 		const capacity = 10;
 		const t1 = this.game.addTable({
 			form: TABLE.FORMS.RECT,
@@ -135,7 +127,9 @@ export class SandboxGame {
 		[t1,t2,t3].forEach(t => t.setActive(true))
 	}
 
-	private testRotations(): void {
+	private testRotations(enable = true): void {
+		if(!enable) return;
+
 		for (let i = 0; i < 5; i++) {
 			for (let j = 0; j < 5; j++) {
 				const x = (300 * j);
@@ -203,7 +197,9 @@ export class SandboxGame {
 
 	}
 
-	private testMain() : void{
+	private testMain(enable = true) : void{
+		if(!enable) return;
+
 		const t1 = this.game.addTable({
 			form: TABLE.FORMS.SQUARE,
 			capacity: 2,
