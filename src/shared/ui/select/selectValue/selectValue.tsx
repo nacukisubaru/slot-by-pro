@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useCallback, useEffect, useState } from 'react';
+import React, { CSSProperties, FC, useCallback, useEffect, useState } from 'react';
 import Select, { OptionProps, Options, components } from 'react-select';
 import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
@@ -39,7 +39,7 @@ const CustomOption: any = (props: OptionProps) => {
 	);
 };
 
-export const SelectValue: FC<SelectValueProps> = ({
+export const SelectValue: FC<SelectValueProps> = React.memo(({
 	onChange,
 	options,
 	defaultValue,
@@ -54,19 +54,20 @@ export const SelectValue: FC<SelectValueProps> = ({
 
 	const scrollToValue = () => {
 		const value = selectedOption?.value;
+
 		if (value) {
 			const valueMarker = document.querySelector(
 				`[data-id="value-marker-${value}"]`,
-			);
+			) as any;
 			if (valueMarker) {
 				const parentMarker = valueMarker.parentElement;
 				if (parentMarker) {
 					const valueMarkerPos =
-						valueMarker.getBoundingClientRect().top;
+						valueMarker.offsetTop;
 					const parentMarkerPos =
 						parentMarker.getBoundingClientRect().top;
 					parentMarker.scrollTo({
-						top: valueMarkerPos - parentMarkerPos - 200,
+						top: valueMarkerPos - parentMarkerPos,
 					});
 				}
 			}
@@ -133,4 +134,10 @@ export const SelectValue: FC<SelectValueProps> = ({
 			isDisabled={prohibitOpening}
 		/>
 	);
-};
+}, (prevProps, nextProps) => {
+	if (prevProps.defaultValue === nextProps.defaultValue) {
+		return true;
+	}
+
+	return false;
+});
