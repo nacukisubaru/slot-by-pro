@@ -5,6 +5,7 @@ import { OrderTags } from '../OrderInfo/OrderTags';
 import { formatPhoneNumber } from 'shared/lib/string';
 import { PersonData } from 'entities/person';
 import { FC } from 'react';
+import { CopyField } from 'shared/ui/copyField/copyField';
 
 const EnhancedTypography = withTypographyContainer(Typography);
 
@@ -23,7 +24,9 @@ export const OrderPersonInfoContent: FC<OrderPersonInfoContentProps> = ({
 				</EnhancedTypography>
 				{person.phone ? (
 					<EnhancedTypography isBold={true}>
-						{formatPhoneNumber(person.phone)}
+						<CopyField value={formatPhoneNumber(person.phone).toString()}>
+							{formatPhoneNumber(person.phone)}
+						</CopyField>
 					</EnhancedTypography>
 				) : (
 					<Typography style={{ marginLeft: '12px' }}>—</Typography>
@@ -33,7 +36,9 @@ export const OrderPersonInfoContent: FC<OrderPersonInfoContentProps> = ({
 			<MarginBottom>
 				<EnhancedTypography mode="small">Имя</EnhancedTypography>
 				<EnhancedTypography isBold={true}>
-					{person.name}
+					<CopyField value={person.name}>
+						{person.name}
+					</CopyField>
 				</EnhancedTypography>
 			</MarginBottom>
 
