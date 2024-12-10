@@ -107,7 +107,6 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 					maxHeightOrderDetail={'80vh'}
 					placeholder="Нажмите на визит который вас интересует,
 						чтобы вы смогли увидеть полную информацию"
-					orderIsVisit={true}
 					softDesign={true}
 					includePenButtonInOrderDetail={showOrderEdit}
 				>
