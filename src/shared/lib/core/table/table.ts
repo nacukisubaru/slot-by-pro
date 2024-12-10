@@ -323,8 +323,8 @@ export class Table {
 	}
 
 	changeAppearence(
-		bgColor: string | false,
-		borderColor: string,
+		bgColor: string,
+		borderColor?: string,
 		seatsColor?: string | false,
 		opacity?: number,
 	) {

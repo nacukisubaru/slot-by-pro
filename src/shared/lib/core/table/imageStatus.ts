@@ -1,7 +1,7 @@
 import { DiagramState, icon } from './../types';
 import Konva from 'konva';
 import { assets } from '../game';
-import { COLORS, DIAGRAM_STATE, FONT, TABLE } from '../constants';
+import { COLORS, FONT, TABLE } from '../constants';
 import Table from './table';
 
 class ImageStatus {
