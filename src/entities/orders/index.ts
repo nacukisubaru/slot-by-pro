@@ -20,7 +20,6 @@ export {
 	toEndVisitOrder,
 	toCancelBooking,
 	getOrdersByPerson,
-	getOrderVisit,
 	createOrder,
 	editOrder,
 	markOrderVisitAsMissed,
@@ -42,8 +41,6 @@ export {
 	selectOrderId,
 	selectWaitingOrders,
 	selectLoaderWaitingOrders,
-	selectOrderVisit,
-	selectOrderVisitLoader,
 	selectOrdersByPerson,
 	selectOrdersByPersonError,
 	selectOrdersByPersonLoader,
@@ -53,7 +50,7 @@ export {
 	selectBookingThreadMod,
 	selectBookingApplicationMod,
 } from './model/selectors';
-export { ordersReducer, resetOrderVisit } from './model/ordersSlice';
+export { ordersReducer } from './model/ordersSlice';
 
 // actions
 export {

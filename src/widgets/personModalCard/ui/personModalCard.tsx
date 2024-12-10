@@ -11,7 +11,7 @@ import { PersonModalHeader } from './personModalHeader';
 import { FC, useEffect, useRef, useState } from 'react';
 import {
 	getOrdersByPerson,
-	resetOrderVisit,
+	resetOrderDetail,
 	selectOrderBookingData,
 } from 'entities/orders';
 import { useModal } from 'shared/lib/modal';
@@ -77,7 +77,7 @@ export const PersonModalCard: FC<PersonModalCardProps> = ({
 		if (resetPersonAfterClose) {
 			dispatch(resetPersonDetail());
 		}
-		dispatch(resetOrderVisit());
+		dispatch(resetOrderDetail());
 	};
 
 	const bookingHanlder = () => {

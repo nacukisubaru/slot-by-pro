@@ -86,16 +86,6 @@ export const selectLoaderWaitingOrders = createSelector(
 	(state: OrdersState) => state.loadingWaitingOrders,
 );
 
-export const selectOrderVisit = createSelector(
-	selectBase,
-	(state: OrdersState) => state.orderVisit,
-);
-
-export const selectOrderVisitLoader = createSelector(
-	selectBase,
-	(state: OrdersState) => state.loadingOrderVisit,
-);
-
 export const selectOrdersByPerson = createSelector(
 	selectBase,
 	(state: OrdersState) => state.ordersByPerson,
@@ -113,7 +103,7 @@ export const selectOrdersByPersonError = createSelector(
 
 export const selectOrderForBooking = createSelector(
 	selectBase,
-	(state: OrdersState) => state.orderVisit || state.orderDetail,
+	(state: OrdersState) => state.orderDetail,
 );
 
 export const selectBookingThreadMod = createSelector(

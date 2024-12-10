@@ -15,5 +15,4 @@ export interface OrderDashboardProps {
 	softDesign?: boolean;
 	updateOrderInPersonModal?: TUpdateOrderType;
 	newApplicationBtn?: boolean;
-	onDependencyAction?: () => void;
 }
