@@ -1,9 +1,10 @@
 setup-docker-redfox:
-  extends: [tpl-job-setup_docker]
-  rules: !reference [tpl-on-default, rules]
+  extends:
+    - .tpl-job-setup_docker
+    - .tpl-on-default
   tags: [swarm-prod-redfox]
 
 deploy-prod-redfox:
-  extends: [tpl-job-deploy, deploy-staging]
+  extends: [deploy-staging]
   environment: production/redfox
   tags: [swarm-prod-redfox]
