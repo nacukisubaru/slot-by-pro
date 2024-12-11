@@ -39,6 +39,13 @@ export const selectStyles = {
 		...provided,
 		...selectStylesOption(state),
 	}),
+	input: (provided: any) => {
+		return {
+			...provided,
+			textAlign: 'center',
+			margin: '0 auto'
+		}
+	},
 	menu: (provided: any, _: any) => ({
 		...provided,
 		borderRadius: '24px',
