@@ -18,10 +18,10 @@ default:
       policy: pull
 
 include:
-  - project: 'helltraitor/templates'
+  - project: getslot/devops
     file:
-      - 'jobs.gitlab-ci.yml'
-      - 'rules.gitlab-ci.yml'
+      - templates/jobs.gitlab-ci.yml
+      - templates/rules.gitlab-ci.yml
 
   - '.gitlab/**.gitlab-ci.yml'
 
@@ -77,15 +77,17 @@ build:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 setup-docker-staging:
-  extends: [tpl-job-setup_docker]
-  rules: !reference [tpl-on-default, rules]
+  extends:
+    - .tpl-job-setup_docker
+    - .tpl-on-default
   tags: [swarm-staging]
 
 deploy-staging:
-  extends: [tpl-job-deploy]
+  extends:
+    - .tpl-job-deploy
+    - .tpl-on-default_manually
   variables:
     DEPLOY_STACKNAME: 'webapp'
     EXPORT_ENVIRONFILES: '.env'
   environment: staging
   tags: [swarm-staging]
-  rules: !reference [tpl-on-default_manually, rules]

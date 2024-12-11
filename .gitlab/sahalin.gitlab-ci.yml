@@ -1,9 +1,10 @@
 setup-docker-sahalin:
-  extends: [tpl-job-setup_docker]
-  rules: !reference [tpl-on-default, rules]
+  extends:
+    - .tpl-job-setup_docker
+    - .tpl-on-default
   tags: [swarm-prod-sahalin]
 
 deploy-prod-sahalin:
-  extends: [tpl-job-deploy, deploy-staging]
+  extends: [deploy-staging]
   environment: production/sahalin
   tags: [swarm-prod-sahalin]
