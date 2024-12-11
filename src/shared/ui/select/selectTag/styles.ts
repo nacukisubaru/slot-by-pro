@@ -49,6 +49,7 @@ export const getColourStyles = (
 			display: 'flex',
 			justifyContent: 'center',
 			borderRadius: '24px',
+			maxHeight: '220px'
 		}),
 		control: (provided, state) => ({
 			...provided,
