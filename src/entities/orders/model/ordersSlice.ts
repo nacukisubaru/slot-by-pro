@@ -11,7 +11,6 @@ import { formatTime } from 'shared/lib/time';
 import { getOrderByDateTimeReducer } from './extraReducers/getOrdersByDateTime';
 import { getOrdersByTableReducer } from './extraReducers/getOrdersByTable';
 import { getOrderReducer } from './extraReducers/getOrder';
-import { getOrderVisitReducer } from './extraReducers/getOrderVisit';
 import { getOrdersByPersonReducer } from './extraReducers/getOrdersByPerson';
 import { ordersStates } from './states/orders';
 import { bookingStates } from './states/booking';
@@ -146,9 +145,6 @@ export const ordersSlice = createSlice({
 		deselectOrderId: state => {
 			state.selectedOrderId = 0;
 		},
-		resetOrderVisit: state => {
-			state.orderVisit = null;
-		},
 		setLoadedTable: (
 			state,
 			action: PayloadAction<{ tableName: string }>,
@@ -244,7 +240,6 @@ export const ordersSlice = createSlice({
 		getOrdersByTableReducer(builder)
 		getWaitingOrdersReducer(builder)
 		getOrderReducer(builder)
-		getOrderVisitReducer(builder)
 		getOrdersByPersonReducer(builder)
 		getOrdersNextReducer(builder)
 		getOrderByDateReducer(builder)
@@ -271,7 +266,6 @@ export const {
 	resetBookingPerson,
 	deselectOrderId,
 	updateByPass,
-	resetOrderVisit,
 	clearLoadedTable,
 	setLoadedTable,
 	setBookingThreadMod,

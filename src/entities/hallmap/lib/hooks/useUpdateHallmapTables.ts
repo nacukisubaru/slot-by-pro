@@ -13,7 +13,6 @@ import {
 } from 'entities/hallmap/model/selectors';
 import { useOrderResources } from './useOrderResources';
 import { UpdateHallmapTablesProps } from '../types';
-import { selectOrderVisit } from 'entities/orders';
 import { getDiffBetweenDates } from 'shared/lib/time';
 
 export const useUpdateHallmapTables = ({
@@ -23,7 +22,6 @@ export const useUpdateHallmapTables = ({
 }: UpdateHallmapTablesProps) => {
 	const resourcesState = useAppSelector(selectResourcesState);
 	const resourcesFree = useAppSelector(selecResourcesFree);
-	const orderVisit = useAppSelector(selectOrderVisit);
 
 	const { getResourcesIdsFormOrder } = useOrderResources(order);
 
@@ -119,7 +117,7 @@ export const useUpdateHallmapTables = ({
 	}, [resourcesState, game, mode, updateTableStatus]);
 
 	useEffect(() => {
-		if (mode === 'select' && resourcesFree.length && game && !orderVisit) {
+		if (mode === 'select' && resourcesFree.length && game) {
 			const orderResources = getResourcesIdsFormOrder();
 			game.resources.forEach(resource => {
 				if (orderResources.includes(resource.id)) {
@@ -135,7 +133,6 @@ export const useUpdateHallmapTables = ({
 		resourcesFree,
 		game,
 		mode,
-		orderVisit,
 		getResourcesIdsFormOrder,
 		updateTableStatus,
 	]);
