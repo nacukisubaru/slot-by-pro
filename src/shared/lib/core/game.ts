@@ -43,12 +43,14 @@ export class Game {
 	onClickTable: ((table: Table) => void) | undefined;
 	onDblClickTable: ((table: Table) => void) | undefined;
 	onMoveTable: ((table: Table) => void) | undefined;
-	onSelectTable: ((table: Table, selected: boolean) => void) | undefined;
+	onBeforeSelectTable?: () => void;
+	onSelectTable: ((table: Table, selected: boolean, manual: boolean) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 	private mode = '';
 	private backgroundImage: any;
 	private controls: Controls;
+	hasTableFirstClick = false;
 
 	private layer: Layer | undefined;
 	private stage: Stage;
@@ -59,6 +61,7 @@ export class Game {
 		onMoveTable,
 		onClickTable,
 		onDblClickTable,
+		onBeforeSelectTable,
 		onSelectTable,
 		onDeselectTable,
 		onConflictTable,
@@ -85,6 +88,10 @@ export class Game {
 
 		if (onSelectTable) {
 			this.onSelectTable = onSelectTable;
+		}
+
+		if (onBeforeSelectTable) {
+			this.onBeforeSelectTable = onBeforeSelectTable;
 		}
 
 		if (onDeselectTable) {
@@ -262,6 +269,10 @@ export class Game {
 		return table;
 	}
 
+	setTableFirstClick() {
+		this.hasTableFirstClick = true;
+	}
+
 	private init() {
 		this.createTables();
 
@@ -351,9 +362,15 @@ export class Game {
 					}
 				};
 
-				newTable.onSelect = (table: Table, selected: boolean) => {
+				newTable.onSelect = (table: Table, selected: boolean, manual: boolean) => {
 					if (this.onSelectTable) {
-						this.onSelectTable(table, selected);
+						this.onSelectTable(table, selected, manual);
+					}
+				};
+
+				newTable.onBeforeSelect = () => {
+					if (this.onBeforeSelectTable) {
+						this.onBeforeSelectTable();
 					}
 				};
 

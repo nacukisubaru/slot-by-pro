@@ -58,11 +58,24 @@ export const useCanvasGame = ({
 		(stage: Stage, tables: HallmapTable[]) => {
 			isInitHallmap.current = true;
 
+			
 			const game = new Game({ stage, tables });
 
 			game.setMode(mode);
-			game.onSelectTable = (table: Table, selected: boolean) => {
-				dispatch(selectTable({ table, earlySelected: selected }));
+
+			if(mode === MODES.SELECT) {
+				game.onBeforeSelectTable = () => {
+					if (game.hasTableFirstClick === false) {
+						game?.deselect();
+					}
+				}
+			}
+
+			game.onSelectTable = (table: Table, selected: boolean, manual: boolean) => {
+				if (manual) {
+					game.setTableFirstClick();
+				}
+				dispatch(selectTable({ table, earlySelected: selected, manual }));
 			};
 
 			game.onDeselectTable = (table: Table) => {
