@@ -11,7 +11,6 @@ export interface OrderDetailProps {
 	includePenButtonInPerson?: boolean;
 	includeContactInfo?: boolean;
 	includeCloseButton?: boolean;
-	orderIsVisit?: boolean;
 	infoTitle?: string;
 	softDesign?: boolean;
 	updateOrderInPersonModal?: TUpdateOrderType;

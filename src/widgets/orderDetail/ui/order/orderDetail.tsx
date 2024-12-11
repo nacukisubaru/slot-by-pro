@@ -1,11 +1,10 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { withPreloader } from 'shared/ui/spinner';
 import { Panel } from 'shared/ui/panel';
 import { useModal } from 'shared/lib/modal';
 import {
 	getOrder,
-	getOrderVisit,
 	OrderInfo,
 	resetBookingData,
 	resetOrderDetail,
@@ -13,7 +12,6 @@ import {
 	selectOrderForBooking,
 	selectOrderLoader,
 	selectOrdersError,
-	selectOrderVisitLoader,
 	setBookingApplicationMod,
 	useOrderInfo,
 } from 'entities/orders';
@@ -33,7 +31,6 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	includePenButton = true,
 	includeContactInfo = true,
 	includeCloseButton = true,
-	orderIsVisit = false,
 	infoTitle = 'Детали бронирования',
 	softDesign = false,
 	includePenButtonInPerson = true,
@@ -47,7 +44,6 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 	const orderBookingData = useAppSelector(selectOrderBookingData);
 
 	const isLoading = useAppSelector(selectOrderLoader);
-	const isLoadingVisit = useAppSelector(selectOrderVisitLoader);
 	const error = useAppSelector(selectOrdersError);
 
 	const [bookingIsOpen, setBookingOpen] = useState(false);
@@ -57,13 +53,9 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 
 	useEffect(() => {
 		if (isOpen && selectedId) {
-			if (orderIsVisit) {
-				dispatch(getOrderVisit({ id: selectedId }));
-			} else {
-				dispatch(getOrder({ id: selectedId }));
-			}
+			dispatch(getOrder({ id: selectedId }));
 		}
-	}, [isOpen, selectedId, orderIsVisit, dispatch]);
+	}, [isOpen, selectedId, dispatch]);
 
 	useEffect(() => {
 		if (orderBookingData.dt_start) {
@@ -93,11 +85,6 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 		}
 	};
 
-	const loadingState = useMemo(
-		() => (orderIsVisit ? isLoadingVisit : isLoading),
-		[orderIsVisit, isLoadingVisit, isLoading],
-	);
-
 	useEffect(() => {
 		if (!order) {
 			close?.();
@@ -113,7 +100,7 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 			background={softDesign ? MAIN_BG_COLOR : undefined}
 			roundedBorders={softDesign}
 		>
-			{!loadingState && order && (
+			{!isLoading && order && (
 				<OrderDetailHeader
 					includeCloseButton={includeCloseButton}
 					includePenButton={includePenButton}
@@ -133,12 +120,12 @@ export const OrderDetail: FC<OrderDetailProps> = ({
 					order={order}
 					includeContactInfo={includeContactInfo}
 					title={infoTitle}
-					isLoading={loadingState}
+					isLoading={isLoading}
 					error={error}
 				/>
 			</ModalProvider>
 
-			{!loadingState && order && includeButtons && (
+			{!isLoading && order && includeButtons && (
 				<OrderDetailButtons
 					order={order}
 					goToBookingBtn={goToBookingBtn}

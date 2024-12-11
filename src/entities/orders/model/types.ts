@@ -85,7 +85,6 @@ export interface OrdersState {
 	ordersByVisit: Order[];
 	ordersByPerson: Order[];
 	ordersByDate: OrderGroup[];
-	orderVisit: Order | null;
 	orderBookingData: OrderBookingData;
 	bookingThreadMod?: boolean;
 	bookingApplicationMod?: boolean;
@@ -95,7 +94,6 @@ export interface OrdersState {
 	loadingDetail: boolean;
 	loadingOrderGroups: boolean;
 	loadingWaitingOrders: boolean;
-	loadingOrderVisit: boolean;
 	loadingOrdersByPerson: boolean;
 	loadingError: string;
 	loadingNext: boolean;

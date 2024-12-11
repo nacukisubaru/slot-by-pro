@@ -94,6 +94,8 @@ export const useBookingClientForm = () => {
 				setOpenPersonBook(true);
 			} else if (filters.search?.length < 5) {
 				setOpenPersonBook(false);
+			} else if (filters.search?.length > 5 && !persons.length) {
+				setOpenPersonBook(false);
 			}
 		}
 	}, [persons, filters, searchMode, setOpenPersonBook]);

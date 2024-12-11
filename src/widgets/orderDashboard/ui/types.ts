@@ -11,7 +11,6 @@ export interface OrderDashboardProps {
 	placeholder?: string;
 	includeContactInfo?: boolean;
 	includeCloseButtonInOrderDetail?: boolean;
-	orderIsVisit?: boolean;
 	orderDetailInfoTitle?: string;
 	softDesign?: boolean;
 	updateOrderInPersonModal?: TUpdateOrderType;

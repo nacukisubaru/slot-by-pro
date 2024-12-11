@@ -7,7 +7,7 @@ import {
 	setConflitResolvedTable,
 } from 'entities/hallmap';
 import { Stage } from 'konva/lib/Stage';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Game, Table } from 'shared/lib/core';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { useOrderResources } from './useOrderResources';
@@ -33,7 +33,7 @@ export const useCanvasGame = ({
 	const background = useAppSelector(selectMapBackgroundImage);
 	const { open, close, setSelectedId, isOpen } = useOrderInfo()
 
-	const [isInitHallmap, setHallmapInit] = useState(false);
+	const isInitHallmap = useRef(false);
 	const [game, setGame] = useState<Game | undefined>();
 
 	const { setResourcesByOrder } = useOrderResources(order);
@@ -56,7 +56,7 @@ export const useCanvasGame = ({
 
 	const createGame = useCallback(
 		(stage: Stage, tables: HallmapTable[]) => {
-			setHallmapInit(true);
+			isInitHallmap.current = true;
 
 			const game = new Game({ stage, tables });
 
@@ -170,7 +170,7 @@ export const useCanvasGame = ({
 	);
 
 	useEffect(() => {
-		if (tables.length && stage && !isInitHallmap) {
+		if (tables.length && stage && !isInitHallmap.current) {
 			if (!applictionMod) {
 				createGame(stage, tables);
 			}
