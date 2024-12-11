@@ -58,6 +58,7 @@ export const useCanvasGame = ({
 		(stage: Stage, tables: HallmapTable[]) => {
 			isInitHallmap.current = true;
 
+			
 			const game = new Game({ stage, tables });
 
 			game.setMode(mode);
