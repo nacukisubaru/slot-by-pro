@@ -29,6 +29,7 @@ export interface HallmapState extends HallmapResources {
 	isConflict: boolean;
 	loading: boolean;
 	error: CustomError | null;
+	firstClicked: boolean;
 }
 
 export interface Resource {
