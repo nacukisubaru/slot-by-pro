@@ -13,6 +13,7 @@ import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
 import { setSelectedDate } from 'entities/toolbar/timeslots/model/timeslotsSlice';
 import { usePaginationFilter } from 'shared/lib/pagination';
+import { useLocation } from 'react-router-dom';
 
 interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -31,6 +32,7 @@ export const useBookingEvents = ({
 	const order = useAppSelector(selectOrderDetail);
 	const { isWaitingList } = useOrderState(order);
 	const paginationFilter = usePaginationFilter();
+	const { pathname } = useLocation();
 	const dispatch = useAppDispatch();
 	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
 	const { formatISODateBySlotZone } = useTimeslotZone();
@@ -64,8 +66,10 @@ export const useBookingEvents = ({
 				: `Бронирование на имя ${bookingData?.person?.name} успешно создано!`,
 		);
 
+		if (pathname === '/waiting-list' || pathname === '/bookings') {
+			paginationFilter?.fetchDataWithDispatch();
+		}
 		dispatch(getOrdersNext({}))
-		paginationFilter?.fetchDataWithDispatch();
 		switchTimelineAfterBooking();
 		successClose(true);
 		getSlotsByDate(new Date());
@@ -77,6 +81,7 @@ export const useBookingEvents = ({
 		paginationFilter,
 		switchTimelineAfterBooking,
 		getSlotsByDate,
+		pathname,
 	]);
 
 	const onErrorBookingActions = useCallback(
