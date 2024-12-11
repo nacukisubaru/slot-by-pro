@@ -12,6 +12,7 @@ import { useTimeslotZone } from 'entities/toolbar/timeslots';
 import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
 import { setSelectedDate } from 'entities/toolbar/timeslots/model/timeslotsSlice';
+import { usePaginationFilter } from 'shared/lib/pagination';
 
 interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -29,6 +30,7 @@ export const useBookingEvents = ({
 	const bookingData = useAppSelector(selectOrderBookingData);
 	const order = useAppSelector(selectOrderDetail);
 	const { isWaitingList } = useOrderState(order);
+	const paginationFilter = usePaginationFilter();
 	const dispatch = useAppDispatch();
 	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
 	const { formatISODateBySlotZone } = useTimeslotZone();
@@ -63,6 +65,7 @@ export const useBookingEvents = ({
 		);
 
 		dispatch(getOrdersNext({}))
+		paginationFilter?.fetchDataWithDispatch();
 		switchTimelineAfterBooking();
 		successClose(true);
 		getSlotsByDate(new Date());
@@ -71,6 +74,7 @@ export const useBookingEvents = ({
 		bookingData,
 		successClose,
 		dispatch,
+		paginationFilter,
 		switchTimelineAfterBooking,
 		getSlotsByDate,
 	]);
