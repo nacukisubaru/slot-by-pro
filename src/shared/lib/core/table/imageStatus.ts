@@ -409,8 +409,8 @@ class ImageStatus {
 		const arcBack = this.diagramNode.find('.arcBack')[0];
 
 		if (state == DiagramState.hide) {
-			arcFront.hide();
-			arcBack.hide();
+			arcFront?.hide();
+			arcBack?.hide();
 			return;
 		}
 
@@ -419,8 +419,8 @@ class ImageStatus {
 		}
 
 		if (state == DiagramState.showFront) {
-			arcBack.show();
-			arcFront.hide();
+			arcBack?.show();
+			arcFront?.hide();
 			arcBack.angle(progress * 360);
 			arcBack.fill(this.diagramColors.arcBack);
 			return;
