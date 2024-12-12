@@ -55,6 +55,7 @@ export const Cell = styled.div`
 	}
 	align-content: center;
 	cursor: pointer;
+	word-break: break-word;
 `;
 
 export const Rows = styled.div<{ $rowsHeight?: string; $rowsPadding?: string }>`
