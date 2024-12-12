@@ -16,6 +16,7 @@ import { UpdateHallmapTablesProps } from '../types';
 import { getDiffBetweenDates } from 'shared/lib/time';
 import { Order } from 'entities/orders';
 import { isAfter, isPast } from 'date-fns';
+import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 
 export const useUpdateHallmapTables = ({
 	game,
@@ -24,6 +25,7 @@ export const useUpdateHallmapTables = ({
 }: UpdateHallmapTablesProps) => {
 	const resourcesState = useAppSelector(selectResourcesState);
 	const resourcesFree = useAppSelector(selecResourcesFree);
+	const timeslot = useAppSelector(selectSelectedTimeslot);
 
 	const { getResourcesIdsFormOrder } = useOrderResources(order);
 
@@ -42,6 +44,7 @@ export const useUpdateHallmapTables = ({
 		end: string,
 		duration: number,
 		order: Order,
+		timeslot: any,
 	) => {
 		const currentDate = new Date();
 		const dateStart = new Date(start);
@@ -49,6 +52,28 @@ export const useUpdateHallmapTables = ({
 		const dateEnd = new Date(end);
 
 		if(state === 'busy' || state === 'ending') {
+			if (timeslot && currentDate.getTime() < new Date(timeslot?.dt_start).getTime()) {
+				const differenceObj = getDiffBetweenDates(new Date(timeslot?.dt_end), dateStart);
+				if (differenceObj && differenceObj.minutes) {
+					let progress = differenceObj.minutes / duration;
+					if (progress > 1) {
+						progress = 1;
+					} else if (progress < 0) {
+						progress = 0;
+					}
+	
+					table.setDiagramColors('white', 'white')
+					table.setDiagram(1, progress);
+
+					if (state === 'ending') {
+						table.setBooked(duration - differenceObj?.minutes)
+					}
+				}
+
+				return;
+			}
+			
+
 			if (isAfter(dateStart, dateVisitStart)) {
 				const diff = getDiffBetweenDates(currentDate, dateVisitStart);
 				const minutesDiff = getDiffBetweenDates(dateStart, dateVisitStart);
@@ -141,10 +166,10 @@ export const useUpdateHallmapTables = ({
 					table.setGuestName(guestName);
 				}
 
-				updateTableDiagrams(table, state, start, end, duration, resource.order);
+				updateTableDiagrams(table, state, start, end, duration, resource.order, timeslot);
 			}
 		},
-		[],
+		[timeslot],
 	);
 
 	const updateTableStatus = useCallback(
