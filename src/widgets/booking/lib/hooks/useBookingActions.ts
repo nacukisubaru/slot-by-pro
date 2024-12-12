@@ -190,6 +190,9 @@ export const useBookingActions = ({
 				} на имя ${bookingData?.person?.name} сохранены!`,
 			);
 			dispatch(getOrdersNext({}))
+			if (isWaitingList) {
+				paginationFilter?.fetchDataWithDispatch();
+			}
 		}
 
 		return saveResult;
