@@ -7,6 +7,7 @@ import {
 	OrdersByDateTimeParams,
 	OrdersResponce,
 	PostOrderResponce,
+	Status,
 } from './types';
 
 export const getOrdersNext = createAsyncThunk<
@@ -74,12 +75,23 @@ export const getOrdersByVisit = createAsyncThunk<
 	});
 });
 
-export const getOrdersByTable = createAsyncThunk<Order[], Filter>(
+export const getOrdersByTable = createAsyncThunk<Order[], { on_date?: string; status?: Status, resource: string; }>(
 	'getOrdersByTable',
 	async (params, { rejectWithValue }) => {
+		const filter: { on_date?: string; status?: Status } = {};
+
+		if (params.on_date) {
+			filter.on_date = params.on_date;
+		}
+
+		if (params.on_date) {
+			filter.status = params.status;
+		}
+
 		return await thunkAxiosRequest({
 			path: `/api/v1/resources/${params.resource}/orders`,
 			rejectWithValue,
+			params: filter,
 			abortWithParams: true,
 		});
 	},
