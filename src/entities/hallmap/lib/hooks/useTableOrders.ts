@@ -19,7 +19,6 @@ export const useTableOrders = () => {
 			const date = document.getElementById('app-selected-date-value')?.getAttribute('data-value');
 
 			if (date && !isToday(parse(date as string, 'yyyy-MM-dd', new Date(0)))) {
-				console.log('send param')
 
 				dispatch(
 					getOrdersByTable({
