@@ -18,6 +18,8 @@ import { LayoutItem } from 'entities/hallmap/model/types';
 import { rotateAroundCenter } from '../lib/utils';
 import TableRect from './tableRect';
 import { Order } from 'entities/orders';
+import { isPast, parse } from 'date-fns';
+import { formatTime } from 'shared/lib/time';
 
 export class Table {
 	options: any = {
@@ -368,7 +370,6 @@ export class Table {
 
 		this.isSelected = !this.isSelected;
 		if (this.isSelected && this.isActive) {
-			this.changeAppearence(false, COLORS.SELECTED, false);
 			this.shape.strokeWidth(4);
 
 			if (this.onSelect) {
@@ -391,7 +392,7 @@ export class Table {
 			this.setInactiveAppearence();
 			return;
 		}
-		this.changeAppearence(false, COLORS.BORDER, false);
+		// this.changeAppearence(false, COLORS.BORDER, false); TODO add color
 	}
 
 	setBooked(number: number, color?: string) {
@@ -432,12 +433,12 @@ export class Table {
 			}
 		}
 
-		this.changeAppearence(
-			COLORS.SEATS.INACTIVE,
-			colorBorder,
-			COLORS.SEATS.INACTIVE,
-			0.5,
-		);
+		// this.changeAppearence(
+		// 	COLORS.SEATS.INACTIVE,
+		// 	colorBorder,
+		// 	COLORS.SEATS.INACTIVE,
+		// 	0.5,
+		// ); // TODO add color
 		this.setIcon('');
 		this.setBooked(0);
 	}
@@ -451,11 +452,11 @@ export class Table {
 			}
 		}
 
-		this.changeAppearence(
-			COLORS.TABLE.FREE.BG,
-			colorBorder,
-			COLORS.SEATS.ACTIVE,
-		);
+		// this.changeAppearence(
+		// 	COLORS.TABLE.FREE.BG,
+		// 	colorBorder,
+		// 	COLORS.SEATS.ACTIVE,
+		// ); // TODO add color
 		this.setIcon('');
 		this.setBooked(0);
 	}
@@ -501,36 +502,48 @@ export class Table {
 				COLORS.SEATS.ACTIVE,
 			);
 		}
-		if (status == STATUSES.WAITING) {
+
+		if (status == STATUSES.WAITING || status === STATUSES.DELAY) {
+			if (this.order) {
+				const date = formatTime({ time: this.order.dt_start });
+				if (!isPast(this.order.dt_start)) {
+					this.changeAppearence(
+						COLORS.TABLE.WAITING.BG,
+						COLORS.BORDER,
+						COLORS.SEATS.ACTIVE,
+					);
+					if (date) {
+						this.setTimeLabel(date?.time)
+					}
+				} else {
+					this.changeAppearence(
+						COLORS.TABLE.DELAY.BG,
+						COLORS.BORDER,
+						COLORS.SEATS.ACTIVE,
+					);
+					if (date) {
+						this.setTimeLabel(date?.time, 'white')
+					}
+				}
+			}
+		}
+		if (status == STATUSES.BUSY || status == STATUSES.ENDING || status == STATUSES.FREE) {
 			this.changeAppearence(
-				COLORS.TABLE.FREE.BG,
+				COLORS.TABLE.BUSY.BG,
 				COLORS.BORDER,
 				COLORS.SEATS.ACTIVE,
 			);
-			this.setIcon('iconPerson');
+
+			this.setDiagram(1, .5);
 		}
-		if (status == STATUSES.DELAY) {
-			this.changeAppearence(
-				COLORS.TABLE.FREE.BG,
-				COLORS.BORDER,
-				COLORS.SEATS.ACTIVE,
-			);
-		}
-		if (status == STATUSES.BUSY) {
-			this.changeAppearence(
-				COLORS.TABLE.FREE.BG,
-				COLORS.BORDER,
-				COLORS.SEATS.ACTIVE,
-			);
-		}
-		if (status == STATUSES.ENDING) {
-			this.changeAppearence(
-				COLORS.TABLE.FREE.BG,
-				COLORS.BORDER,
-				COLORS.SEATS.ACTIVE,
-			);
-			this.setIcon('iconTimer');
-		}
+		// if (status == STATUSES.ENDING) {
+		// 	this.changeAppearence(
+		// 		COLORS.TABLE.FREE.BG,
+		// 		COLORS.BORDER,
+		// 		COLORS.SEATS.ACTIVE,
+		// 	);
+		// 	this.setIcon('iconTimer');
+		// }
 	}
 }
 

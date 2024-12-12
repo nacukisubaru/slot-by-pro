@@ -360,7 +360,7 @@ class ImageStatus {
 			return;
 		}
 
-		text = text.substring(0, 5);
+		text = text?.substring(0, 5);
 
 		node.show();
 		node.text(`${text}`);
