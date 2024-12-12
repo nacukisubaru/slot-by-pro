@@ -39,7 +39,7 @@ const CustomOption: any = (props: OptionProps) => {
 	);
 };
 
-export const SelectValue: FC<SelectValueProps> = React.memo(({
+export const SelectValue: FC<SelectValueProps> = ({
 	onChange,
 	options,
 	defaultValue,
@@ -134,10 +134,4 @@ export const SelectValue: FC<SelectValueProps> = React.memo(({
 			isDisabled={prohibitOpening}
 		/>
 	);
-}, (prevProps, nextProps) => {
-	if (prevProps.defaultValue === nextProps.defaultValue) {
-		return true;
-	}
-
-	return false;
-});
+};
