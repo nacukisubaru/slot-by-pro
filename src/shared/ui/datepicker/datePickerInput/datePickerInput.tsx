@@ -21,7 +21,7 @@ export const DatePickerInput: FC<DatePickerInputProps> = ({
 	return (
 		<Container>
 			<Container>
-				<Input $width="100%" $height="50px" $borderRadius="50px" />
+				<Input $width="100%" $height="50px" $borderRadius="50px" id="app-selected-date-value" data-value={formatWithLocale(selected, 'yyyy-MM-dd')} />
 				<Flex
 					$alignItems="center"
 					$justify="space-between"

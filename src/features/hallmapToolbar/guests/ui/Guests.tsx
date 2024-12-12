@@ -25,6 +25,7 @@ import { getResourcesState } from 'entities/hallmap';
 import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
 import { isToday } from 'date-fns';
 import { GuestsDate } from './tabs/GuestsDate';
+import { formatWithLocale } from 'shared/lib/datepicker';
 
 export const Guests = () => {
 	const loadedTable = useAppSelector(selectLoadedTable);
@@ -256,7 +257,7 @@ export const Guests = () => {
 					{loadedTable ? (
 						<GuestsPanel>
 							<GuestsList>
-								<GuestsTitle variant="main" fontSize={12}>СТОЛ {loadedTable} <RightIcon><IconButton onClick={onClearSelectedTable} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
+								<GuestsTitle variant="main" fontSize={12}>СТОЛ {loadedTable} {!isToday(selectedDate) ? `НА ${formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')}` : null} <RightIcon><IconButton onClick={onClearSelectedTable} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
 								{ordersByTable.map(order => (
 									<GuestsCard key={order.id} select={select} order={order} />
 								))}

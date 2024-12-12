@@ -1,3 +1,4 @@
+import { isToday, parse } from 'date-fns';
 import {
 	clearLoadedTable,
 	getOrdersByTable,
@@ -15,6 +16,21 @@ export const useTableOrders = () => {
 
 	const loadTables = useCallback(
 		(tableId: string) => {
+			const date = document.getElementById('app-selected-date-value')?.getAttribute('data-value');
+
+			if (date && !isToday(parse(date as string, 'yyyy-MM-dd', new Date(0)))) {
+				console.log('send param')
+
+				dispatch(
+					getOrdersByTable({
+						resource: tableId,
+						on_date: date,
+					}),
+				);
+
+				return
+			}
+
 			dispatch(
 				getOrdersByTable({
 					resource: tableId,

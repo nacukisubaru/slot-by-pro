@@ -77,9 +77,16 @@ export const getOrdersByVisit = createAsyncThunk<
 export const getOrdersByTable = createAsyncThunk<Order[], Filter>(
 	'getOrdersByTable',
 	async (params, { rejectWithValue }) => {
+		const filter: { on_date?: string } = {};
+
+		if (params.on_date) {
+			filter.on_date = params.on_date;
+		}
+
 		return await thunkAxiosRequest({
 			path: `/api/v1/resources/${params.resource}/orders`,
 			rejectWithValue,
+			params: filter,
 			abortWithParams: true,
 		});
 	},
