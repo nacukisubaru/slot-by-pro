@@ -12,7 +12,7 @@ import { PaginationHook } from 'shared/lib/pagination';
 import { useAppSelector } from 'shared/lib/store';
 import { selectBookingApplicationMod } from 'entities/orders';
 
-interface PersonBookHeaderProps {}
+interface PersonBookHeaderProps { }
 
 export const PersonBookHeader: FC<PersonBookHeaderProps> = () => {
 	const { setOpenPersonBook, setSearchMode, searchMode, isOpenPersonBook } =

@@ -54,7 +54,8 @@ export class Table {
 	onClick: ((arg: any) => void) | undefined;
 	onDblClick: ((arg: any) => void) | undefined;
 	onUpdate: ((arg: any) => undefined) | undefined;
-	onSelect: ((table: Table, selected: boolean) => void) | undefined;
+	onBeforeSelect?: () => void;
+	onSelect: ((table: Table, selected: boolean, manual: boolean) => void) | undefined;
 	onDeselectTable: ((table: Table) => void) | undefined;
 	onConflictTable: ((table: Table, resolved: boolean) => void) | undefined;
 
@@ -223,7 +224,7 @@ export class Table {
 		events.forEach((event: string) => {
 			this.element.on(event, (clickEvent: any) => {	
 				if (self.canSelect) {
-					self.select();
+					self.select(true, true);
 				}
 
 				if (clickEvent.evt.detail === 1) {
@@ -360,14 +361,18 @@ export class Table {
 		}
 	}
 
-	select(selected: boolean = false) {
+	select(selected: boolean = false, manual: boolean = false) {
+		if (this.onBeforeSelect && manual) {
+			this.onBeforeSelect();
+		}
+
 		this.isSelected = !this.isSelected;
 		if (this.isSelected && this.isActive) {
 			this.changeAppearence(false, COLORS.SELECTED, false);
 			this.shape.strokeWidth(4);
 
 			if (this.onSelect) {
-				this.onSelect(this, selected);
+				this.onSelect(this, selected, manual);
 			}
 		} else {
 			this.deselect();

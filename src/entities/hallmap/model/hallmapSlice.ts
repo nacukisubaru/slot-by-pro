@@ -29,6 +29,7 @@ const initialState: HallmapState = {
 	resourcesFree: [],
 	loading: false,
 	error: null,
+	firstClicked: false,
 };
 
 const hallmapSlice = createSlice({
@@ -37,18 +38,28 @@ const hallmapSlice = createSlice({
 	reducers: {
 		selectTable: (
 			state,
-			action: PayloadAction<{ table: Table; earlySelected: boolean }>,
+			action: PayloadAction<{ table: Table; earlySelected: boolean, manual?: boolean }>,
 		) => {
-			//TODO поправить any
+			const isFirstClick = !state.firstClicked && action.payload.manual;
 			const data = action.payload;
 			const table: Table = data.table;
-			state.selectedTables.push(table as any);
-			state.selectedTables = state.selectedTables.sort(
-				(a, b) => a.id - b.id,
-			);
 
-			if (!data.earlySelected) {
-				state.tableUsedBefore = true;
+			state.firstClicked = isFirstClick ? true : state.firstClicked;
+			//TODO поправить any
+
+			if (isFirstClick) {
+				state.selectedTables = [];
+				state.selectedTables.push(table as any);
+			} else {
+				state.selectedTables.push(table as any);
+				state.selectedTables = state.selectedTables.sort(
+					(a, b) => a.id - b.id,
+				);
+	
+	
+				if (!data.earlySelected) {
+					state.tableUsedBefore = true;
+				}
 			}
 		},
 		deselectTable: (state, action: PayloadAction<{ table: Table }>) => {
@@ -91,6 +102,7 @@ const hallmapSlice = createSlice({
 			state.conflictedTables = [];
 			state.selectedTables = [];
 			state.isConflict = false;
+			state.firstClicked = false;
 		},
 	},
 	extraReducers: builder => {

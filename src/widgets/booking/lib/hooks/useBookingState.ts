@@ -7,7 +7,6 @@ import {
 	getWaitingOrders,
 	resetBookingData,
 	resetOrderDetail,
-	resetOrderVisit,
 	selectBookingApplicationMod,
 	selectOrderDetail,
 	setBookingApplicationMod,
@@ -57,7 +56,6 @@ export const useBookingState = () => {
 			if (!isWaitingList || force) {
 				dispatch(resetOrderDetail());
 				dispatch(resetBookingData());
-				dispatch(resetOrderVisit());
 				dispatch(setBookingThreadMod({ isWork: false }));
 			}
 		},

@@ -14,6 +14,7 @@ export const Wrapper = styled.div`
 	top: -5px;
 	border-radius: 12px;
 	overflow-anchor: none;
+	z-index: 1;
 
 	&.is-pinned {
 		box-shadow: 0px 10px 20px rgba(87, 124, 240, 0.3);

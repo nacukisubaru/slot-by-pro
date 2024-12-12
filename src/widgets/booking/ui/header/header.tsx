@@ -12,7 +12,6 @@ import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	resetBookingData,
 	resetOrderDetail,
-	resetOrderVisit,
 	selectBookingApplicationMod,
 	selectOrderBookingData,
 	selectOrderDetail,
@@ -100,7 +99,6 @@ export const Header: FC<HeaderProps> = ({
 			orderInfo?.close();
 			dispatch(resetBookingData());
 			dispatch(resetOrderDetail());
-			dispatch(resetOrderVisit());
 			setPerson(null);
 			dispatch(setBookingThreadMod({ isWork: false }));
 		}

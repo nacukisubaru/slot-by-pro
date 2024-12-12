@@ -1,5 +1,5 @@
-import { FC, useCallback, useEffect, useState } from 'react';
-import Select, { Options, components } from 'react-select';
+import React, { FC, useCallback, useEffect, useState } from 'react';
+import Select, { InputProps, Options, components } from 'react-select';
 import { selectStyles } from '../selectValue/styles';
 import { PlusButton } from 'shared/ui/buttons/iconButtons/plusButton';
 import { MinusButton } from 'shared/ui/buttons/iconButtons/minusButton';
@@ -18,7 +18,7 @@ interface SelectValueProps {
 	interval: number;
 }
 
-export const SelectTimeIncrement: FC<SelectValueProps> = ({
+export const SelectTimeIncrement: FC<SelectValueProps> = React.memo(({
 	options = [],
 	defaultValue,
 	onChangeOption,
@@ -106,6 +106,35 @@ export const SelectTimeIncrement: FC<SelectValueProps> = ({
 		);
 	};
 
+	const CustomInput: any = (props: InputProps) => {
+		const onInputChange = (newValue: string) => {
+			let value = newValue.replace(/[^0-9]/g, '');
+			if (value.startsWith('00')) {
+				value = value.replace('00', '0');
+			}
+
+			if (value.length > 2 && !value.includes(':')) {
+				value = value.slice(0, 2) + ':' + value.slice(2, 5);
+			}
+
+
+			if (value.indexOf(':') > 0 && value.indexOf(':') !== 2) {
+				return;
+			}
+
+
+			if (value.length === 6) {
+				return;
+			}
+
+			props.selectProps.onInputChange(value, {} as any)
+		}
+
+		return (
+			<components.Input {...props} value={props.value} onChange={(e) => onInputChange(e.target.value)} />
+		);
+	};
+
 	useEffect(() => {
 		if (defaultValue) {
 			setSelectedOption(defaultValue);
@@ -124,9 +153,16 @@ export const SelectTimeIncrement: FC<SelectValueProps> = ({
 			components={{
 				Control: CustomControl,
 				DropdownIndicator: null,
+				Input: CustomInput,
 			}}
 			onMenuClose={closeMenu}
 			menuIsOpen={isOpen}
 		/>
 	);
-};
+}, (prevProps, nextProps) => {
+	if (prevProps.defaultValue === nextProps.defaultValue && prevProps.interval === nextProps.interval) {
+		return true;
+	}
+
+	return false;
+});

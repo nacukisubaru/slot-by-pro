@@ -17,7 +17,6 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 	maxHeightOrderDetail = '',
 	placeholder = '',
 	includeContactInfo = true,
-	orderIsVisit = false,
 	orderDetailInfoTitle,
 	softDesign = false,
 	newApplicationBtn = false,
@@ -40,14 +39,13 @@ export const OrderDashboard: FC<OrderDashboardProps> = ({
 					includePenButton={includePenButtonInOrderDetail}
 					includeContactInfo={includeContactInfo}
 					includeCloseButton={includeCloseButtonInOrderDetail}
-					orderIsVisit={orderIsVisit}
 					infoTitle={orderDetailInfoTitle}
 					softDesign={softDesign}
 					updateOrderInPersonModal={updateOrderInPersonModal}
 				/>
-				<OrderPlaceHolder 
-					placeholder={placeholder} 
-					newApplicationBtn={newApplicationBtn} 
+				<OrderPlaceHolder
+					placeholder={placeholder}
+					newApplicationBtn={newApplicationBtn}
 				/>
 			</Container>
 		</OrderInfoProvider>

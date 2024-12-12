@@ -1,9 +1,10 @@
 .setup-docker-luciano:
-  extends: [tpl-job-setup_docker]
-  rules: !reference [tpl-on-default, rules]
+  extends:
+    - .tpl-job-setup_docker
+    - .tpl-on-default
   tags: [swarm-prod-luciano]
 
 .deploy-prod-luciano:
-  extends: [tpl-job-deploy, deploy-staging]
+  extends: [deploy-staging]
   environment: production/luciano
   tags: [swarm-prod-luciano]

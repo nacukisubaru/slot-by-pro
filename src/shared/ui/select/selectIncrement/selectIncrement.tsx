@@ -1,5 +1,5 @@
-import { FC, useCallback, useEffect, useState } from 'react';
-import Select, { Options, components } from 'react-select';
+import React, { FC, useCallback, useEffect, useState } from 'react';
+import Select, { InputProps, Options, components } from 'react-select';
 import { selectStyles } from '../selectValue/styles';
 import { PlusButton } from 'shared/ui/buttons/iconButtons/plusButton';
 import { MinusButton } from 'shared/ui/buttons/iconButtons/minusButton';
@@ -17,7 +17,7 @@ interface SelectValueProps {
 	onChangeOption?: (newValue: TNewValue) => void;
 }
 
-export const SelectIncrement: FC<SelectValueProps> = ({
+export const SelectIncrement: FC<SelectValueProps> = React.memo(({
 	options = [],
 	defaultValue,
 	onChangeOption,
@@ -100,6 +100,25 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 		);
 	};
 
+	const CustomInput: any = (props: InputProps) => {
+		const onInputChange = (newValue: string) => {
+			let value = newValue.replace(/[^\d]/, '');
+			if (value.startsWith('0')) {
+				value = value.replace('0', '');
+			}
+
+			if (+value > 999) {
+				return;
+			}
+
+			props.selectProps.onInputChange(value, {} as any)
+		}
+
+		return (
+			<components.Input {...props} value={props.value} onChange={(e) => onInputChange(e.target.value)} />
+		);
+	};
+
 	useEffect(() => {
 		if (defaultValue) {
 			setSelectedOption(defaultValue);
@@ -114,13 +133,21 @@ export const SelectIncrement: FC<SelectValueProps> = ({
 			styles={selectStyles}
 			value={selectedOption}
 			onChange={selectOption}
+			isMulti={false}
 			options={options}
 			components={{
 				Control: CustomControl,
 				DropdownIndicator: null,
+				Input: CustomInput,
 			}}
 			onMenuClose={closeMenu}
 			menuIsOpen={isOpen}
 		/>
 	);
-};
+}, (prevProps, nextProps) => {
+	if (prevProps.defaultValue === nextProps.defaultValue) {
+		return true;
+	}
+
+	return false;
+});
