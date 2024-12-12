@@ -24,6 +24,7 @@ export const useTableOrders = () => {
 					getOrdersByTable({
 						resource: tableId,
 						on_date: date,
+						status: 'appointed'
 					}),
 				);
 
