@@ -1,4 +1,4 @@
-import React, { CSSProperties, FC, useCallback, useEffect, useState } from 'react';
+import { CSSProperties, FC, useCallback, useEffect, useState } from 'react';
 import Select, { OptionProps, Options, components } from 'react-select';
 import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
