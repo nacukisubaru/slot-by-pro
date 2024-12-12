@@ -18,6 +18,7 @@ import {
 	updateBookingPersonNotes,
 	updateBookingPersonPhone,
 	updateBookingPersonTags,
+	updateBookingTags,
 } from 'entities/orders';
 import { MultiValue } from 'react-select';
 import { Option } from 'shared/types';
@@ -128,6 +129,7 @@ export const useBookingClientForm = () => {
 
 	const selectTags = (values: MultiValue<Option>) => {
 		const tags = values.map(val => val.label);
+
 		dispatch(updateBookingPersonTags({ tags }));
 		activeBookingBtn();
 	};
@@ -149,6 +151,8 @@ export const useBookingClientForm = () => {
 			};
 
 			setPerson(personData);
+
+			dispatch(updateBookingTags({ tags: orderDetail.tags }));
 		}
 	}, [orderDetail, dispatch, setPerson]);
 
