@@ -77,17 +77,19 @@ const COLORS = {
 			BG: '#FFFFFF',
 		},
 		WAITING: {
-			BG: '#FFFFFF',
+			BG: '#F99FCD',
 		},
 		DELAY: {
-			BG: '#FAC712',
-			BG2: '#F75D61',
+			BG: '#FF45A5',
 		},
 		BUSY: {
-			BG: '#CEE741',
+			BG: '#FBA351',
 		},
 		ENDING: {
-			BG: '#F4A99A',
+			BG: '#FBA351',
+		},
+		EXCEEDING: {
+			BG: '#F75D61',
 		},
 	},
 	DIAGRAM: {
@@ -110,6 +112,7 @@ const STATUSES = {
 	DELAY: 'delay',
 	BUSY: 'busy',
 	ENDING: 'ending',
+	EXCEEDING: 'exceeding',
 	//INACTIVE: 'inactive',
 
 	// LINGER: 'linger',

@@ -14,6 +14,9 @@ import {
 import { useOrderResources } from './useOrderResources';
 import { UpdateHallmapTablesProps } from '../types';
 import { getDiffBetweenDates } from 'shared/lib/time';
+import { Order } from 'entities/orders';
+import { isAfter, isPast } from 'date-fns';
+import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
 
 export const useUpdateHallmapTables = ({
 	game,
@@ -22,36 +25,113 @@ export const useUpdateHallmapTables = ({
 }: UpdateHallmapTablesProps) => {
 	const resourcesState = useAppSelector(selectResourcesState);
 	const resourcesFree = useAppSelector(selecResourcesFree);
+	const timeslot = useAppSelector(selectSelectedTimeslot);
 
 	const { getResourcesIdsFormOrder } = useOrderResources(order);
 
 	const resetTableState = (table: Table) => {
 		table.setStatus('free');
 		table.setBooked(0);
+		table.setDiagram(0, 0);
+		table.setTimeLabel('')
 		table.setGuestName('');
-		table.setDiagram('free', 0);
 	};
 
 	const updateTableDiagrams = (
 		table: Table,
 		state: TResourceState,
 		start: string,
+		end: string,
 		duration: number,
+		order: Order,
+		timeslot: any,
 	) => {
 		const currentDate = new Date();
 		const dateStart = new Date(start);
+		const dateVisitStart = new Date(order?.appointment?.dt_visit_start);
+		const dateEnd = new Date(end);
 
-		if (currentDate.getTime() >= dateStart.getTime()) {
-			const differenceObj = getDiffBetweenDates(currentDate, dateStart);
-			if (differenceObj && differenceObj.minutes) {
-				let progress = differenceObj.minutes / duration;
-				if (progress > 1) {
-					progress = 1;
-				} else if (progress < 0) {
-					progress = 0;
+		if(state === 'busy' || state === 'ending') {
+			if (timeslot && currentDate.getTime() < new Date(timeslot?.dt_start).getTime()) {
+				const differenceObj = getDiffBetweenDates(new Date(timeslot?.dt_end), dateStart);
+				if (differenceObj && differenceObj.minutes) {
+					let progress = differenceObj.minutes / duration;
+					if (progress > 1) {
+						progress = 1;
+					} else if (progress < 0) {
+						progress = 0;
+					}
+	
+					table.setDiagramColors('white', 'white')
+					table.setDiagram(1, progress);
+
+					if (state === 'ending') {
+						table.setBooked(duration - differenceObj?.minutes)
+					}
 				}
 
-				table.setDiagram(state, progress);
+				return;
+			}
+			
+
+			if (isAfter(dateStart, dateVisitStart)) {
+				const diff = getDiffBetweenDates(currentDate, dateVisitStart);
+				const minutesDiff = getDiffBetweenDates(dateStart, dateVisitStart);
+
+				if (diff && diff.minutes && minutesDiff?.minutes) {
+					let progress = diff.minutes / (duration + minutesDiff?.minutes);
+					if (progress > 1) {
+						progress = 1;
+					} else if (progress < 0) {
+						progress = 0;
+					}	
+
+					table.setDiagramColors('white', 'white')
+					table.setDiagram(1, progress);
+
+					if (state === 'ending') {
+						table.setBooked(duration + minutesDiff?.minutes - diff.minutes)
+					}
+				}
+
+				return;
+			}
+
+			if (currentDate.getTime() >= dateStart.getTime()) {
+				const differenceObj = getDiffBetweenDates(currentDate, dateStart);
+				if (differenceObj && differenceObj.minutes) {
+					let progress = differenceObj.minutes / duration;
+					if (progress > 1) {
+						progress = 1;
+					} else if (progress < 0) {
+						progress = 0;
+					}
+	
+					table.setDiagramColors('white', 'white')
+					table.setDiagram(1, progress);
+
+					if (state === 'ending') {
+						table.setBooked(duration - differenceObj?.minutes)
+					}
+				}
+			}
+		}
+
+		if(state === 'exceeding') {
+			if (currentDate.getTime() >= dateEnd.getTime()) {
+				const differenceObj = getDiffBetweenDates(currentDate, dateEnd);
+				if (differenceObj && differenceObj.minutes) {
+					let progress = (differenceObj.minutes * 100 / 30) / 100;
+
+					if (progress > 1) {
+						progress = 1;
+					} else if (progress < 0) {
+						progress = 0;
+					}
+	
+					table.setDiagramColors('#F75D61', 'white')
+					table.setDiagram(2, progress);
+				}
 			}
 		}
 	};
@@ -61,8 +141,9 @@ export const useUpdateHallmapTables = ({
 			const guestName = resource.order?.person?.name;
 			const booked = resource.order?.participants_count;
 			const start = resource.order?.dt_start;
+			const end = resource.order?.dt_end;
 			const duration = resource.order?.duration;
-			let state = resource.state;
+			const state = resource.state;
 			const orderStatus = resource.order?.status;
 			table.setOrder(resource.order);
 
@@ -70,28 +151,25 @@ export const useUpdateHallmapTables = ({
 
 			if (orderStatus !== 'visit_ended' && orderStatus !== 'cancelled') {
 				table.setActive(resource.is_active);
-				if (state !== 'exceeding') {
-					table.setStatus(state);
-				}
+				table.setStatus(state);
 
 				if (booked) {
-					table.setBooked?.(booked);
+					if (state === 'waiting' || state === 'delay')
+					if (!isPast(resource.order.dt_start)) {
+						table.setBooked(booked, 'black');
+					} else {
+						table.setBooked?.(booked, 'white');
+					}
 				}
 
 				if (guestName) {
 					table.setGuestName(guestName);
 				}
 
-				if (start && duration) {
-					if (state === 'waiting' || state === 'ending') {
-						state = 'free';
-					}
-
-					updateTableDiagrams(table, state, start, duration);
-				}
+				updateTableDiagrams(table, state, start, end, duration, resource.order, timeslot);
 			}
 		},
-		[],
+		[timeslot],
 	);
 
 	const updateTableStatus = useCallback(

@@ -198,7 +198,7 @@ export class Game {
 				}
 				table.canSelect = false;
 				table.setStatus(table.status);
-				table.setBooked(table.options.booked);
+				// table.setBooked(table.options.booked);
 			});
 			this.zones.forEach(zone => zone.show());
 		}

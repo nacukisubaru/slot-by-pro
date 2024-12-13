@@ -13,11 +13,13 @@ import TableQuad from './tableQuad';
 import TableCircle from './tableCircle';
 import { Rect } from 'konva/lib/shapes/Rect';
 import Controls from '../controls';
-import { icon, position } from '../types';
+import { DiagramState, icon, position } from '../types';
 import { LayoutItem } from 'entities/hallmap/model/types';
 import { rotateAroundCenter } from '../lib/utils';
 import TableRect from './tableRect';
 import { Order } from 'entities/orders';
+import { isPast } from 'date-fns';
+import { formatTime } from 'shared/lib/time';
 
 export class Table {
 	options: any = {
@@ -67,11 +69,11 @@ export class Table {
 		this.initOptionProperties();
 		this.initImageStatus();
 		this.setStatus(this.options.status);
-		this.setBooked(this.options.booked);
 		this.setGuestName(this.options.guestName);
 		this.setSelectable(this.isSelectable);
 		this.setLayout(this.options.layout);
 		this.snapToGrid();
+		this.setDiagram(DiagramState.hide, 0);
 	}
 
 	private validate() {
@@ -266,7 +268,7 @@ export class Table {
 		});
 	}
 
-	private setIcon(iconAsset: icon) {
+	setIcon(iconAsset: icon) {
 		if (this.imageStatus) {
 			this.imageStatus.setIcon(iconAsset);
 		}
@@ -322,15 +324,16 @@ export class Table {
 	}
 
 	changeAppearence(
-		bgColor: string | false,
-		borderColor: string,
-		seatsColor: string | false,
+		bgColor: string,
+		borderColor?: string,
+		seatsColor?: string | false,
 		opacity?: number,
 	) {
 		const resetToDefaults = () => {
 			this.shape.opacity(1);
 			this.table.seats.children.forEach((seat: any) => {
 				seat.opacity(1);
+				this.shape.fill('white');
 			});
 		};
 
@@ -339,14 +342,17 @@ export class Table {
 		if (bgColor) {
 			this.shape.fill(bgColor);
 		}
+
 		if (borderColor) {
 			this.shape.stroke(borderColor);
 		}
+
 		if (seatsColor) {
 			this.table.seats.children.forEach((seat: any) => {
 				seat.fill(seatsColor);
 			});
 		}
+
 		if (opacity) {
 			this.shape.opacity(opacity);
 			this.table.seats.children.forEach((seat: any) => {
@@ -362,8 +368,8 @@ export class Table {
 
 		this.isSelected = !this.isSelected;
 		if (this.isSelected && this.isActive) {
-			this.changeAppearence(false, COLORS.SELECTED, false);
 			this.shape.strokeWidth(4);
+			this.shape.stroke(COLORS.SELECTED);
 
 			if (this.onSelect) {
 				this.onSelect(this, selected, manual);
@@ -376,6 +382,7 @@ export class Table {
 	deselect() {
 		this.isSelected = false;
 		this.shape.strokeWidth(1);
+		this.shape.stroke(COLORS.BORDER);
 
 		if (this.onDeselectTable) {
 			this.onDeselectTable(this);
@@ -385,12 +392,17 @@ export class Table {
 			this.setInactiveAppearence();
 			return;
 		}
-		this.changeAppearence(false, COLORS.BORDER, false);
 	}
 
-	setBooked(number: number) {
+	setBooked(number: number, color?: string) {
 		if (this.imageStatus) {
-			this.imageStatus.setBooked(number);
+			this.imageStatus.setBooked(number, color);
+		}
+	}
+
+	setTimeLabel(text: string, color?: string) {
+		if (this.imageStatus) {
+			this.imageStatus.setTimeLabel(text, color);
 		}
 	}
 
@@ -465,7 +477,11 @@ export class Table {
 		this.layout = layout;
 	}
 
-	setDiagram(state: string, progress: number) {
+	setDiagramColors(arcFront: string, arcBack: string): void{
+		this.imageStatus?.setDiagramColors(arcFront, arcBack);
+	}
+
+	setDiagram(state: number, progress: number) {
 		this.imageStatus?.setDiagram(state, progress);
 	}
 
@@ -481,39 +497,55 @@ export class Table {
 		if (status == STATUSES.FREE) {
 			this.changeAppearence(
 				COLORS.TABLE.FREE.BG,
+				this.isSelected ? COLORS.SELECTED : COLORS.BORDER,
+				COLORS.SEATS.ACTIVE,
+			);
+		}
+
+		if (status == STATUSES.WAITING || status === STATUSES.DELAY) {
+			if (this.order) {
+				const date = formatTime({ time: this.order.dt_start });
+				if (!isPast(this.order.dt_start)) {
+					this.changeAppearence(
+						COLORS.TABLE.WAITING.BG,
+						COLORS.BORDER,
+						COLORS.SEATS.ACTIVE,
+					);
+					if (date) {
+						this.setTimeLabel(date?.time)
+					}
+					this.setIcon(`${window.location.href}/hallmap/icons/person.svg`);
+				} else {
+					this.changeAppearence(
+						COLORS.TABLE.DELAY.BG,
+						COLORS.BORDER,
+						COLORS.SEATS.ACTIVE,
+					);
+					this.setIcon(`${window.location.href}/hallmap/icons/person-white.svg`);
+					if (date) {
+						this.setTimeLabel(date?.time, 'white')
+					}
+				}
+			}
+		}
+		if (status == STATUSES.BUSY || status == STATUSES.ENDING) {
+			this.changeAppearence(
+				COLORS.TABLE.BUSY.BG,
 				COLORS.BORDER,
 				COLORS.SEATS.ACTIVE,
 			);
 		}
-		if (status == STATUSES.WAITING) {
-			this.changeAppearence(
-				COLORS.TABLE.FREE.BG,
-				COLORS.BORDER,
-				COLORS.SEATS.ACTIVE,
-			);
-			this.setIcon('iconPerson');
+
+		if (status === STATUSES.ENDING) {
+			this.setIcon(`${window.location.href}/hallmap/icons/timer.svg`);
 		}
-		if (status == STATUSES.DELAY) {
+
+		if (status === STATUSES.EXCEEDING) {
 			this.changeAppearence(
-				COLORS.TABLE.FREE.BG,
+				COLORS.TABLE.EXCEEDING.BG,
 				COLORS.BORDER,
 				COLORS.SEATS.ACTIVE,
 			);
-		}
-		if (status == STATUSES.BUSY) {
-			this.changeAppearence(
-				COLORS.TABLE.FREE.BG,
-				COLORS.BORDER,
-				COLORS.SEATS.ACTIVE,
-			);
-		}
-		if (status == STATUSES.ENDING) {
-			this.changeAppearence(
-				COLORS.TABLE.FREE.BG,
-				COLORS.BORDER,
-				COLORS.SEATS.ACTIVE,
-			);
-			this.setIcon('iconTimer');
 		}
 	}
 }

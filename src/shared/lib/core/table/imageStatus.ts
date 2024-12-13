@@ -1,6 +1,7 @@
+import { DiagramState, icon } from './../types';
 import Konva from 'konva';
 import { assets } from '../game';
-import { COLORS, DIAGRAM_STATE, FONT, TABLE } from '../constants';
+import { COLORS, FONT, TABLE } from '../constants';
 import Table from './table';
 
 class ImageStatus {
@@ -30,6 +31,11 @@ class ImageStatus {
 		height: 0,
 	}
 
+	private diagramColors = {
+		arcFront: 'green',
+		arcBack: 'blue',
+	}
+
 	constructor(options = {}, table: Table) {
 		this.nameWidth;
 		this.options = options;
@@ -39,13 +45,15 @@ class ImageStatus {
 		this.initialTableShapeSize = this.initTableShapeSize();
 
 		this.initDiagram();
-		this.setDiagram('free', 0);
+		this.setDiagram(DiagramState.hide, 0);
 		this.initName(this.options.name);
 		this.initGuestName(this.options.guestName);
 		this.initBooked(this.options.booked);
 		this.initIcon(this.options.soon);
+		this.initTimeLabel(this.options.timeLabel);
 		// this.updatePositions();
 		// this.debug();
+		
 	}
 
 	debug(){
@@ -57,6 +65,26 @@ class ImageStatus {
 			stroke: 'green',
 		});
 		this.element.add(rect);
+	}
+
+	private initTimeLabel(name: string) {
+		const text = new Konva.Text({
+			x: 0,
+			y: 0,
+			text: name,
+			fontSize: 12,
+			fontFamily: FONT.SUBFACE,
+			fill: 'black',
+			fontStyle: '600',
+			align: 'center',
+			name: 'timeLabel',
+			width: 40
+		});
+
+		text.x(this.getTableCenter().x - text.width() / 2);
+		text.y(this.getTableCenter().y - text.height() / 2 - 15);
+
+		this.element.add(text);
 	}
 
 	private initName(name: string) {
@@ -309,7 +337,7 @@ class ImageStatus {
 		text.text(name);
 	}
 
-	setBooked(number: number) {
+	setBooked(number: number, color: string = 'black') {
 		this.options.booked = number;
 		const node = this.bookedNode.find('.booked')[0];
 		if (number <= 0) {
@@ -320,60 +348,94 @@ class ImageStatus {
 		this.updatePositions();
 		this.bookedNode.show();
 		node.text(`${number}`);
+		node.fill(color);
 	}
 
-	setIcon(iconName: string) {
-		if (iconName == '') {
+	setTimeLabel(text: string, color: string = 'black') {
+		this.options.timeLabel = text;
+		const node: any = this.element.find('.timeLabel')[0];
+
+		if (text == '') {
+			node.hide();
+			return;
+		}
+
+		text = text?.substring(0, 5);
+
+		node.show();
+		node.text(`${text}`);
+		node.fill(color);
+	}
+
+	setIcon(icon: typeof Image | icon) {
+		const hide = () => {
 			this.iconNode.hide();
 			this.isIconVisible = false;
 			this.updatePositions();
 			return;
 		}
 
-		this.iconNode.image(assets[`${iconName}`], iconName);
+		const hasInAssets = assets[`${icon}`];
+
+		if (icon == '' || hasInAssets == false) {
+			hide();
+		}
+
+		if(hasInAssets){
+			this.iconNode.image(assets[`${icon}`], icon);
+		} else {
+			try{
+				let img: any = new Image();
+				img.src = icon;
+				this.iconNode.image(img);
+			} catch {
+				console.error(`Failed to load image: ${icon}`);
+                hide();
+                return;
+			}
+		}
+
 		this.isIconVisible = true;
 		this.updatePositions();
 		this.iconNode.show();
 	}
 
-	setDiagram(state: string, progress: number) {
+	setDiagramColors(arcFront: string, arcBack: string): void{
+		this.diagramColors.arcFront = arcFront;
+		this.diagramColors.arcBack = arcBack;
+	}
+	setDiagram(state: DiagramState, progress: number) {
 		const arcFront = this.diagramNode.find('.arcFront')[0];
 		const arcBack = this.diagramNode.find('.arcBack')[0];
-		const hasCorrectState = Object.keys(DIAGRAM_STATE).some(
-			s => s.toLocaleLowerCase() == state,
-		);
 
-		if (!hasCorrectState) {
-			throw new Error(`Invalid diagram state: ${state}`);
-			return;
-		}
-
-		if (state == DIAGRAM_STATE.FREE) {
-			arcFront.hide();
-			arcBack.hide();
+		if (state == DiagramState.hide) {
+			arcFront?.hide();
+			arcBack?.hide();
 			return;
 		}
 
 		if (progress < 0 || progress > 1) {
 			throw new Error(`Invalid diagram progress: ${progress}`);
-			return;
 		}
 
-		if (state == 'exceeding') {
+		if (state == DiagramState.showFront) {
+			arcBack?.show();
+			arcFront?.hide();
+			arcBack.angle(progress * 360);
+			arcBack.fill(this.diagramColors.arcBack);
+			return;
+		}
+		if(state == DiagramState.showBoth){
 			arcFront.angle(360 * progress);
 			arcFront.show();
-			arcFront.fill(COLORS.DIAGRAM.EXCEEDING);
-
+			arcFront.fill(this.diagramColors.arcFront);
+	
 			arcBack.show();
 			arcBack.angle(360);
-			arcBack.fill(COLORS.DIAGRAM.BUSY);
+			arcBack.fill(this.diagramColors.arcBack);
 			return;
 		}
 
-		arcBack.show();
-		arcFront.hide();
-		arcBack.angle(progress * 360);
-		arcBack.fill(DIAGRAM_STATE[state.toLocaleUpperCase()]);
 	}
 
 	setGuestName(name: string) {
