@@ -196,13 +196,8 @@ export const useUpdateHallmapTables = ({
 
 	useEffect(() => {
 		if (mode === 'select' && resourcesFree.length && game) {
-			const orderResources = getResourcesIdsFormOrder();
 			game.resources.forEach(resource => {
-				if (orderResources.includes(resource.id)) {
-					resource.setActive(true);
-				} else {
-					resource.setActive(false);
-				}
+				resource.setActive(false);
 			});
 
 			updateTableStatus(game, resourcesFree);
