@@ -36,7 +36,7 @@ export const useOrderFilter = () => {
 		Option[] | []
 	>([]);
 
-	const [selectedTagsOptions, setTagsOptions] = useState<Option[] | []>([]);
+	const [selectedTagsOptions, setTagsOptions] = useState<Option[] & { color: string } | []>([]);
 
 	const [selectedStatusCheckbox, setSelectedStatusCheckbox] = useState<
 		TCheckbox[] | []
@@ -181,11 +181,12 @@ export const useOrderFilter = () => {
 					const newTag = tagsNamesBySlug.get(tag);
 					return {
 						label: newTag?.name || '',
-						value: newTag?.color || '',
+						value: newTag?.id || '',
+						color: newTag?.color || '',
 					};
 				});
 
-				setTagsOptions(tagsOptions);
+				setTagsOptions(tagsOptions as any);
 			} else {
 				setTagsOptions([]);
 			}

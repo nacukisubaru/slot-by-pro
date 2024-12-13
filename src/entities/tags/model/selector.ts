@@ -19,9 +19,12 @@ export const selectTagsForOrder = createSelector(
 export const selectTagsForPersonMap = createSelector(
 	selectTagsForPerson,
 	(tags: Tag[]) => {
-		const map = new Map<string, string>();
+		const map = new Map<string, { value: string; color: string }>();
 		tags.forEach(tag => {
-			map.set(tag.name, tag.color);
+			map.set(tag.name, {
+				value: tag.id?.toString(),
+				color: tag.color,
+			});
 		});
 		return map;
 	},
@@ -30,9 +33,12 @@ export const selectTagsForPersonMap = createSelector(
 export const selectTagsForOrderMap = createSelector(
 	selectTagsForOrder,
 	(tags: Tag[]) => {
-		const map = new Map<string, string>();
+		const map = new Map<string, { value: string; color: string }>();
 		tags.forEach(tag => {
-			map.set(tag.name, tag.color);
+			map.set(tag.name, {
+				value: tag.id?.toString(),
+				color: tag.color,
+			});
 		});
 		return map;
 	},
@@ -42,7 +48,7 @@ export const selectOrderTagsOptions = createSelector(
 	selectBase,
 	(state: TagsState) => {
 		return state.tagsForOrder.map(tag => {
-			return { label: tag.name, value: tag.color };
+			return { label: tag.name, value: tag.id, color: tag.color };
 		});
 	},
 );
@@ -51,7 +57,7 @@ export const selectPersonTagsOptions = createSelector(
 	selectBase,
 	(state: TagsState) => {
 		return state.tagsForPerson.map(tag => {
-			return { label: tag.name, value: tag.color };
+			return { label: tag.name, value: tag.id, color: tag.color };
 		});
 	},
 );

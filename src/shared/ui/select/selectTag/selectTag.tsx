@@ -4,8 +4,8 @@ import { Option } from 'shared/types';
 import { getColourStyles } from './styles';
 
 interface SelectTagProps {
-	options: Option[];
-	value?: Option[];
+	options: any[];
+	value?: any[];
 	readonly?: boolean;
 	tagColor?: string;
 	placeholder?: string;
