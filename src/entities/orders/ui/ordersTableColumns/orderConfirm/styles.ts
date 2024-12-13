@@ -52,3 +52,9 @@ export const ConfirmOrderButton = styled.div<{ variant: TColorText, mode: TSize 
         height: ${props => props.variant === 'danger' ? '12px' : '16px'};
     }
 `;
+
+export const ConfirmOrderButtonWrapper = styled.div`
+    display: flex;
+    height: 100%;
+    align-items: center;
+`;

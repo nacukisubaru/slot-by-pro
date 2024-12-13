@@ -1,6 +1,6 @@
 import { Order } from 'entities/orders/model/types';
 import { FC, useEffect, useMemo, useState } from 'react';
-import { ConfirmOrderButton, TColorText } from './styles';
+import { ConfirmOrderButton, ConfirmOrderButtonWrapper, TColorText } from './styles';
 
 import checkIcon from 'assets/icons/small-check-icon.svg';
 import checkWhiteIcon from 'assets/icons/small-check-icon-white.svg';
@@ -52,14 +52,16 @@ export const OrderConfirm: FC<{ order: Order; mode?: 'default' | 'small' | 'medi
 	}, [orderBooking, order?.id])
 
 	return (
-		<ConfirmOrderButton className="confirm-order"
-			variant={variant as TColorText}
-			onClick={handleClick}
-			mode={mode}
-		>
-			{variant === 'outlined' && <Img src={checkIcon} />}
-			{variant === 'main' && <Img src={checkWhiteIcon} />}
-			{variant === 'danger' && <Img src={closeWhiteIcon} />}
-		</ConfirmOrderButton>
+		<ConfirmOrderButtonWrapper>
+			<ConfirmOrderButton className="confirm-order"
+				variant={variant as TColorText}
+				onClick={handleClick}
+				mode={mode}
+			>
+				{variant === 'outlined' && <Img src={checkIcon} />}
+				{variant === 'main' && <Img src={checkWhiteIcon} />}
+				{variant === 'danger' && <Img src={closeWhiteIcon} />}
+			</ConfirmOrderButton>
+		</ConfirmOrderButtonWrapper>
 	);
 };
