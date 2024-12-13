@@ -35,7 +35,8 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
 	useEffect(() => {
 		setOptions(
 			tags.map(tag => ({
-				value: tag.color,
+				color: tag.color,
+				value: tag.id?.toString(),
 				label: tag.name,
 			})),
 		);
@@ -46,17 +47,19 @@ export const TagsOptions: FC<TagsOptionsProps> = ({
 		if (tagsOptions) {
 			const options: Option[] = [];
 			tagsOptions.forEach(tag => {
-				const option: Option = { value: '', label: '' };
+				const option: Option & { color: string } = { value: '', label: '', color: '' };
 
 				if (!isForOrder) {
-					const value = tagsForPerson.get(tag);
-					if (value) {
-						option.value = value;
+					const tagValue = tagsForPerson.get(tag);
+					if (tagValue) {
+						option.value = tagValue.value;
+						option.color = tagValue.color;
 					}
 				} else {
-					const value = tagsForOrder.get(tag);
-					if (value) {
-						option.value = value;
+					const tagValue = tagsForOrder.get(tag);
+					if (tagValue) {
+						option.value = tagValue.value;
+						option.color = tagValue.color;
 					}
 				}
 
