@@ -35,6 +35,7 @@ export const BookingDateTime = () => {
 		setDate,
 		timesOptions,
 		timeslotDate,
+		activeBookingTime,
 	} = useBookingDateTime();
 
 	const { dateOption, durationOption, timeOption, guestsOption } =
@@ -94,6 +95,7 @@ export const BookingDateTime = () => {
 						Длительность
 					</LabelText>
 					<SelectTimeIncrement
+						activeBookingTime={activeBookingTime}
 						options={durationObjects}
 						onChangeOption={setDurationTime}
 						defaultValue={durationOption}
