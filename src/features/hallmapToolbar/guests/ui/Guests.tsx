@@ -59,6 +59,19 @@ export const Guests = () => {
 		return true;
 	})
 
+	const tableFilteredOrders = ordersByTable.filter(order => {
+		if (ordersSearch?.trim()) {
+			if (order?.person?.name?.toLowerCase().includes(ordersSearch?.toLowerCase()) || order?.person?.phone?.replace(/^\d/, '').toLowerCase().includes(ordersSearch?.toLowerCase())) {
+				return true;
+			}
+
+			return false;
+		}
+
+
+		return true;
+	})
+
 	const waitingNextFilteredOrders = waitingNext?.map(timeGroup => {
 		if (ordersSearch?.trim()) {
 			return {
@@ -150,7 +163,6 @@ export const Guests = () => {
 	useEffect(() => {
 		if (ordersSearch.trim()) {
 			close();
-			dispatch(clearLoadedTable());
 		}
 	}, [ordersSearch, close, dispatch])
 
@@ -243,7 +255,7 @@ export const Guests = () => {
 				)}
 				{!isEmptyOrdersByDate && (
 					<GuestsList ref={panelRef}>
-						<GuestsDate select={select} orders={ordersByDate} isEmpty={isEmptyOrdersByDate} />
+						<GuestsDate select={select} orders={ordersByDate} search={ordersSearch} isEmpty={isEmptyOrdersByDate} />
 					</GuestsList>
 				)}
 			</GuestsPanel>
@@ -258,7 +270,7 @@ export const Guests = () => {
 						<GuestsPanel>
 							<GuestsList>
 								<GuestsTitle variant="main" fontSize={12}>СТОЛ {loadedTable} {!isToday(selectedDate) ? `НА ${formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')}` : null} <RightIcon><IconButton onClick={onClearSelectedTable} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
-								{ordersByTable.map(order => (
+								{tableFilteredOrders.map(order => (
 									<GuestsCard key={order.id} select={select} order={order} />
 								))}
 								{isLoading && (
@@ -266,7 +278,7 @@ export const Guests = () => {
 										<Preloader />
 									</Flex>
 								)}
-								{!ordersByTable.length && (
+								{!tableFilteredOrders.length && (
 									<Flex $justify="center" $height="100%" $alignItems="center">
 										<Typography mode={'large'}>Нет данных</Typography>
 									</Flex>
