@@ -21,7 +21,7 @@ interface SelectValueProps {
 	isDisabled?: boolean;
 }
 
-export const SelectDate: FC<SelectValueProps> = React.memo(({
+export const SelectDate: FC<SelectValueProps> = ({
 	options,
 	defaultValue,
 	customMenu,
@@ -58,4 +58,4 @@ export const SelectDate: FC<SelectValueProps> = React.memo(({
 			isDisabled={isDisabled}
 		/>
 	);
-}, () => true);
+};
