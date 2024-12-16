@@ -1,6 +1,7 @@
 import {
 	selectBookingThreadMod,
 	selectOrderBookingData,
+	selectOrderDetail,
 	setBookingThreadMod,
 	updateBookingDate,
 } from 'entities/orders';
@@ -18,6 +19,7 @@ import { getResourcesFree } from 'entities/hallmap';
 
 export const useSlots = () => {
 	const bookingTimes = useAppSelector(selectBookingTimes);
+	const order = useAppSelector(selectOrderDetail);
 	const activeBookingTime = useAppSelector(selectActiveBookingTime);
 	const disabledBookingTime = useAppSelector(selectDisableBookingTime);
 	const { setCurrentActive, currentActive } = useBookingSlots();
@@ -61,6 +63,7 @@ export const useSlots = () => {
 					getResourcesFree({
 						dt_requested_start: bookingTime.date,
 						duration: bookingTime.duration,
+						exclude_appointment: order?.appointment?.id || undefined
 					}),
 				);
 
@@ -74,6 +77,7 @@ export const useSlots = () => {
 			}
 		},
 		[
+			order,
 			bookingStreamModWasUsed,
 			selectedTimeslot,
 			bookingData,

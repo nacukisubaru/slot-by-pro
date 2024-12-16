@@ -5,6 +5,8 @@ import { PlusButton } from 'shared/ui/buttons/iconButtons/plusButton';
 import { MinusButton } from 'shared/ui/buttons/iconButtons/minusButton';
 import { TNewValue } from 'shared/types';
 import { useDebounceCallback } from 'shared/lib/debounce';
+import { BookingTime } from 'entities/toolbar/timeslots';
+import { minutesToTime } from 'shared/lib/time';
 
 interface Option {
 	value: string;
@@ -16,6 +18,7 @@ interface SelectValueProps {
 	defaultValue?: Option | null;
 	onChangeOption?: (newValue: TNewValue) => void;
 	interval: number;
+	activeBookingTime: BookingTime | null;
 }
 
 export const SelectTimeIncrement: FC<SelectValueProps> = React.memo(({
@@ -23,6 +26,7 @@ export const SelectTimeIncrement: FC<SelectValueProps> = React.memo(({
 	defaultValue,
 	onChangeOption,
 	interval,
+	activeBookingTime,
 }) => {
 	const [selectedOption, setSelectedOption] = useState<Option | null>(
 		defaultValue || null,
@@ -136,6 +140,17 @@ export const SelectTimeIncrement: FC<SelectValueProps> = React.memo(({
 	};
 
 	useEffect(() => {
+		if (activeBookingTime) {
+			const value: Option = { label: minutesToTime(activeBookingTime.duration), value: minutesToTime(activeBookingTime.duration) }
+			setSelectedOption(value);
+			if (onChangeOption) {
+				onChangeOption(value);
+			}
+		}
+		//eslint-disable-next-line
+	}, [activeBookingTime]);
+
+	useEffect(() => {
 		if (defaultValue) {
 			setSelectedOption(defaultValue);
 			if (onChangeOption) {
@@ -160,7 +175,7 @@ export const SelectTimeIncrement: FC<SelectValueProps> = React.memo(({
 		/>
 	);
 }, (prevProps, nextProps) => {
-	if (prevProps.defaultValue === nextProps.defaultValue && prevProps.interval === nextProps.interval) {
+	if (prevProps.defaultValue === nextProps.defaultValue && prevProps.interval === nextProps.interval && prevProps.activeBookingTime?.time === nextProps.activeBookingTime?.time) {
 		return true;
 	}
 

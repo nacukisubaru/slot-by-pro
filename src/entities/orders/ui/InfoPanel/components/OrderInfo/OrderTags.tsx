@@ -38,12 +38,14 @@ export const OrderTags: FC<OrderTagsProps> = ({
 
 					<Flex $wrap="wrap" $gap="6px" $margin="0 0 10px 0">
 						{tags?.map(tag => {
-							let tagColor: string | undefined = '';
+							let tagValue;
 							if (forOrder) {
-								tagColor = tagsForOrder.get(tag);
+								tagValue = tagsForOrder.get(tag);
 							} else {
-								tagColor = tagsForPerson.get(tag);
+								tagValue = tagsForPerson.get(tag);
 							}
+
+							const tagColor = tagValue?.color;
 
 							return (
 								<TagCard
