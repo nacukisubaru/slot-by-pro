@@ -21,7 +21,7 @@ export const CalendarDatePicker: FC<CalendarDatePickerProps> = ({
 			{mode === 'single' ? (
 				<DayPicker
 					mode="single"
-					className="date-picker date-select-input"
+					className="date-picker"
 					selected={selected}
 					onSelect={onSelect}
 					locale={ru}

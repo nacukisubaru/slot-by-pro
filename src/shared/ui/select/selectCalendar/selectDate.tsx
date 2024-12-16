@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import React, { FC } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from '../selectValue';
 import { Img } from 'shared/ui/imgStyledComponent';
@@ -21,7 +21,7 @@ interface SelectValueProps {
 	isDisabled?: boolean;
 }
 
-export const SelectDate: FC<SelectValueProps> = ({
+export const SelectDate: FC<SelectValueProps> = React.memo(({
 	options,
 	defaultValue,
 	customMenu,
@@ -31,15 +31,10 @@ export const SelectDate: FC<SelectValueProps> = ({
 	isDisabled = false,
 }) => {
 	const { isOpenCalendar } = useCalendarDatepicker();
-	const [isOpen, setOpen] = useState(true);
 
-	const toggle = () => {
-		setOpen(!isOpen);
-	};
 
 	return (
 		<Select
-			className="date-select-input"
 			styles={selectStyles}
 			defaultValue={defaultValue}
 			options={options}
@@ -59,10 +54,8 @@ export const SelectDate: FC<SelectValueProps> = ({
 					</ArrowContainer>
 				),
 			}}
-			onMenuOpen={toggle}
-			onMenuClose={toggle}
-			menuIsOpen={isOpen}
+			menuIsOpen={isOpenCalendar}
 			isDisabled={isDisabled}
 		/>
 	);
-};
+}, () => true);
