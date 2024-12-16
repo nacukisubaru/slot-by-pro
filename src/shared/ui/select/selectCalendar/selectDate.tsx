@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import Select, { Options, components } from 'react-select';
 import { selectStyles } from '../selectValue';
 import { Img } from 'shared/ui/imgStyledComponent';
