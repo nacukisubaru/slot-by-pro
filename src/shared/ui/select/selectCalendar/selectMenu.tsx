@@ -10,9 +10,20 @@ export const SelectMenu = () => {
 		setDate,
 		selectedDate,
 		isOpenCalendar,
+		toggleCalendarMenu,
 	} = useCalendarDatepicker();
 
 	const handleDateChange = (date: TDay) => {
+		if (date) {
+			const dateString = formatWithLocale(date, 'dd MMMM (EEE) yyyy');
+			setDateString(dateString);
+			setSelectedDate(date);
+			setDate?.(date);
+			toggleCalendarMenu();
+		}
+	};
+
+	const handleMonthChange = (date: TDay) => {
 		if (date) {
 			const dateString = formatWithLocale(date, 'dd MMMM (EEE) yyyy');
 			setDateString(dateString);
@@ -27,7 +38,7 @@ export const SelectMenu = () => {
 				selected={selectedDate}
 				isOpenCalendar={isOpenCalendar}
 				onSelect={handleDateChange}
-				onMonthChange={handleDateChange}
+				onMonthChange={handleMonthChange}
 			/>
 		</>
 	);

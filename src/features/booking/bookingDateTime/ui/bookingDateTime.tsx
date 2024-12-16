@@ -50,7 +50,7 @@ export const BookingDateTime = () => {
 		<Wrapper>
 			<DateContainer>
 				<Flex $gap="6px" $justify="space-between">
-					<InputDateContainer>
+					<InputDateContainer id="date-select-input">
 						<LabelText htmlFor="date-select">Дата</LabelText>
 						<SelectCalendarProvider
 							setDate={setSlotDate}
@@ -66,7 +66,7 @@ export const BookingDateTime = () => {
 						</SelectCalendarProvider>
 					</InputDateContainer>
 
-					<InputTimeContainer>
+					<InputTimeContainer id="time-select-input">
 						<LabelText htmlFor="time-select">Время</LabelText>
 						<SelectValue
 							options={timesOptions}
