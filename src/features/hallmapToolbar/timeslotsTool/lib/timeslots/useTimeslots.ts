@@ -21,7 +21,6 @@ import {
 } from 'entities/orders';
 import { formatTime } from 'shared/lib/time';
 import { getResourcesState } from 'entities/hallmap';
-import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
 
 export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const ref: LegacyRef<HTMLDivElement> | undefined = useRef(null);
@@ -32,7 +31,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 	const isLoadingTimeslots = useAppSelector(selectTimeslotsLoader);
 	const [scrollCoord, setScrollCoord] = useState(0);
 	const [isComponentInit, setComponentInit] = useState(false);
-	const { getSlotsByDate } = useGetSlotsByDate();
 	const [enableSlotUpdatesBy, setEnableSlotUpdatesByOptions] =
 	useState<UpdateTimeslotParams>({
 		first: true,
@@ -120,7 +118,6 @@ export const useTimeslots = (changeDay: TChangeDayFunc) => {
 		dispatch(
 			getResourcesState({ dt_requested: slot?.dt_start as string }),
 		);
-		getSlotsByDate(new Date(slot?.dt_start));
 		const formattedTime = formatTime({ time: slot.dt_start });
 
 		if (formattedTime) {
