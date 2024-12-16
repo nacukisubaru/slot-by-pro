@@ -13,10 +13,11 @@ import {
 } from 'entities/hallmap/model/selectors';
 import { useOrderResources } from './useOrderResources';
 import { UpdateHallmapTablesProps } from '../types';
-import { getDiffBetweenDates } from 'shared/lib/time';
+import { formatTime, getDiffBetweenDates } from 'shared/lib/time';
 import { Order } from 'entities/orders';
 import { isAfter, isPast } from 'date-fns';
 import { selectSelectedTimeslot } from 'entities/toolbar/timeslots';
+import { COLORS } from 'shared/lib/core/constants';
 
 export const useUpdateHallmapTables = ({
 	game,
@@ -50,6 +51,40 @@ export const useUpdateHallmapTables = ({
 		const dateStart = new Date(start);
 		const dateVisitStart = new Date(order?.appointment?.dt_visit_start);
 		const dateEnd = new Date(end);
+
+		if (state === 'busy' && order?.status === 'appointed') {
+			if (timeslot && currentDate.getTime() < new Date(timeslot?.dt_start).getTime()) {
+				const date = formatTime({ time: order?.dt_start });
+				const differenceObj = getDiffBetweenDates(new Date(timeslot?.dt_end), dateStart);
+				if (differenceObj && differenceObj.minutes) {
+					let progress = differenceObj.minutes / duration;
+					if (progress > 1) {
+						progress = 1;
+					} else if (progress < 0) {
+						progress = 0;
+					}
+	
+					table.setDiagramColors('white', 'white')
+					table.setDiagram(1, progress);
+					table.changeAppearence(
+						COLORS.TABLE.BUSY_APPOINTED.BG,
+						COLORS.BORDER,
+						COLORS.SEATS.ACTIVE
+					)
+
+					const isPrev = new Date(timeslot?.dt_start).getTime() > new Date(order.dt_start).getTime();
+					const isNext = new Date(timeslot?.dt_start).getTime() < new Date(order.dt_start).getTime();
+
+					if (date) {
+						table.setTimeLabel(`${isPrev ? '◄ ' : ''}${date.time}${isNext ? ' ►' : ''}`)
+					}
+				}
+
+				return;
+			}
+			
+			return;
+		}
 
 		if(state === 'busy' || state === 'ending') {
 			if (timeslot && currentDate.getTime() < new Date(timeslot?.dt_start).getTime()) {
