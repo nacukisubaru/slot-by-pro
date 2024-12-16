@@ -131,6 +131,7 @@ export const Guests = () => {
 		dispatch(getOrdersByDate({
 			dt_start__gte: formatISODateBySlotZone(dateStart),
 			dt_start__lte: formatISODateBySlotZone(dateEnd),
+			status: 'appointed'
 		}))
 	}, [dispatch, formatISODateBySlotZone])
 
