@@ -231,6 +231,11 @@ export const Guests = () => {
 			dispatch(
 				getResourcesState({ dt_requested: selectedTimeslot?.dt_start as string }),
 			);
+		} else {
+			loadState();
+			if (!stateInterval.current) {
+				stateInterval.current = setInterval(loadState, 5_000);
+			}
 		}
 		// eslint-disable-next-line
 	}, [selectedTimeslot])

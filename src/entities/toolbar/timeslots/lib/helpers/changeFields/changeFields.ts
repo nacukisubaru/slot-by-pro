@@ -15,6 +15,7 @@ export const changeField = (
 	byField?: ByFieldParams,
 ) => {
 	const slots = getTimeslotByHours(timeslotsMap, hours);
+
 	const changedSlots: TimeslotMapItem[] = [];
 	if (slots) {
 		slots.map((slot: any) => {

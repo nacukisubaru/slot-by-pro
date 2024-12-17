@@ -2,6 +2,7 @@ import {
 	Hallmap,
 	selectHallmapLoader,
 	selectHallmapSelectedTables,
+	selectResourcesState,
 } from 'entities/hallmap';
 import { FC, useEffect, useState } from 'react';
 import { Game } from 'shared/lib/core';
@@ -29,6 +30,7 @@ export const HallmapManager: FC<HallmapTablesProps> = ({
 	const order = useAppSelector(selectOrderForBooking);
 
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
+	const resourcesState = useAppSelector(selectResourcesState);
 	const dispatch = useAppDispatch();
 	const isLoading = useAppSelector(selectHallmapLoader);
 
@@ -45,13 +47,15 @@ export const HallmapManager: FC<HallmapTablesProps> = ({
 				{isLoading && <Preloader />}
 			</Overlay>
 			<PlacesNavigation hallmap={hallmap} />
-			<Hallmap
-				setHallmap={setHallmap}
-				id={hallmapId}
-				containerId={hallmapContainerId}
-				mode={mode}
-				order={order}
-			/>
+			{(mode === 'static' ? resourcesState.length > 0 : true) && (
+				<Hallmap
+					setHallmap={setHallmap}
+					id={hallmapId}
+					containerId={hallmapContainerId}
+					mode={mode}
+					order={order}
+				/>
+			)}
 		</HallmapWrapper>
 	);
 };
