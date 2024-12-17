@@ -37,6 +37,9 @@ export const GuestsDate: FC<Props> = ({ select, orders, isEmpty, search }) => {
         return timeGroup;
     })
 
+    const count = filteredOrders.reduce((count, group) => count + group.ordersList.length, 0);
+    const persons = filteredOrders.reduce((count, group) => count + group.ordersList?.reduce((orderPersons, order) => orderPersons + order.participants_count, 0), 0);
+
     if (isEmpty) {
         return null;
     }
@@ -44,7 +47,7 @@ export const GuestsDate: FC<Props> = ({ select, orders, isEmpty, search }) => {
 
     return (
         <>
-            <GuestsTitle variant="main">Ожидаются {formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')}</GuestsTitle>
+            <GuestsTitle variant="main">ОЖИДАЮТСЯ {formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')} {count}/{persons}</GuestsTitle>
             {filteredOrders?.filter(timeGroup => timeGroup.ordersList?.length).map(timeGroup => {
                 return (
                     <Fragment key={timeGroup.time}>
