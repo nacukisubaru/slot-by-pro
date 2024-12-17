@@ -1,4 +1,4 @@
-import { getResourcesFree, getResourcesState } from 'entities/hallmap';
+import { getResourcesFree } from 'entities/hallmap';
 import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import {
 	selectOrderBookingData,
@@ -8,12 +8,11 @@ import {
 import { useCallback, useState } from 'react';
 import { toast } from 'react-toastify';
 import { useManageSlotAndOrders } from 'features/hallmapToolbar/currentTimeSwitch';
-import { useTimeslotZone } from 'entities/toolbar/timeslots';
 import { getOrdersNext } from 'entities/orders/model/ordersThunk';
 import { useGetSlotsByDate } from 'features/hallmapToolbar/datePicker/lib/useGetSlotsByDate';
-import { setSelectedDate } from 'entities/toolbar/timeslots/model/timeslotsSlice';
 import { usePaginationFilter } from 'shared/lib/pagination';
 import { useLocation } from 'react-router-dom';
+import { setSelectedDate } from 'entities/toolbar/timeslots/model/timeslotsSlice';
 
 interface UseBookingEventsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -35,7 +34,6 @@ export const useBookingEvents = ({
 	const { pathname } = useLocation();
 	const dispatch = useAppDispatch();
 	const [prohibitBookingAgain, setProhibitBookingAgain] = useState(false);
-	const { formatISODateBySlotZone } = useTimeslotZone();
 	const { getSlotsByDate } = useGetSlotsByDate();
 
 	const removeRestrictions = useCallback(() => {
@@ -46,18 +44,17 @@ export const useBookingEvents = ({
 	const { setCurrentSlotAndGetOrders } = useManageSlotAndOrders();
 
 	const switchTimelineAfterBooking = useCallback(() => {
-		setCurrentSlotAndGetOrders({
-			hours: new Date().getHours()?.toString(),
-			fetchOrders: false,
-			day: new Date(),
-		});
-		const currentDate = formatISODateBySlotZone(new Date());
+		const bookingDate = new Date(bookingData?.dt_start);
 
-		dispatch(
-			getResourcesState({ dt_requested: currentDate }),
-		);
-		dispatch(setSelectedDate(new Date()));
-	}, [setCurrentSlotAndGetOrders, formatISODateBySlotZone, dispatch]);
+		dispatch(setSelectedDate(bookingDate));
+
+		getSlotsByDate(bookingDate);
+		setCurrentSlotAndGetOrders({
+			hours: bookingDate.getHours()?.toString(),
+			fetchOrders: false,
+			day: bookingDate,
+		});
+	}, [setCurrentSlotAndGetOrders, dispatch, getSlotsByDate, bookingData]);
 
 	const onSuccessBookingActions = useCallback(() => {
 		toast.success(
@@ -72,7 +69,6 @@ export const useBookingEvents = ({
 		dispatch(getOrdersNext({}))
 		switchTimelineAfterBooking();
 		successClose(true);
-		getSlotsByDate(new Date());
 	}, [
 		isWaitingList,
 		bookingData,
@@ -80,7 +76,6 @@ export const useBookingEvents = ({
 		dispatch,
 		paginationFilter,
 		switchTimelineAfterBooking,
-		getSlotsByDate,
 		pathname,
 	]);
 

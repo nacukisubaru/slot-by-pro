@@ -1,8 +1,8 @@
-import { FC, useEffect } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useDatePicker } from 'shared/lib/datepicker';
 import { Container, DateContainer, Image, MaginLeft } from './styles';
 import { CalendarDatePicker } from '../calendarDatePicker/calendarDatePicker/calendarDatePicker';
-import { DatePickerRangeProps } from 'shared/types';
+import { DatePickerRangeProps, TDay } from 'shared/types';
 import { formatWithLocale } from 'shared/lib/datepicker/helpers/dateHelper';
 import { Flex } from 'shared/ui/flex';
 import calendarIcon from 'assets/icons/calendar-icon.svg';
@@ -12,6 +12,8 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 	selectRange,
 	defaultRange,
 }) => {
+	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
+
 	const {
 		daysRange,
 		daysRangeInput,
@@ -22,7 +24,7 @@ export const DatePickerRange: FC<DatePickerRangeProps> = ({
 		modifyTimeInDaysRange,
 		//setDaysRange,
 		setDaysRangeInput,
-	} = useDatePicker({ selectRange });
+	} = useDatePicker({ selectRange, selectedDate, setSelectedDate });
 
 	useEffect(() => {
 		if (defaultRange) {
