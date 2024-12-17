@@ -22,7 +22,7 @@ export const getColourStyles = (
 ): StylesConfig => {
 	return {
 		...selectStyles,
-		multiValue: (styles, { data }) => {
+		multiValue: (styles, { data }: { data: any }) => {
 			const style = {
 				...styles,
 				backgroundColor: '#FFFF',
@@ -32,7 +32,7 @@ export const getColourStyles = (
 				if (tagColor) {
 					style.border = `2px solid ${tagColor}`;
 				} else {
-					style.border = `2px solid ${data.value}`;
+					style.border = `2px solid ${(data as Option & { color: string }).color}`;
 				}
 			}
 			return style;
@@ -40,7 +40,7 @@ export const getColourStyles = (
 		option: (provided: any, state: any) => ({
 			...provided,
 			...selectStylesOption(state),
-			border: `2px solid ${state.value}`,
+			border: `2px solid ${state.data.color}`,
 		}),
 		menuPortal: base => ({ ...base, zIndex: 1050 }),
 		menu: base => ({

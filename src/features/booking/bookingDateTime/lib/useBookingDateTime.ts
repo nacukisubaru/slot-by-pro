@@ -10,6 +10,7 @@ import {
 	updateByPass,
 } from 'entities/orders';
 import {
+	selectActiveBookingTime,
 	selectSelectedTimeslot,
 	selectTime,
 	selectTimesOptions,
@@ -28,6 +29,7 @@ export const useBookingDateTime = () => {
 	const timeslotDate = useAppSelector(selectTimeslotDate);
 	const timeslotTime = useAppSelector(selectTime);
 	const timesOptions = useAppSelector(selectTimesOptions);
+		const activeBookingTime = useAppSelector(selectActiveBookingTime);
 	const isByPass = useAppSelector(selectOrderBookingData)?.bypass;
 	const order = useAppSelector(selectOrderForBooking);
 	const applictionMod = useAppSelector(selectBookingApplicationMod);
@@ -200,6 +202,8 @@ export const useBookingDateTime = () => {
 	}, [selectedTimeslot]);
 	
 	return {
+		activeBookingTime,
+		duration,
 		setGuests,
 		setTime,
 		setDurationTime,

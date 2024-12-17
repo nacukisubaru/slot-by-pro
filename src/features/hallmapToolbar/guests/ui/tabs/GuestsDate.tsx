@@ -13,10 +13,29 @@ type Props = {
         ordersList: Order[];
     }[];
     isEmpty: boolean;
+    search: string;
 }
 
-export const GuestsDate: FC<Props> = ({ select, orders, isEmpty }) => {
+export const GuestsDate: FC<Props> = ({ select, orders, isEmpty, search }) => {
     const selectedDate = useAppSelector(selectSelectedDate);
+
+    const filteredOrders = orders?.map(timeGroup => {
+        if (search?.trim()) {
+            return {
+                ...timeGroup,
+                ordersList: timeGroup.ordersList.filter(order => {
+                    if (order?.person?.name?.toLowerCase().includes(search?.toLowerCase()) || order?.person?.phone?.replace(/^\d/, '').toLowerCase().includes(search?.toLowerCase())) {
+                        return true;
+                    }
+
+                    return false;
+                })
+            };
+        }
+
+
+        return timeGroup;
+    })
 
     if (isEmpty) {
         return null;
@@ -26,7 +45,7 @@ export const GuestsDate: FC<Props> = ({ select, orders, isEmpty }) => {
     return (
         <>
             <GuestsTitle variant="main">Ожидаются {formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')}</GuestsTitle>
-            {orders?.filter(timeGroup => timeGroup.ordersList?.length).map(timeGroup => {
+            {filteredOrders?.filter(timeGroup => timeGroup.ordersList?.length).map(timeGroup => {
                 return (
                     <Fragment key={timeGroup.time}>
                         <GuestsTime variant="main">{timeGroup.time}</GuestsTime>

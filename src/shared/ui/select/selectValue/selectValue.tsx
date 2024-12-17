@@ -1,4 +1,4 @@
-import React, { CSSProperties, FC, useCallback, useEffect, useState } from 'react';
+import { CSSProperties, FC, useCallback, useEffect, useState } from 'react';
 import Select, { OptionProps, Options, components } from 'react-select';
 import { selectStyles } from './styles';
 import { Option, TNewValue } from 'shared/types';
@@ -6,6 +6,7 @@ import arrow from 'shared/assets/icons/arrow.svg';
 import arrowTop from 'shared/assets/icons/arrowTop.svg';
 import { ArrowContainer } from './styles';
 import { Img } from 'shared/ui/imgStyledComponent';
+import { useOutsideClickClose } from 'shared/lib/datepicker';
 interface SelectValueProps {
 	name?: string;
 	options?: Options<Option>;
@@ -39,7 +40,7 @@ const CustomOption: any = (props: OptionProps) => {
 	);
 };
 
-export const SelectValue: FC<SelectValueProps> = React.memo(({
+export const SelectValue: FC<SelectValueProps> = ({
 	onChange,
 	options,
 	defaultValue,
@@ -74,6 +75,8 @@ export const SelectValue: FC<SelectValueProps> = React.memo(({
 		}
 	};
 
+
+
 	const openMenu = async () => {
 		if (prohibitOpening) {
 			return;
@@ -85,6 +88,8 @@ export const SelectValue: FC<SelectValueProps> = React.memo(({
 	const closeMenu = () => {
 		setMenuOpen(false);
 	};
+
+	useOutsideClickClose(closeMenu, 'time-select-input');
 
 	const changeHandler = useCallback(
 		(newValue: TNewValue) => {
@@ -134,10 +139,4 @@ export const SelectValue: FC<SelectValueProps> = React.memo(({
 			isDisabled={prohibitOpening}
 		/>
 	);
-}, (prevProps, nextProps) => {
-	if (prevProps.defaultValue === nextProps.defaultValue) {
-		return true;
-	}
-
-	return false;
-});
+};

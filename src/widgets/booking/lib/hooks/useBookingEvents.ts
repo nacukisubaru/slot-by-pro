@@ -95,12 +95,13 @@ export const useBookingEvents = ({
 				getResourcesFree({
 					duration: bookingData.duration,
 					dt_requested_start: bookingData.dt_start,
+					exclude_appointment: order?.appointment?.id || undefined
 				}),
 			);
 
 			setProhibitBookingAgain(false);
 		},
-		[bookingData, dispatch, removeRestrictions, setBookingError],
+		[bookingData, dispatch, removeRestrictions, setBookingError, order],
 	);
 
 	const toProhibitBooking = () => {

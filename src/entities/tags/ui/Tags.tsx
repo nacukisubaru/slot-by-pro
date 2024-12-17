@@ -25,7 +25,7 @@ export const Tags: FC<TagsProps> = ({
 	const selectedPersonId = useAppSelector(selectPersonId);
 
 	const [selectedEntityId, setSelectedId] = useState(0);
-	const [tagsMap, setTagsMap] = useState<Map<string, string> | undefined>();
+	const [tagsMap, setTagsMap] = useState<Map<string, { value: string; color: string }>>();
 
 	useEffect(() => {
 		if (tagsFor === 'order') {
@@ -60,10 +60,10 @@ export const Tags: FC<TagsProps> = ({
 						variant={index === 3 ? 'secondary' : 'default'}
 						border={
 							index !== 3
-								? tagsMap?.get(tag)
+								? tagsMap?.get(tag)?.color
 								: selectedEntityId === currentEntityId
-								? MAIN_COLOR
-								: 'none'
+									? MAIN_COLOR
+									: 'none'
 						}
 						outputCloseButton={false}
 						typographyProps={{

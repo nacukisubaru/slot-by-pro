@@ -45,6 +45,7 @@ export const BookingSlots = () => {
 						orderDetail.appointment.dt_end,
 						currentDate,
 					),
+					exclude_appointment: orderDetail?.appointment?.id || undefined
 				}),
 			);
 		}
