@@ -8,6 +8,7 @@ import {
 	resetBookingData,
 	resetOrderDetail,
 	selectBookingApplicationMod,
+	selectOrderBookingData,
 	selectOrderDetail,
 	setBookingApplicationMod,
 	setBookingThreadMod,
@@ -20,12 +21,14 @@ import { useBookingSlots } from 'features/booking/slots';
 import { getDateRangeFromToday } from 'shared/lib/datepicker';
 
 import { useModal } from 'shared/lib/modal';
+import { isSameDay } from 'date-fns';
 
 export const useBookingState = () => {
 	const isConflict = useAppSelector(selectisConflict);
 	const { currentActive } = useBookingSlots();
 	const selectedResources = useAppSelector(selectHallmapSelectedTables);
 	const [isDisabledBooking, setDisableBooking] = useState(false);
+	const bookingData = useAppSelector(selectOrderBookingData);
 	const idempotencyKey = useRef(crypto.randomUUID());
 	const [isNewBooking, setIsNewBooking] = useState(true);
 	const dispatch = useAppDispatch();
@@ -53,13 +56,21 @@ export const useBookingState = () => {
 				dispatch(setBookingApplicationMod({ isWork: false }));
 			}
 
+			if (isWaitingList && order && !isSameDay(new Date(order?.dt_start), new Date(bookingData?.dt_start))) {
+				dispatch(resetOrderDetail());
+				dispatch(resetBookingData());
+				dispatch(setBookingThreadMod({ isWork: false }));
+
+				return;
+			} 
+
 			if (!isWaitingList || force) {
 				dispatch(resetOrderDetail());
 				dispatch(resetBookingData());
 				dispatch(setBookingThreadMod({ isWork: false }));
 			}
 		},
-		[closeModal, dispatch, isWaitingList, appMod],
+		[closeModal, dispatch, isWaitingList, appMod, bookingData, order],
 	);
 
 	const disableBooking = () => {
