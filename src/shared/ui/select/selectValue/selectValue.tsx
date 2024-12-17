@@ -6,6 +6,7 @@ import arrow from 'shared/assets/icons/arrow.svg';
 import arrowTop from 'shared/assets/icons/arrowTop.svg';
 import { ArrowContainer } from './styles';
 import { Img } from 'shared/ui/imgStyledComponent';
+import { useOutsideClickClose } from 'shared/lib/datepicker';
 interface SelectValueProps {
 	name?: string;
 	options?: Options<Option>;
@@ -74,6 +75,8 @@ export const SelectValue: FC<SelectValueProps> = ({
 		}
 	};
 
+
+
 	const openMenu = async () => {
 		if (prohibitOpening) {
 			return;
@@ -85,6 +88,8 @@ export const SelectValue: FC<SelectValueProps> = ({
 	const closeMenu = () => {
 		setMenuOpen(false);
 	};
+
+	useOutsideClickClose(closeMenu, 'time-select-input');
 
 	const changeHandler = useCallback(
 		(newValue: TNewValue) => {

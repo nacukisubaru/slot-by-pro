@@ -85,6 +85,9 @@ const COLORS = {
 		BUSY: {
 			BG: '#FBA351',
 		},
+		BUSY_APPOINTED: {
+			BG: '#B7CFFF',
+		},
 		ENDING: {
 			BG: '#FBA351',
 		},

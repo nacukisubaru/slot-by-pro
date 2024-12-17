@@ -78,7 +78,7 @@ class ImageStatus {
 			fontStyle: '600',
 			align: 'center',
 			name: 'timeLabel',
-			width: 40
+			width: 46
 		});
 
 		text.x(this.getTableCenter().x - text.width() / 2);
@@ -360,7 +360,7 @@ class ImageStatus {
 			return;
 		}
 
-		text = text?.substring(0, 5);
+		text = text?.substring(0, 7);
 
 		node.show();
 		node.text(`${text}`);
