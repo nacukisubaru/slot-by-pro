@@ -1,21 +1,21 @@
-import { FC, MutableRefObject, useEffect } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useDatePicker } from 'shared/lib/datepicker';
 import { DatePickerInput } from 'shared/ui/datepicker';
-import { SelectDayFunction } from '../lib/types';
 import { useGetSlotsByDate } from '../lib/useGetSlotsByDate';
 import { useAppDispatch } from 'shared/lib/store';
-import { setSelectedDate } from 'entities/toolbar/timeslots/model/timeslotsSlice';
+import { setSelectedDate as setSelectedDateState } from 'entities/toolbar/timeslots/model/timeslotsSlice';
+import { TDay } from 'shared/types';
 
 interface DatePickerProps {
-	selectDateRef?: MutableRefObject<SelectDayFunction>;
+	dependency?: Date;
 }
 
-export const DatePicker: FC<DatePickerProps> = ({ selectDateRef }) => {
+export const DatePicker: FC<DatePickerProps> = ({ dependency }) => {
 	const { getSlotsByDate } = useGetSlotsByDate();
 	const dispatch = useAppDispatch();
+	const [selectedDate, setSelectedDate] = useState<TDay>(new Date());
 
 	const {
-		selectedDate,
 		isOpenCalendar,
 		openCalendar,
 		selectDayAndCloseCalendar,
@@ -23,17 +23,17 @@ export const DatePicker: FC<DatePickerProps> = ({ selectDateRef }) => {
 		nextDay,
 		prevDay,
 	} = useDatePicker({
+		selectedDate,
+		setSelectedDate,
 		select: (date: Date) => {
 			getSlotsByDate(date);
-			dispatch(setSelectedDate(date))
+			dispatch(setSelectedDateState(date))
 		}
 	});
 
 	useEffect(() => {
-		if (selectDateRef && selectDateRef.current) {
-			selectDateRef.current = selectDay;
-		}
-	}, [selectDateRef, selectDay]);
+		setSelectedDate(dependency as Date);
+	}, [dependency])
 
 	return (
 		<div data-testid="date-picker-input">

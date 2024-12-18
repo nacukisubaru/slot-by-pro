@@ -22,7 +22,7 @@ export const GuestsDelayedNext: FC<Props> = ({ select, orders, isEmpty }) => {
 
     return (
         <>
-            {!hasSearchRequest && <GuestsTitle variant="danger">Опаздывают</GuestsTitle>}
+            {!hasSearchRequest && <GuestsTitle variant="danger">ОПАЗДЫВАЮТ</GuestsTitle>}
             {orders.map(order => (
                 <GuestsCard key={order.id} select={select} order={order} />
             ))}

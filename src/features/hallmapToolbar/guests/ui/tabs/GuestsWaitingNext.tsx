@@ -17,6 +17,9 @@ type Props = {
 export const GuestsWaitingNext: FC<Props> = ({ select, orders, isEmpty }) => {
     const ordersSearch = useAppSelector(selectOrdersSearchNext);
 
+    const count = orders.reduce((count, group) => count + group.ordersList.length, 0);
+    const persons = orders.reduce((count, group) => count + group.ordersList?.reduce((orderPersons, order) => orderPersons + order.participants_count, 0), 0);
+
     const hasSearchRequest = Boolean(ordersSearch.trim());
 
     if (isEmpty) {
@@ -26,7 +29,7 @@ export const GuestsWaitingNext: FC<Props> = ({ select, orders, isEmpty }) => {
 
     return (
         <>
-            {!hasSearchRequest && <GuestsTitle variant="main">Ожидаются</GuestsTitle>}
+            {!hasSearchRequest && <GuestsTitle variant="main">ОЖИДАЮТСЯ {count}/{persons}</GuestsTitle>}
             {orders?.filter(timeGroup => timeGroup.ordersList?.length).map(timeGroup => {
                 return (
                     <Fragment key={timeGroup.time}>

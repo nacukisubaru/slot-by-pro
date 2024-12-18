@@ -131,12 +131,13 @@ const timeslotsSlice = createSlice({
 					state.timeslotsMap = timeslotsMap;
 					state.timeslots = action.payload;
 
+					const hours = state.selectedTimeslot ? new Date(state.selectedTimeslot?.dt_start).getHours().toString() : new Date().getHours().toString();
+
 					
 					if (isCurrentDateSlotDate(timeslots[0])) {
 						executeActionByCurrentTimeSlot(
 							timeslotsMap as TimeslotsMap,
 							(slot: TimeslotMapItem) => {
-								const hours = state.selectedTimeslot ? new Date(state.selectedTimeslot?.dt_start).getHours().toString() : new Date().getHours().toString();
 
 								const changedSlots = changeOpenFieldByHour(
 									state.timeslotsMap,
@@ -163,6 +164,7 @@ const timeslotsSlice = createSlice({
 									}
 								}
 							},
+							hours
 						);
 
 					} else {
