@@ -90,13 +90,37 @@ export const Guests = () => {
 		return timeGroup;
 	})
 
+	const dateFilteredOrders = ordersByDate?.map(timeGroup => {
+		if (ordersSearch?.trim()) {
+			return {
+				...timeGroup,
+				ordersList: timeGroup.ordersList.filter(order => {
+					if (order?.person?.name?.toLowerCase().includes(ordersSearch?.toLowerCase()) || order?.person?.phone?.replace(/^\d/, '').toLowerCase().includes(ordersSearch?.toLowerCase())) {
+						return true;
+					}
+
+					return false;
+				})
+			};
+		}
+
+
+		return timeGroup;
+	})
+
 	const isEmptyDelayedNextOrders = !delayedNextFilteredOrders.length;
 	const isEmptyWaitingNextOrders = !waitingNextFilteredOrders?.map(timeGroup => timeGroup.ordersList)?.flat()?.length;
 
+	const isEmptyFilteredOrdersByDate = !dateFilteredOrders?.map(timeGroup => timeGroup.ordersList)?.flat()?.length;
+	const isEmptyOrdersByDate = !ordersByDate?.length;
+
+	const isEmptyFilteredOrdersByTable = !tableFilteredOrders.length;
+
 	const isEmptyOrders = !waitingNext?.length && !delayedNext?.length;
-	const isEmptyOrdersByDate = !ordersByDate?.map(timeGroup => timeGroup.ordersList)?.flat()?.length;
 	const isEmptySearchOrders = ordersSearch.trim() && isEmptyDelayedNextOrders && isEmptyWaitingNextOrders;
 	const isSearchOrdersExists = ordersSearch.trim() && (!isEmptyDelayedNextOrders || !isEmptyWaitingNextOrders);
+	const isSearchOrdersByDateExists = ordersSearch.trim() && !isEmptyFilteredOrdersByDate;
+	const isSearchOrdersByTableExists = ordersSearch.trim() && !isEmptyFilteredOrdersByTable;
 
 	const onClearSearch = () => {
 		dispatch(updateOrdersSearchNext(''));
@@ -267,7 +291,16 @@ export const Guests = () => {
 				)}
 				{!isEmptyOrdersByDate && (
 					<GuestsList ref={panelRef}>
-						<GuestsDate select={select} orders={ordersByDate} search={ordersSearch} isEmpty={isEmptyOrdersByDate} />
+						{isEmptyFilteredOrdersByDate && (
+							<Flex $justify="center" $height="100%" $alignItems="center" $padding="0 40px 0 0">
+								<Typography mode="small" whiteSpace="break-spaces" wordBreak="break-all">НЕТ БРОНИРОВАНИЙ ПО ЗАПРОСУ: {ordersSearch}</Typography>
+								<RightIcon><IconButton onClick={onClearSearch} iconSrc={closeIcon} styles={{ iconHeight: '10px' }} /></RightIcon>
+							</Flex>
+						)}
+						{isSearchOrdersByDateExists && (
+							<GuestsTitle variant="main" fontSize={12}>НАЙДЕНО ПО ЗАПРОСУ: {ordersSearch} <RightIcon><IconButton onClick={onClearSearch} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
+						)}
+						<GuestsDate select={select} orders={dateFilteredOrders} isEmpty={isEmptyFilteredOrdersByDate} />
 					</GuestsList>
 				)}
 			</GuestsPanel>
@@ -281,16 +314,29 @@ export const Guests = () => {
 					{loadedTable ? (
 						<GuestsPanel>
 							<GuestsList>
-								<GuestsTitle variant="main" fontSize={12}>СТОЛ {loadedTable} {!isToday(selectedDate) ? `НА ${formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')}` : null} {tableFilteredOrders.length}/{tableFilteredOrders.reduce((orderPersons, order) => orderPersons + order.participants_count, 0)} <RightIcon><IconButton onClick={onClearSelectedTable} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
-								{tableFilteredOrders.map(order => (
-									<GuestsCard key={order.id} select={select} order={order} />
-								))}
+								{!isSearchOrdersByTableExists && <GuestsTitle variant="main" fontSize={12}>СТОЛ {loadedTable} {!isToday(selectedDate) ? `НА ${formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')}` : null} {tableFilteredOrders.length}/{tableFilteredOrders.reduce((orderPersons, order) => orderPersons + order.participants_count, 0)} <RightIcon><IconButton onClick={onClearSelectedTable} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>}
 								{isLoading && (
 									<Flex $justify="center" $height="100%" $alignItems="center">
 										<Preloader />
 									</Flex>
 								)}
-								{!tableFilteredOrders.length && (
+								{Boolean(ordersByTable.length) && (
+									<>
+										{isSearchOrdersByTableExists && (
+											<GuestsTitle variant="main" fontSize={12}>НАЙДЕНО ПО ЗАПРОСУ: {ordersSearch} <RightIcon><IconButton onClick={onClearSearch} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
+										)}
+										{isEmptyFilteredOrdersByTable && (
+											<Flex $justify="center" $height="100%" $alignItems="center" $padding="0 40px 0 0">
+												<Typography mode="small" whiteSpace="break-spaces" wordBreak="break-all">НЕТ БРОНИРОВАНИЙ ПО ЗАПРОСУ: {ordersSearch}</Typography>
+												<RightIcon><IconButton onClick={onClearSearch} iconSrc={closeIcon} styles={{ iconHeight: '10px' }} /></RightIcon>
+											</Flex>
+										)}
+										{tableFilteredOrders.map(order => (
+											<GuestsCard key={order.id} select={select} order={order} />
+										))}
+									</>
+								)}
+								{!ordersByTable.length && (
 									<Flex $justify="center" $height="100%" $alignItems="center">
 										<Typography mode={'large'}>Нет данных</Typography>
 									</Flex>
