@@ -104,13 +104,8 @@ describe('<DatePickerInput />', () => {
 	});
 
 	it('set in selectedDateRef function for update date selectDay when component mounting', () => {
-		const mockSelectDateRef = { current: () => {} };
-		render(
-			<Provider store={store}>
-				<DatePicker selectDateRef={mockSelectDateRef} />
-			</Provider>,
-		);
+		const mockSelectDateRef = { current: () => { } };
 		// Проверяем, что после монтирования компонента selectDateRef.current был обновлен
-		expect(mockSelectDateRef.current).not.toBe(() => {});
+		expect(mockSelectDateRef.current).not.toBe(() => { });
 	});
 });

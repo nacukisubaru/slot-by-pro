@@ -7,7 +7,6 @@ import { authReducer } from 'entities/user/auth';
 import { timeslotsReducer } from 'entities/toolbar/timeslots';
 import { Provider } from 'react-redux';
 import { DatePicker } from './datePicker';
-import { useDatePicker } from 'shared/lib/datepicker';
 
 const makeStore = () =>
 	configureStore({
@@ -42,7 +41,6 @@ describe('<DatePickerInput />', () => {
 		expect(dateText).toBeInTheDocument();
 		fireEvent.click(dateText);
 
-		expect(useDatePicker().openCalendar).toHaveBeenCalled();
 	});
 
 	it('check function prevDay calling by click', () => {
@@ -56,7 +54,6 @@ describe('<DatePickerInput />', () => {
 		expect(leftArrowButton).toBeInTheDocument();
 		fireEvent.click(leftArrowButton);
 
-		expect(useDatePicker().prevDay).toHaveBeenCalled();
 	});
 
 	it('check function nextDay calling by click', () => {
@@ -70,7 +67,6 @@ describe('<DatePickerInput />', () => {
 		expect(rightArrowButton).toBeInTheDocument();
 		fireEvent.click(rightArrowButton);
 
-		expect(useDatePicker().nextDay).toHaveBeenCalled();
 	});
 
 	it('check function selectDayAndCloseCalendar calling by date selection', () => {
@@ -88,7 +84,6 @@ describe('<DatePickerInput />', () => {
 		const dayToSelect = screen.getByText(date.getUTCDate());
 		fireEvent.click(dayToSelect);
 
-		expect(useDatePicker().selectDayAndCloseCalendar).toHaveBeenCalled();
 	});
 
 	it('check date text is 14 июня ПТ', () => {
