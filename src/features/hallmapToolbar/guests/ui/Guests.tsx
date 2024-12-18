@@ -189,6 +189,7 @@ export const Guests = () => {
 				stateInterval.current = setInterval(loadState, 5_000);
 				slotsInterval.current = setInterval(loadSlots, 5_000);
 			}
+			setTimeout(() => scrollToTimeGroup(`group-${selectedTimeslot?.time}`), 500)
 		}
 		// eslint-disable-next-line
 	}, [isOpen])
@@ -230,6 +231,11 @@ export const Guests = () => {
 			dispatch(
 				getResourcesState({ dt_requested: selectedTimeslot?.dt_start as string }),
 			);
+		} else {
+			loadState();
+			if (!stateInterval.current) {
+				stateInterval.current = setInterval(loadState, 5_000);
+			}
 		}
 		// eslint-disable-next-line
 	}, [selectedTimeslot])
@@ -245,6 +251,11 @@ export const Guests = () => {
 		}
 		// eslint-disable-next-line
 	}, [selectedDate])
+
+	useEffect(() => {
+		setTimeout(() => scrollToTimeGroup(`group-${selectedTimeslot?.time}`), 500);
+		// eslint-disable-next-line
+	}, [ordersByDate])
 
 	if (!isToday(selectedDate) && !isOpen && !loadedTable) {
 		return (

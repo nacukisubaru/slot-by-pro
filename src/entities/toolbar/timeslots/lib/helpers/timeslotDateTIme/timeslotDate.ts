@@ -78,10 +78,11 @@ export const createTimesOptions = (timeslots: Timeslot[]): Option[] => {
 export const executeActionByCurrentTimeSlot = (
 	timeslotsMap: TimeslotsMap,
 	action: (findedSlot: TimeslotMapItem) => void,
+	hours: string,
 ) => {
 	const openedTimeslots = getTimeslotByHours(
 		timeslotsMap,
-		new Date().getHours().toString(),
+		hours,
 	);
 
 	if (openedTimeslots) {
