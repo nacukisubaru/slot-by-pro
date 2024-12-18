@@ -7,14 +7,14 @@ import { usePaginationFilter } from 'shared/lib/pagination';
 import { Flex } from 'shared/ui/flex';
 import { ButtonText } from 'shared/ui/buttons/buttonText';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
-import { Filter } from 'entities/orders';
+import { Filter, resetBookingData, resetOrderDetail } from 'entities/orders';
 import guests from 'assets/icons/Guests.svg';
 import openBook from 'assets/icons/open-book.svg';
 
 import { FilterButton } from 'shared/ui/pagination';
 import { PaginationHook, TNameMapValue } from 'shared/lib/pagination';
 import { FilterTags } from './filterTags';
-import { useAppSelector } from 'shared/lib/store';
+import { useAppDispatch, useAppSelector } from 'shared/lib/store';
 import { selectStats } from 'entities/orders/model/selectors';
 import { Typography } from 'shared/ui/typography';
 
@@ -37,6 +37,7 @@ export const FilterManager: FC<FilterManagerProps> = ({
 	const stats = useAppSelector(selectStats);
 
 	const filter = usePaginationFilter()?.displayFilters as Filter;
+	const dispatch = useAppDispatch();
 
 	const [defaultDatesRange, setDefaultDatesRange] = useState<TDaysRange>();
 	const isCalledSetDateRange = useRef(false);
@@ -54,6 +55,9 @@ export const FilterManager: FC<FilterManagerProps> = ({
 					[dateFilter.end]: formatISODate(daysTo),
 					page: 1,
 				});
+
+				dispatch(resetOrderDetail());
+				dispatch(resetBookingData());
 			}
 		}
 	};
