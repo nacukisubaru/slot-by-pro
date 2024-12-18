@@ -281,7 +281,7 @@ export const Guests = () => {
 					{loadedTable ? (
 						<GuestsPanel>
 							<GuestsList>
-								<GuestsTitle variant="main" fontSize={12}>СТОЛ {loadedTable} {!isToday(selectedDate) ? `НА ${formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')}` : null} <RightIcon><IconButton onClick={onClearSelectedTable} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
+								<GuestsTitle variant="main" fontSize={12}>СТОЛ {loadedTable} {!isToday(selectedDate) ? `НА ${formatWithLocale(selectedDate, 'dd.MM.yyyy (E)')}` : null} {tableFilteredOrders.length}/{tableFilteredOrders.reduce((orderPersons, order) => orderPersons + order.participants_count, 0)} <RightIcon><IconButton onClick={onClearSelectedTable} iconSrc={closeWhiteIcon} styles={{ iconHeight: '10px' }} /></RightIcon></GuestsTitle>
 								{tableFilteredOrders.map(order => (
 									<GuestsCard key={order.id} select={select} order={order} />
 								))}
