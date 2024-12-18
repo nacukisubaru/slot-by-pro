@@ -194,13 +194,13 @@ export const useBookingActions = ({
 				} на имя ${bookingData?.person?.name} сохранены!`,
 			);
 			dispatch(getOrdersNext({}))
+			paginationFilter?.fetchDataWithDispatch();
 			if (isWaitingList) {
-				paginationFilter?.fetchDataWithDispatch();
 				if ( order && !isSameDay(new Date(order?.dt_start), new Date(bookingData?.dt_start))) {
 					dispatch(resetOrderDetail());
 					dispatch(resetBookingData());
 					dispatch(setBookingThreadMod({ isWork: false }));
-	
+					
 					return;
 				} 
 			}

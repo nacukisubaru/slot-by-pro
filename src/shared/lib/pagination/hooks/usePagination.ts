@@ -58,6 +58,7 @@ export function usePagination(
 
 				setNextPageInFilters(nextPage);
 				setError(null);
+				
 			} catch (err) {
 				setError(err as Error);
 			} finally {
