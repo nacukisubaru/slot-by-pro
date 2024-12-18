@@ -3,10 +3,13 @@ import {
 	createOrder,
 	editBooking,
 	editOrder,
+	resetBookingData,
+	resetOrderDetail,
 	selectBookingApplicationMod,
 	selectBookingThreadMod,
 	selectOrderBookingData,
 	selectOrderDetail,
+	setBookingThreadMod,
 	toBook,
 	toCancelBooking,
 	toWaitingList,
@@ -25,6 +28,7 @@ import { usePaginationFilter } from 'shared/lib/pagination';
 import { CustomError } from 'shared/api';
 import { useBookingReadyCheck } from './useBookingReadyCheck';
 import { getOrdersNext } from 'entities/orders/model/ordersThunk';
+import { isSameDay } from 'date-fns';
 
 interface UseBookingActionsParams {
 	toProhibitClose: (isClose?: boolean) => void;
@@ -192,6 +196,13 @@ export const useBookingActions = ({
 			dispatch(getOrdersNext({}))
 			if (isWaitingList) {
 				paginationFilter?.fetchDataWithDispatch();
+				if ( order && !isSameDay(new Date(order?.dt_start), new Date(bookingData?.dt_start))) {
+					dispatch(resetOrderDetail());
+					dispatch(resetBookingData());
+					dispatch(setBookingThreadMod({ isWork: false }));
+	
+					return;
+				} 
 			}
 		}
 

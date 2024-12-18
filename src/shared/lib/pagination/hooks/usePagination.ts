@@ -4,7 +4,6 @@ import { getPageFromNext } from '../helpers/pageHelper';
 import { AsyncThunkAction } from '@reduxjs/toolkit';
 import { Filters, PaginationHook, TResetFilterParams } from '../types';
 import { processFilters } from '../helpers/process';
-import { resetBookingData, resetOrderDetail } from 'entities/orders';
 
 export function usePagination(
 	fetchData: (filters: Filters) => AsyncThunkAction<any, any, any>,
@@ -53,9 +52,6 @@ export function usePagination(
 			try {
 				const currentFilters = setCurrentFilters(filtersParam);
 				setDisplayFilters(currentFilters);
-
-				dispatch(resetOrderDetail());
-				dispatch(resetBookingData());
 
 				const response: any = await dispatch(fetchData(currentFilters));
 				const nextPage = getPageFromNext(response.payload.next ?? '');
