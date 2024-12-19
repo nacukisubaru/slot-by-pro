@@ -1,4 +1,4 @@
-import { Typography, withTypographyContainer } from 'shared/ui/typography';
+import { Typography } from 'shared/ui/typography';
 
 import { TextCard } from 'shared/ui/cards/textCard';
 import { MarginBottom, TablesList } from './styles';
@@ -6,15 +6,26 @@ import { Fragment } from 'react/jsx-runtime';
 import { FC } from 'react';
 import { Appointment } from 'entities/orders';
 
+import lock from 'assets/icons/lock.svg';
+import lockOpen from 'assets/icons/lock-open.svg';
+import { Img } from 'shared/ui/imgStyledComponent';
+import { Flex } from 'shared/ui/flex';
+
 export const OrderResourcesInfo: FC<{ appointment?: Appointment }> = ({
 	appointment,
 }) => {
-	const EnhancedTypography = withTypographyContainer(Typography);
 	return (
 		<Fragment>
 			{appointment?.resources && (
 				<MarginBottom>
-					<EnhancedTypography mode="small">Стол</EnhancedTypography>
+					<Flex $alignItems="center" $justify="row" style={{ marginBottom: '8px' }}>
+						<Typography mode="small" style={{ marginRight: '4px' }}>Столы</Typography>
+						{appointment.hold_resources ? (
+							<Img src={lock} $size="verySmall" />
+						) : (
+							<Img src={lockOpen} $size="verySmall" />
+						)}
+					</Flex>
 					<TablesList>
 						{appointment?.resources?.map(resource => {
 							return (

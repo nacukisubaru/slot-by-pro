@@ -10,6 +10,10 @@ import { OrderTitleInfo } from './OrderTitleInfo';
 import { WithPreloaderHOC } from 'shared/ui/spinner';
 import { useOrderState } from 'entities/orders/lib/hooks/order/useOrderState';
 import { OrderTimeVisit } from './OrderTimeVisit';
+import { format } from 'date-fns';
+import { Typography } from 'shared/ui/typography';
+import { Flex } from 'shared/ui/flex';
+import { TextCard } from 'shared/ui/cards/textCard';
 
 interface OrderInfoProps extends WithPreloaderHOC {
 	order: Order | null;
@@ -20,13 +24,20 @@ interface OrderInfoProps extends WithPreloaderHOC {
 export const OrderInfo: FC<OrderInfoProps> = ({
 	order,
 	includeContactInfo = true,
-	title = 'Детали бронирования',
+	title = 'Бронирование',
 }) => {
 	const { isVisitEnd, isCanceled } = useOrderState(order);
+
+	const dateCreated = order ? new Date(order.dt_created) : null;
 
 	return (
 		<OrderInfoContent>
 			<OrderTitleInfo order={order} title={title} />
+			{dateCreated && (
+				<Typography mode="smaller" style={{ marginBottom: '12px' }}>
+					Создано {format(dateCreated, 'dd.MM.yyyy')} в {format(dateCreated, 'hh:mm')}
+				</Typography>
+			)}
 			<OrderTimeInfo order={order} />
 			{isVisitEnd && !isCanceled && <OrderTimeVisit order={order} />}
 			{!isCanceled && (
@@ -34,6 +45,15 @@ export const OrderInfo: FC<OrderInfoProps> = ({
 			)}
 			<OrderNotesInfo order={order} />
 			<OrderTags tags={order?.tags} forOrder={true} outputDashInsteadTags />
+			<Flex $alignItems="center" style={{ marginBottom: '12px' }}>
+				<Typography mode="small" style={{ marginRight: '4px' }}>Депозит</Typography>
+				{order?.prepayment_amount ? (
+					<TextCard padding="0px 4px">
+						{Number(order?.prepayment_amount).toLocaleString()}
+					</TextCard>
+				) : '—'}
+
+			</Flex>
 
 			{order?.person && includeContactInfo && (
 				<div>

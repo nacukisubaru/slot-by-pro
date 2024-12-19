@@ -103,7 +103,7 @@ export const getDiffBetweenDates = (timestampOne: Date, timestampTwo: Date) => {
 	}
 };
 
-export const formatDuration = (dateString: string, durationMinutes: number) => {
+export const formatDuration = (dateString: string, durationMinutes: number, short: boolean = false) => {
 	const date = new Date(dateString);
 	const initialMinutes = date.getMinutes();
 
@@ -124,6 +124,13 @@ export const formatDuration = (dateString: string, durationMinutes: number) => {
 		'минуты',
 		'минут',
 	)}`;
+
+	if (short) {
+		return `${hoursStr} ${minutes} ${pluralize(
+			minutes,
+			'мин', 'мин', 'мин'
+		)}`;
+	}
 
 	return `${hoursStr} ${minutesStr}`;
 };
