@@ -60,6 +60,12 @@ export const ordersSlice = createSlice({
 		) => {
 			state.orderBookingData.notes = action.payload.notes;
 		},
+		updateBookingDeposit: (
+			state,
+			action: PayloadAction<{ prepayment_amount: string }>,
+		) => {
+			state.orderBookingData.prepayment_amount = action.payload.prepayment_amount;
+		},
 		updateBookingResources: (
 			state,
 			action: PayloadAction<{ resources: number[] }>,
@@ -117,6 +123,7 @@ export const ordersSlice = createSlice({
 				duration: 0,
 				participants_count: 0,
 				notes: '',
+				prepayment_amount: '',
 				person: {
 					tags: [],
 					name: '',
@@ -257,6 +264,7 @@ export const {
 	updateBookingPersonTags,
 	updateBookingTags,
 	updateBookingNotes,
+	updateBookingDeposit,
 	resetOrderDetail,
 	updateOrderDetail,
 	updateBookingResources,
