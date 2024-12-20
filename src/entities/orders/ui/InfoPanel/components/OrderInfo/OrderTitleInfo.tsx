@@ -1,9 +1,9 @@
 import { Typography } from 'shared/ui/typography';
 import { Flex } from 'shared/ui/flex';
-import { BasicCard } from 'shared/ui/cards/basicCard';
 import { MarginBottom } from './styles';
-import { Order } from 'entities/orders';
+import { Order, useOrderState } from 'entities/orders';
 import { FC } from 'react';
+import { OrderConfirm } from 'entities/orders/ui/ordersTableColumns/orderConfirm/orderConfirm';
 
 interface OrderTitleInfoProps {
 	order: Order | null;
@@ -12,23 +12,18 @@ interface OrderTitleInfoProps {
 
 export const OrderTitleInfo: FC<OrderTitleInfoProps> = ({
 	order,
-	title = 'Детали бронирования',
+	title = 'Бронирование',
 }) => {
+	const { isWaitingList } = useOrderState(order)
+
 	return (
 		<MarginBottom>
 			{order && (
 				<Flex $justify="space-between" $alignItems="baseline">
 					<Typography mode="large" colorVariant={'main'}>
-						{title}
+						{title} {order.id}
 					</Typography>
-					<BasicCard
-						fitContent={true}
-						styles={{ padding: '0px 15px' }}
-					>
-						<Typography colorVariant={'main'}>
-							{order.id}
-						</Typography>
-					</BasicCard>
+					{!isWaitingList && <OrderConfirm order={order} mode="medium" />}
 				</Flex>
 			)}
 		</MarginBottom>

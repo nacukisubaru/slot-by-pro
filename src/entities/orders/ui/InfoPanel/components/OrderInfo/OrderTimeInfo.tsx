@@ -11,18 +11,21 @@ import { Order } from 'entities/orders';
 export const OrderTimeInfo: FC<{ order: Order | null }> = ({ order }) => {
 	const EnhancedTypography = withTypographyContainer(Typography);
 	const [visitStart, setVisitStart] = useState('');
+	const [visitTime, setVisitTime] = useState('');
 
 	useEffect(() => {
 		if (order) {
 			if (order.dt_start) {
 				const start = formatTime({ time: order.dt_start });
-				if (start) {
+				const end = formatTime({ time: order.dt_end });
+				if (start && end) {
 					setVisitStart(
 						`${formatWithLocale(
 							new Date(order.dt_start),
-							'd MMMM (EEE)',
-						)} ${start.time}`,
+							'd MMM (EEEEEE)',
+						)}`,
 					);
+					setVisitTime(`${start.time} - ${end.time}`)
 				}
 			}
 		}
@@ -32,14 +35,34 @@ export const OrderTimeInfo: FC<{ order: Order | null }> = ({ order }) => {
 		<Fragment>
 			{order && (
 				<MarginBottom>
-					<Flex $justify="space-between" $wrap="wrap" $gap="10px">
+					<Flex $justify="space-between" $wrap="wrap" $gap="8px">
 						<div>
 							<EnhancedTypography mode="small">
-								Дата и время
+								Дата
 							</EnhancedTypography>
-							<TextCard padding="4px 24px">{visitStart}</TextCard>
+							<TextCard padding="4px">{visitStart}</TextCard>
 						</div>
-
+						<div>
+							<EnhancedTypography mode="small">
+								Время
+							</EnhancedTypography>
+							<TextCard padding="4px">{visitTime}</TextCard>
+						</div>
+						{visitStart && order.duration && (
+							<div>
+								<EnhancedTypography mode="small">
+									Период
+								</EnhancedTypography>
+								<TextCard padding="4px">
+									{formatDuration(
+										order.appointment?.dt_visit_start ||
+										order.dt_start,
+										order.duration,
+										true
+									)}
+								</TextCard>
+							</div>
+						)}
 						{order.participants_count && (
 							<div>
 								<EnhancedTypography mode="small">
@@ -47,21 +70,6 @@ export const OrderTimeInfo: FC<{ order: Order | null }> = ({ order }) => {
 								</EnhancedTypography>
 								<TextCard padding="4px 16px">
 									{order.participants_count}
-								</TextCard>
-							</div>
-						)}
-
-						{visitStart && order.duration && (
-							<div>
-								<EnhancedTypography mode="small">
-									Длительность
-								</EnhancedTypography>
-								<TextCard>
-									{formatDuration(
-										order.appointment?.dt_visit_start ||
-											order.dt_start,
-										order.duration,
-									)}
 								</TextCard>
 							</div>
 						)}
