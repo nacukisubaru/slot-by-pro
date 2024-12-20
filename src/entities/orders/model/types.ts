@@ -111,6 +111,7 @@ export interface OrdersState {
 export interface OrderBookingData {
 	id?: number;
 	notes: string;
+	prepayment_amount: string;
 	person: OrderBookingPerson;
 	tags: string[];
 	dt_start: string;
