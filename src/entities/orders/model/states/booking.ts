@@ -6,6 +6,7 @@ export const bookingStates: Partial<OrdersState> = {
 		duration: 0,
 		participants_count: 0,
 		notes: '',
+		prepayment_amount: '',
 		person: {
 			tags: [],
 			name: '',
