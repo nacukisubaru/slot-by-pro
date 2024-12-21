@@ -123,7 +123,7 @@ export const selectLoadingError = createSelector(
 
 export const selectOrdersWaitingNext = createSelector(
 	selectBase,
-	(state: OrdersState) => state.ordersWaitingNext?.[0]?.orders,
+	(state: OrdersState) => state.ordersWaitingNext?.[0]?.orders || [],
 );
 
 export const selectOrdersDelayedNext = createSelector(
