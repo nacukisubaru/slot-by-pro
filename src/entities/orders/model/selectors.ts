@@ -58,7 +58,7 @@ export const selectOrdersGroups = createSelector(
 
 export const selectOrdersByDate = createSelector(
 	selectBase,
-	(state: OrdersState) => state.ordersByDate?.[0]?.orders,
+	(state: OrdersState) => state.ordersByDate?.[0]?.orders || [],
 );
 
 export const selectOrdersGroupsLoader = createSelector(
@@ -123,7 +123,7 @@ export const selectLoadingError = createSelector(
 
 export const selectOrdersWaitingNext = createSelector(
 	selectBase,
-	(state: OrdersState) => state.ordersWaitingNext?.[0]?.orders,
+	(state: OrdersState) => state.ordersWaitingNext?.[0]?.orders || [],
 );
 
 export const selectOrdersDelayedNext = createSelector(
